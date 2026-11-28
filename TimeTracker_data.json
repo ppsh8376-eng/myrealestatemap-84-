@@ -1262,40 +1262,40 @@
             "rowNumber": 20,
             "content": "Weight",
             "note": "Push-up",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "22:31",
+            "endTime": "22:41",
+            "duration": "00:10",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 21,
             "content": "Weight",
             "note": "Pull-up",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "22:23",
+            "endTime": "22:31",
+            "duration": "00:08",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 22,
             "content": "Weight",
             "note": "플랭크",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "22:41",
+            "endTime": "22:53",
+            "duration": "00:12",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 23,
             "content": "Weight",
             "note": "스쿼트",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "22:53",
+            "endTime": "23:10",
+            "duration": "00:17",
+            "completed": true,
             "selected": false
         }
     ],
@@ -1884,20 +1884,20 @@
             "rowNumber": 16,
             "content": "재테크 도서",
             "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "08:05",
+            "endTime": "08:23",
+            "duration": "00:18",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 17,
             "content": "재테크 도서",
             "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "22:19",
+            "endTime": "22:38",
+            "duration": "00:19",
+            "completed": true,
             "selected": false
         },
         {
@@ -3134,30 +3134,30 @@
             "rowNumber": 5,
             "content": "임장",
             "note": "단지 분석 (강남구)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "10:19",
+            "endTime": "12:53",
+            "duration": "02:34",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 6,
             "content": "임장",
             "note": "단지 분석 (강남구)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "13:21",
+            "endTime": "15:25",
+            "duration": "02:04",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 7,
             "content": "임장",
             "note": "단지 분석 (강남구)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "16:33",
+            "endTime": "18:03",
+            "duration": "01:30",
+            "completed": true,
             "selected": false
         },
         {
@@ -3366,30 +3366,30 @@
             "rowNumber": 16,
             "content": "재테크 도서",
             "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "08:38",
+            "endTime": "09:13",
+            "duration": "00:35",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 17,
             "content": "재테크 도서",
             "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "13:05",
+            "endTime": "13:20",
+            "duration": "00:15",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 18,
             "content": "재테크 도서",
             "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "18:09",
+            "endTime": "18:38",
+            "duration": "00:29",
+            "completed": true,
             "selected": false
         },
         {
@@ -4088,10 +4088,10 @@
             "rowNumber": 16,
             "content": "재테크 도서",
             "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "19:05",
+            "endTime": "19:11",
+            "duration": "00:06",
+            "completed": true,
             "selected": false
         },
         {
@@ -4118,40 +4118,40 @@
             "rowNumber": 20,
             "content": "Weight",
             "note": "Push-up",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "22:20",
+            "endTime": "22:30",
+            "duration": "00:10",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 21,
             "content": "Weight",
             "note": "Pull-up",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "22:12",
+            "endTime": "22:20",
+            "duration": "00:08",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 22,
             "content": "Weight",
             "note": "플랭크",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "22:30",
+            "endTime": "22:44",
+            "duration": "00:14",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 23,
             "content": "Weight",
             "note": "스쿼트",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "22:44",
+            "endTime": "22:56",
+            "duration": "00:12",
+            "completed": true,
             "selected": false
         }
     ],
@@ -4362,20 +4362,20 @@
             "rowNumber": 16,
             "content": "재테크 도서",
             "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "08:44",
+            "endTime": "09:06",
+            "duration": "00:22",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 17,
             "content": "재테크 도서",
             "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "20:48",
+            "endTime": "21:07",
+            "duration": "00:19",
+            "completed": true,
             "selected": false
         },
         {
@@ -4554,6 +4554,178 @@
             "rowNumber": 19,
             "content": "재테크 도서",
             "note": "재테크 도서 (백만장자 시크릿)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        }
+    ],
+    "2026-12-02": [
+        {
+            "rowNumber": 1,
+            "content": "Bass 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 2,
+            "content": "Guitar 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 3,
+            "content": "임장",
+            "note": "보고서 정리 (강남구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 4,
+            "content": "임장",
+            "note": "보고서 정리 (강남구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 5,
+            "content": "임장",
+            "note": "보고서 정리 (강남구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 6,
+            "content": "임장",
+            "note": "시세 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 9,
+            "content": "경제 기사",
+            "note": "26/12/02 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 11,
+            "content": "부동산 기사",
+            "note": "26/12/02 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 15,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 16,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 17,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 18,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 19,
+            "content": "Weight",
+            "note": "Pull-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 20,
+            "content": "Weight",
+            "note": "Push-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 21,
+            "content": "Weight",
+            "note": "플랭크",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 22,
+            "content": "Weight",
+            "note": "스쿼트",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 23,
+            "content": "Stretching",
+            "note": "Stretching",
             "startTime": "",
             "endTime": "",
             "duration": "",
@@ -4992,20 +5164,20 @@
             "rowNumber": 16,
             "content": "재테크 도서",
             "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "08:40",
+            "endTime": "08:59",
+            "duration": "00:19",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 17,
             "content": "재테크 도서",
             "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "21:24",
+            "endTime": "21:45",
+            "duration": "00:21",
+            "completed": true,
             "selected": false
         },
         {
@@ -5059,6 +5231,218 @@
             "selected": false
         }
     ],
+    "2026-12-05": [
+        {
+            "rowNumber": 1,
+            "content": "청음 & Voice 연습",
+            "note": "",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 2,
+            "content": "Piano 기본 연습",
+            "note": "",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 3,
+            "content": "Bass 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 4,
+            "content": "Guitar 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 5,
+            "content": "임장",
+            "note": "단지 분석 (송파구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 6,
+            "content": "임장",
+            "note": "단지 분석 (송파구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 7,
+            "content": "임장",
+            "note": "단지 분석 (송파구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 8,
+            "content": "임장",
+            "note": "시세 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 11,
+            "content": "경제 기사",
+            "note": "26/12/05 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 13,
+            "content": "부동산 기사",
+            "note": "26/12/05 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 15,
+            "content": "주식 Update",
+            "note": "주식 주간 리밸런싱",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 16,
+            "content": "주식 Update",
+            "note": "주요 지표 작성",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 17,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 18,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 19,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 20,
+            "content": "가계부",
+            "note": "주간 계획 작성",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 21,
+            "content": "Weight",
+            "note": "Pull-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 22,
+            "content": "Weight",
+            "note": "Push-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 23,
+            "content": "Weight",
+            "note": "플랭크",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 24,
+            "content": "Weight",
+            "note": "스쿼트",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 25,
+            "content": "Stretching",
+            "note": "Stretching",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        }
+    ],
     "2026-11-06": [
         {
             "rowNumber": 15,
@@ -5084,6 +5468,188 @@
             "rowNumber": 17,
             "content": "재테크 도서",
             "note": "재테크 도서 (부의 계단)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        }
+    ],
+    "2026-12-04": [
+        {
+            "rowNumber": 1,
+            "content": "Piano 기본 연습",
+            "note": "",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 2,
+            "content": "Bass 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 3,
+            "content": "Guitar 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 4,
+            "content": "임장",
+            "note": "단지 분석 (송파구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 5,
+            "content": "임장",
+            "note": "단지 분석 (송파구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 6,
+            "content": "임장",
+            "note": "단지 분석 (송파구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 7,
+            "content": "임장",
+            "note": "시세 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 10,
+            "content": "경제 기사",
+            "note": "26/12/04 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 12,
+            "content": "부동산 기사",
+            "note": "26/12/04 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 16,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 17,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 18,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 19,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 20,
+            "content": "Weight",
+            "note": "Pull-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 21,
+            "content": "Weight",
+            "note": "Push-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 22,
+            "content": "Weight",
+            "note": "플랭크",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 23,
+            "content": "Weight",
+            "note": "스쿼트",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 24,
+            "content": "Stretching",
+            "note": "Stretching",
             "startTime": "",
             "endTime": "",
             "duration": "",
@@ -6249,6 +6815,178 @@
             "selected": false
         }
     ],
+    "2026-12-01": [
+        {
+            "rowNumber": 1,
+            "content": "Bass 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 2,
+            "content": "Guitar 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 3,
+            "content": "임장",
+            "note": "보고서 정리 (강남구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 4,
+            "content": "임장",
+            "note": "보고서 정리 (강남구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 5,
+            "content": "임장",
+            "note": "보고서 정리 (강남구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 6,
+            "content": "임장",
+            "note": "시세 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 9,
+            "content": "경제 기사",
+            "note": "26/12/01 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 11,
+            "content": "부동산 기사",
+            "note": "26/12/01 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 15,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 16,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 17,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 18,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 19,
+            "content": "Weight",
+            "note": "Pull-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 20,
+            "content": "Weight",
+            "note": "Push-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 21,
+            "content": "Weight",
+            "note": "플랭크",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 22,
+            "content": "Weight",
+            "note": "스쿼트",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 23,
+            "content": "Stretching",
+            "note": "Stretching",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        }
+    ],
     "2026-11-04": [
         {
             "rowNumber": 15,
@@ -6274,6 +7012,198 @@
             "rowNumber": 17,
             "content": "재테크 도서",
             "note": "재테크 도서 (부의 계단)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        }
+    ],
+    "2026-12-03": [
+        {
+            "rowNumber": 1,
+            "content": "청음 & Voice 연습",
+            "note": "",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 2,
+            "content": "Piano 기본 연습",
+            "note": "",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 3,
+            "content": "Bass 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 4,
+            "content": "Guitar 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 5,
+            "content": "임장",
+            "note": "단지 분석 (송파구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 6,
+            "content": "임장",
+            "note": "단지 분석 (송파구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 7,
+            "content": "임장",
+            "note": "단지 분석 (송파구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 8,
+            "content": "임장",
+            "note": "시세 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 11,
+            "content": "경제 기사",
+            "note": "26/12/03 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 13,
+            "content": "부동산 기사",
+            "note": "26/12/03 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 17,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 18,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 19,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 20,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 21,
+            "content": "Weight",
+            "note": "Pull-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 22,
+            "content": "Weight",
+            "note": "Push-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 23,
+            "content": "Weight",
+            "note": "플랭크",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 24,
+            "content": "Weight",
+            "note": "스쿼트",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 25,
+            "content": "Stretching",
+            "note": "Stretching",
             "startTime": "",
             "endTime": "",
             "duration": "",
@@ -6555,6 +7485,198 @@
             "selected": false
         }
     ],
+    "2026-12-06": [
+        {
+            "rowNumber": 1,
+            "content": "청음 & Voice 연습",
+            "note": "",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 2,
+            "content": "Piano 기본 연습",
+            "note": "",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 3,
+            "content": "Bass 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 4,
+            "content": "Guitar 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 5,
+            "content": "임장",
+            "note": "분위기 임장 (서초구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 6,
+            "content": "임장",
+            "note": "분위기 임장 (서초구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 7,
+            "content": "임장",
+            "note": "분위기 임장 (서초구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 8,
+            "content": "임장",
+            "note": "보고서 정리 (서초구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 11,
+            "content": "경제 기사",
+            "note": "26/12/06 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 13,
+            "content": "부동산 기사",
+            "note": "26/12/06 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 17,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 18,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 19,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 20,
+            "content": "가계부",
+            "note": "주간 계획 작성",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 21,
+            "content": "Weight",
+            "note": "Pull-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 22,
+            "content": "Weight",
+            "note": "Push-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 23,
+            "content": "Weight",
+            "note": "플랭크",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 24,
+            "content": "Weight",
+            "note": "스쿼트",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 25,
+            "content": "Stretching",
+            "note": "Stretching",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        }
+    ],
     "2026-11-02": [
         {
             "rowNumber": 1,
@@ -6752,70 +7874,80 @@
             "rowNumber": 16,
             "content": "재테크 도서",
             "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "08:07",
+            "endTime": "08:29",
+            "duration": "00:22",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 17,
             "content": "재테크 도서",
             "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "09:21",
+            "endTime": "09:30",
+            "duration": "00:09",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 18,
             "content": "재테크 도서",
             "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "13:11",
+            "endTime": "13:30",
+            "duration": "00:19",
+            "completed": true,
             "selected": false
         },
         {
-            "rowNumber": 20,
-            "content": "Weight",
-            "note": "Push-up",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "rowNumber": 19,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "18:44",
+            "endTime": "18:54",
+            "duration": "00:10",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 21,
             "content": "Weight",
-            "note": "Pull-up",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "note": "Push-up",
+            "startTime": "22:04",
+            "endTime": "22:14",
+            "duration": "00:10",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 22,
             "content": "Weight",
-            "note": "플랭크",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "note": "Pull-up",
+            "startTime": "21:56",
+            "endTime": "22:04",
+            "duration": "00:08",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 23,
             "content": "Weight",
+            "note": "플랭크",
+            "startTime": "22:14",
+            "endTime": "22:23",
+            "duration": "00:09",
+            "completed": true,
+            "selected": false
+        },
+        {
+            "rowNumber": 24,
+            "content": "Weight",
             "note": "스쿼트",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "22:23",
+            "endTime": "22:42",
+            "duration": "00:19",
+            "completed": true,
             "selected": false
         }
     ],
@@ -8198,6 +9330,178 @@
             "endTime": "18:13",
             "duration": "00:32",
             "completed": true,
+            "selected": false
+        }
+    ],
+    "2026-11-30": [
+        {
+            "rowNumber": 1,
+            "content": "Bass 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 2,
+            "content": "Guitar 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 3,
+            "content": "임장",
+            "note": "보고서 정리 (강남구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 4,
+            "content": "임장",
+            "note": "보고서 정리 (강남구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 5,
+            "content": "임장",
+            "note": "보고서 정리 (강남구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 6,
+            "content": "임장",
+            "note": "시세 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 9,
+            "content": "경제 기사",
+            "note": "26/11/30 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 11,
+            "content": "부동산 기사",
+            "note": "26/11/30 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 15,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 16,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 17,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 18,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 19,
+            "content": "Weight",
+            "note": "Pull-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 20,
+            "content": "Weight",
+            "note": "Push-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 21,
+            "content": "Weight",
+            "note": "플랭크",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 22,
+            "content": "Weight",
+            "note": "스쿼트",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 23,
+            "content": "Stretching",
+            "note": "Stretching",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
             "selected": false
         }
     ],
