@@ -108,6 +108,52 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // 지난날(오늘 이전) 중 시간 기록이 전혀 없는 항목 일괄 삭제
+    const cleanupPastBtn = document.getElementById('cleanup-past-btn');
+    if (cleanupPastBtn) {
+        cleanupPastBtn.addEventListener('click', () => {
+            const d = new Date();
+            const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const hasRecord = t => Boolean(t.startTime || t.endTime || t.duration);
+
+            const plan = []; // { key, kept, removedCount }
+            let totalRemove = 0;
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (!key || !key.startsWith('timeTrackerTasks_')) continue;
+                const dateStr = key.replace('timeTrackerTasks_', '');
+                if (dateStr >= today) continue; // 오늘 및 미래는 건드리지 않음
+                try {
+                    const tasks = JSON.parse(localStorage.getItem(key)) || [];
+                    const kept = tasks.filter(hasRecord);
+                    const removed = tasks.length - kept.length;
+                    if (removed > 0) {
+                        plan.push({ key, kept });
+                        totalRemove += removed;
+                    }
+                } catch (e) {}
+            }
+
+            if (totalRemove === 0) {
+                alert(`${today} 이전 날짜 중 정리할 미기록 항목이 없습니다.`);
+                return;
+            }
+            if (!confirm(`${today} 이전 ${plan.length}개 날짜에서 시간 기록이 없는 항목 ${totalRemove}개를 삭제합니다.\n(시간이 기록된 항목은 그대로 유지됩니다)\n\n진행하시겠습니까?`)) return;
+
+            plan.forEach(({ key, kept }) => {
+                if (kept.length > 0) {
+                    localStorage.setItem(key, JSON.stringify(kept));
+                } else {
+                    localStorage.removeItem(key);
+                }
+            });
+
+            loadTasks();         // 현재 보고 있는 날짜 화면 갱신
+            autoSaveToServer();  // 로컬 서버가 켜져 있으면 TimeTracker_data.json에도 반영
+            alert(`미기록 항목 ${totalRemove}개를 삭제했습니다.`);
+        });
+    }
+
     const localSaveBtn = document.getElementById('local-save-btn');
     if (localSaveBtn) {
         localSaveBtn.addEventListener('click', async () => {
