@@ -3,48 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>자산 성장 시뮬레이터 (Rev 1.29)</title>
+    <title>자산 성장 시뮬레이터 (Rev 1.30)</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background-color: #f4f6f8; -webkit-font-smoothing: antialiased; }
-        .input-box { border: 1px solid #d1d5db; border-radius: 6px; padding: 8px 10px; width: 100%; font-size: 13px; outline: none; transition: all 0.2s; background-color: #ffffff; }
-        .input-box:focus { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2); }
-        .cell-input { width: 100%; border: none; background: transparent; text-align: right; outline: none; font-family: inherit; font-size: inherit; color: inherit; padding: 0; margin: 0; transition: background-color 0.1s; cursor: text;}
-        .cell-input:focus { background-color: rgba(59, 130, 246, 0.1); border-radius: 4px; }
-        .blurred { color: #9ca3af !important; font-style: italic; }
-        .bg-blurred { background-color: #e5e7eb !important; }
-        .anchor { background-color: #fef08a !important; color: #b91c1c !important; font-weight: bold !important; font-style: normal !important; }
-        th, td { border-bottom: 1px solid #e5e7eb; padding: 10px 12px; white-space: nowrap; }
-        th { background-color: #f9fafb; color: #6b7280; font-weight: 600; text-align: center; user-select: none;}
+        body {
+            font-family: 'Pretendard Variable', 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+            background: linear-gradient(180deg, #f1f5f9 0%, #f8fafc 100%);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            font-variant-numeric: tabular-nums;
+        }
+        .input-box {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 8px 11px;
+            width: 100%;
+            font-size: 13px;
+            font-weight: 600;
+            color: #0f172a;
+            outline: none;
+            transition: all 0.18s ease;
+            background-color: #f8fafc;
+        }
+        .input-box:hover { border-color: #94a3b8; background-color: #ffffff; }
+        .input-box:focus { border-color: #2563eb; background-color: #ffffff; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+        .cell-input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            text-align: right;
+            outline: none;
+            font-family: inherit;
+            font-size: inherit;
+            font-weight: inherit;
+            color: inherit;
+            padding: 0;
+            margin: 0;
+            transition: background-color 0.12s;
+            cursor: text;
+            font-variant-numeric: tabular-nums;
+        }
+        .cell-input:focus { background-color: rgba(37, 99, 235, 0.12); border-radius: 4px; }
+        .blurred { color: #94a3b8 !important; font-style: italic; }
+        .bg-blurred { background-color: #f1f5f9 !important; }
+        .anchor { background-color: #fef08a !important; color: #b45309 !important; font-weight: 700 !important; font-style: normal !important; }
+        th, td { border-bottom: 1px solid #e2e8f0; padding: 9px 11px; white-space: nowrap; }
+        th { font-weight: 700; text-align: center; user-select: none; }
         .table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .table-container::-webkit-scrollbar { height: 8px; width: 8px; }
+        .table-container::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 8px; }
+        .table-container::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+        .table-container::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
         .no-select { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; }
     </style>
 </head>
-<body class="p-3 md:p-8 text-gray-800">
+<body class="p-3 md:p-7 text-slate-800">
     <div class="max-w-7xl mx-auto">
         
         <!-- Header -->
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-5 gap-4">
-            <h1 class="text-2xl font-bold text-gray-900 flex items-center">
-                자산 성장 시뮬레이터<span class="text-sm font-normal text-gray-500 ml-2">Web Ver.</span>
-            </h1>
+        <div class="bg-white/90 backdrop-blur rounded-2xl shadow-sm border border-slate-200/80 px-5 py-4 mb-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white text-lg shadow-sm">💎</div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+                        자산 성장 시뮬레이터
+                        <span class="text-[11px] font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full">Rev 1.30</span>
+                    </h1>
+                    <p class="text-xs text-slate-500 font-medium">Web & Mobile Wealth Dashboard</p>
+                </div>
+            </div>
             
             <div class="flex flex-wrap gap-2 w-full md:w-auto">
-                <button onclick="copySyncCode()" id="btnCopy" class="flex-1 md:flex-none px-3 py-2 bg-white border border-gray-300 rounded text-xs font-bold text-gray-700 shadow-sm">동기화 코드 복사</button>
-                <button onclick="pasteSyncCode()" class="flex-1 md:flex-none px-3 py-2 bg-white border border-gray-300 rounded text-xs font-bold text-gray-700 shadow-sm">코드 불러오기</button>
-                <label class="cursor-pointer flex-1 md:flex-none px-3 py-2 bg-white border border-gray-300 rounded text-xs font-bold text-gray-700 shadow-sm transition-colors flex items-center justify-center">
+                <button onclick="copySyncCode()" id="btnCopy" class="flex-1 md:flex-none px-3.5 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-xs font-bold text-slate-700 transition-all active:scale-95">동기화 코드 복사</button>
+                <button onclick="pasteSyncCode()" class="flex-1 md:flex-none px-3.5 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-xs font-bold text-slate-700 transition-all active:scale-95">코드 불러오기</button>
+                <label class="cursor-pointer flex-1 md:flex-none px-3.5 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-xs font-bold text-slate-700 transition-all active:scale-95 flex items-center justify-center">
                     JSON 열기
                     <input type="file" id="fileImport" accept=".json" style="display:none;" onchange="importJsonFile(event)">
                 </label>
-                <button id="btnSave" onclick="saveDataLocal()" class="flex-1 md:flex-none px-4 py-2 bg-blue-600 rounded-lg text-sm font-bold text-white shadow-sm transition-colors">저장(로컬)</button>
+                <button id="btnSave" onclick="saveDataLocal()" class="flex-1 md:flex-none px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-xs md:text-sm font-bold text-white shadow-sm transition-all active:scale-95">저장(로컬)</button>
             </div>
         </div>
 
         <!-- Tabs -->
-        <div class="flex border-b border-gray-200 mb-5">
-            <button id="tabBtn1" class="px-5 py-3 border-b-2 border-blue-600 text-blue-600 font-bold text-sm focus:outline-none" onclick="switchTab(1)">메인 시뮬레이터</button>
-            <button id="tabBtn2" class="px-5 py-3 border-b-2 border-transparent text-gray-500 font-bold text-sm hover:text-gray-700 focus:outline-none" onclick="switchTab(2)">성과급 DB 설정</button>
+        <div class="inline-flex bg-slate-200/75 p-1 rounded-xl mb-5 border border-slate-200">
+            <button id="tabBtn1" class="px-5 py-2 rounded-lg bg-white text-blue-700 font-bold text-sm shadow-sm transition-all focus:outline-none" onclick="switchTab(1)">📊 메인 시뮬레이터</button>
+            <button id="tabBtn2" class="px-5 py-2 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-sm transition-all focus:outline-none" onclick="switchTab(2)">📈 성과급 DB 설정</button>
         </div>
 
         <!-- TAB 1: Main Simulator -->
@@ -52,94 +97,102 @@
             <!-- Input Cards -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mb-5">
                 <!-- Group 1: Career -->
-                <div class="bg-blue-50/40 rounded-xl shadow-sm border border-blue-200 p-4">
-                    <h3 class="text-sm font-bold text-blue-800 mb-4 flex items-center gap-1.5"><span class="text-base">💼</span> 직장 및 소득 설정</h3>
-                    <div class="grid grid-cols-2 gap-3 md:gap-4">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 border-t-4 border-t-blue-600 p-5">
+                    <h3 class="text-sm font-extrabold text-blue-900 mb-4 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center text-sm">💼</span> 직장 및 소득 설정
+                    </h3>
+                    <div class="grid grid-cols-2 gap-3 mb-3">
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-600 mb-1">초기 세전 연봉(원)</label>
-                            <input type="text" id="salary" inputmode="numeric" class="input-box trigger-calc font-semibold" value="54,060,000">
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1">초기 세전 연봉(원)</label>
+                            <input type="text" id="salary" inputmode="numeric" class="input-box trigger-calc" value="54,060,000">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-600 mb-1">초기 기본급(원)</label>
-                            <input type="text" id="baseSalary" inputmode="numeric" class="input-box trigger-calc font-semibold" value="2,700,000">
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1">초기 기본급(원)</label>
+                            <input type="text" id="baseSalary" inputmode="numeric" class="input-box trigger-calc" value="2,700,000">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-600 mb-1">연봉 인상률(%)</label>
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1">연봉 인상률(%)</label>
                             <input type="text" id="salaryInc" inputmode="decimal" class="input-box trigger-calc" value="8">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-600 mb-1">연봉 상한선(원)</label>
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1">연봉 상한선(원)</label>
                             <input type="text" id="salaryCeil" inputmode="numeric" class="input-box trigger-calc" value="150,000,000">
                         </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2.5 pt-2 border-t border-slate-100">
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-600 mb-1">당해 성과급 비율(%)</label>
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1">당해 성과급(%)</label>
                             <input type="text" id="bonusP0" inputmode="decimal" class="input-box trigger-calc" value="80">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-600 mb-1">1년 이연 성과급(%)</label>
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1">1년 이연(%)</label>
                             <input type="text" id="bonusP1" inputmode="decimal" class="input-box trigger-calc" value="10">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-600 mb-1">2년 이연 성과급(%)</label>
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1">2년 이연(%)</label>
                             <input type="text" id="bonusP2" inputmode="decimal" class="input-box trigger-calc" value="10">
                         </div>
                     </div>
                 </div>
 
                 <!-- Group 2: Asset & Investment -->
-                <div class="bg-emerald-50/40 rounded-xl shadow-sm border border-emerald-200 p-4">
-                    <h3 class="text-sm font-bold text-emerald-800 mb-4 flex items-center gap-1.5"><span class="text-base">📈</span> 자산 및 투자 설정</h3>
-                    <div class="grid grid-cols-2 gap-3 md:gap-4">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 border-t-4 border-t-emerald-600 p-5">
+                    <h3 class="text-sm font-extrabold text-emerald-900 mb-4 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-emerald-50 flex items-center justify-center text-sm">📈</span> 자산 및 투자 설정
+                    </h3>
+                    <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-600 mb-1">출생 연도(년)</label>
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1">출생 연도(년)</label>
                             <input type="text" id="birthYear" inputmode="numeric" class="input-box trigger-calc" value="1997">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-600 mb-1">시작 연도(년)</label>
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1">시작 연도(년)</label>
                             <input type="text" id="startYear" inputmode="numeric" class="input-box trigger-calc" value="2023">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-600 mb-1 flex justify-between items-center">
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1 flex justify-between items-center">
                                 초기 자산(원) <button onclick="toggleNw()" id="btnToggleNw" class="text-emerald-600 hover:text-emerald-800 focus:outline-none">👀 숨기기</button>
                             </label>
-                            <input type="text" id="netWorth" inputmode="numeric" class="input-box trigger-calc font-semibold text-emerald-900" value="10,000,000">
+                            <input type="text" id="netWorth" inputmode="numeric" class="input-box trigger-calc text-emerald-900" value="10,000,000">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-600 mb-1 flex justify-between items-center">
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1 flex justify-between items-center">
                                 <span id="lblSavingsRate">저축률(%)</span>
                                 <button onclick="toggleExpenseMode()" class="text-emerald-600 hover:text-emerald-800 focus:outline-none">🔄 전환</button>
                             </label>
                             <input type="text" id="savingsRate" inputmode="decimal" class="input-box trigger-calc" value="70">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-600 mb-1">투자 수익률(%)</label>
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1">투자 수익률(%)</label>
                             <input type="text" id="returnRate" inputmode="decimal" class="input-box trigger-calc" value="15">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-600 mb-1">은퇴 연도(년)</label>
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1">은퇴 연도(년)</label>
                             <input type="text" id="retYear" inputmode="numeric" class="input-box trigger-calc" value="2050">
                         </div>
                     </div>
                 </div>
 
                 <!-- Group 3: Real Estate -->
-                <div class="bg-orange-50/40 rounded-xl shadow-sm border border-orange-200 p-4">
-                    <h3 class="text-sm font-bold text-orange-800 mb-4 flex items-center gap-1.5"><span class="text-base">🏠</span> 부동산 설정</h3>
-                    <div class="grid grid-cols-2 gap-3 md:gap-4">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 border-t-4 border-t-amber-500 p-5">
+                    <h3 class="text-sm font-extrabold text-amber-900 mb-4 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-amber-50 flex items-center justify-center text-sm">🏠</span> 부동산 설정
+                    </h3>
+                    <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-600 mb-1">가격 기준 연도(년)</label>
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1">가격 기준 연도(년)</label>
                             <input type="text" id="reBaseYear" inputmode="numeric" class="input-box trigger-calc" value="2024">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-600 mb-1">부동산 상승률(%)</label>
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1">부동산 상승률(%)</label>
                             <input type="text" id="reRate" inputmode="decimal" class="input-box trigger-calc" value="4">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-600 mb-1">원베일리 24평(원)</label>
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1">원베일리 24평(원)</label>
                             <input type="text" id="re24" inputmode="numeric" class="input-box trigger-calc" value="2,800,000,000">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-600 mb-1">원베일리 34평(원)</label>
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1">원베일리 34평(원)</label>
                             <input type="text" id="re34" inputmode="numeric" class="input-box trigger-calc" value="4,000,000,000">
                         </div>
                     </div>
@@ -147,51 +200,51 @@
             </div>
 
             <!-- Affordability Banner -->
-            <div id="affordabilityBanner" class="mt-4 mb-4 bg-orange-100 text-orange-900 font-bold p-3 rounded-lg text-center shadow border border-orange-200 text-sm md:text-base">
+            <div id="affordabilityBanner" class="mb-4 bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 text-amber-900 font-extrabold px-4 py-3.5 rounded-xl text-center shadow-sm border border-amber-200/90 text-sm md:text-base">
                 🎯 매수 가능 시점 ｜ 원베일리 24평: 계산 범위 밖 ｜ 원베일리 34평: 계산 범위 밖
             </div>
 
             <!-- Info & Reset -->
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-3 gap-3">
-                <div id="avgStats" class="text-sm font-bold bg-blue-50 text-blue-800 px-4 py-2 rounded border border-blue-200 w-full md:w-auto text-center shadow-sm">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-3.5 gap-3">
+                <div id="avgStats" class="text-xs md:text-sm font-bold bg-white text-blue-800 px-4 py-2.5 rounded-xl border border-blue-200/80 w-full md:w-auto text-center shadow-sm">
                     평균 수익률 등
                 </div>
-                <button id="btnReset" onclick="resetAnchor()" style="display:none;" class="w-full md:w-auto px-4 py-2 bg-red-50 border border-red-300 text-red-700 rounded-lg text-sm font-bold shadow-sm whitespace-nowrap active:bg-red-100 transition-colors">
+                <button id="btnReset" onclick="resetAnchor()" style="display:none;" class="w-full md:w-auto px-4 py-2 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 rounded-xl text-xs md:text-sm font-bold shadow-sm whitespace-nowrap transition-colors">
                     🧹 메인 표 입력값 전체 초기화
                 </button>
             </div>
 
             <!-- Table -->
-            <div class="table-container bg-white rounded-xl shadow-sm border border-gray-200 no-select" id="tableWrapper">
-                <table class="w-full text-xs md:text-sm text-left">
-                    <thead class="sticky top-0 z-10 shadow bg-white">
-                        <tr class="bg-gray-200 text-gray-800 border-b-2 border-gray-400 font-bold text-center text-xs">
-                            <th colspan="2" class="p-2 border-r-2 border-gray-400">기본</th>
-                            <th colspan="7" class="p-2 bg-blue-200 text-blue-900 border-r-2 border-gray-400">소득 및 성과급</th>
-                            <th colspan="4" class="p-2 bg-red-200 text-red-900 border-r-2 border-gray-400">지출 및 저축</th>
-                            <th colspan="4" class="p-2 bg-emerald-200 text-emerald-900 border-r-2 border-gray-400">투자 및 순자산</th>
-                            <th colspan="2" class="p-2 bg-orange-200 text-orange-900">부동산 예측</th>
+            <div class="table-container bg-white rounded-2xl shadow-sm border border-slate-200/90 no-select" id="tableWrapper">
+                <table class="w-full text-xs md:text-[13px] text-left border-collapse">
+                    <thead class="sticky top-0 z-10 shadow-sm bg-white">
+                        <tr class="bg-slate-200 text-slate-800 border-b border-slate-300 font-extrabold text-center text-xs">
+                            <th colspan="2" class="py-2.5 px-2 border-r-2 border-slate-300 bg-slate-200 text-slate-800">기본</th>
+                            <th colspan="7" class="py-2.5 px-2 bg-blue-200 text-blue-950 border-r-2 border-slate-300">소득 및 성과급</th>
+                            <th colspan="4" class="py-2.5 px-2 bg-rose-200 text-rose-950 border-r-2 border-slate-300">지출 및 저축</th>
+                            <th colspan="4" class="py-2.5 px-2 bg-emerald-200 text-emerald-950 border-r-2 border-slate-300">투자 및 순자산</th>
+                            <th colspan="2" class="py-2.5 px-2 bg-amber-200 text-amber-950">부동산 예측</th>
                         </tr>
-                        <tr class="bg-gray-50 text-gray-700 text-[11px] md:text-xs">
-                            <th class="p-2 border whitespace-nowrap sticky left-0 z-20 bg-gray-50">연도</th>
-                            <th class="p-2 border border-r-2 border-gray-400 whitespace-nowrap">나이</th>
-                            <th class="p-2 border bg-blue-50 whitespace-nowrap">영업이익(조)✏️</th>
-                            <th class="p-2 border bg-blue-50 whitespace-nowrap">세전 연봉✏️</th>
-                            <th class="p-2 border bg-blue-50 whitespace-nowrap">기본급✏️</th>
-                            <th class="p-2 border bg-blue-50 whitespace-nowrap">성과급 산정비율(%)</th>
-                            <th class="p-2 border bg-blue-50 whitespace-nowrap">세전 성과급</th>
-                            <th class="p-2 border bg-blue-50 whitespace-nowrap">세전 총수입</th>
-                            <th class="p-2 border border-r-2 border-gray-400 bg-blue-50 whitespace-nowrap">세후 수입</th>
-                            <th class="p-2 border bg-red-50 whitespace-nowrap">당해 지출액✏️</th>
-                            <th class="p-2 border bg-red-50 whitespace-nowrap">누적 지출액✏️</th>
-                            <th class="p-2 border bg-fuchsia-50 whitespace-nowrap">여친 저축액✏️</th>
-                            <th class="p-2 border border-r-2 border-gray-400 bg-red-50 whitespace-nowrap">당해 총저축액</th>
-                            <th class="p-2 border bg-emerald-50 whitespace-nowrap">투자수입✏️</th>
-                            <th class="p-2 border bg-emerald-50 whitespace-nowrap">누적 투자수입✏️</th>
-                            <th class="p-2 border bg-emerald-50 whitespace-nowrap">누적 순자산✏️</th>
-                            <th class="p-2 border border-r-2 border-gray-400 bg-emerald-50 whitespace-nowrap">당해 수익률(%)</th>
-                            <th class="p-2 border bg-orange-50 whitespace-nowrap">원베일리 24평</th>
-                            <th class="p-2 border bg-orange-50 whitespace-nowrap">원베일리 34평</th>
+                        <tr class="text-[11px] md:text-xs font-bold border-b-2 border-slate-300">
+                            <th class="py-2.5 px-2 border-r border-slate-200 whitespace-nowrap sticky left-0 z-20 bg-slate-50 text-slate-700">연도</th>
+                            <th class="py-2.5 px-2 border-r-2 border-slate-300 whitespace-nowrap bg-slate-50 text-slate-700">나이</th>
+                            <th class="py-2.5 px-2 border-r border-blue-100 bg-blue-50/90 text-blue-900 whitespace-nowrap">영업이익(조)✏️</th>
+                            <th class="py-2.5 px-2 border-r border-blue-100 bg-blue-50/90 text-blue-900 whitespace-nowrap">세전 연봉✏️</th>
+                            <th class="py-2.5 px-2 border-r border-blue-100 bg-blue-50/90 text-blue-900 whitespace-nowrap">기본급✏️</th>
+                            <th class="py-2.5 px-2 border-r border-blue-100 bg-blue-50/90 text-blue-900 whitespace-nowrap">성과급 산정비율(%)</th>
+                            <th class="py-2.5 px-2 border-r border-blue-100 bg-blue-50/90 text-blue-900 whitespace-nowrap">세전 성과급</th>
+                            <th class="py-2.5 px-2 border-r border-blue-100 bg-blue-50/90 text-blue-900 whitespace-nowrap">세전 총수입</th>
+                            <th class="py-2.5 px-2 border-r-2 border-slate-300 bg-blue-50/90 text-blue-900 whitespace-nowrap">세후 수입</th>
+                            <th class="py-2.5 px-2 border-r border-rose-100 bg-rose-50/90 text-rose-900 whitespace-nowrap">당해 지출액✏️</th>
+                            <th class="py-2.5 px-2 border-r border-rose-100 bg-rose-50/90 text-rose-900 whitespace-nowrap">누적 지출액✏️</th>
+                            <th class="py-2.5 px-2 border-r border-rose-100 bg-fuchsia-50/90 text-fuchsia-900 whitespace-nowrap">여친 저축액✏️</th>
+                            <th class="py-2.5 px-2 border-r-2 border-slate-300 bg-rose-50/90 text-rose-900 whitespace-nowrap">당해 총저축액</th>
+                            <th class="py-2.5 px-2 border-r border-emerald-100 bg-emerald-50/90 text-emerald-900 whitespace-nowrap">투자수입✏️</th>
+                            <th class="py-2.5 px-2 border-r border-emerald-100 bg-emerald-50/90 text-emerald-900 whitespace-nowrap">누적 투자수입✏️</th>
+                            <th class="py-2.5 px-2 border-r border-emerald-100 bg-emerald-50/90 text-emerald-900 whitespace-nowrap">누적 순자산✏️</th>
+                            <th class="py-2.5 px-2 border-r-2 border-slate-300 bg-emerald-50/90 text-emerald-900 whitespace-nowrap">당해 수익률(%)</th>
+                            <th class="py-2.5 px-2 border-r border-amber-100 bg-amber-50/90 text-amber-900 whitespace-nowrap">원베일리 24평</th>
+                            <th class="py-2.5 px-2 bg-amber-50/90 text-amber-900 whitespace-nowrap">원베일리 34평</th>
                         </tr>
                     </thead>
                     <tbody id="tableBody"></tbody>
@@ -201,15 +254,15 @@
 
         <!-- TAB 2: Bonus DB -->
         <div id="tab2" class="hidden">
-            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-                <h2 class="text-lg font-bold text-gray-900 mb-2">성과급 지급 기록 데이터베이스</h2>
-                <p class="text-sm text-gray-500 mb-4">과거 연도별 전년도 영업이익과 실제 지급된 성과급 파이 비율을 입력하세요.<br>입력된 데이터를 바탕으로 영업이익 1조당 평균 배수를 산출하여 시뮬레이터에 자동 적용합니다.</p>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/90">
+                <h2 class="text-lg font-extrabold text-slate-900 mb-1.5">성과급 지급 기록 데이터베이스</h2>
+                <p class="text-sm text-slate-500 mb-4">과거 연도별 전년도 영업이익과 실제 지급된 성과급 파이 비율을 입력하세요.<br>입력된 데이터를 바탕으로 영업이익 1조당 평균 배수를 산출하여 시뮬레이터에 자동 적용합니다.</p>
                 
-                <div id="avgMultiplier" class="text-blue-800 bg-blue-50 p-3 rounded-lg font-bold text-base mb-4 inline-block border border-blue-200 shadow-sm">평균 1조당 배수: -</div>
+                <div id="avgMultiplier" class="text-blue-800 bg-blue-50 px-4 py-2.5 rounded-xl font-bold text-sm md:text-base mb-4 inline-block border border-blue-200 shadow-sm">평균 1조당 배수: -</div>
                 
-                <div class="overflow-x-auto rounded border border-gray-200 mb-4">
+                <div class="overflow-x-auto rounded-xl border border-slate-200 mb-4">
                     <table class="w-full text-sm text-left">
-                        <thead class="bg-gray-50 text-gray-600">
+                        <thead class="bg-slate-50 text-slate-600">
                             <tr>
                                 <th class="p-3 text-center border-b">지급 연도(년)</th>
                                 <th class="p-3 text-center border-b">전년도 영업이익(조)</th>
@@ -221,7 +274,7 @@
                         <tbody id="bonusDbBody"></tbody>
                     </table>
                 </div>
-                <button onclick="addBonusDB()" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-sm font-bold transition-colors border border-gray-300">➕ 새로운 기록 추가</button>
+                <button onclick="addBonusDB()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm font-bold transition-colors border border-slate-300">➕ 새로운 기록 추가</button>
             </div>
         </div>
         
@@ -242,8 +295,8 @@
         function switchTab(tabId) {
             document.getElementById('tab1').className = tabId === 1 ? 'block' : 'hidden';
             document.getElementById('tab2').className = tabId === 2 ? 'block' : 'hidden';
-            document.getElementById('tabBtn1').className = tabId === 1 ? "px-5 py-3 border-b-2 border-blue-600 text-blue-600 font-bold text-sm focus:outline-none" : "px-5 py-3 border-b-2 border-transparent text-gray-500 font-bold text-sm hover:text-gray-700 focus:outline-none";
-            document.getElementById('tabBtn2').className = tabId === 2 ? "px-5 py-3 border-b-2 border-blue-600 text-blue-600 font-bold text-sm focus:outline-none" : "px-5 py-3 border-b-2 border-transparent text-gray-500 font-bold text-sm hover:text-gray-700 focus:outline-none";
+            document.getElementById('tabBtn1').className = tabId === 1 ? "px-5 py-2 rounded-lg bg-white text-blue-700 font-bold text-sm shadow-sm transition-all focus:outline-none" : "px-5 py-2 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-sm transition-all focus:outline-none";
+            document.getElementById('tabBtn2').className = tabId === 2 ? "px-5 py-2 rounded-lg bg-white text-blue-700 font-bold text-sm shadow-sm transition-all focus:outline-none" : "px-5 py-2 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-sm transition-all focus:outline-none";
         }
 
         function toggleNw() {

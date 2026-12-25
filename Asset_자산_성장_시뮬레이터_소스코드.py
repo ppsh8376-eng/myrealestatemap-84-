@@ -48,8 +48,8 @@ def calc_after_tax(gross_income):
 class SimulatorApp(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("자산 성장 시뮬레이터 Rev 1.29")
-        self.resize(1700, 950)
+        self.setWindowTitle("자산 성장 시뮬레이터 Rev 1.30")
+        self.resize(1720, 960)
         
         QApplication.instance().installEventFilter(self)
         
@@ -66,37 +66,127 @@ class SimulatorApp(QMainWindow):
         self.avg_mult = 78.4853
 
         self.setStyleSheet("""
-            QMainWindow { background-color: #f4f6f8; }
-            QLabel { font-family: 'Malgun Gothic', 'Segoe UI', sans-serif; font-size: 13px; color: #4b5563; font-weight: 500; }
-            QLineEdit { border: 1px solid #d1d5db; border-radius: 6px; padding: 8px; font-family: 'Malgun Gothic', 'Segoe UI'; font-size: 13px; background-color: #ffffff; color: #111827; }
-            QLineEdit:focus { border: 2px solid #3b82f6; }
-            QPushButton { background-color: #ffffff; border: 1px solid #d1d5db; border-radius: 6px; padding: 8px 16px; font-family: 'Malgun Gothic', 'Segoe UI'; font-size: 13px; color: #374151; font-weight: bold; }
-            QPushButton:hover { background-color: #f3f4f6; }
-            QPushButton#PrimaryBtn { background-color: #3b82f6; border: none; color: white; }
-            QPushButton#PrimaryBtn:hover { background-color: #2563eb; }
-            QTableWidget { background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; font-family: 'Malgun Gothic', 'Segoe UI'; font-size: 12px; color: #111827; gridline-color: #f3f4f6; }
+            QMainWindow { background-color: #f1f5f9; }
+            QWidget { font-family: 'Malgun Gothic', 'Segoe UI', sans-serif; }
+            QLabel { font-size: 12px; color: #475569; font-weight: 600; }
+            QLineEdit {
+                border: 1px solid #cbd5e1;
+                border-radius: 7px;
+                padding: 7px 10px;
+                font-size: 13px;
+                font-weight: 600;
+                background-color: #f8fafc;
+                color: #0f172a;
+            }
+            QLineEdit:hover { border: 1px solid #94a3b8; background-color: #ffffff; }
+            QLineEdit:focus { border: 2px solid #2563eb; background-color: #ffffff; }
+            QPushButton {
+                background-color: #ffffff;
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                padding: 8px 15px;
+                font-size: 12px;
+                color: #334155;
+                font-weight: bold;
+            }
+            QPushButton:hover { background-color: #f8fafc; border: 1px solid #94a3b8; color: #0f172a; }
+            QPushButton:pressed { background-color: #e2e8f0; }
+            QPushButton#PrimaryBtn {
+                background-color: #2563eb;
+                border: 1px solid #1d4ed8;
+                color: #ffffff;
+            }
+            QPushButton#PrimaryBtn:hover { background-color: #1d4ed8; }
+            QPushButton#PrimaryBtn:pressed { background-color: #1e40af; }
+            QTableWidget {
+                background-color: #ffffff;
+                border: 1px solid #cbd5e1;
+                border-radius: 10px;
+                font-size: 12px;
+                color: #0f172a;
+                gridline-color: #e2e8f0;
+                selection-background-color: #dbeafe;
+                selection-color: #1e3a8a;
+            }
             QTableWidget::item:selected { background-color: #bfdbfe; color: #1e3a8a; }
-            QHeaderView::section { background-color: #f9fafb; border: none; border-bottom: 1px solid #e5e7eb; padding: 10px; font-family: 'Malgun Gothic', 'Segoe UI'; font-size: 12px; color: #6b7280; font-weight: bold; }
-            QTabWidget::pane { border: 1px solid #d1d5db; border-radius: 8px; background: white; }
-            QTabBar::tab { font-family: 'Malgun Gothic', 'Segoe UI'; font-size: 14px; font-weight: bold; background: #f3f4f6; border: 1px solid #d1d5db; border-bottom: none; padding: 10px 20px; border-top-left-radius: 6px; border-top-right-radius: 6px; margin-right: 2px; }
-            QTabBar::tab:selected { background: white; color: #2563eb; border-bottom: 1px solid white; }
-            QTabBar::tab:hover { background: #e5e7eb; }
+            QHeaderView::section {
+                background-color: #f8fafc;
+                border: none;
+                border-bottom: 1px solid #cbd5e1;
+                padding: 10px;
+                font-size: 12px;
+                color: #475569;
+                font-weight: bold;
+            }
+            QTabWidget::pane {
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                background: #ffffff;
+                top: -1px;
+            }
+            QTabBar::tab {
+                font-size: 13px;
+                font-weight: bold;
+                color: #64748b;
+                background: #e2e8f0;
+                border: 1px solid transparent;
+                padding: 10px 22px;
+                border-top-left-radius: 10px;
+                border-top-right-radius: 10px;
+                margin-right: 4px;
+            }
+            QTabBar::tab:selected {
+                background: #ffffff;
+                color: #1d4ed8;
+                border: 1px solid #e2e8f0;
+                border-bottom: 2px solid #ffffff;
+            }
+            QTabBar::tab:hover:!selected { background: #cbd5e1; color: #1e293b; }
+            QScrollBar:vertical {
+                background: #f8fafc;
+                width: 10px;
+                border-radius: 5px;
+            }
+            QScrollBar::handle:vertical {
+                background: #cbd5e1;
+                border-radius: 5px;
+                min-height: 28px;
+            }
+            QScrollBar::handle:vertical:hover { background: #94a3b8; }
+            QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0px; }
+            QScrollBar:horizontal {
+                background: #f8fafc;
+                height: 10px;
+                border-radius: 5px;
+            }
+            QScrollBar::handle:horizontal {
+                background: #cbd5e1;
+                border-radius: 5px;
+                min-width: 28px;
+            }
+            QScrollBar::handle:horizontal:hover { background: #94a3b8; }
+            QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }
         """)
 
         main_widget = QWidget()
         self.setCentralWidget(main_widget)
         main_layout = QVBoxLayout(main_widget)
-        main_layout.setContentsMargins(20, 20, 20, 20)
-        main_layout.setSpacing(15)
+        main_layout.setContentsMargins(20, 16, 20, 16)
+        main_layout.setSpacing(12)
 
         # Top Bar
         top_bar = QHBoxLayout()
-        title_lbl = QLabel("자산 성장 시뮬레이터")
-        title_lbl.setStyleSheet("font-size: 24px; font-weight: bold; color: #111827;")
+        top_bar.setSpacing(10)
+        title_lbl = QLabel("💎 자산 성장 시뮬레이터")
+        title_lbl.setStyleSheet("font-size: 22px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px;")
         top_bar.addWidget(title_lbl)
+
+        ver_badge = QLabel("Rev 1.30")
+        ver_badge.setStyleSheet("font-size: 11px; font-weight: bold; color: #1d4ed8; background-color: #dbeafe; padding: 4px 10px; border-radius: 10px;")
+        top_bar.addWidget(ver_badge)
         
         self.lbl_stats = QLabel("📊 과거 기록 없음")
-        self.lbl_stats.setStyleSheet("color: #0369a1; font-weight: bold; font-size: 14px; background-color: #e0f2fe; padding: 8px 16px; border-radius: 8px; margin-left: 20px;")
+        self.lbl_stats.setStyleSheet("color: #0369a1; font-weight: bold; font-size: 13px; background-color: #ffffff; border: 1px solid #bae6fd; padding: 7px 14px; border-radius: 10px; margin-left: 10px;")
         top_bar.addWidget(self.lbl_stats)
         
         top_bar.addStretch()
@@ -155,17 +245,21 @@ class SimulatorApp(QMainWindow):
             e.editingFinished.connect(self.sync_table_rows)
 
         input_cards_layout = QHBoxLayout()
-        input_cards_layout.setSpacing(20)
+        input_cards_layout.setSpacing(16)
 
         # Group 1: Career
         g1_frame = QFrame()
-        g1_frame.setStyleSheet("QFrame { background-color: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; }")
+        g1_frame.setStyleSheet("QFrame { background-color: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #2563eb; border-radius: 10px; }")
         g1_layout = QVBoxLayout(g1_frame)
+        g1_layout.setContentsMargins(16, 14, 16, 14)
+        g1_layout.setSpacing(10)
         g1_title = QLabel("🏢 직장 및 소득 설정")
-        g1_title.setStyleSheet("font-weight: bold; font-size: 15px; color: #0369a1; padding-bottom: 5px; border: none; background: transparent;")
+        g1_title.setStyleSheet("font-weight: 800; font-size: 14px; color: #1e40af; padding-bottom: 4px; border: none; background: transparent;")
         g1_layout.addWidget(g1_title)
         
         g1_grid1 = QGridLayout()
+        g1_grid1.setHorizontalSpacing(12)
+        g1_grid1.setVerticalSpacing(6)
         g1_grid1.addWidget(QLabel("초기 연봉(원)", styleSheet="border:none;background:transparent;font-weight:bold;color:#475569;"), 0, 0)
         g1_grid1.addWidget(self.input_salary, 1, 0)
         g1_grid1.addWidget(QLabel("초기 기본급(원)", styleSheet="border:none;background:transparent;font-weight:bold;color:#475569;"), 0, 1)
@@ -178,6 +272,8 @@ class SimulatorApp(QMainWindow):
         g1_layout.addLayout(g1_grid1)
         
         g1_grid2 = QGridLayout()
+        g1_grid2.setHorizontalSpacing(10)
+        g1_grid2.setVerticalSpacing(6)
         g1_grid2.addWidget(QLabel("당해 성과급 비율(%)", styleSheet="border:none;background:transparent;font-weight:bold;color:#475569;"), 0, 0)
         g1_grid2.addWidget(self.input_bonus_p0, 1, 0)
         g1_grid2.addWidget(QLabel("1년 이연 성과급(%)", styleSheet="border:none;background:transparent;font-weight:bold;color:#475569;"), 0, 1)
@@ -190,13 +286,17 @@ class SimulatorApp(QMainWindow):
 
         # Group 2: Asset
         g2_frame = QFrame()
-        g2_frame.setStyleSheet("QFrame { background-color: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; }")
+        g2_frame.setStyleSheet("QFrame { background-color: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #059669; border-radius: 10px; }")
         g2_layout = QVBoxLayout(g2_frame)
+        g2_layout.setContentsMargins(16, 14, 16, 14)
+        g2_layout.setSpacing(10)
         g2_title = QLabel("📈 자산 및 투자 설정")
-        g2_title.setStyleSheet("font-weight: bold; font-size: 15px; color: #047857; padding-bottom: 5px; border: none; background: transparent;")
+        g2_title.setStyleSheet("font-weight: 800; font-size: 14px; color: #065f46; padding-bottom: 4px; border: none; background: transparent;")
         g2_layout.addWidget(g2_title)
         
         g2_grid = QGridLayout()
+        g2_grid.setHorizontalSpacing(12)
+        g2_grid.setVerticalSpacing(6)
         g2_grid.addWidget(QLabel("출생 연도(년)", styleSheet="border:none;background:transparent;font-weight:bold;color:#475569;"), 0, 0)
         g2_grid.addWidget(self.input_birth_year, 1, 0)
         g2_grid.addWidget(QLabel("시작 연도(년)", styleSheet="border:none;background:transparent;font-weight:bold;color:#475569;"), 0, 1)
@@ -206,7 +306,7 @@ class SimulatorApp(QMainWindow):
         nw_label = QLabel("초기 자산(원)", styleSheet="border:none;background:transparent;font-weight:bold;color:#475569;")
         self.btn_toggle_nw = QPushButton("👁️ 숨기기")
         self.btn_toggle_nw.setCheckable(True)
-        self.btn_toggle_nw.setStyleSheet("color: #059669; font-weight: bold; border: none; background: transparent; padding: 0;")
+        self.btn_toggle_nw.setStyleSheet("color: #059669; font-weight: bold; font-size: 11px; border: none; background: transparent; padding: 0;")
         self.btn_toggle_nw.setCursor(Qt.PointingHandCursor)
         self.btn_toggle_nw.clicked.connect(self.toggle_nw)
         nw_layout.addWidget(nw_label)
@@ -222,7 +322,7 @@ class SimulatorApp(QMainWindow):
         sav_layout = QHBoxLayout()
         self.lbl_savings = QLabel("저축률(%)", styleSheet="border:none;background:transparent;font-weight:bold;color:#475569;")
         self.btn_toggle_exp = QPushButton("🔄 전환")
-        self.btn_toggle_exp.setStyleSheet("color: #059669; font-weight: bold; border: none; background: transparent; padding: 0;")
+        self.btn_toggle_exp.setStyleSheet("color: #059669; font-weight: bold; font-size: 11px; border: none; background: transparent; padding: 0;")
         self.btn_toggle_exp.setCursor(Qt.PointingHandCursor)
         self.btn_toggle_exp.clicked.connect(self.toggle_expense_mode)
         sav_layout.addWidget(self.lbl_savings)
@@ -246,13 +346,17 @@ class SimulatorApp(QMainWindow):
 
         # Group 3: Real Estate
         g3_frame = QFrame()
-        g3_frame.setStyleSheet("QFrame { background-color: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; }")
+        g3_frame.setStyleSheet("QFrame { background-color: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #d97706; border-radius: 10px; }")
         g3_layout = QVBoxLayout(g3_frame)
+        g3_layout.setContentsMargins(16, 14, 16, 14)
+        g3_layout.setSpacing(10)
         g3_title = QLabel("🏠 부동산 설정")
-        g3_title.setStyleSheet("font-weight: bold; font-size: 15px; color: #c2410c; padding-bottom: 5px; border: none; background: transparent;")
+        g3_title.setStyleSheet("font-weight: 800; font-size: 14px; color: #b45309; padding-bottom: 4px; border: none; background: transparent;")
         g3_layout.addWidget(g3_title)
         
         g3_grid = QGridLayout()
+        g3_grid.setHorizontalSpacing(12)
+        g3_grid.setVerticalSpacing(6)
         g3_grid.addWidget(QLabel("가격 기준 연도(년)", styleSheet="border:none;background:transparent;font-weight:bold;color:#475569;"), 0, 0)
         g3_grid.addWidget(self.input_re_base_year, 1, 0)
         g3_grid.addWidget(QLabel("부동산 상승률(%)", styleSheet="border:none;background:transparent;font-weight:bold;color:#475569;"), 0, 1)
@@ -278,18 +382,18 @@ class SimulatorApp(QMainWindow):
             
         info_layout = QHBoxLayout()
         info_lbl = QLabel("💡 <b>누적 순자산/지출/수입 직접 입력(덮어쓰기):</b> 엑셀처럼 ✏️표시된 셀을 수정하면 해당 연도가 과거 데이터로 확정됩니다.")
-        info_lbl.setStyleSheet("color: #047857; font-size: 13px;")
+        info_lbl.setStyleSheet("color: #334155; font-size: 12px; font-weight: 500;")
         info_layout.addWidget(info_lbl)
         info_layout.addStretch()
         
         self.btn_reset_anchor = QPushButton("🔄 모든 직접 입력값 초기화")
-        self.btn_reset_anchor.setStyleSheet("background-color: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; font-weight: bold;")
+        self.btn_reset_anchor.setStyleSheet("background-color: #fff1f2; color: #be123c; border: 1px solid #fecdd3; border-radius: 7px; padding: 6px 12px; font-size: 12px; font-weight: bold;")
         self.btn_reset_anchor.clicked.connect(self.reset_anchor)
         info_layout.addWidget(self.btn_reset_anchor)
         self.tab1_layout.addLayout(info_layout)
         
         self.lbl_affordability = QLabel("🎯 원베일리 매수 시점 계산 중...")
-        self.lbl_affordability.setStyleSheet("background-color: #fef08a; color: #854d0e; font-weight: bold; padding: 10px; border-radius: 6px; font-size: 14px; margin-bottom: 5px;")
+        self.lbl_affordability.setStyleSheet("background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #fffbeb, stop:0.5 #fef3c7, stop:1 #ffedd5); color: #92400e; border: 1px solid #fcd34d; font-weight: 800; padding: 10px 16px; border-radius: 10px; font-size: 14px; margin-bottom: 4px;")
         self.lbl_affordability.setAlignment(Qt.AlignCenter)
         self.tab1_layout.addWidget(self.lbl_affordability)
 
@@ -301,7 +405,7 @@ class SimulatorApp(QMainWindow):
         for i in range(19):
             header.setSectionResizeMode(i, QHeaderView.ResizeToContents)
         self.table.verticalHeader().setVisible(False)
-        self.table.setShowGrid(False) 
+        self.table.setShowGrid(True)
         self.tab1_layout.addWidget(self.table)
         
         # --- SETUP TAB 2 ---
@@ -431,21 +535,24 @@ class SimulatorApp(QMainWindow):
         target_rows = max(1, ret_year - start_year + 1)
         self.table.setRowCount(target_rows + 2) # +2 for header rows
         
-        # Create category header row
+        # Create category header row (2-tier fintech palette: deep category tier + crisp column tier)
         groups = [
-            ("기본", 0, 2, "#f3f4f6", "#374151", ["연도", "나이"]),
-            ("소득 및 성과급", 2, 7, "#bfdbfe", "#1e3a8a", ["전년 영업이익(조)✏️", "세전 연봉✏️", "기본급✏️", "성과급 비율(%)", "세전 성과급", "세전 총수입", "세후 수입"]),
-            ("지출 및 저축", 9, 4, "#fecaca", "#991b1b", ["당해 지출액✏️", "누적 지출액✏️", "여친 저축액✏️", "당해 총저축액"]),
-            ("투자 및 순자산", 13, 4, "#a7f3d0", "#065f46", ["투자/외부수입✏️", "누적 투자수입✏️", "누적 순자산✏️", "당해 수익률(%)"]),
-            ("부동산 예측", 17, 2, "#fed7aa", "#9a3412", ["원베일리 24평", "원베일리 34평"])
+            ("기본", 0, 2, "#e2e8f0", "#f8fafc", "#1e293b", ["연도", "나이"]),
+            ("소득 및 성과급", 2, 7, "#bfdbfe", "#eff6ff", "#1e3a8a", ["전년 영업이익(조)✏️", "세전 연봉✏️", "기본급✏️", "성과급 비율(%)", "세전 성과급", "세전 총수입", "세후 수입"]),
+            ("지출 및 저축", 9, 4, "#fecdd3", "#fff1f2", "#9f1239", ["당해 지출액✏️", "누적 지출액✏️", "여친 저축액✏️", "당해 총저축액"]),
+            ("투자 및 순자산", 13, 4, "#a7f3d0", "#ecfdf5", "#065f46", ["투자/외부수입✏️", "누적 투자수입✏️", "누적 순자산✏️", "당해 수익률(%)"]),
+            ("부동산 예측", 17, 2, "#fed7aa", "#fff7ed", "#9a3412", ["원베일리 24평", "원베일리 34평"])
         ]
         
-        for name, col, span, bg, fg, cols in groups:
+        self.table.setRowHeight(0, 32)
+        self.table.setRowHeight(1, 34)
+        for name, col, span, bg, sub_bg, fg, cols in groups:
             self.table.setSpan(0, col, 1, span)
             item = QTableWidgetItem(name)
             item.setTextAlignment(Qt.AlignCenter)
             font = item.font()
             font.setBold(True)
+            font.setPointSize(10)
             item.setFont(font)
             item.setBackground(QColor(bg))
             item.setForeground(QColor(fg))
@@ -465,12 +572,13 @@ class SimulatorApp(QMainWindow):
                 c_font.setBold(True)
                 c_font.setPointSize(9)
                 c_item.setFont(c_font)
-                c_item.setBackground(QColor(bg))
+                c_item.setBackground(QColor(sub_bg))
                 c_item.setForeground(QColor(fg))
                 c_item.setFlags(Qt.ItemIsEnabled)
                 self.table.setItem(1, col + j, c_item)
 
         for i in range(2, target_rows + 2):
+            self.table.setRowHeight(i, 30)
             year = start_year + i - 2
             age = year - birth_year + 1
             for col in range(19):
@@ -558,25 +666,32 @@ class SimulatorApp(QMainWindow):
         bg_color, fg_color = QColor("#ffffff"), QColor("#111827")
         
         if is_past and not is_anchor:
-            fg_color, bg_color = QColor("#9ca3af"), QColor("#e5e7eb")
+            fg_color, bg_color = QColor("#94a3b8"), QColor("#f1f5f9")
             font.setItalic(True)
         else:
-            if col in [0, 1]: bg_color, fg_color = QColor("#ffffff"), QColor("#111827")
-            elif col in [2, 3, 4]: bg_color, fg_color = QColor("#eff6ff"), QColor("#1d4ed8")
+            if col in [0, 1]:
+                bg_color, fg_color = QColor("#ffffff"), QColor("#0f172a")
+                if col == 0: font.setBold(True)
+            elif col in [2, 3, 4]: bg_color, fg_color = QColor("#f8fbff"), QColor("#1d4ed8")
             elif col == 5: bg_color, fg_color = QColor("#f0f9ff"), QColor("#0369a1")
-            elif col in [6, 7]: bg_color, fg_color = QColor("#e0f2fe"), QColor("#0c4a6e")
-            elif col in [9, 10]: bg_color, fg_color = QColor("#fef2f2"), QColor("#b91c1c")
+            elif col in [6, 7]: bg_color, fg_color = QColor("#eff6ff"), QColor("#1e3a8a")
+            elif col == 8:
+                bg_color, fg_color = QColor("#e0f2fe"), QColor("#0c4a6e")
+                font.setBold(True)
+            elif col in [9, 10]: bg_color, fg_color = QColor("#fff5f5"), QColor("#be123c")
             elif col == 11: bg_color, fg_color = QColor("#fdf4ff"), QColor("#a21caf")
             elif col == 12:
-                fg_color = QColor("#4338ca")
+                bg_color, fg_color = QColor("#eef2ff"), QColor("#3730a3")
                 font.setBold(True)
-            elif col in [13, 14]: bg_color, fg_color = QColor("#ecfdf5"), QColor("#059669")
+            elif col in [13, 14]: bg_color, fg_color = QColor("#f0fdf4"), QColor("#047857")
             elif col == 15: 
-                if is_anchor: bg_color, fg_color = QColor("#fef08a"), QColor("#b91c1c")
-                else: bg_color, fg_color = QColor("#d1fae5"), QColor("#047857")
+                if is_anchor: bg_color, fg_color = QColor("#fef08a"), QColor("#b45309")
+                else: bg_color, fg_color = QColor("#d1fae5"), QColor("#065f46")
                 font.setBold(True)
-            elif col == 16: bg_color, fg_color = QColor("#a7f3d0"), QColor("#065f46")
-            elif col in [17, 18]: bg_color, fg_color = QColor("#fff7ed"), QColor("#c2410c")
+            elif col == 16:
+                bg_color, fg_color = QColor("#ecfdf5"), QColor("#047857")
+                font.setBold(True)
+            elif col in [17, 18]: bg_color, fg_color = QColor("#fffbeb"), QColor("#b45309")
                 
         item.setBackground(bg_color)
         item.setForeground(fg_color)
