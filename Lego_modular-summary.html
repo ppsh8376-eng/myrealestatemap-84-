@@ -1104,6 +1104,23 @@
 
     .btn-naver-shop { background: #00b843; color: #fff; }
     .btn-lego-shop { background: #d01012; color: #fff; }
+    .btn-sync-save { background: #f59e0b; color: #fff; border: none; cursor: pointer; }
+    .btn-sync-load { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); cursor: pointer; }
+    .sync-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .sync-toast {
+      font-size: 0.8rem;
+      color: #fde047;
+      font-weight: 600;
+      margin-left: 6px;
+    }
 
     .section-title {
       font-size: 1.2rem;
@@ -1196,6 +1213,13 @@
             레고 공홈 위시리스트 ↗
           </a>
         </div>
+      </div>
+      <div class="sync-bar">
+        <button class="btn-source btn-sync-save" onclick="exportUserState()">💾 수동 저장 (Lego_user-state.json)</button>
+        <button class="btn-source btn-sync-load" onclick="document.getElementById('import-state-file').click()">📂 저장 파일 불러오기</button>
+        <button class="btn-source btn-sync-load" onclick="syncFromServerJson(true)">☁️ GitHub 저장본 불러오기</button>
+        <input type="file" id="import-state-file" accept=".json" style="display:none;" onchange="importUserState(event)" />
+        <span class="sync-toast" id="sync-toast">PC 자동저장 활성 · GitHub에 Lego_user-state.json을 함께 올리면 모바일에서도 자동 반영됩니다</span>
       </div>
     </header>
 
@@ -3698,6 +3722,149 @@
       }
     })();
 
+    function showSyncToast(msg) {
+      const el = document.getElementById("sync-toast");
+      if (el) el.textContent = msg;
+    }
+
+    function buildUserStatePayload() {
+      saveUiState();
+      return {
+        version: 1,
+        savedAt: new Date().toISOString(),
+        priorities,
+        owned: Array.from(ownedSet),
+        built: Array.from(builtSet),
+        customOwned: customOwnedItems,
+        locations: itemLocations,
+        uiState: JSON.parse(localStorage.getItem(UI_STATE_KEY) || "{}")
+      };
+    }
+
+    function applyUserStatePayload(data, sourceLabel) {
+      if (!data || typeof data !== "object") return false;
+      if (data.priorities) {
+        priorities = {
+          modular: data.priorities.modular || {},
+          wishlist: data.priorities.wishlist || {},
+          _modDefaultInit: true
+        };
+        savePriorities();
+      }
+      if (Array.isArray(data.owned)) {
+        ownedSet = new Set(data.owned);
+        localStorage.setItem(OWNED_INIT_KEY, "1");
+        localStorage.setItem(OWNED_INIT_V2_KEY, "1");
+        localStorage.setItem(OWNED_INIT_V3_KEY, "1");
+      }
+      if (Array.isArray(data.customOwned)) {
+        customOwnedItems = data.customOwned;
+      }
+      saveOwned();
+      if (Array.isArray(data.built)) {
+        builtSet = new Set(data.built);
+        localStorage.setItem(BUILT_KEY, JSON.stringify(Array.from(builtSet)));
+      }
+      if (data.locations && typeof data.locations === "object") {
+        itemLocations = data.locations;
+        saveLocations();
+      }
+      if (data.uiState && typeof data.uiState === "object") {
+        savedUiState = data.uiState;
+        localStorage.setItem(UI_STATE_KEY, JSON.stringify(data.uiState));
+        if (data.uiState.priceMode) priceMode = data.uiState.priceMode;
+        if (data.uiState.wlPriceMode) wlPriceMode = data.uiState.wlPriceMode;
+        if (Array.isArray(data.uiState.modularSorts)) modularSorts = data.uiState.modularSorts;
+        if (Array.isArray(data.uiState.wlSorts)) wlSorts = data.uiState.wlSorts;
+        if (Array.isArray(data.uiState.ownedSorts)) ownedSorts = data.uiState.ownedSorts;
+        if (Array.isArray(data.uiState.selectedIds)) {
+          selectedIds.clear();
+          data.uiState.selectedIds.forEach(id => selectedIds.add(id));
+        }
+        if (Array.isArray(data.uiState.wlSelectedIds)) {
+          wlSelectedIds.clear();
+          data.uiState.wlSelectedIds.forEach(id => wlSelectedIds.add(id));
+        }
+        if (data.uiState.collapsedPG) {
+          collapsedPG.modular = new Set(data.uiState.collapsedPG.modular || []);
+          collapsedPG.wishlist = new Set(data.uiState.collapsedPG.wishlist || []);
+          collapsedPG.owned = new Set(data.uiState.collapsedPG.owned || []);
+        }
+        document.getElementById("fee-toggle").checked = !!data.uiState.feeChecked;
+        document.getElementById("wl-fee-toggle").checked = !!data.uiState.wlFeeChecked;
+        document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.getAttribute('data-mode') === priceMode));
+        document.querySelectorAll('[data-wlmode]').forEach(b => b.classList.toggle('active', b.getAttribute('data-wlmode') === wlPriceMode));
+        if (data.uiState.wlCatFilter) document.getElementById("wl-cat-select").value = data.uiState.wlCatFilter;
+        if (data.uiState.activeTab && document.getElementById("tab-" + data.uiState.activeTab)) {
+          switchTab(data.uiState.activeTab);
+        }
+      }
+      if (data.savedAt) localStorage.setItem("lego_tracker_last_sync_at", data.savedAt);
+      initWishlistKpis();
+      updateModularSortUI();
+      updateWlSortUI();
+      updateOwnedSortUI();
+      renderTable();
+      recalculate();
+      renderWishlistTable();
+      recalcWishlist();
+      renderOwnedTable();
+      showSyncToast(`✅ ${sourceLabel} 완료 (${data.savedAt ? data.savedAt.slice(0, 16).replace("T", " ") : "방금"})`);
+      return true;
+    }
+
+    function exportUserState() {
+      const payload = buildUserStatePayload();
+      localStorage.setItem("lego_tracker_last_sync_at", payload.savedAt);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Lego_user-state.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showSyncToast(`✅ 수동 저장 완료! (Lego_user-state.json 다운로드됨 · GitHub에 올리면 모바일 동기화)`);
+    }
+
+    function importUserState(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          applyUserStatePayload(data, "파일 불러오기");
+        } catch (err) {
+          alert("올바른 JSON 설정 파일이 아닙니다.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    async function syncFromServerJson(manual) {
+      if (location.protocol === "file:") {
+        if (manual) alert("로컬 파일(file://)에서는 브라우저 보안상 자동 fetch가 제한됩니다. '저장 파일 불러오기' 버튼을 사용해 주세요.");
+        return;
+      }
+      try {
+        const res = await fetch("./Lego_user-state.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) {
+          if (manual) showSyncToast("⚠️ GitHub에 Lego_user-state.json 파일이 아직 없습니다.");
+          return;
+        }
+        const data = await res.json();
+        const localAt = localStorage.getItem("lego_tracker_last_sync_at") || "";
+        if (manual || !localAt || (data.savedAt && data.savedAt > localAt)) {
+          applyUserStatePayload(data, manual ? "GitHub 저장본 동기화" : "GitHub 저장본 자동 동기화");
+        }
+      } catch (e) {
+        if (manual) showSyncToast("⚠️ GitHub 저장본을 불러오지 못했습니다.");
+      }
+    }
+
     initWishlistKpis();
     updateModularSortUI();
     updateWlSortUI();
@@ -3707,6 +3874,7 @@
     renderWishlistTable();
     recalcWishlist();
     renderOwnedTable();
+    syncFromServerJson(false);
   </script>
 </body>
 </html>
