@@ -1,0 +1,564 @@
+{
+  "lastCheckedAt": "2026-12-25T18:00:00+09:00",
+  "lastCheckedDate": "2026-12-25",
+  "highestArticleId": 164051,
+  "sources": {
+    "namuWiki": "https://namu.wiki/w/%EB%A0%88%EA%B3%A0%20%EB%AA%A8%EB%93%88%EB%9F%AC%20%EC%8B%9C%EB%A6%AC%EC%A6%88",
+    "namuWikiLastModified": "2026-12-08 10:18:20",
+    "naverCafeBoard": "https://cafe.naver.com/f-e/cafes/31211569/menus/65?viewType=L",
+    "naverCafeArticlePrefix": "https://cafe.naver.com/f-e/cafes/31211569/articles/"
+  },
+  "updateInstructions": {
+    "incrementalRule": "다음 업데이트 시: (1) lastCheckedDate(2026-12-24) 및 highestArticleId(163764) 이후 등록된 신규 모듈러 매물만 추가 검색하고, (2) 아래 listings에 기록된 기존 판매중/예약중 게시글의 현재 상태(판매중/예약중/완료)만 재확인하여 갱신합니다."
+  },
+  "images": {
+    "10182": "https://i.namu.wiki/i/sy97zzSV3eoS2h2yBtEcLkEiRSObRgsAmYn9MhF1J_u9yubcKMM5OZroLOvw_eXPtvKOIRcrrs_VsWVfdR-NA89AP2Q_3XAKkdq7-fCjHnOjmUfXFtH2jkVYx88NYhpNxQz0L6Ynutr7lef-0RHULg.webp",
+    "10190": "https://i.namu.wiki/i/vSLs_LStzPq6ODvtioxvxN1KK5rMxCN1tYZ11GnPPsA5XbXz_V03BA4MHA06SrP-MqDjRlyZOPdHbT-G3T_149NgK3UmC4qE_ZWrAsrQ5J1Bx6JorpNwRlhMtjDCzWW9ssBmbN5rjxw2iRhQDpV7GA.webp",
+    "10185": "https://i.namu.wiki/i/QoHJaL5MbW09ukV22VzTMRpQ0qytKI5fFzMbuWfiQiSeRR276-c1HgGiGATRwfBcBivRZUE1XsbYAlmEvO4kkubaikCJtxV2RAxJOms_gP3g851WBjbYtFNtYKUpJ7MM7w68Pqu7K6eK_mMm3yUeNg.webp",
+    "10197": "https://i.namu.wiki/i/KJqswr9_3iv6e0t9kcNDkm2uhR2yYLyscSQfmUrQxv8_6uG3ugOXJ2izlOcoEr1UfadiOeChUrqPhgvQRrTem6ZPNU4dfZEC6jo5WKBoPIcTSK-5FjvkXgnZYhkn4KR6hAAJJCulr7XnQckKy612Tg.webp",
+    "10211": "https://i.namu.wiki/i/6x2iN6JuEww3ncpet-8_f9Ncm5JOV9WSuUjSnhbTJ7Xpu4fyTOMbpL0aAPEjk3bf_tDpqgTj35C3MMNKJUmSu_fZwOQjYk7rdCOKtlwCTqKJdNpcnfuANNDfDoRbqZK7TrSOkcDaH_O5JDnm3a7lkA.webp",
+    "10218": "https://i.namu.wiki/i/4ZdTb9GISc6oRvdpY0lK-RcEUWDC2gZDbdi5yNCmYh1FpcNTvWyyqTiH-EHqGFbdy5S08ynvsg9CqTH5VjLLVOMSMUFB7kFaqz5EE6NOtYBMuETlo6XSJWenqpv5w3-5qkmSAwBQEJ-Zr0AbOkbPig.webp",
+    "10224": "https://i.namu.wiki/i/Gl7pRq8bv38tA0-PhclqE1MZtmXH3nbE2QUEkKUzH7lP8ScSV9V1UZnFd-0k1BtpBQI-QCW0GcDJw6J6kBG2SrD4vnMHVyF_JqhtIDjQtQHhkxxudmGeMODvZB2qum0UHw0FzvtCw2Qq_MHcRBxJkQ.webp",
+    "10232": "https://i.namu.wiki/i/jPY1kjXpWdTrCIvo85XiI3BVe_h4PVkVJk1rZ90HJtVMGpoUdzaOgHA9BwZVbSB2emYNRJa6L6909v9G1REmYHMqBZKwSYA_4O8ZlivIDAPBBbs--p1u18YZrgMgzP-70uaqEdUjmGrz50wIVRdelg.webp",
+    "10243": "https://i.namu.wiki/i/hnyj2ibz0Fy1h3UbJCSl_dOVXI4hKErqoBDUswyS-NGA3nBPnfO5RC_gJTw_PfFYdAkE0NpxcNPTFDpqS6IlitqS4OJ_RZ2WUOrjeq1SHR0Jb9jqDqNdWuMEYlPj-4kaajDMewrrhH8en8oNbzeLmQ.webp",
+    "10246": "https://i.namu.wiki/i/d6eClf3tCxuZB_rzslEAUXQXA2F3DUPg5U5XnaYcyC4Vp2n9auBEYxB_Gf3EaA3Yo21Dllb28iGdWqAGWFM6u6KFIsGlvydjIIFi20P0p1u_r63KUEUaRhBJvmufAfkTt2IIXJdKYEVA2FiZXdIJ_w.webp",
+    "10251": "https://i.namu.wiki/i/wjvlzhZfFXuwuQpAUMzLqq66lRMR8ADcT6xFFVyfgF2YfqzyqGHWS1LniWR5YWh12aQ7gg0Yud3nIdDFFswyNMirxuuf_rPhFGtuTCDQVvtUKMOXMIBYrnSloZ482l33Y5an0N-9ja1z8LeHqXTYmQ.webp",
+    "10255": "https://i.namu.wiki/i/R9UQqELmaSw2oyMmJETViY1BBOWlYEx1iIDUs7LvM37MqBPLmkLmyAa8KxLxEULw8oNwAWU1fx02VVeaVN3WK52wSrfM3CLi_YiAlBA3F9a9Gq9IUiJ2ZY4-R1ECnhaXqIZFd-Fjb-77RZnyvB_o4w.webp",
+    "10260": "https://i.namu.wiki/i/WBfJmfJ4ntlZ29-Hjl0ut_0mE94MutbdsPl4YnZ4Ej7jjIE-cKRH40tokaPJR9q42usCKyPhNAffe01tcNBthsufcrnIs5BxBouh7oZ1UDWtchsg4E5LUceWbIwydOQOF0lqpaALfMs2UU0CuWnGOA.webp",
+    "10264": "https://i.namu.wiki/i/Myt5qDQcwPiZDnnjLA7x-dUGHg6CoAAf85jhoURvgIlcuFfNUmEqtOHNCWq4XzUtJxc3-TPsAqe8Md0_AmmSk4QjyQ6JemF40OeDyUFJEoQ4vl7V7zPp7YPIdnkqyeXRrbEhWD_GKlc4vHV1DBdgnA.webp",
+    "10270": "https://i.namu.wiki/i/eNEkLatjj8mWWskqmrBvO4Q8jRyFvPZ_4LgSkYIBcOZC3J2DdIsbuFfOWIfFZqKCExweq4qZg23z40iM4NmW9hscSpQA8SyNFv2SjmNQGmdWSndZRjrLUIrhpY9B4OFo9y5VUg_rbTiyvhTifI-L9A.webp",
+    "10278": "https://i.namu.wiki/i/KDZfh-ZluxMnmBegH4ZS1k5ZFMYgo1Vg9GnYLDl_17V9fbo1N1XfZMFW4T2xwpmLdf_cSvTwbDH3WePrAG1R1L3hbK8nauL9PWC3F9LpnwdJIzIfYLdexWOH3S4AV0oDsLF8jqfgd0e7_hNFGr27zQ.webp",
+    "10297": "https://i.namu.wiki/i/oqvebHJLn5Gy086FLKF2n2hi7nqC9uTsnE5Jc9Hg7k7tIxcxbEEZJuy_as6wsJgvc_4OeOLdvOaUVmZhjtpnFOY9dpwGV8rul9ERPmbybXGLo_YadZdeEGqdD-uxtm0u8bkjsKuFlXL4XDBh2PgUZA.webp",
+    "10312": "https://i.namu.wiki/i/edrVNFs4izTs_pguNxPBnFzaaF_Za42ul1By9SEW3bz2tNKaB3VJ_vj4Wp70ioOsm8rsLX30LU4mnLLHYE9RfgdQPNnSyY__dhOvKzmax2VKcgDKvP-klxwoe_WDcbQ7ACMbpK5ukgU5a49A0cG97g.webp",
+    "10326": "https://i.namu.wiki/i/6rWw-mrFqRK27eIuaE8YyViqzcrpAbU7tVa518Uz6SU6EHuK_JcgjHBIbplzXKCnLIth9D_eh_4Ka7eMVkI_zeEZGuFFfWKhnPSWe866afeuXMufS0SQeOblp88S3YtaPp-CJx3p_p8ByeZVIFH4Jg.webp",
+    "10350": "https://i.namu.wiki/i/E8w0B1CIRfumUTSQXyca-WcwfNbtMJiIHWTwHKEg-DGGZARk-nWP1wD6hEE7apLQS-ONP_2-LBEH9MBWgIINEzl-MQ8RJT2qoQpbmA6VmJXBjqA3AqikafPRJmm6mU4rijTKJ0T4vFx3qtz3MloFYQ.webp",
+    "11371": "https://i.namu.wiki/i/N5G3jMVYJw4L-ryhX-7Qb47rx7_jKWmP9e74bgfqgwl6zHdCFJyM5syOKbqezgWs8AcI7mZr9G3nrE9o8R2R6Jz0zya8RS8oSF8PkzTaLWrBDezRQJNR9-NY6YFiuX6-JOSDO6oGe7nMLapi2_ZQIA.webp",
+    "40532": "https://i.namu.wiki/i/UvZKsZv7-QRCHDeta5eqGYHU6eKtcUotXhhNAvFfr0kEPqEqs5G78sN3NqJq7tAbRsxEVZ3CUKNNK446Y27_85y4KupIY_Ua9M8xlfDaIyDnzpyxWMeG19xVi8t9FcorrfOflSNN0X2TDsp0whcHsg.webp",
+    "40586": "https://i.namu.wiki/i/URq9EQe7agLs6W4OZeNcV5CMFIhxYHd9Y_ooHi_UxJNmj7erE-JEeJSAIp_UOs9LX0FOWPMFS7lNGQ9TYT1H_4ZqO6IKvzwC9nI1AiDeApOvODn7RJNV3YOsKRkom1bn9jlN6-jnwAH3QQjhT82icA.webp",
+    "40681": "https://i.namu.wiki/i/TmvsBGcaOPANydSz8b9ByC9gqxIMZZj6fXBkbf8cS-Y7Uaf28lRph1hfnEUR3q1E3hHo7RoMYKDq081Hr4WQtk7G9Eizuj7LAMUzmyFEhptVj7fd1rYPgFJqR_sg6xErpR92U9VCxekWZvbihl7Keg.webp",
+    "40757": "https://i.namu.wiki/i/a0_eSIfcjDxFCPzhuA_9QUn3CjQ-32VE6S1poSZp5EShjdGphpIjnjxvbqDevS_zA5zwtkjI8gzsJprDwRbzAF7K8xCLfkWamS5L8ghKsMLBRibt8JIr1aKwfW0NO2rD5q9m4bbIDRvTFBT41PRqig.webp",
+    "40913": "https://i.namu.wiki/i/qVSQQ0CVt10GoN17wlyztF0titnfx0TfRN89AMRSe-tLt4oPMs8jpq15usswPS1ms215G_QR6Zc7IvCTIySnYCpxLij7Epac1G037BCfk_81UoyDayAnaUE5DJsjs-TVqRF9AZgD0zKQjMFBzBo5xw.webp"
+  },
+  "bundleListing": {
+    "articleId": "110572",
+    "url": "https://cafe.naver.com/f-e/cafes/31211569/articles/110572",
+    "status": "예약중",
+    "price": 4000000,
+    "description": "10182~10350 20종 전종 + 마뮤 장식장 (10182·10185·10190 정품브릭 복원작/박스·인스·미피X, 나머지 17종 정품 조립품)"
+  },
+  "modularSets": [
+    {
+      "id": "10182",
+      "name": "카페 코너",
+      "eng": "Café Corner",
+      "year": "2007",
+      "type": "코너형",
+      "pieces": 2056,
+      "minifigs": "3개",
+      "msrp": 160000,
+      "msrpUsd": 139.99,
+      "namuAnchor": "#s-3.1",
+      "stock": 0,
+      "soldCount": 3,
+      "listings": []
+    },
+    {
+      "id": "10190",
+      "name": "마켓 스트리트",
+      "eng": "Market Street",
+      "year": "2007",
+      "type": "분리형",
+      "pieces": 1248,
+      "minifigs": "3개",
+      "msrp": 100000,
+      "msrpUsd": 89.99,
+      "namuAnchor": "#s-3.2",
+      "stock": 0,
+      "soldCount": 0,
+      "listings": []
+    },
+    {
+      "id": "10185",
+      "name": "그린 그로서",
+      "eng": "Green Grocer",
+      "year": "2008",
+      "type": "직선형",
+      "pieces": 2352,
+      "minifigs": "4개",
+      "msrp": 283000,
+      "msrpUsd": 149.99,
+      "namuAnchor": "#s-3.3",
+      "stock": 1,
+      "soldCount": 3,
+      "listings": [
+        { "articleId": "107969", "price": 1700000, "condition": "미개봉(MISB)", "used": false, "status": "판매중" }
+      ]
+    },
+    {
+      "id": "10197",
+      "name": "소방대",
+      "eng": "Fire Brigade",
+      "year": "2009",
+      "type": "직선형",
+      "pieces": 2231,
+      "minifigs": "4개",
+      "msrp": 200000,
+      "msrpUsd": 149.99,
+      "namuAnchor": "#s-3.4",
+      "stock": 1,
+      "soldCount": 14,
+      "listings": [
+        { "articleId": "154297", "price": 620000, "condition": "미개봉(조립용)", "used": false, "status": "판매중" }
+      ]
+    },
+    {
+      "id": "10211",
+      "name": "대형 백화점",
+      "eng": "Grand Emporium",
+      "year": "2010",
+      "type": "코너형",
+      "pieces": 2182,
+      "minifigs": "7개",
+      "msrp": 210000,
+      "msrpUsd": 149.99,
+      "namuAnchor": "#s-3.5",
+      "stock": 6,
+      "soldCount": 18,
+      "listings": [
+        { "articleId": "161460", "price": 218000, "condition": "중고(지퍼백 분류)", "used": true, "status": "판매중" },
+        { "articleId": "162578", "price": 405000, "condition": "미개봉 칼박", "used": false, "status": "판매중" },
+        { "articleId": "154067", "price": 405000, "condition": "미개봉 조립용", "used": false, "status": "판매중" },
+        { "articleId": "163627", "price": 410000, "condition": "미개봉", "used": false, "status": "판매중" },
+        { "articleId": "109311", "price": 455000, "condition": "미개봉", "used": false, "status": "판매중" },
+        { "articleId": "104902", "price": 460000, "condition": "미개봉", "used": false, "status": "판매중" }
+      ]
+    },
+    {
+      "id": "10218",
+      "name": "애완동물샵 (펫샵)",
+      "eng": "Pet Shop",
+      "year": "2011",
+      "type": "분리형",
+      "pieces": 2032,
+      "minifigs": "4개",
+      "msrp": 209900,
+      "msrpUsd": 149.99,
+      "namuAnchor": "#s-3.6",
+      "stock": 7,
+      "soldCount": 46,
+      "listings": [
+        { "articleId": "161284", "price": 210000, "condition": "미사용(박스 자국)", "used": false, "status": "판매중" },
+        { "articleId": "159584", "price": 210000, "condition": "미사용(조립용)", "used": false, "status": "판매중" },
+        { "articleId": "160409", "price": 220000, "condition": "미사용", "used": false, "status": "판매중" },
+        { "articleId": "163610", "price": 230000, "condition": "미사용", "used": false, "status": "판매중" },
+        { "articleId": "72727", "price": 236400, "condition": "미개봉", "used": false, "status": "판매중" },
+        { "articleId": "161432", "price": 240000, "condition": "미사용", "used": false, "status": "판매중" },
+        { "articleId": "111785", "price": 240000, "condition": "미개봉", "used": false, "status": "판매중" }
+      ]
+    },
+    {
+      "id": "10224",
+      "name": "타운홀 (시청)",
+      "eng": "Town Hall",
+      "year": "2012",
+      "type": "직선형",
+      "pieces": 2766,
+      "minifigs": "8개",
+      "msrp": 249900,
+      "msrpUsd": 199.99,
+      "namuAnchor": "#s-3.7",
+      "stock": 3,
+      "soldCount": 9,
+      "listings": [
+        { "articleId": "160404", "price": 860000, "condition": "미사용", "used": false, "status": "판매중" },
+        { "articleId": "156541", "price": 860000, "condition": "미개봉(직거래)", "used": false, "status": "판매중" },
+        { "articleId": "115055", "price": 900000, "condition": "미개봉", "used": false, "status": "판매중" }
+      ]
+    },
+    {
+      "id": "10232",
+      "name": "팰리스 시네마",
+      "eng": "Palace Cinema",
+      "year": "2013",
+      "type": "코너형",
+      "pieces": 2196,
+      "minifigs": "6개",
+      "msrp": 209900,
+      "msrpUsd": 149.99,
+      "namuAnchor": "#s-3.8",
+      "stock": 6,
+      "soldCount": 40,
+      "listings": [
+        { "articleId": "110922", "price": 285000, "condition": "미개봉(조립용)", "used": false, "status": "판매중" },
+        { "articleId": "159880", "price": 290000, "condition": "미개봉(직거래)", "used": false, "status": "판매중" },
+        { "articleId": "163609", "price": 300000, "condition": "미사용", "used": false, "status": "판매중" },
+        { "articleId": "141903", "price": 300000, "condition": "미개봉", "used": false, "status": "판매중" },
+        { "articleId": "154104", "price": 310000, "condition": "미개봉", "used": false, "status": "판매중" },
+        { "articleId": "161428", "price": 320000, "condition": "미개봉", "used": false, "status": "판매중" }
+      ]
+    },
+    {
+      "id": "10243",
+      "name": "파리의 레스토랑",
+      "eng": "Parisian Restaurant",
+      "year": "2014",
+      "type": "직선형",
+      "pieces": 2469,
+      "minifigs": "5개",
+      "msrp": 209900,
+      "msrpUsd": 159.99,
+      "namuAnchor": "#s-3.9",
+      "stock": 5,
+      "soldCount": 45,
+      "listings": [
+        { "articleId": "110571", "price": 150000, "condition": "중고(박스·인스O)", "used": true, "status": "판매중" },
+        { "articleId": "158433", "price": 330000, "condition": "미사용", "used": false, "status": "판매중" },
+        { "articleId": "156725", "price": 370000, "condition": "미사용", "used": false, "status": "판매중" },
+        { "articleId": "113266", "price": 370000, "condition": "미개봉(카톤)", "used": false, "status": "판매중" },
+        { "articleId": "154489", "price": 380000, "condition": "미사용", "used": false, "status": "판매중" }
+      ]
+    },
+    {
+      "id": "10246",
+      "name": "탐정 사무소",
+      "eng": "Detective's Office",
+      "year": "2015",
+      "type": "직선형",
+      "pieces": 2262,
+      "minifigs": "6개",
+      "msrp": 229900,
+      "msrpUsd": 159.99,
+      "namuAnchor": "#s-3.10",
+      "stock": 4,
+      "soldCount": 27,
+      "listings": [
+        { "articleId": "161295", "price": 355000, "condition": "미사용", "used": false, "status": "판매중" },
+        { "articleId": "160403", "price": 360000, "condition": "미사용", "used": false, "status": "판매중" },
+        { "articleId": "115022", "price": 410000, "condition": "미개봉", "used": false, "status": "판매중" },
+        { "articleId": "104730", "price": 420000, "condition": "미개봉", "used": false, "status": "판매중" }
+      ]
+    },
+    {
+      "id": "10251",
+      "name": "브릭 뱅크",
+      "eng": "Brick Bank",
+      "year": "2016",
+      "type": "코너형",
+      "pieces": 2380,
+      "minifigs": "5개",
+      "msrp": 229900,
+      "msrpUsd": 169.99,
+      "namuAnchor": "#s-3.11",
+      "stock": 1,
+      "soldCount": 30,
+      "listings": [
+        { "articleId": "160357", "price": 560000, "condition": "미개봉 S급", "used": false, "status": "판매중" }
+      ]
+    },
+    {
+      "id": "10255",
+      "name": "어셈블리 스퀘어",
+      "eng": "Assembly Square",
+      "year": "2017",
+      "type": "직선형(48x32)",
+      "pieces": 4002,
+      "minifigs": "8개",
+      "msrp": 369000,
+      "msrpAdjusted": 399000,
+      "msrpUsd": 279.99,
+      "namuAnchor": "#s-3.12",
+      "stock": 2,
+      "soldCount": 45,
+      "listings": [
+        { "articleId": "162623", "price": 219000, "condition": "중고(분해·인스O)", "used": true, "status": "판매중" },
+        { "articleId": "111200", "price": 390000, "condition": "미개봉", "used": false, "status": "판매중" }
+      ]
+    },
+    {
+      "id": "10260",
+      "name": "다운타운 레스토랑",
+      "eng": "Downtown Diner",
+      "year": "2018",
+      "type": "직선형",
+      "pieces": 2480,
+      "minifigs": "6개",
+      "msrp": 239900,
+      "msrpUsd": 169.99,
+      "namuAnchor": "#s-3.13",
+      "stock": 4,
+      "soldCount": 11,
+      "listings": [
+        { "articleId": "77665", "price": 195000, "condition": "중고(박스·인스X)", "used": true, "status": "판매중" },
+        { "articleId": "161288", "price": 395000, "condition": "미사용", "used": false, "status": "판매중" },
+        { "articleId": "160399", "price": 400000, "condition": "미사용", "used": false, "status": "판매중" },
+        { "articleId": "111999", "price": 445000, "condition": "미개봉", "used": false, "status": "판매중" }
+      ]
+    },
+    {
+      "id": "10264",
+      "name": "코너 정비소",
+      "eng": "Corner Garage",
+      "year": "2019",
+      "type": "코너형",
+      "pieces": 2569,
+      "minifigs": "6개",
+      "msrp": 279900,
+      "msrpUsd": 199.99,
+      "namuAnchor": "#s-3.14",
+      "stock": 3,
+      "soldCount": 16,
+      "listings": [
+        { "articleId": "157755", "price": 310000, "condition": "미사용", "used": false, "status": "판매중" },
+        { "articleId": "154456", "price": 310000, "condition": "미사용", "used": false, "status": "판매중" },
+        { "articleId": "163608", "price": 315000, "condition": "미사용(OPP)", "used": false, "status": "판매중" }
+      ]
+    },
+    {
+      "id": "10270",
+      "name": "서점 (북숍)",
+      "eng": "Bookshop",
+      "year": "2020",
+      "type": "분리형",
+      "pieces": 2504,
+      "minifigs": "5개",
+      "msrp": 219900,
+      "msrpUsd": 179.99,
+      "namuAnchor": "#s-3.15",
+      "stock": 3,
+      "soldCount": 31,
+      "listings": [
+        { "articleId": "161279", "price": 212000, "condition": "미사용", "used": false, "status": "판매중" },
+        { "articleId": "156215", "price": 220000, "condition": "미사용", "used": false, "status": "판매중" },
+        { "articleId": "159139", "price": 240000, "condition": "미개봉", "used": false, "status": "판매중" }
+      ]
+    },
+    {
+      "id": "10278",
+      "name": "경찰서",
+      "eng": "Police Station",
+      "year": "2021",
+      "type": "직선형",
+      "pieces": 2923,
+      "minifigs": "5개",
+      "msrp": 239900,
+      "msrpAdjusted": 259900,
+      "msrpUsd": 199.99,
+      "namuAnchor": "#s-3.16",
+      "stock": 2,
+      "soldCount": 38,
+      "listings": [
+        { "articleId": "160551", "price": 320000, "condition": "미개봉", "used": false, "status": "판매중" },
+        { "articleId": "161088", "price": 325000, "condition": "미개봉", "used": false, "status": "판매중" }
+      ]
+    },
+    {
+      "id": "10297",
+      "name": "부티크 호텔",
+      "eng": "Boutique Hotel",
+      "year": "2022",
+      "type": "코너형",
+      "pieces": 3066,
+      "minifigs": "7개",
+      "msrp": 259900,
+      "msrpAdjusted": 299900,
+      "msrpUsd": 199.99,
+      "namuAnchor": "#s-3.17",
+      "stock": 6,
+      "reservedCount": 1,
+      "soldCount": 69,
+      "listings": [
+        { "articleId": "160407", "price": 260000, "condition": "미사용", "used": false, "status": "판매중" },
+        { "articleId": "159872", "price": 260000, "condition": "미개봉", "used": false, "status": "판매중" },
+        { "articleId": "155691", "price": 260000, "condition": "미사용", "used": false, "status": "판매중" },
+        { "articleId": "160924", "price": 269000, "condition": "미사용", "used": false, "status": "판매중" },
+        { "articleId": "106151", "price": 270000, "condition": "미개봉", "used": false, "status": "판매중" },
+        { "articleId": "159123", "price": 275000, "condition": "미개봉", "used": false, "status": "판매중" },
+        { "articleId": "72838", "price": 280000, "condition": "미사용(직거래)", "used": false, "status": "예약중" }
+      ]
+    },
+    {
+      "id": "10312",
+      "name": "재즈 클럽",
+      "eng": "Jazz Club",
+      "year": "2023",
+      "type": "직선형",
+      "pieces": 2899,
+      "minifigs": "8개",
+      "msrp": 299900,
+      "msrpUsd": 229.99,
+      "namuAnchor": "#s-3.18",
+      "stock": 1,
+      "soldCount": 45,
+      "listings": [
+        { "articleId": "159127", "price": 275000, "condition": "미개봉", "used": false, "status": "판매중" }
+      ]
+    },
+    {
+      "id": "10326",
+      "name": "자연사 박물관",
+      "eng": "Natural History Museum",
+      "year": "2024",
+      "type": "직선형(48x32)",
+      "pieces": 4014,
+      "minifigs": "7개(+동상2)",
+      "msrp": 399900,
+      "msrpUsd": 299.99,
+      "namuAnchor": "#s-3.19",
+      "stock": 2,
+      "soldCount": 30,
+      "listings": [
+        { "articleId": "162243", "price": 310000, "condition": "미개봉", "used": false, "status": "판매중" },
+        { "articleId": "162211", "price": 315000, "condition": "미사용", "used": false, "status": "판매중" }
+      ]
+    },
+    {
+      "id": "10350",
+      "name": "튜더 코너",
+      "eng": "Tudor Corner",
+      "year": "2025",
+      "type": "코너형",
+      "pieces": 3266,
+      "minifigs": "8개",
+      "msrp": 309900,
+      "msrpUsd": 229.99,
+      "namuAnchor": "#s-3.20",
+      "stock": 4,
+      "soldCount": 26,
+      "listings": [
+        { "articleId": "163861", "price": 259000, "condition": "미사용(칼박)", "used": false, "status": "판매중" },
+        { "articleId": "162275", "price": 260000, "condition": "미개봉", "used": false, "status": "판매중" },
+        { "articleId": "160561", "price": 264000, "condition": "미사용", "used": false, "status": "판매중" },
+        { "articleId": "156941", "price": 286000, "condition": "미사용(칼박)", "used": false, "status": "판매중" }
+      ]
+    },
+    {
+      "id": "11371",
+      "name": "쇼핑 스트리트",
+      "eng": "Shopping Street",
+      "year": "2026",
+      "type": "직선형",
+      "pieces": 3456,
+      "minifigs": "7개",
+      "msrp": 369900,
+      "msrpUsd": 229.99,
+      "namuAnchor": "#s-3.21",
+      "stock": 1,
+      "soldCount": 14,
+      "listings": [
+        { "articleId": "156501", "price": 290000, "condition": "미개봉", "used": false, "status": "판매중" }
+      ]
+    },
+    {
+      "id": "11391",
+      "name": "시계탑",
+      "eng": "Clock Tower (예정)",
+      "year": "미정",
+      "type": "미기재",
+      "pieces": null,
+      "minifigs": null,
+      "msrp": null,
+      "msrpUsd": null,
+      "namuAnchor": "#s-3.22",
+      "stock": 0,
+      "soldCount": 0,
+      "listings": []
+    }
+  ],
+  "extraSets": [
+    {
+      "category": "미니 모듈러",
+      "id": "10230",
+      "name": "미니 모듈러 콜렉션",
+      "year": null,
+      "pieces": null,
+      "stock": 1,
+      "listings": [
+        { "articleId": "158956", "price": 130000, "condition": "미사용(박스눌림)", "status": "판매중" }
+      ]
+    },
+    {
+      "category": "프로모션(GWP)",
+      "id": "40532",
+      "name": "옛날 택시",
+      "year": "2022",
+      "pieces": 163,
+      "stock": 0,
+      "listings": []
+    },
+    {
+      "category": "프로모션(GWP)",
+      "id": "40586",
+      "name": "이사짐 트럭",
+      "year": "2023",
+      "pieces": 301,
+      "stock": 0,
+      "listings": []
+    },
+    {
+      "category": "프로모션(GWP)",
+      "id": "40681",
+      "name": "레트로 푸드트럭",
+      "year": "2024",
+      "pieces": 310,
+      "stock": 0,
+      "listings": []
+    },
+    {
+      "category": "프로모션(GWP)",
+      "id": "40757",
+      "name": "신문 가판대 (코너 키오스크)",
+      "year": "2025",
+      "pieces": 205,
+      "stock": 2,
+      "listings": [
+        { "articleId": "160580", "price": 40000, "condition": "42681 일괄", "status": "판매중" },
+        { "articleId": "160806", "price": 120000, "condition": "40911 일괄", "status": "판매중" }
+      ]
+    },
+    {
+      "category": "프로모션(GWP)",
+      "id": "40913",
+      "name": "빈티지 퍼레이드 카",
+      "year": "2026",
+      "pieces": 243,
+      "stock": 0,
+      "listings": []
+    },
+    {
+      "category": "직원 한정판",
+      "id": "4002025",
+      "name": "토이 스토어 모듈러",
+      "year": "2025",
+      "pieces": null,
+      "stock": 2,
+      "listings": [
+        { "articleId": "108716", "price": 450000, "condition": "미개봉", "status": "판매중" },
+        { "articleId": "110755", "price": 520000, "condition": "미개봉(찌그러짐)", "status": "판매중" }
+      ]
+    },
+    {
+      "category": "브릭링크",
+      "id": "910009",
+      "name": "모듈러 레고 스토어",
+      "year": null,
+      "pieces": null,
+      "stock": 1,
+      "listings": [
+        { "articleId": "160584", "price": 1200000, "condition": "미개봉", "status": "판매중" }
+      ]
+    },
+    {
+      "category": "브릭링크",
+      "id": "910068",
+      "name": "과학대학교 (University of Science)",
+      "year": null,
+      "pieces": null,
+      "stock": 3,
+      "listings": [
+        { "articleId": "163764", "price": 600000, "condition": "미사용", "status": "판매중" },
+        { "articleId": "159168", "price": 700000, "condition": "미개봉", "status": "판매중" },
+        { "articleId": "158386", "price": 700000, "condition": "미사용", "status": "판매중" }
+      ]
+    }
+  ]
+}

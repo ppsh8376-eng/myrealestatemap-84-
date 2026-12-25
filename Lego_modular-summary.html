@@ -1,0 +1,3712 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>레고 모듈러 시리즈 총정리 &amp; 카페 시세·재고 계산기</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f9fafb;
+      --border: #e5e7eb;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --lego-red: #d01012;
+      --lego-yellow: #ffd500;
+      --lego-blue: #0055bf;
+      --lego-green: #15803d;
+      --lego-green-bg: #dcfce7;
+      --lego-amber: #b45309;
+      --lego-amber-bg: #fef3c7;
+      --lego-red-bg: #fee2e2;
+      --lego-blue-bg: #dbeafe;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      color: var(--lego-blue);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--lego-red) 0%, var(--lego-yellow) 35%, var(--lego-blue) 70%, #237841 100%);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .source-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-source {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-source:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+    .btn-namu {
+      background: #00a495;
+      color: #fff;
+    }
+    .btn-cafe {
+      background: #03c75a;
+      color: #fff;
+    }
+
+    /* Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .card-value.highlight-red { color: var(--lego-red); }
+    .card-value.highlight-blue { color: var(--lego-blue); }
+    .card-value.highlight-green { color: var(--lego-green); }
+
+    .card-sub {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Alert Banner */
+    .notice-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #f59e0b;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      font-size: 0.88rem;
+      color: #78350f;
+    }
+
+    .notice-box strong {
+      color: #92400e;
+    }
+
+    .notice-box ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    .notice-box li {
+      margin-bottom: 3px;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover {
+      background: #e5e7eb;
+    }
+    .pill-btn.active {
+      background: var(--lego-blue);
+      color: #fff;
+      border-color: var(--lego-blue);
+    }
+
+    .search-input {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      width: 210px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--lego-blue);
+      box-shadow: 0 0 0 3px rgba(0, 85, 191, 0.12);
+    }
+
+    .toggle-fee {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    /* Interactive Calculator Sticky Bar */
+    .calc-bar {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+    }
+
+    .calc-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .calc-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .calc-item span {
+      font-size: 0.74rem;
+      color: #94a3b8;
+    }
+    .calc-item strong {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .calc-item strong.accent {
+      color: var(--lego-yellow);
+    }
+
+    .calc-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-mini {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-mini:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      margin-bottom: 32px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1080px;
+    }
+
+    thead th {
+      background: #f8fafc;
+      border-bottom: 2px solid var(--border);
+      padding: 12px 12px;
+      text-align: left;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 12px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.87rem;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    tbody tr.sold-out-row {
+      background: #fffafa;
+    }
+
+    tbody tr.unchecked-row {
+      opacity: 0.52;
+    }
+
+    /* Owned (소장) blur styling */
+    tbody tr.owned-row {
+      background: #f1f5f9 !important;
+    }
+    tbody tr.owned-row td:not(.owned-cell) {
+      filter: blur(1.5px);
+      opacity: 0.48;
+      transition: filter 0.18s ease, opacity 0.18s ease;
+    }
+    tbody tr.owned-row:hover td:not(.owned-cell) {
+      filter: blur(0.4px);
+      opacity: 0.78;
+    }
+    .owned-label {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .owned-label.is-owned {
+      color: var(--lego-green);
+    }
+    .built-label {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .built-label.is-built {
+      color: var(--lego-blue);
+    }
+
+    /* Display Cabinet Location Cell */
+    .loc-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+    .loc-select {
+      padding: 4px 5px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #334155;
+      background: #fff;
+      cursor: pointer;
+      outline: none;
+    }
+    .loc-select:focus {
+      border-color: var(--lego-blue);
+    }
+    .loc-select.has-val {
+      background: #e0f2fe;
+      border-color: #38bdf8;
+      color: #0369a1;
+    }
+
+    /* Theme Category Badges */
+    .theme-badge {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .theme-모듈러 { background: #ede9fe; color: #6d28d9; }
+    .theme-아이콘 { background: #dbeafe; color: #1d4ed8; }
+    .theme-시티 { background: #e0f2fe; color: #0369a1; }
+    .theme-스피드챔피언 { background: #fee2e2; color: #b91c1c; }
+    .theme-테크닉 { background: #ffedd5; color: #c2410c; }
+    .theme-아이디어 { background: #fef9c3; color: #854d0e; }
+    .theme-스타워즈 { background: #e2e8f0; color: #0f172a; }
+    .theme-슈퍼히어로 { background: #fce7f3; color: #be185d; }
+    .theme-아키텍쳐 { background: #f3f4f6; color: #374151; }
+    .theme-쥬라기 { background: #dcfce7; color: #15803d; }
+    .theme-해리포터 { background: #f3e8ff; color: #7e22ce; }
+    .theme-스페셜 { background: #fef3c7; color: #b45309; }
+    .theme-닌자고 { background: #fecaca; color: #991b1b; }
+    .theme-키마 { background: #fed7aa; color: #9a3412; }
+    .theme-크리에이터 { background: #d1fae5; color: #065f46; }
+    .theme-드림즈 { background: #e0e7ff; color: #3730a3; }
+
+    .add-owned-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .add-owned-bar input, .add-owned-bar select {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .add-owned-bar input:focus, .add-owned-bar select:focus {
+      border-color: var(--lego-blue);
+    }
+    .btn-add-owned {
+      background: var(--lego-green);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-add-owned:hover { opacity: 0.9; }
+
+    .cat-select {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-alt);
+      cursor: pointer;
+      outline: none;
+    }
+    .cat-select:focus {
+      border-color: var(--lego-blue);
+    }
+
+    /* Distinct color coding for 3 price columns */
+    thead th.col-naver-th {
+      background: #dcfce7;
+      color: #166534;
+      border-bottom: 2px solid #86efac;
+    }
+    thead th.col-lego-th {
+      background: #fef9c3;
+      color: #854d0e;
+      border-bottom: 2px solid #fde047;
+    }
+    thead th.col-cafe-th {
+      background: #dbeafe;
+      color: #1e40af;
+      border-bottom: 2px solid #93c5fd;
+    }
+    tbody td.col-naver {
+      background: #f0fdf4;
+      border-left: 1px solid #dcfce7;
+    }
+    tbody td.col-lego {
+      background: #fefce8;
+      border-left: 1px solid #fef08a;
+    }
+    tbody td.col-cafe {
+      background: #eff6ff;
+      border-left: 1px solid #dbeafe;
+      border-right: 1px solid #dbeafe;
+    }
+    tbody td.cheapest-cell {
+      box-shadow: inset 0 0 0 2px #ef4444;
+      position: relative;
+    }
+    .best-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Priority Breakdown Panel */
+    .priority-breakdown {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .priority-breakdown-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .priority-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .p-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      min-width: 155px;
+      flex: 0 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .p-card.p-top {
+      background: #fefce8;
+      border-color: #fde047;
+    }
+    .p-card.p-unassigned {
+      background: #f9fafb;
+      border-style: dashed;
+    }
+    .p-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #475569;
+    }
+    .p-card.p-top .p-card-head {
+      color: #854d0e;
+    }
+    .p-card-price {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .p-card-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Multi-Sort Badge */
+    .sort-order-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      background: var(--lego-yellow);
+      color: #0f172a;
+      font-size: 0.7rem;
+      font-weight: 800;
+      margin-right: 4px;
+    }
+    .sort-status-text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+
+    /* Priority Group Collapsible Header Row */
+    tr.priority-group-row {
+      background: #f1f5f9 !important;
+      cursor: pointer;
+      user-select: none;
+    }
+    tr.priority-group-row:hover {
+      background: #e2e8f0 !important;
+    }
+    tr.priority-group-row.p-group-1 {
+      background: #fef9c3 !important;
+    }
+    tr.priority-group-row.p-group-1:hover {
+      background: #fef08a !important;
+    }
+    tr.priority-group-row td {
+      padding: 10px 14px;
+      border-top: 2px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+    .pg-header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .pg-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pg-arrow {
+      display: inline-block;
+      width: 16px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #475569;
+    }
+    .pg-count-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      color: #334155;
+    }
+    .pg-subtotal {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--lego-blue);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .set-id {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #eef2ff;
+      color: #1e40af;
+      margin-right: 6px;
+    }
+
+    .set-name {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .set-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-in { background: var(--lego-green-bg); color: var(--lego-green); }
+    .badge-out { background: var(--lego-red-bg); color: var(--lego-red); }
+    .badge-res { background: var(--lego-amber-bg); color: var(--lego-amber); }
+    .badge-type { background: #f1f5f9; color: #475569; font-weight: 600; }
+
+    .price-main {
+      font-weight: 700;
+      color: var(--text);
+    }
+    .price-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .price-used {
+      color: #0369a1;
+      font-weight: 600;
+    }
+
+    .diff-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+    .diff-up { background: #fee2e2; color: #b91c1c; }
+    .diff-down { background: #dcfce7; color: #15803d; }
+
+    /* Listing links cell & Notion-style toggle */
+    .listings-cell {
+      min-width: 220px;
+      max-width: 320px;
+    }
+
+    details.listing-toggle {
+      display: block;
+    }
+
+    details.listing-toggle > summary {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: #334155;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      user-select: none;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    details.listing-toggle > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.listing-toggle > summary::before {
+      content: "▶";
+      font-size: 0.65rem;
+      color: #475569;
+      display: inline-block;
+      transition: transform 0.15s ease;
+    }
+
+    details.listing-toggle[open] > summary::before {
+      transform: rotate(90deg);
+    }
+
+    details.listing-toggle > summary:hover {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+    }
+
+    details.listing-toggle[open] > summary {
+      background: #e0f2fe;
+      border-color: #bae6fd;
+      color: #0369a1;
+      margin-bottom: 8px;
+    }
+
+    details.listing-toggle.reserved-only > summary {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #b45309;
+    }
+
+    .listing-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-left: 12px;
+      border-left: 2px solid #e2e8f0;
+    }
+
+    .listing-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      text-decoration: none;
+      transition: all 0.12s ease;
+    }
+    .listing-chip:hover {
+      background: #dcfce7;
+      text-decoration: none;
+      transform: translateX(2px);
+    }
+    .listing-chip.used {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+    .listing-chip.used:hover {
+      background: #dbeafe;
+    }
+    .listing-chip.reserved {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #b45309;
+    }
+    .listing-cond {
+      font-size: 0.72rem;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    /* Product thumbnail & Lightbox */
+    .thumb-wrap {
+      width: 72px;
+      height: 58px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .thumb-wrap:hover {
+      transform: scale(1.06);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-empty {
+      width: 72px;
+      height: 58px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: #94a3b8;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox-box {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 90vw;
+      max-height: 90vh;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+    .lightbox-box img {
+      max-width: 82vw;
+      max-height: 75vh;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+    .lightbox-caption {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      border: none;
+      background: #f1f5f9;
+      color: #334155;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lightbox-close:hover {
+      background: #e2e8f0;
+    }
+
+    /* Main Tabs */
+    .tab-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow);
+    }
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: #cbd5e1;
+    }
+    .tab-btn.active {
+      background: var(--lego-blue);
+      color: #fff;
+      border-color: var(--lego-blue);
+      box-shadow: 0 4px 12px rgba(0, 85, 191, 0.25);
+    }
+    .tab-count {
+      font-size: 0.78rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Priority Input & Sort */
+    .priority-input {
+      width: 58px;
+      padding: 5px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1e293b;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .priority-input:focus {
+      border-color: var(--lego-blue);
+      box-shadow: 0 0 0 3px rgba(0, 85, 191, 0.14);
+    }
+    .priority-input.has-value {
+      background: #fef9c3;
+      border-color: #eab308;
+      color: #854d0e;
+    }
+
+    /* Source Badges for Wishlist */
+    .src-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .src-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+    .src-naver { background: #dcfce7; color: #15803d; }
+    .src-lego1 { background: #fef08a; color: #854d0e; }
+    .src-lego2 { background: #ffedd5; color: #9a3412; }
+    .src-mod { background: #ede9fe; color: #6d28d9; }
+
+    .store-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-bottom: 3px;
+      font-size: 0.82rem;
+    }
+    .store-price-row:last-child { margin-bottom: 0; }
+    .store-link {
+      font-weight: 700;
+      color: var(--text);
+    }
+    .store-link:hover { color: var(--lego-blue); }
+    .status-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .st-ok { background: #dcfce7; color: #15803d; }
+    .st-warn { background: #fef3c7; color: #b45309; }
+    .st-out { background: #fee2e2; color: #b91c1c; }
+
+    .btn-naver-shop { background: #00b843; color: #fff; }
+    .btn-lego-shop { background: #d01012; color: #fff; }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 32px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bundle-card {
+      background: linear-gradient(to right, #fffbeb, #ffffff);
+      border: 1px solid #fcd34d;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .bundle-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: #92400e;
+    }
+    .bundle-card p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: #78350f;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      background: var(--lego-blue);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-link:hover {
+      opacity: 0.9;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      accent-color: var(--lego-blue);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>레고 모듈러 시리즈 총정리 &amp; 카페 시세·재고표</h1>
+          <p>나무위키 공식 출시 정보 + 네이버 카페(꾸삐바보 레고 Lego 판매 게시판) 실시간 매물 조사 기준 (2026-12-25 업데이트)</p>
+        </div>
+        <div class="source-links">
+          <a class="btn-source btn-namu" href="https://namu.wiki/w/%EB%A0%88%EA%B3%A0%20%EB%AA%A8%EB%93%88%EB%9F%AC%20%EC%8B%9C%EB%A6%AC%EC%A6%88" target="_blank" rel="noopener noreferrer">
+            나무위키 ↗
+          </a>
+          <a class="btn-source btn-cafe" href="https://cafe.naver.com/f-e/cafes/31211569/menus/65?viewType=L" target="_blank" rel="noopener noreferrer">
+            꾸삐카페 판매게시판 ↗
+          </a>
+          <a class="btn-source btn-naver-shop" href="https://shopping.naver.com/my/keep-products" target="_blank" rel="noopener noreferrer">
+            네이버 찜 목록 ↗
+          </a>
+          <a class="btn-source btn-lego-shop" href="https://www.lego.com/ko-kr/member/wishlist" target="_blank" rel="noopener noreferrer">
+            레고 공홈 위시리스트 ↗
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Tab Navigation -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" id="tab-btn-modular" onclick="switchTab('modular')">
+        🏛️ 레고 모듈러 시리즈 <span class="tab-count">22종</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-wishlist" onclick="switchTab('wishlist')">
+        🛒 구매 예정 (미소장) <span class="tab-count" id="wishlist-tab-count">91종</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-owned" onclick="switchTab('owned')">
+        📦 소장 목록 <span class="tab-count" id="owned-tab-count">27종</span>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: MODULAR SERIES ==================== -->
+    <div id="tab-modular" class="tab-panel active">
+
+    <!-- Top KPI Cards -->
+    <section class="summary-grid">
+      <div class="card">
+        <div class="card-label">
+          <span>카페 미개봉 최저가 총합 (19종)</span>
+          <span class="badge badge-in">단독 구매 가능</span>
+        </div>
+        <div class="card-value highlight-red">8,346,000원</div>
+        <div class="card-sub">10185~11371 현재 판매중 19종 미개봉 최저가 합산<br>안전거래 수수료(2.2%) 포함 시 약 8,529,612원</div>
+      </div>
+      <div class="card">
+        <div class="card-label">
+          <span>카페 중고 포함 최저가 총합 (19종)</span>
+          <span class="badge badge-type">최소 예산</span>
+        </div>
+        <div class="card-value highlight-blue">7,608,000원</div>
+        <div class="card-sub">중고 매물 4종(10211·10243·10255·10260) 포함 시<br>미개봉 대비 738,000원 절약</div>
+      </div>
+      <div class="card">
+        <div class="card-label">
+          <span>정규 21종 출시가 총합 (정가)</span>
+          <span class="badge badge-type">2007~2026</span>
+        </div>
+        <div class="card-value">5,280,500원</div>
+        <div class="card-sub">인상가 반영 시 5,370,500원 (10255·10278·10297)<br>총 55,353 피스 (미출시 11391 제외)</div>
+      </div>
+      <div class="card">
+        <div class="card-label">
+          <span>현재 카페 판매중 재고 현황</span>
+          <span class="badge badge-in">62개 판매중</span>
+        </div>
+        <div class="card-value highlight-green">19 / 21종 보유</div>
+        <div class="card-sub">단독 품절: 10182 카페 코너, 10190 마켓 스트리트<br>(※ 20종 일괄 예약중 1건에 정품브릭 복원작 포함)</div>
+      </div>
+    </section>
+
+    <!-- Notice -->
+    <div class="notice-box">
+      <strong>다 사려면 총 얼마를 써야 할까? (참고 사항)</strong>
+      <ul>
+        <li><strong>현재 카페 단독 매물로 구매 가능한 19종(10185~11371)</strong>을 모두 사면 <strong>미개봉 최저가 기준 8,347,000원</strong>(최고가 기준 8,756,000원), <strong>중고 포함 최저가 기준 7,609,000원</strong>입니다.</li>
+        <li><strong>10182 카페 코너</strong>와 <strong>10190 마켓 스트리트</strong>는 현재 단독 매물이 없어 위 합계에서 제외되었습니다. (단, 10182~10350 20종 조립/복원 일괄 매물이 <strong>4,000,000원</strong>에 예약중이며, 여기에 11371 미개봉 290,000원을 더하면 <strong>4,290,000원</strong> 선입니다.)</li>
+        <li><strong>11391 시계탑</strong>은 나무위키 목록에 등재되어 있으나 피스수·출시가·출시연도가 미기재이며 카페 매물도 없습니다.</li>
+        <li>네이버 플리마켓 안전거래 결제 시 표시 판매가 외 <strong>구매자 보호 수수료(약 2.2%) 및 배송비</strong>가 별도 부과됩니다.</li>
+      </ul>
+    </div>
+
+    <!-- Interactive Sticky Calculator -->
+    <div class="calc-bar">
+      <div class="calc-metrics">
+        <div class="calc-item">
+          <span>선택 제품 수</span>
+          <strong id="calc-count">19종</strong>
+        </div>
+        <div class="calc-item">
+          <span>선택 피스수 합계</span>
+          <strong id="calc-pieces">52,049개</strong>
+        </div>
+        <div class="calc-item">
+          <span id="calc-mode-label">선택 총액 (미개봉 최저가)</span>
+          <strong class="accent" id="calc-total">8,347,000원</strong>
+        </div>
+        <div class="calc-item">
+          <span>선택 출시가 대비</span>
+          <strong id="calc-diff">+3,326,500원</strong>
+        </div>
+      </div>
+      <div class="calc-actions">
+        <button class="btn-mini" onclick="selectInStock()">재고 있는 19종만 선택</button>
+        <button class="btn-mini" onclick="selectAll(true)">전체 선택</button>
+        <button class="btn-mini" onclick="selectAll(false)">선택 해제</button>
+      </div>
+    </div>
+
+    <!-- Modular Priority Breakdown -->
+    <div class="priority-breakdown">
+      <div class="priority-breakdown-title">
+        <span>📊 우선순위별 예상 금액 (선택·미소장 기준)</span>
+        <span style="font-weight:500; color:var(--text-muted); font-size:0.76rem;">각 행의 우선순위 숫자를 바꾸면 즉시 반영됩니다</span>
+      </div>
+      <div class="priority-cards" id="modular-priority-cards"></div>
+    </div>
+
+    <!-- Filter & Mode Controls -->
+    <div class="controls-bar">
+      <div class="control-group">
+        <span class="control-label">가격 기준</span>
+        <button class="pill-btn active" data-mode="new_min" onclick="setPriceMode('new_min', this)">미개봉 최저가</button>
+        <button class="pill-btn" data-mode="all_min" onclick="setPriceMode('all_min', this)">중고 포함 최저가</button>
+        <button class="pill-btn" data-mode="new_max" onclick="setPriceMode('new_max', this)">미개봉 최고가</button>
+        <button class="pill-btn" data-mode="msrp" onclick="setPriceMode('msrp', this)">출시가(정가)</button>
+        <label class="toggle-fee">
+          <input type="checkbox" id="fee-toggle" onchange="recalculate()" />
+          안전거래 수수료(+2.2%) 포함
+        </label>
+      </div>
+      <div class="control-group">
+        <span class="control-label">필터</span>
+        <button class="pill-btn active" data-filter="all" onclick="setFilter('all', this)">전체 (22)</button>
+        <button class="pill-btn" data-filter="in_stock" onclick="setFilter('in_stock', this)">재고 있음 (19)</button>
+        <button class="pill-btn" data-filter="sold_out" onclick="setFilter('sold_out', this)">품절/미출시 (3)</button>
+        <button class="pill-btn" data-filter="used" onclick="setFilter('used', this)">중고 매물 있음 (4)</button>
+        <button class="pill-btn" data-filter="prioritized" onclick="setFilter('prioritized', this)">우선순위 지정됨</button>
+        <button class="pill-btn" data-filter="unowned" onclick="setFilter('unowned', this)">미소장만</button>
+        <button class="pill-btn" data-filter="owned" onclick="setFilter('owned', this)">소장만</button>
+        <input type="text" class="search-input" id="search-input" placeholder="품번 또는 제품명 검색..." oninput="renderTable()" />
+        <button class="pill-btn" id="toggle-all-btn" onclick="toggleAllListings('tab-modular', 'toggle-all-btn')">매물 전체 펼치기</button>
+      </div>
+      <div class="control-group" style="width:100%; border-top:1px solid var(--border); padding-top:10px;">
+        <span class="control-label">다중 정렬</span>
+        <button class="pill-btn" data-msort="priority" onclick="toggleModularSort('priority')">우선순위순 ↑</button>
+        <button class="pill-btn" data-msort="discount_desc" onclick="toggleModularSort('discount_desc')">출시가 대비 싼순 ↓</button>
+        <button class="pill-btn" data-msort="cafe_asc" onclick="toggleModularSort('cafe_asc')">카페 최저가순 ↑</button>
+        <button class="pill-btn" data-msort="msrp_asc" onclick="toggleModularSort('msrp_asc')">출시가순 ↑</button>
+        <button class="pill-btn" data-msort="stock_desc" onclick="toggleModularSort('stock_desc')">재고 많은순 ↓</button>
+        <button class="pill-btn" data-msort="default" onclick="toggleModularSort('default')">출시연도순 ↑</button>
+        <span class="sort-status-text" id="modular-sort-status"></span>
+        <button class="pill-btn" onclick="setAllPriorityGroups('modular', true)" style="margin-left:auto;">그룹 일괄 접기</button>
+        <button class="pill-btn" onclick="setAllPriorityGroups('modular', false)">그룹 일괄 펼치기</button>
+        <button class="pill-btn" onclick="resetModularSort()">정렬 초기화</button>
+        <button class="pill-btn" onclick="clearPriorities('modular')">우선순위 초기화</button>
+      </div>
+    </div>
+
+    <!-- Main Table -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="center" style="width:42px;">선택</th>
+            <th class="center" style="width:54px;">소장</th>
+            <th class="center" style="width:72px;">우선순위</th>
+            <th class="center" style="width:68px;">출시연도</th>
+            <th class="center" style="width:86px;">사진</th>
+            <th style="width:230px;">품번 / 제품명 (나무위키 링크)</th>
+            <th class="center" style="width:76px;">형태</th>
+            <th class="num" style="width:105px;">피스수</th>
+            <th class="num" style="width:145px;">출시가 (정가)</th>
+            <th class="num" style="width:175px;">카페 기준 판매가</th>
+            <th class="center" style="width:110px;">재고 여부(개수)</th>
+            <th>카페 개별 매물 바로가기</th>
+          </tr>
+        </thead>
+        <tbody id="modular-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Bundle Highlight -->
+    <div class="bundle-card">
+      <div>
+        <h3>참고: 10182~10350 모듈러 20종 전종 + 마뮤 장식장 일괄 매물 (예약중)</h3>
+        <p>가격: <strong>4,000,000원</strong> · 10182·10185·10190 정품브릭 복원작(박스·인스·미피 없음) + 나머지 17종 정품 조립품 일괄 구성 (현재 예약중)</p>
+      </div>
+      <a class="btn-link" href="https://cafe.naver.com/f-e/cafes/31211569/articles/110572" target="_blank" rel="noopener noreferrer">
+        일괄 게시글 보기 ↗
+      </a>
+    </div>
+
+    <!-- Extra Section: Mini, Staff, BrickLink, GWP -->
+    <h2 class="section-title">미니 모듈러 · 프로모션(GWP) · 직원한정 · 브릭링크 모듈러</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="center" style="width:110px;">분류</th>
+            <th class="center" style="width:78px;">출시연도</th>
+            <th class="center" style="width:86px;">사진</th>
+            <th style="width:250px;">품번 / 제품명</th>
+            <th class="num" style="width:100px;">피스수</th>
+            <th class="num" style="width:160px;">카페 기준 판매가</th>
+            <th class="center" style="width:110px;">재고 여부(개수)</th>
+            <th>카페 매물 바로가기</th>
+          </tr>
+        </thead>
+        <tbody id="extra-tbody"></tbody>
+      </table>
+    </div>
+    </div> <!-- /#tab-modular -->
+
+    <!-- ==================== TAB 2: WISHLIST (NAVER + LEGO.COM) ==================== -->
+    <div id="tab-wishlist" class="tab-panel">
+      <!-- Wishlist KPI Cards -->
+      <section class="summary-grid">
+        <div class="card">
+          <div class="card-label">
+            <span>총 찜한 레고 제품 수</span>
+            <span class="badge badge-type">중복 통합</span>
+          </div>
+          <div class="card-value" id="wl-kpi-total">74종</div>
+          <div class="card-sub" id="wl-kpi-sources">네이버 쇼핑 44종 · 레고 공홈 45종 (양쪽 중복 15종 · 모듈러 3종)</div>
+        </div>
+        <div class="card">
+          <div class="card-label">
+            <span>꾸삐카페 매물 보유</span>
+            <span class="badge badge-in" id="wl-kpi-listings-badge">-</span>
+          </div>
+          <div class="card-value highlight-green" id="wl-kpi-instock">-</div>
+          <div class="card-sub" id="wl-kpi-instock-sub">단품 매물 보유 / 일괄·부품 포함</div>
+        </div>
+        <div class="card">
+          <div class="card-label">
+            <span>찜 목록 기준가 총합 (74종)</span>
+            <span class="badge badge-type">네이버/공홈 최저</span>
+          </div>
+          <div class="card-value highlight-blue" id="wl-kpi-retail-sum">-</div>
+          <div class="card-sub">네이버 쇼핑가와 레고 공홈가 중 낮은 가격 합산</div>
+        </div>
+        <div class="card">
+          <div class="card-label">
+            <span>카페 단품 구매 시 절약액</span>
+            <span class="badge badge-in">카페 vs 쇼핑</span>
+          </div>
+          <div class="card-value highlight-red" id="wl-kpi-savings">-</div>
+          <div class="card-sub" id="wl-kpi-savings-sub">단품 재고 보유 제품 기준 (미개봉·중고 최저가)</div>
+        </div>
+      </section>
+
+      <div class="notice-box">
+        <strong>찜 목록 안내 (2026-12-24 기준)</strong>
+        <ul>
+          <li>네이버 쇼핑 찜 목록(레고 44종, 비레고 생필품 6종 제외)과 레고 공홈 관심목록 2개(29종 + 16종)를 품번 기준으로 중복 통합한 <strong>총 74종</strong>입니다.</li>
+          <li><strong>우선순위</strong> 칸에 숫자(예: <code>1</code>, <code>2</code>, <code>3</code>...)를 입력하면 브라우저에 자동 저장되며, <strong>우선순위순 ↑</strong> 버튼으로 바로 정렬할 수 있습니다.</li>
+          <li>스피드 챔피언 등 일부 품목은 꾸삐카페에 <strong>일괄 매물</strong>이나 <strong>부품/미니피겨 단독 매물</strong>만 올라와 있으므로, 최저가 계산 시 <strong>단품 본품 매물</strong>을 우선 기준으로 산정합니다.</li>
+        </ul>
+      </div>
+
+      <!-- Wishlist Sticky Calculator -->
+      <div class="calc-bar">
+        <div class="calc-metrics">
+          <div class="calc-item">
+            <span>선택 제품 수</span>
+            <strong id="wl-calc-count">0종</strong>
+          </div>
+          <div class="calc-item">
+            <span id="wl-calc-mode-label">선택 총액 (최저 구매가)</span>
+            <strong class="accent" id="wl-calc-total">0원</strong>
+          </div>
+          <div class="calc-item">
+            <span>정가/쇼핑가 대비</span>
+            <strong id="wl-calc-diff">0원</strong>
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button class="btn-mini" onclick="wlSelectPreset('prioritized')">우선순위 지정만 선택</button>
+          <button class="btn-mini" onclick="wlSelectPreset('cafe_single')">카페 단품 재고만 선택</button>
+          <button class="btn-mini" onclick="wlSelectPreset('all')">전체 선택</button>
+          <button class="btn-mini" onclick="wlSelectPreset('none')">선택 해제</button>
+        </div>
+      </div>
+
+      <!-- Wishlist Priority Breakdown -->
+      <div class="priority-breakdown">
+        <div class="priority-breakdown-title">
+          <span>📊 우선순위별 예상 금액 (선택·미소장 기준 · 현재 가격 기준 적용)</span>
+          <span style="font-weight:500; color:var(--text-muted); font-size:0.76rem;">레고 모듈러 22종은 기본 1순위로 설정되어 있으며 언제든 수정 가능합니다</span>
+        </div>
+        <div class="priority-cards" id="wl-priority-cards"></div>
+      </div>
+
+      <!-- Wishlist Controls -->
+      <div class="controls-bar">
+        <div class="control-group">
+          <span class="control-label">가격 기준</span>
+          <button class="pill-btn active" data-wlmode="best" onclick="setWlPriceMode('best', this)">최저 구매가 (카페/쇼핑)</button>
+          <button class="pill-btn" data-wlmode="cafe_new" onclick="setWlPriceMode('cafe_new', this)">카페 미개봉 단품</button>
+          <button class="pill-btn" data-wlmode="cafe_all" onclick="setWlPriceMode('cafe_all', this)">카페 중고포함 단품</button>
+          <button class="pill-btn" data-wlmode="retail" onclick="setWlPriceMode('retail', this)">네이버/공홈가</button>
+          <label class="toggle-fee">
+            <input type="checkbox" id="wl-fee-toggle" onchange="recalcWishlist()" />
+            카페 안전거래(+2.2%) 포함
+          </label>
+        </div>
+        <div class="control-group">
+          <span class="control-label">필터</span>
+          <button class="pill-btn active" data-wlfilter="all" onclick="setWlFilter('all', this)" id="wl-filter-all-btn">전체 (93)</button>
+          <button class="pill-btn" data-wlfilter="modular" onclick="setWlFilter('modular', this)">모듈러 (22)</button>
+          <button class="pill-btn" data-wlfilter="both" onclick="setWlFilter('both', this)">네이버+공홈 중복 (15)</button>
+          <button class="pill-btn" data-wlfilter="naver" onclick="setWlFilter('naver', this)">네이버 (44)</button>
+          <button class="pill-btn" data-wlfilter="lego" onclick="setWlFilter('lego', this)">레고 공홈 (45)</button>
+          <button class="pill-btn" data-wlfilter="cafe_single" onclick="setWlFilter('cafe_single', this)">카페 단품 재고</button>
+          <button class="pill-btn" data-wlfilter="cafe_any" onclick="setWlFilter('cafe_any', this)">카페 매물 있음</button>
+          <button class="pill-btn" data-wlfilter="cafe_out" onclick="setWlFilter('cafe_out', this)">카페 품절</button>
+          <button class="pill-btn" data-wlfilter="prioritized" onclick="setWlFilter('prioritized', this)">우선순위 지정됨</button>
+          <select class="cat-select" id="wl-cat-select" onchange="renderWishlistTable()">
+            <option value="all">분류: 전체 (93)</option>
+            <option value="모듈러">모듈러 (22)</option>
+            <option value="아이콘">아이콘 (Icons)</option>
+            <option value="시티">시티 (City)</option>
+            <option value="스피드 챔피언">스피드 챔피언</option>
+            <option value="테크닉">테크닉 (Technic)</option>
+            <option value="아이디어">아이디어 (Ideas)</option>
+            <option value="스타워즈">스타워즈</option>
+            <option value="슈퍼히어로">슈퍼히어로</option>
+            <option value="아키텍쳐">아키텍쳐</option>
+            <option value="쥬라기">쥬라기</option>
+            <option value="해리 포터">해리 포터</option>
+            <option value="스페셜">스페셜·디즈니·마리오</option>
+          </select>
+          <input type="text" class="search-input" id="wl-search-input" placeholder="품번 또는 제품명 검색..." oninput="renderWishlistTable()" />
+          <button class="pill-btn" id="wl-toggle-all-btn" onclick="toggleAllListings('tab-wishlist', 'wl-toggle-all-btn')">매물 전체 펼치기</button>
+        </div>
+        <div class="control-group" style="width:100%; border-top:1px solid var(--border); padding-top:10px;">
+          <span class="control-label">다중 정렬</span>
+          <button class="pill-btn" data-wlsort="priority" onclick="toggleWlSort('priority')">우선순위순 ↑</button>
+          <button class="pill-btn" data-wlsort="discount_desc" onclick="toggleWlSort('discount_desc')">정가 대비 싼순 ↓</button>
+          <button class="pill-btn" data-wlsort="theme" onclick="toggleWlSort('theme')">분류별 모음</button>
+          <button class="pill-btn" data-wlsort="cafe_asc" onclick="toggleWlSort('cafe_asc')">카페 최저가순 ↑</button>
+          <button class="pill-btn" data-wlsort="retail_asc" onclick="toggleWlSort('retail_asc')">정가/쇼핑가순 ↑</button>
+          <button class="pill-btn" data-wlsort="stock_desc" onclick="toggleWlSort('stock_desc')">카페 재고 많은순 ↓</button>
+          <button class="pill-btn" data-wlsort="default" onclick="toggleWlSort('default')">품번순 ↑</button>
+          <span class="sort-status-text" id="wl-sort-status"></span>
+          <button class="pill-btn" onclick="setAllPriorityGroups('wishlist', true)" style="margin-left:auto;">그룹 일괄 접기</button>
+          <button class="pill-btn" onclick="setAllPriorityGroups('wishlist', false)">그룹 일괄 펼치기</button>
+          <button class="pill-btn" onclick="resetWlSort()">정렬 초기화</button>
+          <button class="pill-btn" onclick="clearPriorities('wishlist')">우선순위 초기화</button>
+        </div>
+      </div>
+
+      <!-- Wishlist Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="center" style="width:42px;">선택</th>
+              <th class="center" style="width:54px;">소장</th>
+              <th class="center" style="width:72px;">우선순위</th>
+              <th class="center" style="width:96px;">분류</th>
+              <th class="center" style="width:86px;">사진</th>
+              <th style="width:230px;">품번 / 제품명</th>
+              <th class="num col-naver-th" style="width:145px;">네이버 쇼핑</th>
+              <th class="num col-lego-th" style="width:145px;">레고 공홈</th>
+              <th class="num col-cafe-th" style="width:165px;">꾸삐카페 판매가</th>
+              <th class="center" style="width:105px;">카페 재고</th>
+              <th>꾸삐카페 매물 바로가기</th>
+            </tr>
+          </thead>
+          <tbody id="wishlist-tbody"></tbody>
+        </table>
+      </div>
+    </div> <!-- /#tab-wishlist -->
+
+    <!-- ==================== TAB 3: OWNED COLLECTION ==================== -->
+    <div id="tab-owned" class="tab-panel">
+      <section class="summary-grid">
+        <div class="card">
+          <div class="card-label">
+            <span>총 소장 제품 수</span>
+            <span class="badge badge-in">소장중</span>
+          </div>
+          <div class="card-value highlight-green" id="owned-kpi-total">27종</div>
+          <div class="card-sub" id="owned-kpi-sub">사진 등록 27종 (찜 목록 연동 2종 포함)</div>
+        </div>
+        <div class="card">
+          <div class="card-label">
+            <span>소장품 공홈가/정가 합계</span>
+            <span class="badge badge-type" id="owned-kpi-msrp-cnt">-</span>
+          </div>
+          <div class="card-value highlight-blue" id="owned-kpi-msrp-sum">-</div>
+          <div class="card-sub">공홈가/출시가 확인된 소장품 기준 합계</div>
+        </div>
+        <div class="card">
+          <div class="card-label">
+            <span>소장품 꾸삐카페 시세 합계</span>
+            <span class="badge badge-in" id="owned-kpi-cafe-cnt">-</span>
+          </div>
+          <div class="card-value highlight-red" id="owned-kpi-cafe-sum">-</div>
+          <div class="card-sub">꾸삐카페 최근 단품 시세/거래가 기준 합계</div>
+        </div>
+        <div class="card">
+          <div class="card-label">
+            <span>소장 분류(테마) 분포</span>
+            <span class="badge badge-type">테마별</span>
+          </div>
+          <div class="card-value" id="owned-kpi-themes">-</div>
+          <div class="card-sub" id="owned-kpi-themes-sub">-</div>
+        </div>
+      </section>
+
+      <!-- Manual Add Owned Set -->
+      <div class="add-owned-bar">
+        <strong style="font-size:0.86rem; color:#334155;">➕ 소장품 직접 추가</strong>
+        <input type="text" id="new-owned-id" placeholder="품번 (예: 10297)" style="width:130px;" />
+        <input type="text" id="new-owned-name" placeholder="제품명" style="width:220px;" />
+        <select id="new-owned-theme">
+          <option value="모듈러">모듈러</option>
+          <option value="아이콘">아이콘</option>
+          <option value="시티">시티</option>
+          <option value="스피드 챔피언">스피드 챔피언</option>
+          <option value="테크닉">테크닉</option>
+          <option value="아이디어">아이디어</option>
+          <option value="스타워즈">스타워즈</option>
+          <option value="슈퍼히어로">슈퍼히어로</option>
+          <option value="해리 포터">해리 포터</option>
+          <option value="닌자고">닌자고</option>
+          <option value="키마">키마</option>
+          <option value="크리에이터">크리에이터</option>
+          <option value="드림즈">드림즈</option>
+          <option value="아키텍쳐">아키텍쳐</option>
+          <option value="쥬라기">쥬라기</option>
+          <option value="스페셜">스페셜</option>
+        </select>
+        <input type="text" id="new-owned-note" placeholder="메모 (예: 미개봉/조립완료)" style="width:180px;" />
+        <button class="btn-add-owned" onclick="addCustomOwned()">소장 목록에 추가</button>
+      </div>
+
+      <!-- Owned Filter, Search & Independent Multi-Sort -->
+      <div class="controls-bar">
+        <div class="control-group">
+          <span class="control-label">필터</span>
+          <select class="cat-select" id="owned-cat-select" onchange="renderOwnedTable()">
+            <option value="all">분류: 전체</option>
+            <option value="모듈러">모듈러</option>
+            <option value="아이콘">아이콘</option>
+            <option value="시티">시티</option>
+            <option value="스피드 챔피언">스피드 챔피언</option>
+            <option value="테크닉">테크닉</option>
+            <option value="슈퍼히어로">슈퍼히어로</option>
+            <option value="해리 포터">해리 포터</option>
+            <option value="닌자고">닌자고</option>
+            <option value="키마">키마</option>
+            <option value="크리에이터">크리에이터</option>
+            <option value="드림즈">드림즈</option>
+            <option value="아이디어">아이디어</option>
+            <option value="스타워즈">스타워즈</option>
+            <option value="아키텍쳐">아키텍쳐</option>
+            <option value="쥬라기">쥬라기</option>
+            <option value="스페셜">스페셜</option>
+          </select>
+          <select class="cat-select" id="owned-loc-select" onchange="saveUiState(); renderOwnedTable()">
+            <option value="all">장식장: 전체</option>
+            <option value="1">1번 장식장</option>
+            <option value="2">2번 장식장</option>
+            <option value="3">3번 장식장</option>
+            <option value="4">4번 장식장</option>
+            <option value="5">5번 장식장</option>
+            <option value="외부">책상/외부</option>
+            <option value="보관">서랍/보관</option>
+            <option value="unassigned">미배치만</option>
+          </select>
+          <input type="text" class="search-input" id="owned-search-input" placeholder="품번 또는 제품명 검색..." oninput="renderOwnedTable()" />
+          <button class="pill-btn active" data-obfilter="all" onclick="setOwnedBuiltFilter('all', this)">조립: 전체</button>
+          <button class="pill-btn" data-obfilter="built" onclick="setOwnedBuiltFilter('built', this)">조립완료만</button>
+          <button class="pill-btn" data-obfilter="unbuilt" onclick="setOwnedBuiltFilter('unbuilt', this)">미조립만</button>
+        </div>
+        <div class="control-group" style="width:100%; border-top:1px solid var(--border); padding-top:10px;">
+          <span class="control-label">다중 정렬 (소장 탭 독립)</span>
+          <button class="pill-btn" data-osort="location" onclick="toggleOwnedSort('location')">장식장·칸순 ↑</button>
+          <button class="pill-btn" data-osort="theme" onclick="toggleOwnedSort('theme')">분류별 모음</button>
+          <button class="pill-btn" data-osort="built" onclick="toggleOwnedSort('built')">미조립 우선 ↑</button>
+          <button class="pill-btn" data-osort="msrp_desc" onclick="toggleOwnedSort('msrp_desc')">공홈가 높은순 ↓</button>
+          <button class="pill-btn" data-osort="msrp_asc" onclick="toggleOwnedSort('msrp_asc')">공홈가 낮은순 ↑</button>
+          <button class="pill-btn" data-osort="cafe_desc" onclick="toggleOwnedSort('cafe_desc')">카페 시세 높은순 ↓</button>
+          <button class="pill-btn" data-osort="cafe_asc" onclick="toggleOwnedSort('cafe_asc')">카페 시세 낮은순 ↑</button>
+          <button class="pill-btn" data-osort="default" onclick="toggleOwnedSort('default')">품번순 ↑</button>
+          <span class="sort-status-text" id="owned-sort-status"></span>
+          <button class="pill-btn" onclick="applyRecommendedLocations()" style="margin-left:auto;">✨ 추천 배치 채우기</button>
+          <button class="pill-btn" onclick="setAllOwnedBuiltGroups(true)">그룹 일괄 접기</button>
+          <button class="pill-btn" onclick="setAllOwnedBuiltGroups(false)">그룹 일괄 펼치기</button>
+          <button class="pill-btn" onclick="resetOwnedSort()">정렬 초기화</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="center" style="width:64px;">소장</th>
+              <th class="center" style="width:96px;">분류</th>
+              <th class="center" style="width:86px;">사진</th>
+              <th style="width:240px;">품번 / 제품명</th>
+              <th class="center" style="width:80px;">조립 여부</th>
+              <th class="center" style="width:155px;">장식장 / 칸</th>
+              <th class="num col-naver-th" style="width:125px;">네이버 쇼핑</th>
+              <th class="num col-lego-th" style="width:130px;">레고 공홈</th>
+              <th class="num col-cafe-th" style="width:150px;">꾸삐카페 시세</th>
+              <th>링크</th>
+            </tr>
+          </thead>
+          <tbody id="owned-tbody"></tbody>
+        </table>
+      </div>
+    </div> <!-- /#tab-owned -->
+
+    <footer>
+      데이터 출처: <a href="https://namu.wiki/w/%EB%A0%88%EA%B3%A0%20%EB%AA%A8%EB%93%88%EB%9F%AC%20%EC%8B%9C%EB%A6%AC%EC%A6%88" target="_blank" rel="noopener noreferrer">나무위키 레고 모듈러 시리즈</a> (2026-12-08 기준) &amp; <a href="https://cafe.naver.com/f-e/cafes/31211569/menus/65?viewType=L" target="_blank" rel="noopener noreferrer">네이버 카페 꾸삐바보 레고 Lego 판매 게시판</a> (2026-12-25 업데이트 · 글번호 #164051 기준).<br>
+      개인 간 중고·미개봉 거래 특성상 재고 및 판매가는 실시간으로 변동될 수 있습니다.
+    </footer>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-box" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox()" title="닫기">×</button>
+      <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="./Lego_wishlist-data.js"></script>
+  <script>
+    const NAMU_BASE = "https://namu.wiki/w/%EB%A0%88%EA%B3%A0%20%EB%AA%A8%EB%93%88%EB%9F%AC%20%EC%8B%9C%EB%A6%AC%EC%A6%88";
+    const CAFE_ART = "https://cafe.naver.com/f-e/cafes/31211569/articles/";
+
+    const setImages = {
+      "10182": "https://i.namu.wiki/i/sy97zzSV3eoS2h2yBtEcLkEiRSObRgsAmYn9MhF1J_u9yubcKMM5OZroLOvw_eXPtvKOIRcrrs_VsWVfdR-NA89AP2Q_3XAKkdq7-fCjHnOjmUfXFtH2jkVYx88NYhpNxQz0L6Ynutr7lef-0RHULg.webp",
+      "10190": "https://i.namu.wiki/i/vSLs_LStzPq6ODvtioxvxN1KK5rMxCN1tYZ11GnPPsA5XbXz_V03BA4MHA06SrP-MqDjRlyZOPdHbT-G3T_149NgK3UmC4qE_ZWrAsrQ5J1Bx6JorpNwRlhMtjDCzWW9ssBmbN5rjxw2iRhQDpV7GA.webp",
+      "10185": "https://i.namu.wiki/i/QoHJaL5MbW09ukV22VzTMRpQ0qytKI5fFzMbuWfiQiSeRR276-c1HgGiGATRwfBcBivRZUE1XsbYAlmEvO4kkubaikCJtxV2RAxJOms_gP3g851WBjbYtFNtYKUpJ7MM7w68Pqu7K6eK_mMm3yUeNg.webp",
+      "10197": "https://i.namu.wiki/i/KJqswr9_3iv6e0t9kcNDkm2uhR2yYLyscSQfmUrQxv8_6uG3ugOXJ2izlOcoEr1UfadiOeChUrqPhgvQRrTem6ZPNU4dfZEC6jo5WKBoPIcTSK-5FjvkXgnZYhkn4KR6hAAJJCulr7XnQckKy612Tg.webp",
+      "10211": "https://i.namu.wiki/i/6x2iN6JuEww3ncpet-8_f9Ncm5JOV9WSuUjSnhbTJ7Xpu4fyTOMbpL0aAPEjk3bf_tDpqgTj35C3MMNKJUmSu_fZwOQjYk7rdCOKtlwCTqKJdNpcnfuANNDfDoRbqZK7TrSOkcDaH_O5JDnm3a7lkA.webp",
+      "10218": "https://i.namu.wiki/i/4ZdTb9GISc6oRvdpY0lK-RcEUWDC2gZDbdi5yNCmYh1FpcNTvWyyqTiH-EHqGFbdy5S08ynvsg9CqTH5VjLLVOMSMUFB7kFaqz5EE6NOtYBMuETlo6XSJWenqpv5w3-5qkmSAwBQEJ-Zr0AbOkbPig.webp",
+      "10224": "https://i.namu.wiki/i/Gl7pRq8bv38tA0-PhclqE1MZtmXH3nbE2QUEkKUzH7lP8ScSV9V1UZnFd-0k1BtpBQI-QCW0GcDJw6J6kBG2SrD4vnMHVyF_JqhtIDjQtQHhkxxudmGeMODvZB2qum0UHw0FzvtCw2Qq_MHcRBxJkQ.webp",
+      "10232": "https://i.namu.wiki/i/jPY1kjXpWdTrCIvo85XiI3BVe_h4PVkVJk1rZ90HJtVMGpoUdzaOgHA9BwZVbSB2emYNRJa6L6909v9G1REmYHMqBZKwSYA_4O8ZlivIDAPBBbs--p1u18YZrgMgzP-70uaqEdUjmGrz50wIVRdelg.webp",
+      "10243": "https://i.namu.wiki/i/hnyj2ibz0Fy1h3UbJCSl_dOVXI4hKErqoBDUswyS-NGA3nBPnfO5RC_gJTw_PfFYdAkE0NpxcNPTFDpqS6IlitqS4OJ_RZ2WUOrjeq1SHR0Jb9jqDqNdWuMEYlPj-4kaajDMewrrhH8en8oNbzeLmQ.webp",
+      "10246": "https://i.namu.wiki/i/d6eClf3tCxuZB_rzslEAUXQXA2F3DUPg5U5XnaYcyC4Vp2n9auBEYxB_Gf3EaA3Yo21Dllb28iGdWqAGWFM6u6KFIsGlvydjIIFi20P0p1u_r63KUEUaRhBJvmufAfkTt2IIXJdKYEVA2FiZXdIJ_w.webp",
+      "10251": "https://i.namu.wiki/i/wjvlzhZfFXuwuQpAUMzLqq66lRMR8ADcT6xFFVyfgF2YfqzyqGHWS1LniWR5YWh12aQ7gg0Yud3nIdDFFswyNMirxuuf_rPhFGtuTCDQVvtUKMOXMIBYrnSloZ482l33Y5an0N-9ja1z8LeHqXTYmQ.webp",
+      "10255": "https://i.namu.wiki/i/R9UQqELmaSw2oyMmJETViY1BBOWlYEx1iIDUs7LvM37MqBPLmkLmyAa8KxLxEULw8oNwAWU1fx02VVeaVN3WK52wSrfM3CLi_YiAlBA3F9a9Gq9IUiJ2ZY4-R1ECnhaXqIZFd-Fjb-77RZnyvB_o4w.webp",
+      "10260": "https://i.namu.wiki/i/WBfJmfJ4ntlZ29-Hjl0ut_0mE94MutbdsPl4YnZ4Ej7jjIE-cKRH40tokaPJR9q42usCKyPhNAffe01tcNBthsufcrnIs5BxBouh7oZ1UDWtchsg4E5LUceWbIwydOQOF0lqpaALfMs2UU0CuWnGOA.webp",
+      "10264": "https://i.namu.wiki/i/Myt5qDQcwPiZDnnjLA7x-dUGHg6CoAAf85jhoURvgIlcuFfNUmEqtOHNCWq4XzUtJxc3-TPsAqe8Md0_AmmSk4QjyQ6JemF40OeDyUFJEoQ4vl7V7zPp7YPIdnkqyeXRrbEhWD_GKlc4vHV1DBdgnA.webp",
+      "10270": "https://i.namu.wiki/i/eNEkLatjj8mWWskqmrBvO4Q8jRyFvPZ_4LgSkYIBcOZC3J2DdIsbuFfOWIfFZqKCExweq4qZg23z40iM4NmW9hscSpQA8SyNFv2SjmNQGmdWSndZRjrLUIrhpY9B4OFo9y5VUg_rbTiyvhTifI-L9A.webp",
+      "10278": "https://i.namu.wiki/i/KDZfh-ZluxMnmBegH4ZS1k5ZFMYgo1Vg9GnYLDl_17V9fbo1N1XfZMFW4T2xwpmLdf_cSvTwbDH3WePrAG1R1L3hbK8nauL9PWC3F9LpnwdJIzIfYLdexWOH3S4AV0oDsLF8jqfgd0e7_hNFGr27zQ.webp",
+      "10297": "https://i.namu.wiki/i/oqvebHJLn5Gy086FLKF2n2hi7nqC9uTsnE5Jc9Hg7k7tIxcxbEEZJuy_as6wsJgvc_4OeOLdvOaUVmZhjtpnFOY9dpwGV8rul9ERPmbybXGLo_YadZdeEGqdD-uxtm0u8bkjsKuFlXL4XDBh2PgUZA.webp",
+      "10312": "https://i.namu.wiki/i/edrVNFs4izTs_pguNxPBnFzaaF_Za42ul1By9SEW3bz2tNKaB3VJ_vj4Wp70ioOsm8rsLX30LU4mnLLHYE9RfgdQPNnSyY__dhOvKzmax2VKcgDKvP-klxwoe_WDcbQ7ACMbpK5ukgU5a49A0cG97g.webp",
+      "10326": "https://i.namu.wiki/i/6rWw-mrFqRK27eIuaE8YyViqzcrpAbU7tVa518Uz6SU6EHuK_JcgjHBIbplzXKCnLIth9D_eh_4Ka7eMVkI_zeEZGuFFfWKhnPSWe866afeuXMufS0SQeOblp88S3YtaPp-CJx3p_p8ByeZVIFH4Jg.webp",
+      "10350": "https://i.namu.wiki/i/E8w0B1CIRfumUTSQXyca-WcwfNbtMJiIHWTwHKEg-DGGZARk-nWP1wD6hEE7apLQS-ONP_2-LBEH9MBWgIINEzl-MQ8RJT2qoQpbmA6VmJXBjqA3AqikafPRJmm6mU4rijTKJ0T4vFx3qtz3MloFYQ.webp",
+      "11371": "https://i.namu.wiki/i/N5G3jMVYJw4L-ryhX-7Qb47rx7_jKWmP9e74bgfqgwl6zHdCFJyM5syOKbqezgWs8AcI7mZr9G3nrE9o8R2R6Jz0zya8RS8oSF8PkzTaLWrBDezRQJNR9-NY6YFiuX6-JOSDO6oGe7nMLapi2_ZQIA.webp",
+      "40532": "https://i.namu.wiki/i/UvZKsZv7-QRCHDeta5eqGYHU6eKtcUotXhhNAvFfr0kEPqEqs5G78sN3NqJq7tAbRsxEVZ3CUKNNK446Y27_85y4KupIY_Ua9M8xlfDaIyDnzpyxWMeG19xVi8t9FcorrfOflSNN0X2TDsp0whcHsg.webp",
+      "40586": "https://i.namu.wiki/i/URq9EQe7agLs6W4OZeNcV5CMFIhxYHd9Y_ooHi_UxJNmj7erE-JEeJSAIp_UOs9LX0FOWPMFS7lNGQ9TYT1H_4ZqO6IKvzwC9nI1AiDeApOvODn7RJNV3YOsKRkom1bn9jlN6-jnwAH3QQjhT82icA.webp",
+      "40681": "https://i.namu.wiki/i/TmvsBGcaOPANydSz8b9ByC9gqxIMZZj6fXBkbf8cS-Y7Uaf28lRph1hfnEUR3q1E3hHo7RoMYKDq081Hr4WQtk7G9Eizuj7LAMUzmyFEhptVj7fd1rYPgFJqR_sg6xErpR92U9VCxekWZvbihl7Keg.webp",
+      "40757": "https://i.namu.wiki/i/a0_eSIfcjDxFCPzhuA_9QUn3CjQ-32VE6S1poSZp5EShjdGphpIjnjxvbqDevS_zA5zwtkjI8gzsJprDwRbzAF7K8xCLfkWamS5L8ghKsMLBRibt8JIr1aKwfW0NO2rD5q9m4bbIDRvTFBT41PRqig.webp",
+      "40913": "https://i.namu.wiki/i/qVSQQ0CVt10GoN17wlyztF0titnfx0TfRN89AMRSe-tLt4oPMs8jpq15usswPS1ms215G_QR6Zc7IvCTIySnYCpxLij7Epac1G037BCfk_81UoyDayAnaUE5DJsjs-TVqRF9AZgD0zKQjMFBzBo5xw.webp",
+      "10230": "https://www.lego.com/cdn/cs/catalog/assets/blt5002a56c615ecd8e/1/2012_10230_front.png",
+      "4002025": "https://imageresizer.prod.dbix.i.lego.com/cs/assets/blt1bba899196ccf3b0/blt58bf67f3479ab86b/691eb3eae2e2cdb11ccbbeee/4002025.png",
+      "910009": "https://www.lego.com/cdn/cs/catalog/assets/blt46e297a1bad7f8c2/1/910009_box1_v29.png",
+      "910068": "https://www.lego.com/cdn/cs/catalog/assets/bltdb8267539958698c/1/blt30038283d2c68289-910068_Box1_v29.png"
+    };
+
+    function openLightbox(id, title, directUrl) {
+      const url = directUrl || setImages[id];
+      if (!url) return;
+      document.getElementById("lightbox-img").src = url;
+      document.getElementById("lightbox-caption").textContent = `${id} ${title}`;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+      document.getElementById("lightbox-img").src = "";
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    function buildThumbHtml(id, name, directUrl) {
+      const url = directUrl || setImages[id];
+      if (!url) return `<div class="thumb-empty">사진 없음</div>`;
+      const safeName = name.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+      const safeUrl = url.replace(/'/g, "\\'");
+      return `<div class="thumb-wrap" onclick="openLightbox('${id}', '${safeName}', '${safeUrl}')" title="클릭하여 크게 보기"><img src="${url}" alt="${id} ${safeName}" loading="lazy" referrerpolicy="no-referrer" /></div>`;
+    }
+
+    // ==================== PRIORITY, OWNED & FULL UI STATE AUTO-SAVE ====================
+    const PRIORITY_KEY = "lego_tracker_priorities_v1";
+    const OWNED_KEY = "lego_tracker_owned_v1";
+    const OWNED_INIT_KEY = "lego_tracker_owned_photo_init_v1";
+    const CUSTOM_OWNED_KEY = "lego_tracker_custom_owned_v1";
+    const BUILT_KEY = "lego_tracker_built_v1";
+    const LOCATION_KEY = "lego_tracker_locations_v1";
+    const UI_STATE_KEY = "lego_tracker_ui_state_v1";
+
+    let savedUiState = {};
+    try {
+      savedUiState = JSON.parse(localStorage.getItem(UI_STATE_KEY) || "{}") || {};
+    } catch (e) { savedUiState = {}; }
+
+    let builtSet = new Set();
+    try {
+      const savedBuilt = JSON.parse(localStorage.getItem(BUILT_KEY) || "[]");
+      if (Array.isArray(savedBuilt)) builtSet = new Set(savedBuilt);
+    } catch (e) {}
+
+    let itemLocations = {}; // { [id]: { cab: "1", shelf: "2" } }
+    try {
+      itemLocations = JSON.parse(localStorage.getItem(LOCATION_KEY) || "{}") || {};
+    } catch (e) { itemLocations = {}; }
+
+    function saveLocations() {
+      try { localStorage.setItem(LOCATION_KEY, JSON.stringify(itemLocations)); } catch (e) {}
+    }
+
+    function setItemLocation(id, field, value) {
+      if (!itemLocations[id]) itemLocations[id] = { cab: "", shelf: "" };
+      itemLocations[id][field] = value;
+      if (!itemLocations[id].cab && !itemLocations[id].shelf) delete itemLocations[id];
+      saveLocations();
+      if (ownedSorts.includes("location") || (document.getElementById("owned-loc-select")?.value || "all") !== "all") {
+        renderOwnedTable();
+      }
+    }
+
+    function applyRecommendedLocations() {
+      if (!confirm("현재 비어 있는 소장품에 1번 장식장 추천 배치를 자동으로 채울까요? (이미 지정한 위치는 유지됩니다)")) return;
+      const rec = {
+        "11370": { cab: "1", shelf: "1" }, "40820": { cab: "1", shelf: "1" }, "40903": { cab: "1", shelf: "1" },
+        "10351": { cab: "1", shelf: "2" }, "11389": { cab: "1", shelf: "2" }, "60504": { cab: "1", shelf: "2" }, "60503": { cab: "1", shelf: "2" },
+        "42222": { cab: "1", shelf: "3" }, "42229": { cab: "1", shelf: "3" }, "42117": { cab: "1", shelf: "3" }, "42225": { cab: "1", shelf: "3" },
+        "76917": { cab: "1", shelf: "3" }, "77252": { cab: "1", shelf: "3" }, "77256": { cab: "1", shelf: "3" }, "60455": { cab: "1", shelf: "3" },
+        "76290": { cab: "1", shelf: "4" }, "76303": { cab: "1", shelf: "4" }, "76277": { cab: "1", shelf: "4" }, "76288": { cab: "1", shelf: "4" },
+        "76424": { cab: "1", shelf: "4" }, "70588": { cab: "1", shelf: "4" }, "70225": { cab: "1", shelf: "4" }, "40236": { cab: "1", shelf: "4" },
+        "30689": { cab: "1", shelf: "4" }, "30698": { cab: "1", shelf: "4" },
+        "60337": { cab: "1", shelf: "상단" }, "42221": { cab: "외부", shelf: "" }
+      };
+      Object.entries(rec).forEach(([id, loc]) => {
+        if (!itemLocations[id] || (!itemLocations[id].cab && !itemLocations[id].shelf)) {
+          itemLocations[id] = { ...loc };
+        }
+      });
+      saveLocations();
+      renderOwnedTable();
+    }
+
+    let collapsedPG = {
+      modular: new Set((savedUiState.collapsedPG && savedUiState.collapsedPG.modular) || []),
+      wishlist: new Set((savedUiState.collapsedPG && savedUiState.collapsedPG.wishlist) || []),
+      owned: new Set((savedUiState.collapsedPG && savedUiState.collapsedPG.owned) || [])
+    };
+
+    function togglePriorityGroup(scope, groupKey) {
+      const k = String(groupKey);
+      if (collapsedPG[scope].has(k)) collapsedPG[scope].delete(k);
+      else collapsedPG[scope].add(k);
+      saveUiState();
+      if (scope === "modular") renderTable();
+      else if (scope === "wishlist") renderWishlistTable();
+      else renderOwnedTable();
+    }
+
+    function setAllPriorityGroups(scope, collapse) {
+      if (scope === "modular" && modularSorts[0] !== "priority") {
+        modularSorts = ["priority", ...modularSorts.filter(k => k !== "priority")];
+        updateModularSortUI();
+      }
+      if (scope === "wishlist" && wlSorts[0] !== "priority") {
+        wlSorts = ["priority", ...wlSorts.filter(k => k !== "priority")];
+        updateWlSortUI();
+      }
+      const items = scope === "modular" ? modularSets : wishlistItems.filter(i => !ownedSet.has(i.id));
+      collapsedPG[scope].clear();
+      if (collapse) {
+        items.forEach(item => {
+          const pRaw = priorities[scope][item.id];
+          collapsedPG[scope].add((pRaw !== undefined && pRaw !== null && pRaw !== "") ? String(Number(pRaw)) : "unassigned");
+        });
+      }
+      saveUiState();
+      if (scope === "modular") renderTable();
+      else renderWishlistTable();
+    }
+
+    function setAllOwnedBuiltGroups(collapse) {
+      if (ownedSorts[0] !== "built") {
+        ownedSorts = ["built", ...ownedSorts.filter(k => k !== "built")];
+        updateOwnedSortUI();
+      }
+      collapsedPG.owned.clear();
+      if (collapse) {
+        collapsedPG.owned.add("unbuilt");
+        collapsedPG.owned.add("built");
+      }
+      saveUiState();
+      renderOwnedTable();
+    }
+
+    function toggleBuilt(id) {
+      if (builtSet.has(id)) builtSet.delete(id);
+      else builtSet.add(id);
+      try { localStorage.setItem(BUILT_KEY, JSON.stringify(Array.from(builtSet))); } catch (e) {}
+      renderOwnedTable();
+    }
+
+    function saveUiState() {
+      try {
+        const activeBtn = document.querySelector(".tab-btn.active");
+        const activeTab = activeBtn ? activeBtn.id.replace("tab-btn-", "") : "modular";
+        const state = {
+          activeTab,
+          priceMode,
+          feeChecked: !!document.getElementById("fee-toggle")?.checked,
+          modularSorts,
+          selectedIds: Array.from(selectedIds),
+          wlPriceMode,
+          wlFeeChecked: !!document.getElementById("wl-fee-toggle")?.checked,
+          wlSorts,
+          wlSelectedIds: Array.from(wlSelectedIds),
+          wlCatFilter: document.getElementById("wl-cat-select")?.value || "all",
+          ownedSorts: typeof ownedSorts !== "undefined" ? ownedSorts : ["theme"],
+          collapsedPG: typeof collapsedPG !== "undefined" ? {
+            modular: Array.from(collapsedPG.modular),
+            wishlist: Array.from(collapsedPG.wishlist),
+            owned: Array.from(collapsedPG.owned)
+          } : { modular: [], wishlist: [], owned: [] }
+        };
+        localStorage.setItem(UI_STATE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // Photo-verified owned collection (31 sets total; 11389 & 40820 are also in Wishlist)
+    const INITIAL_OWNED_IDS = [
+      "11389", "40820", "60337", "11370", "10351", "40903", "40236",
+      "60455", "60503", "60504", "60447",
+      "42117", "42221", "42222", "42225", "42229",
+      "76917", "77252", "77256", "77251", "76915", "76916",
+      "76277", "76288", "76290", "76303",
+      "76424", "70588", "70225", "30689", "30698"
+    ];
+    const OWNED_INIT_V2_KEY = "lego_tracker_owned_photo_init_v2";
+    const OWNED_INIT_V3_KEY = "lego_tracker_owned_photo_init_v3";
+
+    const PHOTO_OWNED_CATALOG = [
+      { id: "77251", name: "McLaren F1® Team MCL38 레이스 카", theme: "스피드 챔피언", note: "추가 등록 (조립완료)", naver: { price: 37300, url: "https://brand.naver.com/legokorea/products/11390407842" }, legoPrice: 43900, legoUrl: "https://www.lego.com/ko-kr/product/mclaren-f1-team-mcl38-race-car-77251", img: "https://www.lego.com/cdn/cs/set/assets/bltad441c9411550c97/77251_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: 31000, marketNote: "미개봉 완료가 (중고 8천)", marketArt: "112705" },
+      { id: "60447", name: "오프로드 4x4 마운틴 트럭", theme: "시티", note: "추가 등록 (조립완료)", legoPrice: 29900, legoUrl: "https://www.lego.com/ko-kr/product/off-road-4x4-mountain-truck-60447", img: "https://www.lego.com/cdn/cs/set/assets/blta955e27409977b00/60447_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: 20000, marketNote: "판매중 미개봉 시세", marketArt: "160381" },
+      { id: "76915", name: "파가니 유토피아", theme: "스피드 챔피언", note: "추가 등록 (조립완료)", legoPrice: null, legoUrl: null, img: "https://imageresizer.prod.dbix.i.lego.com/legocdn/live/cdn/cs/catalog/assets/blt7efb8704ba3e96d1/1/76915_Box1_v29.png", marketPrice: 42500, marketNote: "판매중 미개봉 (완료 4.5만)", marketArt: "154689" },
+      { id: "76916", name: "포르쉐 963", theme: "스피드 챔피언", note: "추가 등록 (조립완료)", legoPrice: null, legoUrl: null, img: "https://imageresizer.prod.dbix.i.lego.com/legocdn/live/cdn/cs/catalog/assets/blt569905dc6b6c01c7/1/76916_Box1_v29.png", marketPrice: 38000, marketNote: "미개봉 완료가 (중고 2만)", marketArt: "105065" },
+      { id: "11370", name: "기묘한 이야기: 크릴 하우스", theme: "아이콘", note: "박스 보관 (사진 등록)", legoPrice: 399900, legoUrl: "https://www.lego.com/ko-kr/product/stranger-things-the-creel-house-11370", img: "https://www.lego.com/cdn/cs/set/assets/blt8170cb2935ea6596/11370_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: 270000, marketNote: "미개봉 시세 (26.5~28만)", marketArt: "162390" },
+      { id: "60337", name: "고속 기차", theme: "시티", note: "박스 보관 (사진 등록)", legoPrice: 199900, legoUrl: "https://www.lego.com/ko-kr/product/express-passenger-train-60337", img: "https://www.lego.com/cdn/cs/set/assets/blt1d4fad9359e63c1d/60337.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: 116000, marketNote: "최근 완료가 (10~11.6만)", marketArt: "160400" },
+      { id: "10351", name: "셜록 홈즈: 북누크", theme: "아이콘", note: "인스/지퍼백 보관 (사진 등록)", legoPrice: 169900, legoUrl: "https://www.lego.com/ko-kr/product/sherlock-holmes-book-nook-10351", img: "https://www.lego.com/cdn/cs/set/assets/blt0578aa258e06dd5d/10351_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: 195000, marketNote: "최근 완료가 (19~20만)", marketArt: "162683" },
+      { id: "40903", name: "미니 포인세티아", theme: "스페셜", note: "서랍 박스 보관 (사진 등록)", legoPrice: 36900, legoUrl: "https://www.lego.com/ko-kr/product/mini-poinsettias-40903", img: "https://www.lego.com/cdn/cs/set/assets/blt6c96b03576bbadc8/blt4cc4a0c0e4a50716-40903_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: 15000, marketNote: "미개봉 시세 (1.5~1.6만)", marketArt: "160515" },
+      { id: "40236", name: "로맨틱 발렌타인 피크닉", theme: "스페셜", note: "서랍 박스 보관 (사진 등록)", legoPrice: null, legoUrl: null, img: "https://www.lego.com/cdn/cs/catalog/assets/blt84e856ca84a9c7a7/1/40236_Box1_v29.png", marketPrice: 15000, marketNote: "미개봉 시세", marketArt: "159627" },
+      { id: "60455", name: "경찰 바이크 추격", theme: "시티", note: "서랍 박스 보관 (사진 등록)", legoPrice: 13900, legoUrl: "https://www.lego.com/ko-kr/product/police-motorcycle-chase-60455", img: "https://www.lego.com/cdn/cs/set/assets/blt182bf1ba1dce75fa/60455_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: null, marketNote: "단품 거래 없음", marketArt: null },
+      { id: "60503", name: "해안 경비대 헬리콥터", theme: "시티", note: "인스/지퍼백 보관 (사진 등록)", legoPrice: 80900, legoUrl: "https://www.lego.com/ko-kr/product/coast-guard-helicopter-60503", img: "https://www.lego.com/cdn/cs/set/assets/bltb4f91c1658b88243/60503_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: null, marketNote: "거래 없음", marketArt: null },
+      { id: "60504", name: "해안 경비대 구조 보트와 헬리콥터", theme: "시티", note: "인스/지퍼백 보관 (사진 등록)", legoPrice: 159900, legoUrl: "https://www.lego.com/ko-kr/product/coast-guard-rescue-boat-helicopter-60504", img: "https://www.lego.com/cdn/cs/set/assets/bltf30305d3326ff2af/60504_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: 110000, marketNote: "미개봉 시세", marketArt: "107764" },
+      { id: "42117", name: "레이스 비행기", theme: "테크닉", note: "인스/지퍼백 보관 (사진 등록)", legoPrice: null, legoUrl: null, img: "https://www.lego.com/cdn/cs/catalog/assets/bltd2af9dfc963ece7d/1/LEGO_42117_Box1_v29_1488.png", marketPrice: 10000, marketNote: "최근 완료가 (중고)", marketArt: "113211" },
+      { id: "42221", name: "NASA Artemis 우주 발사 시스템 로켓", theme: "테크닉", note: "인스/지퍼백 보관 (사진 등록)", legoPrice: 89900, legoUrl: "https://www.lego.com/ko-kr/product/nasa-artemis-space-launch-system-rocket-42221", img: "https://www.lego.com/cdn/cs/set/assets/blt5c67fdd9e4bd98de/42221_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: 82000, marketNote: "판매중 시세 (완료 5.5~6.6만)", marketArt: "161497" },
+      { id: "42222", name: "Bugatti Chiron Pur Sport 하이퍼카", theme: "테크닉", note: "인스/지퍼백 보관 (사진 등록)", legoPrice: 89900, legoUrl: "https://www.lego.com/ko-kr/product/bugatti-chiron-pur-sport-hypercar-42222", img: "https://www.lego.com/cdn/cs/set/assets/blt0a9009b95130ef89/42222_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: 54000, marketNote: "미개봉 시세 (5.4~6.6만)", marketArt: "163487" },
+      { id: "42225", name: "노란색 모터바이크", theme: "테크닉", note: "인스/지퍼백 보관 (사진 등록)", legoPrice: 13900, legoUrl: "https://www.lego.com/ko-kr/product/yellow-motorcycle-42225", img: "https://www.lego.com/cdn/cs/set/assets/blt1b9c007845ac541d/42225_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: null, marketNote: "거래 없음", marketArt: null },
+      { id: "42229", name: "Fast and Furious Mitsubishi Eclipse 자동차", theme: "테크닉", note: "인스/지퍼백 보관 (사진 등록)", legoPrice: 99900, legoUrl: "https://www.lego.com/ko-kr/product/fast-and-furious-mitsubishi-eclipse-car-42229", img: "https://www.lego.com/cdn/cs/set/assets/blteef6e0987044f2f6/bltfaea35d387a1edf7-42229_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: 60000, marketNote: "판매중 시세", marketArt: "162919" },
+      { id: "76917", name: "분노의 질주 2 닛산 스카이라인 GT-R (R34)", theme: "스피드 챔피언", note: "서랍 박스 보관 (사진 등록)", legoPrice: null, legoUrl: null, img: "https://www.lego.com/cdn/cs/catalog/assets/blt3ae9c1e68e07d083/1/76917_Box1_v29.png", marketPrice: 32000, marketNote: "미개봉 시세 (3.2~3.3만)", marketArt: "161308" },
+      { id: "77252", name: "F1® 더 무비의 APXGP 팀 레이스카", theme: "스피드 챔피언", note: "인스/지퍼백 보관 (사진 등록)", legoPrice: 43900, legoUrl: "https://www.lego.com/ko-kr/product/apxgp-team-race-car-from-f1-the-movie-77252", img: "https://www.lego.com/cdn/cs/set/assets/blt9336738e7f69aaf6/77252_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: 20000, marketNote: "최근 완료가 (단품)", marketArt: "154144" },
+      { id: "77256", name: "백 투 더 퓨처 타임머신", theme: "스피드 챔피언", note: "인스/지퍼백 보관 (사진 등록)", legoPrice: 43900, legoUrl: "https://www.lego.com/ko-kr/product/time-machine-from-back-to-the-future-77256", img: "https://www.lego.com/cdn/cs/set/assets/bltcf1faba2d5f4a688/77256_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: 30000, marketNote: "미개봉 시세", marketArt: "160236" },
+      { id: "76277", name: "워 머신 로봇 아머", theme: "슈퍼히어로", note: "서랍 박스 보관 (사진 등록)", legoPrice: null, legoUrl: null, img: "https://www.lego.com/cdn/cs/catalog/assets/blt0de4fe96a96254e9/1/76277_box1_v29.png", marketPrice: 17000, marketNote: "미개봉 시세 (1.7~2만)", marketArt: "160586" },
+      { id: "76288", name: "아이언맨과 아이언 리전 vs 히드라 솔저", theme: "슈퍼히어로", note: "인스/지퍼백 보관 (사진 등록)", legoPrice: null, legoUrl: null, img: "https://www.lego.com/cdn/cs/catalog/assets/blt5433fac55fabc3bf/1/76288_Box1_v29.png", marketPrice: 25000, marketNote: "최근 완료가 (2.5~2.9만)", marketArt: "158304" },
+      { id: "76290", name: "어벤져스 vs 레비아탄", theme: "슈퍼히어로", note: "인스/지퍼백 보관 (사진 등록)", legoPrice: null, legoUrl: null, img: "https://www.lego.com/cdn/cs/catalog/assets/blt002b675e6b9737d0/1/76290_Box1_v29.png", marketPrice: 70000, marketNote: "최근 완료가 (6.3~7만)", marketArt: "155262" },
+      { id: "76303", name: "배트맨™ 텀블러 대 투페이스™와 조커™", theme: "슈퍼히어로", note: "인스/지퍼백 보관 (사진 등록)", legoPrice: 89900, legoUrl: "https://www.lego.com/ko-kr/product/batman-tumbler-vs-two-face-the-joker-76303", img: "https://www.lego.com/cdn/cs/set/assets/blt6f3ee52e95ff88f6/76303_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: 80000, marketNote: "최근 완료가 (7.2~8.5만)", marketArt: "161228" },
+      { id: "76424", name: "하늘을 나는 포드 앵글리아™", theme: "해리 포터", note: "서랍 박스 + 인스 보관 (사진 등록)", legoPrice: 19900, legoUrl: "https://www.lego.com/ko-kr/product/flying-ford-anglia-76424", img: "https://www.lego.com/cdn/cs/set/assets/blt44c922efc70452ac/76424.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: 14000, marketNote: "미개봉 완료가 (중고 5천)", marketArt: "156586" },
+      { id: "70588", name: "티타늄 닌자 텀블러", theme: "닌자고", note: "인스/지퍼백 보관 (사진 등록)", legoPrice: null, legoUrl: null, img: "https://www.lego.com/cdn/cs/catalog/assets/blt9d549b8b851dc7c6/1/LEGO_70588_Box1_in_1488.png", marketPrice: null, marketNote: "거래 없음", marketArt: null },
+      { id: "70225", name: "블래드빅의 럼블 베어", theme: "키마", note: "인스/지퍼백 보관 (사진 등록)", legoPrice: null, legoUrl: null, img: "https://www.lego.com/cdn/cs/catalog/assets/blt7cf7f1213a887114/1/LEGO_70225_box1_in_744.png", marketPrice: null, marketNote: "단품 거래 없음", marketArt: null },
+      { id: "30689", name: "생일 파티 동물 (폴리백)", theme: "크리에이터", note: "서랍 미개봉 폴리백 (사진 등록)", legoPrice: 5900, legoUrl: "https://www.lego.com/ko-kr/product/birthday-party-animals-30689", img: "https://www.lego.com/cdn/cs/set/assets/bltc5f0fbeb06f19aa1/30689_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: 5000, marketNote: "판매중 시세", marketArt: "162149" },
+      { id: "30698", name: "쿠퍼의 플라잉 컨트롤러 미니 (폴리백)", theme: "드림즈", note: "서랍 미개봉 폴리백 (사진 등록)", legoPrice: 5900, legoUrl: "https://www.lego.com/ko-kr/product/coopers-flying-controller-mini-build-30698", img: "https://www.lego.com/cdn/cs/set/assets/bltfacc160e3cdec227/30698_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: null, marketNote: "거래 없음", marketArt: null }
+    ];
+
+    let priorities = { modular: {}, wishlist: {} };
+    let ownedSet = new Set();
+    let customOwnedItems = [];
+    try {
+      const saved = JSON.parse(localStorage.getItem(PRIORITY_KEY) || "{}");
+      if (saved.modular) priorities.modular = saved.modular;
+      if (saved.wishlist) priorities.wishlist = saved.wishlist;
+      if (saved._modDefaultInit) priorities._modDefaultInit = true;
+      const savedOwned = JSON.parse(localStorage.getItem(OWNED_KEY) || "[]");
+      if (Array.isArray(savedOwned)) ownedSet = new Set(savedOwned);
+      const savedCustom = JSON.parse(localStorage.getItem(CUSTOM_OWNED_KEY) || "[]");
+      if (Array.isArray(savedCustom)) customOwnedItems = savedCustom;
+      if (!localStorage.getItem(OWNED_INIT_KEY)) {
+        INITIAL_OWNED_IDS.forEach(id => ownedSet.add(id));
+        localStorage.setItem(OWNED_KEY, JSON.stringify(Array.from(ownedSet)));
+        localStorage.setItem(OWNED_INIT_KEY, "1");
+      }
+      if (!localStorage.getItem(OWNED_INIT_V2_KEY)) {
+        ownedSet.add("60337");
+        ownedSet.add("11370");
+        localStorage.setItem(OWNED_KEY, JSON.stringify(Array.from(ownedSet)));
+        localStorage.setItem(OWNED_INIT_V2_KEY, "1");
+      }
+      if (!localStorage.getItem(OWNED_INIT_V3_KEY)) {
+        ["77251", "60447", "76915", "76916"].forEach(id => {
+          ownedSet.add(id);
+          builtSet.add(id);
+        });
+        localStorage.setItem(OWNED_KEY, JSON.stringify(Array.from(ownedSet)));
+        localStorage.setItem(BUILT_KEY, JSON.stringify(Array.from(builtSet)));
+        localStorage.setItem(OWNED_INIT_V3_KEY, "1");
+      }
+    } catch (e) {
+      INITIAL_OWNED_IDS.forEach(id => ownedSet.add(id));
+    }
+
+    function saveOwned() {
+      try {
+        localStorage.setItem(OWNED_KEY, JSON.stringify(Array.from(ownedSet)));
+        localStorage.setItem(CUSTOM_OWNED_KEY, JSON.stringify(customOwnedItems));
+      } catch (e) {}
+    }
+
+    function toggleOwned(id) {
+      if (ownedSet.has(id)) {
+        ownedSet.delete(id);
+        wlSelectedIds.add(id);
+      } else {
+        ownedSet.add(id);
+        selectedIds.delete(id);
+        wlSelectedIds.delete(id);
+      }
+      saveOwned();
+      renderTable();
+      recalculate();
+      initWishlistKpis();
+      renderWishlistTable();
+      recalcWishlist();
+      renderOwnedTable();
+    }
+
+    function addCustomOwned() {
+      const id = (document.getElementById("new-owned-id").value || "").trim();
+      const name = (document.getElementById("new-owned-name").value || "").trim();
+      const theme = document.getElementById("new-owned-theme").value;
+      const note = (document.getElementById("new-owned-note").value || "").trim() || "직접 추가";
+      if (!id || !name) {
+        alert("품번과 제품명을 입력해 주세요.");
+        return;
+      }
+      ownedSet.add(id);
+      const exists = wishlistItems.some(x => x.id === id) || PHOTO_OWNED_CATALOG.some(x => x.id === id) || customOwnedItems.some(x => x.id === id);
+      if (!exists) {
+        customOwnedItems.push({ id, name, theme, note });
+      }
+      saveOwned();
+      document.getElementById("new-owned-id").value = "";
+      document.getElementById("new-owned-name").value = "";
+      document.getElementById("new-owned-note").value = "";
+      renderTable();
+      recalculate();
+      initWishlistKpis();
+      renderWishlistTable();
+      recalcWishlist();
+      renderOwnedTable();
+    }
+
+    function savePriorities() {
+      try { localStorage.setItem(PRIORITY_KEY, JSON.stringify(priorities)); } catch (e) {}
+    }
+
+    function setPriority(scope, id, rawVal) {
+      const v = rawVal.trim();
+      if (v === "" || isNaN(Number(v))) {
+        delete priorities[scope][id];
+        // Sync modular sets across both tabs
+        if (modularSets.some(m => m.id === id)) {
+          delete priorities.modular[id];
+          delete priorities.wishlist[id];
+        }
+      } else {
+        const num = Number(v);
+        priorities[scope][id] = num;
+        if (modularSets.some(m => m.id === id)) {
+          priorities.modular[id] = num;
+          priorities.wishlist[id] = num;
+        }
+      }
+      savePriorities();
+      renderTable();
+      recalculate();
+      renderWishlistTable();
+      recalcWishlist();
+    }
+
+    function clearPriorities(scope) {
+      if (!confirm("입력한 우선순위를 모두 초기화할까요?")) return;
+      priorities[scope] = {};
+      priorities._modDefaultInit = true;
+      savePriorities();
+      renderTable();
+      recalculate();
+      renderWishlistTable();
+      recalcWishlist();
+    }
+
+    function getPriorityVal(scope, id) {
+      const v = priorities[scope][id];
+      return (v === undefined || v === null || v === "") ? Infinity : Number(v);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("tab-btn-" + tabName).classList.add("active");
+      document.getElementById("tab-" + tabName).classList.add("active");
+      saveUiState();
+    }
+
+    const modularSets = [
+      {
+        id: "10182", name: "카페 코너", eng: "Café Corner", year: "2007", type: "코너형",
+        pieces: 2056, minifigs: "3개", msrp: 160000, msrpNote: "$139.99",
+        namu: NAMU_BASE + "#s-3.1", stock: 0, soldCount: 3,
+        listings: [],
+        note: "단독 품절 (일괄 예약중 110572에 정품브릭 복원작 포함)"
+      },
+      {
+        id: "10190", name: "마켓 스트리트", eng: "Market Street", year: "2007", type: "분리형",
+        pieces: 1248, minifigs: "3개", msrp: 100000, msrpNote: "$89.99 · Factory",
+        namu: NAMU_BASE + "#s-3.2", stock: 0, soldCount: 0,
+        listings: [],
+        note: "단독 품절 (일괄 예약중 110572에 정품브릭 복원작 포함)"
+      },
+      {
+        id: "10185", name: "그린 그로서", eng: "Green Grocer", year: "2008", type: "직선형",
+        pieces: 2352, minifigs: "4개", msrp: 283000, msrpNote: "$149.99",
+        namu: NAMU_BASE + "#s-3.3", stock: 1, soldCount: 3,
+        listings: [
+          { art: "107969", price: 1700000, cond: "미개봉(MISB)", used: false }
+        ]
+      },
+      {
+        id: "10197", name: "소방대", eng: "Fire Brigade", year: "2009", type: "직선형",
+        pieces: 2231, minifigs: "4개", msrp: 200000, msrpNote: "$149.99",
+        namu: NAMU_BASE + "#s-3.4", stock: 1, soldCount: 14,
+        listings: [
+          { art: "154297", price: 620000, cond: "미개봉(조립용)", used: false }
+        ]
+      },
+      {
+        id: "10211", name: "대형 백화점", eng: "Grand Emporium", year: "2010", type: "코너형",
+        pieces: 2182, minifigs: "7개", msrp: 210000, msrpNote: "$149.99",
+        namu: NAMU_BASE + "#s-3.5", stock: 6, soldCount: 18,
+        listings: [
+          { art: "161460", price: 218000, cond: "중고(지퍼백 분류)", used: true },
+          { art: "162578", price: 405000, cond: "미개봉 칼박", used: false },
+          { art: "154067", price: 405000, cond: "미개봉 조립용", used: false },
+          { art: "163627", price: 410000, cond: "미개봉", used: false },
+          { art: "109311", price: 455000, cond: "미개봉", used: false },
+          { art: "104902", price: 460000, cond: "미개봉", used: false }
+        ]
+      },
+      {
+        id: "10218", name: "애완동물샵 (펫샵)", eng: "Pet Shop", year: "2011", type: "분리형",
+        pieces: 2032, minifigs: "4개", msrp: 209900, msrpNote: "$149.99",
+        namu: NAMU_BASE + "#s-3.6", stock: 7, soldCount: 46,
+        listings: [
+          { art: "161284", price: 210000, cond: "미사용(박스 자국)", used: false },
+          { art: "159584", price: 210000, cond: "미사용(조립용)", used: false },
+          { art: "160409", price: 220000, cond: "미사용", used: false },
+          { art: "163610", price: 230000, cond: "미사용", used: false },
+          { art: "72727", price: 236400, cond: "미개봉", used: false },
+          { art: "161432", price: 240000, cond: "미사용", used: false },
+          { art: "111785", price: 240000, cond: "미개봉", used: false }
+        ]
+      },
+      {
+        id: "10224", name: "타운홀 (시청)", eng: "Town Hall", year: "2012", type: "직선형",
+        pieces: 2766, minifigs: "8개", msrp: 249900, msrpNote: "$199.99",
+        namu: NAMU_BASE + "#s-3.7", stock: 3, soldCount: 9,
+        listings: [
+          { art: "160404", price: 860000, cond: "미사용", used: false },
+          { art: "156541", price: 860000, cond: "미개봉(직거래)", used: false },
+          { art: "115055", price: 900000, cond: "미개봉", used: false }
+        ]
+      },
+      {
+        id: "10232", name: "팰리스 시네마", eng: "Palace Cinema", year: "2013", type: "코너형",
+        pieces: 2196, minifigs: "6개", msrp: 209900, msrpNote: "$149.99",
+        namu: NAMU_BASE + "#s-3.8", stock: 6, soldCount: 40,
+        listings: [
+          { art: "110922", price: 285000, cond: "미개봉(조립용)", used: false },
+          { art: "159880", price: 290000, cond: "미개봉(직거래)", used: false },
+          { art: "163609", price: 300000, cond: "미사용", used: false },
+          { art: "141903", price: 300000, cond: "미개봉", used: false },
+          { art: "154104", price: 310000, cond: "미개봉", used: false },
+          { art: "161428", price: 320000, cond: "미개봉", used: false }
+        ]
+      },
+      {
+        id: "10243", name: "파리의 레스토랑", eng: "Parisian Restaurant", year: "2014", type: "직선형",
+        pieces: 2469, minifigs: "5개", msrp: 209900, msrpNote: "$159.99",
+        namu: NAMU_BASE + "#s-3.9", stock: 5, soldCount: 45,
+        listings: [
+          { art: "110571", price: 150000, cond: "중고(박스·인스O)", used: true },
+          { art: "158433", price: 330000, cond: "미사용", used: false },
+          { art: "156725", price: 370000, cond: "미사용", used: false },
+          { art: "113266", price: 370000, cond: "미개봉(카톤)", used: false },
+          { art: "154489", price: 380000, cond: "미사용", used: false }
+        ]
+      },
+      {
+        id: "10246", name: "탐정 사무소", eng: "Detective's Office", year: "2015", type: "직선형",
+        pieces: 2262, minifigs: "6개", msrp: 229900, msrpNote: "$159.99",
+        namu: NAMU_BASE + "#s-3.10", stock: 4, soldCount: 27,
+        listings: [
+          { art: "161295", price: 355000, cond: "미사용", used: false },
+          { art: "160403", price: 360000, cond: "미사용", used: false },
+          { art: "115022", price: 410000, cond: "미개봉", used: false },
+          { art: "104730", price: 420000, cond: "미개봉", used: false }
+        ]
+      },
+      {
+        id: "10251", name: "브릭 뱅크", eng: "Brick Bank", year: "2016", type: "코너형",
+        pieces: 2380, minifigs: "5개", msrp: 229900, msrpNote: "$169.99",
+        namu: NAMU_BASE + "#s-3.11", stock: 1, soldCount: 30,
+        listings: [
+          { art: "160357", price: 560000, cond: "미개봉 S급", used: false }
+        ]
+      },
+      {
+        id: "10255", name: "어셈블리 스퀘어", eng: "Assembly Square", year: "2017", type: "직선형(48x32)",
+        pieces: 4002, minifigs: "8개", msrp: 369000, msrpNote: "인상 399,000원 / $279.99",
+        namu: NAMU_BASE + "#s-3.12", stock: 2, soldCount: 45,
+        listings: [
+          { art: "162623", price: 219000, cond: "중고(분해·인스O)", used: true },
+          { art: "111200", price: 390000, cond: "미개봉", used: false }
+        ]
+      },
+      {
+        id: "10260", name: "다운타운 레스토랑", eng: "Downtown Diner", year: "2018", type: "직선형",
+        pieces: 2480, minifigs: "6개", msrp: 239900, msrpNote: "$169.99",
+        namu: NAMU_BASE + "#s-3.13", stock: 4, soldCount: 11,
+        listings: [
+          { art: "77665", price: 195000, cond: "중고(박스·인스X)", used: true },
+          { art: "161288", price: 395000, cond: "미사용", used: false },
+          { art: "160399", price: 400000, cond: "미사용", used: false },
+          { art: "111999", price: 445000, cond: "미개봉", used: false }
+        ]
+      },
+      {
+        id: "10264", name: "코너 정비소", eng: "Corner Garage", year: "2019", type: "코너형",
+        pieces: 2569, minifigs: "6개", msrp: 279900, msrpNote: "$199.99",
+        namu: NAMU_BASE + "#s-3.14", stock: 3, soldCount: 16,
+        listings: [
+          { art: "157755", price: 310000, cond: "미사용", used: false },
+          { art: "154456", price: 310000, cond: "미사용", used: false },
+          { art: "163608", price: 315000, cond: "미사용(OPP)", used: false }
+        ]
+      },
+      {
+        id: "10270", name: "서점 (북숍)", eng: "Bookshop", year: "2020", type: "분리형",
+        pieces: 2504, minifigs: "5개", msrp: 219900, msrpNote: "$179.99",
+        namu: NAMU_BASE + "#s-3.15", stock: 3, soldCount: 31,
+        listings: [
+          { art: "161279", price: 212000, cond: "미사용", used: false },
+          { art: "156215", price: 220000, cond: "미사용", used: false },
+          { art: "159139", price: 240000, cond: "미개봉", used: false }
+        ]
+      },
+      {
+        id: "10278", name: "경찰서", eng: "Police Station", year: "2021", type: "직선형",
+        pieces: 2923, minifigs: "5개", msrp: 239900, msrpNote: "인상 259,900원 / $199.99",
+        namu: NAMU_BASE + "#s-3.16", stock: 2, soldCount: 38,
+        listings: [
+          { art: "160551", price: 320000, cond: "미개봉", used: false },
+          { art: "161088", price: 325000, cond: "미개봉", used: false }
+        ]
+      },
+      {
+        id: "10297", name: "부티크 호텔", eng: "Boutique Hotel", year: "2022", type: "코너형",
+        pieces: 3066, minifigs: "7개", msrp: 259900, msrpNote: "인상 299,900원 / $199.99",
+        namu: NAMU_BASE + "#s-3.17", stock: 6, reservedCount: 1, soldCount: 69,
+        listings: [
+          { art: "160407", price: 260000, cond: "미사용", used: false },
+          { art: "159872", price: 260000, cond: "미개봉", used: false },
+          { art: "155691", price: 260000, cond: "미사용", used: false },
+          { art: "160924", price: 269000, cond: "미사용", used: false },
+          { art: "106151", price: 270000, cond: "미개봉", used: false },
+          { art: "159123", price: 275000, cond: "미개봉", used: false },
+          { art: "72838", price: 280000, cond: "예약중(직거래)", used: false, reserved: true }
+        ]
+      },
+      {
+        id: "10312", name: "재즈 클럽", eng: "Jazz Club", year: "2023", type: "직선형",
+        pieces: 2899, minifigs: "8개", msrp: 299900, msrpNote: "$229.99",
+        namu: NAMU_BASE + "#s-3.18", stock: 1, soldCount: 45,
+        listings: [
+          { art: "159127", price: 275000, cond: "미개봉", used: false }
+        ]
+      },
+      {
+        id: "10326", name: "자연사 박물관", eng: "Natural History Museum", year: "2024", type: "직선형(48x32)",
+        pieces: 4014, minifigs: "7개(+동상2)", msrp: 399900, msrpNote: "$299.99 (23.12 선출시)",
+        namu: NAMU_BASE + "#s-3.19", stock: 2, soldCount: 30,
+        listings: [
+          { art: "162243", price: 310000, cond: "미개봉", used: false },
+          { art: "162211", price: 315000, cond: "미사용", used: false }
+        ]
+      },
+      {
+        id: "10350", name: "튜더 코너", eng: "Tudor Corner", year: "2025", type: "코너형",
+        pieces: 3266, minifigs: "8개", msrp: 309900, msrpNote: "$229.99",
+        namu: NAMU_BASE + "#s-3.20", stock: 4, soldCount: 26,
+        listings: [
+          { art: "163861", price: 259000, cond: "미사용(칼박)", used: false },
+          { art: "162275", price: 260000, cond: "미개봉", used: false },
+          { art: "160561", price: 264000, cond: "미사용", used: false },
+          { art: "156941", price: 286000, cond: "미사용(칼박)", used: false }
+        ]
+      },
+      {
+        id: "11371", name: "쇼핑 스트리트", eng: "Shopping Street", year: "2026", type: "직선형",
+        pieces: 3456, minifigs: "7개", msrp: 369900, msrpNote: "$229.99",
+        namu: NAMU_BASE + "#s-3.21", stock: 1, soldCount: 14,
+        listings: [
+          { art: "156501", price: 290000, cond: "미개봉", used: false }
+        ]
+      },
+      {
+        id: "11391", name: "시계탑", eng: "Clock Tower (예정)", year: "미정", type: "미기재",
+        pieces: null, minifigs: null, msrp: null, msrpNote: "나무위키 미기재",
+        namu: NAMU_BASE + "#s-3.22", stock: 0, soldCount: 0,
+        listings: [],
+        note: "미출시 / 상세 정보 및 매물 없음"
+      }
+    ];
+
+    const extraSets = [
+      {
+        cat: "미니 모듈러", year: "-", id: "10230", name: "미니 모듈러 콜렉션",
+        namu: NAMU_BASE + "#s-2.1", pieces: null, stock: 1,
+        priceText: "130,000원",
+        listings: [{ art: "158956", price: 130000, cond: "미사용(박스눌림)" }]
+      },
+      {
+        cat: "프로모션 (GWP)", year: "2022", id: "40532", name: "옛날 택시",
+        namu: NAMU_BASE + "#s-4.1", pieces: 163, stock: 0,
+        priceText: "-", listings: []
+      },
+      {
+        cat: "프로모션 (GWP)", year: "2023", id: "40586", name: "이사짐 트럭",
+        namu: NAMU_BASE + "#s-4.2", pieces: 301, stock: 0,
+        priceText: "-", listings: []
+      },
+      {
+        cat: "프로모션 (GWP)", year: "2024", id: "40681", name: "레트로 푸드트럭",
+        namu: NAMU_BASE + "#s-4.3", pieces: 310, stock: 0,
+        priceText: "-", listings: []
+      },
+      {
+        cat: "프로모션 (GWP)", year: "2025", id: "40757", name: "신문 가판대 (코너 키오스크)",
+        namu: NAMU_BASE + "#s-4.4", pieces: 205, stock: 2,
+        priceText: "타제품 일괄 40,000~120,000원",
+        listings: [
+          { art: "160580", price: 40000, cond: "42681 일괄" },
+          { art: "160806", price: 120000, cond: "40911 일괄" }
+        ]
+      },
+      {
+        cat: "프로모션 (GWP)", year: "2026", id: "40913", name: "빈티지 퍼레이드 카",
+        namu: NAMU_BASE + "#s-4.5", pieces: 243, stock: 0,
+        priceText: "-", listings: []
+      },
+      {
+        cat: "직원 한정판", year: "2025", id: "4002025", name: "토이 스토어 모듈러",
+        namu: null, pieces: null, stock: 2,
+        priceText: "450,000~520,000원",
+        listings: [
+          { art: "108716", price: 450000, cond: "미개봉" },
+          { art: "110755", price: 520000, cond: "미개봉(찌그러짐)" }
+        ]
+      },
+      {
+        cat: "브릭링크", year: "-", id: "910009", name: "모듈러 레고 스토어",
+        namu: null, pieces: null, stock: 1,
+        priceText: "1,200,000원",
+        listings: [
+          { art: "160584", price: 1200000, cond: "미개봉" }
+        ]
+      },
+      {
+        cat: "브릭링크", year: "-", id: "910068", name: "과학대학교 (University of Science)",
+        namu: null, pieces: null, stock: 3,
+        priceText: "600,000~700,000원",
+        listings: [
+          { art: "163764", price: 600000, cond: "미사용" },
+          { art: "159168", price: 700000, cond: "미개봉" },
+          { art: "158386", price: 700000, cond: "미사용" }
+        ]
+      }
+    ];
+
+    // Default priority = 1 for all 22 modular sets (only on first load so user edits persist)
+    if (!priorities._modDefaultInit) {
+      modularSets.forEach(s => {
+        if (priorities.modular[s.id] === undefined) priorities.modular[s.id] = 1;
+        if (priorities.wishlist[s.id] === undefined) priorities.wishlist[s.id] = 1;
+      });
+      priorities._modDefaultInit = true;
+      savePriorities();
+    }
+
+    // State (restored from localStorage if available)
+    let priceMode = savedUiState.priceMode || "new_min"; // new_min | all_min | new_max | msrp
+    let currentFilter = "all";
+    let modularSorts = Array.isArray(savedUiState.modularSorts) ? savedUiState.modularSorts : ["priority", "default"];
+    const selectedIds = Array.isArray(savedUiState.selectedIds)
+      ? new Set(savedUiState.selectedIds)
+      : new Set(modularSets.filter(s => s.stock > 0 && !ownedSet.has(s.id)).map(s => s.id));
+
+    const MODULAR_SORT_LABELS = {
+      priority: "우선순위순 ↑",
+      discount_desc: "출시가 대비 싼순 ↓",
+      cafe_asc: "카페 최저가순 ↑",
+      msrp_asc: "출시가순 ↑",
+      stock_desc: "재고 많은순 ↓",
+      default: "출시연도순 ↑"
+    };
+
+    function updateModularSortUI() {
+      document.querySelectorAll('[data-msort]').forEach(btn => {
+        const key = btn.getAttribute('data-msort');
+        const idx = modularSorts.indexOf(key);
+        if (idx >= 0) {
+          btn.classList.add('active');
+          btn.innerHTML = `<span class="sort-order-badge">${idx + 1}</span>${MODULAR_SORT_LABELS[key]}`;
+        } else {
+          btn.classList.remove('active');
+          btn.textContent = MODULAR_SORT_LABELS[key];
+        }
+      });
+      const st = document.getElementById("modular-sort-status");
+      if (st) {
+        st.textContent = modularSorts.length
+          ? "적용: " + modularSorts.map((k, i) => `${i + 1}. ${MODULAR_SORT_LABELS[k]}`).join(" → ")
+          : "정렬 없음 (기본순)";
+      }
+    }
+
+    function toggleModularSort(sortKey) {
+      const idx = modularSorts.indexOf(sortKey);
+      if (idx >= 0) modularSorts.splice(idx, 1);
+      else modularSorts.push(sortKey);
+      updateModularSortUI();
+      saveUiState();
+      renderTable();
+    }
+
+    function resetModularSort() {
+      modularSorts = ["default"];
+      updateModularSortUI();
+      saveUiState();
+      renderTable();
+    }
+
+    function fmtKRW(n) {
+      if (n == null) return "-";
+      return n.toLocaleString("ko-KR") + "원";
+    }
+
+    function fmtNum(n) {
+      if (n == null) return "-";
+      return n.toLocaleString("ko-KR");
+    }
+
+    function getActiveListings(set) {
+      return set.listings.filter(l => !l.reserved);
+    }
+
+    function getPriceStats(set) {
+      const active = getActiveListings(set);
+      if (active.length === 0) return { newMin: null, newMax: null, usedMin: null, allMin: null };
+      const newItems = active.filter(l => !l.used).map(l => l.price);
+      const usedItems = active.filter(l => l.used).map(l => l.price);
+      const allItems = active.map(l => l.price);
+      return {
+        newMin: newItems.length ? Math.min(...newItems) : null,
+        newMax: newItems.length ? Math.max(...newItems) : null,
+        usedMin: usedItems.length ? Math.min(...usedItems) : null,
+        allMin: Math.min(...allItems)
+      };
+    }
+
+    function getEffectivePrice(set) {
+      const st = getPriceStats(set);
+      if (priceMode === "msrp") return set.msrp;
+      if (priceMode === "new_min") return st.newMin;
+      if (priceMode === "all_min") return st.allMin;
+      if (priceMode === "new_max") return st.newMax;
+      return null;
+    }
+
+    function setPriceMode(mode, btn) {
+      priceMode = mode;
+      document.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      saveUiState();
+      renderTable();
+      recalculate();
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTable();
+    }
+
+    function toggleSelect(id) {
+      if (selectedIds.has(id)) selectedIds.delete(id);
+      else selectedIds.add(id);
+      saveUiState();
+      renderTable();
+      recalculate();
+    }
+
+    function selectInStock() {
+      selectedIds.clear();
+      modularSets.filter(s => s.stock > 0).forEach(s => selectedIds.add(s.id));
+      saveUiState();
+      renderTable();
+      recalculate();
+    }
+
+    function selectAll(checked) {
+      selectedIds.clear();
+      if (checked) {
+        modularSets.filter(s => s.pieces != null).forEach(s => selectedIds.add(s.id));
+      }
+      saveUiState();
+      renderTable();
+      recalculate();
+    }
+
+    function recalculate() {
+      const includeFee = document.getElementById("fee-toggle").checked;
+      let count = 0;
+      let pieces = 0;
+      let total = 0;
+      let msrpSum = 0;
+
+      modularSets.forEach(s => {
+        if (!selectedIds.has(s.id)) return;
+        const p = getEffectivePrice(s);
+        if (priceMode !== "msrp" && p == null) return;
+        if (priceMode === "msrp" && s.msrp == null) return;
+
+        count++;
+        if (s.pieces) pieces += s.pieces;
+        total += p;
+        if (s.msrp) msrpSum += s.msrp;
+      });
+
+      const finalTotal = (includeFee && priceMode !== "msrp") ? Math.round(total * 1.022) : total;
+      const diff = finalTotal - msrpSum;
+
+      const modeNames = {
+        new_min: "미개봉 최저가",
+        all_min: "중고 포함 최저가",
+        new_max: "미개봉 최고가",
+        msrp: "출시가(정가)"
+      };
+
+      document.getElementById("calc-count").textContent = count + "종";
+      document.getElementById("calc-pieces").textContent = fmtNum(pieces) + "개";
+      document.getElementById("calc-mode-label").textContent =
+        "선택 총액 (" + modeNames[priceMode] + (includeFee && priceMode !== "msrp" ? " + 수수료 2.2%" : "") + ")";
+      document.getElementById("calc-total").textContent = fmtKRW(finalTotal);
+
+      const diffEl = document.getElementById("calc-diff");
+      if (priceMode === "msrp") {
+        diffEl.textContent = "기준가";
+      } else {
+        const sign = diff >= 0 ? "+" : "";
+        diffEl.textContent = sign + fmtKRW(diff);
+      }
+
+      // Render priority-grouped breakdown for Modular tab
+      renderPriorityBreakdown("modular-priority-cards", modularSets, s => {
+        if (!selectedIds.has(s.id) || ownedSet.has(s.id)) return null;
+        const p = getEffectivePrice(s);
+        if (priceMode !== "msrp" && p == null) return null;
+        if (priceMode === "msrp" && s.msrp == null) return null;
+        return (includeFee && priceMode !== "msrp") ? Math.round(p * 1.022) : p;
+      }, "modular");
+    }
+
+    function renderPriorityBreakdown(containerId, items, priceGetter, scope) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const groups = new Map();
+      items.forEach(item => {
+        const price = priceGetter(item);
+        if (price == null) return;
+        const pRaw = priorities[scope][item.id];
+        const key = (pRaw !== undefined && pRaw !== null && pRaw !== "") ? Number(pRaw) : "unassigned";
+        if (!groups.has(key)) groups.set(key, { count: 0, sum: 0 });
+        const g = groups.get(key);
+        g.count++;
+        g.sum += price;
+      });
+      if (groups.size === 0) {
+        container.innerHTML = `<span style="font-size:0.82rem; color:var(--text-muted);">선택된 미소장 항목이 없습니다.</span>`;
+        return;
+      }
+      const keys = Array.from(groups.keys()).sort((a, b) => {
+        if (a === "unassigned") return 1;
+        if (b === "unassigned") return -1;
+        return a - b;
+      });
+      container.innerHTML = keys.map(k => {
+        const g = groups.get(k);
+        const label = k === "unassigned" ? "우선순위 미지정" : `${k}순위`;
+        const cls = k === 1 ? "p-card p-top" : (k === "unassigned" ? "p-card p-unassigned" : "p-card");
+        return `<div class="${cls}">
+          <div class="p-card-head">
+            <span>${label}</span>
+            <span>${g.count}종</span>
+          </div>
+          <div class="p-card-price">${fmtKRW(g.sum)}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function toggleAllListings(containerId, btnId) {
+      const scope = containerId ? document.getElementById(containerId) : document;
+      const detailsList = scope.querySelectorAll("details.listing-toggle");
+      const btn = document.getElementById(btnId || "toggle-all-btn");
+      const anyClosed = Array.from(detailsList).some(d => !d.open);
+      detailsList.forEach(d => { d.open = anyClosed; });
+      btn.textContent = anyClosed ? "매물 전체 접기" : "매물 전체 펼치기";
+    }
+
+    function renderTable() {
+      const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+      const tbody = document.getElementById("modular-tbody");
+      tbody.innerHTML = "";
+
+      let list = modularSets.filter(s => {
+        const hasUsed = s.listings.some(l => l.used && !l.reserved);
+        if (currentFilter === "in_stock" && s.stock === 0) return false;
+        if (currentFilter === "sold_out" && s.stock > 0) return false;
+        if (currentFilter === "used" && !hasUsed) return false;
+        if (currentFilter === "prioritized" && priorities.modular[s.id] === undefined) return false;
+        if (currentFilter === "unowned" && ownedSet.has(s.id)) return false;
+        if (currentFilter === "owned" && !ownedSet.has(s.id)) return false;
+        if (q && !(s.id.includes(q) || s.name.toLowerCase().includes(q) || s.eng.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      const getModDiscountRatio = (s) => {
+        const p = getPriceStats(s).allMin;
+        if (p == null || !s.msrp) return Infinity;
+        return (p - s.msrp) / s.msrp;
+      };
+      const modComparators = {
+        priority: (a, b) => getPriorityVal("modular", a.id) - getPriorityVal("modular", b.id),
+        discount_desc: (a, b) => getModDiscountRatio(a) - getModDiscountRatio(b),
+        cafe_asc: (a, b) => (getPriceStats(a).allMin ?? Infinity) - (getPriceStats(b).allMin ?? Infinity),
+        msrp_asc: (a, b) => (a.msrp ?? Infinity) - (b.msrp ?? Infinity),
+        stock_desc: (a, b) => b.stock - a.stock,
+        default: (a, b) => (Number(a.year) || 9999) - (Number(b.year) || 9999)
+      };
+      if (modularSorts.length > 0) {
+        list.sort((a, b) => {
+          for (const key of modularSorts) {
+            const cmp = modComparators[key](a, b);
+            if (cmp !== 0) return cmp;
+          }
+          return 0;
+        });
+      }
+
+      const groupByPriorityMod = modularSorts[0] === "priority";
+      const includeFeeMod = !!document.getElementById("fee-toggle")?.checked;
+      const modGroupTotals = {};
+      if (groupByPriorityMod) {
+        list.forEach(s => {
+          const pRaw = priorities.modular[s.id];
+          const gKey = (pRaw !== undefined && pRaw !== null && pRaw !== "") ? String(Number(pRaw)) : "unassigned";
+          if (!modGroupTotals[gKey]) modGroupTotals[gKey] = { count: 0, sum: 0 };
+          modGroupTotals[gKey].count++;
+          if (selectedIds.has(s.id) && !ownedSet.has(s.id)) {
+            const p = getEffectivePrice(s);
+            if (p != null) modGroupTotals[gKey].sum += (includeFeeMod && priceMode !== "msrp") ? Math.round(p * 1.022) : p;
+          }
+        });
+      }
+      let lastModGroup = null;
+
+      list.forEach(s => {
+        const pRaw = priorities.modular[s.id];
+        const gKey = (pRaw !== undefined && pRaw !== null && pRaw !== "") ? String(Number(pRaw)) : "unassigned";
+        if (groupByPriorityMod && gKey !== lastModGroup) {
+          lastModGroup = gKey;
+          const isCollapsed = collapsedPG.modular.has(gKey);
+          const gInfo = modGroupTotals[gKey];
+          const gLabel = gKey === "unassigned" ? "우선순위 미지정" : `${gKey}순위`;
+          const gTr = document.createElement("tr");
+          gTr.className = "priority-group-row" + (gKey === "1" ? " p-group-1" : "");
+          gTr.onclick = () => togglePriorityGroup("modular", gKey);
+          gTr.innerHTML = `<td colspan="12"><div class="pg-header-flex">
+            <div class="pg-left">
+              <span class="pg-arrow">${isCollapsed ? "▶" : "▼"}</span>
+              <span>${gLabel}</span>
+              <span class="pg-count-pill">${gInfo.count}종</span>
+            </div>
+            <div class="pg-subtotal">선택 소계: ${fmtKRW(gInfo.sum)}</div>
+          </div></td>`;
+          tbody.appendChild(gTr);
+        }
+        if (groupByPriorityMod && collapsedPG.modular.has(gKey)) return;
+
+        const st = getPriceStats(s);
+        const pVal = priorities.modular[s.id] !== undefined ? priorities.modular[s.id] : "";
+
+        const isChecked = selectedIds.has(s.id);
+        const isOwned = ownedSet.has(s.id);
+        const tr = document.createElement("tr");
+        if (s.stock === 0) tr.classList.add("sold-out-row");
+        if (!isChecked) tr.classList.add("unchecked-row");
+        if (isOwned) tr.classList.add("owned-row");
+
+        // Price cell HTML
+        let priceHtml = `<span style="color:var(--text-muted)">단독 매물 없음</span>`;
+        if (s.stock > 0) {
+          let newRange = st.newMin === st.newMax ? fmtKRW(st.newMin) : `${fmtKRW(st.newMin)} ~ ${fmtKRW(st.newMax)}`;
+          let diffHtml = "";
+          if (s.msrp && st.newMin) {
+            const pct = Math.round(((st.newMin - s.msrp) / s.msrp) * 100);
+            const cls = pct > 0 ? "diff-up" : "diff-down";
+            const sign = pct > 0 ? "+" : "";
+            diffHtml = `<span class="diff-badge ${cls}">${sign}${pct}%</span>`;
+          }
+          priceHtml = `<div class="price-main">${newRange}${diffHtml}</div>`;
+          if (st.usedMin) {
+            priceHtml += `<div class="price-sub price-used">중고 최저 ${fmtKRW(st.usedMin)}</div>`;
+          } else {
+            priceHtml += `<div class="price-sub">미개봉 기준</div>`;
+          }
+        } else if (s.note) {
+          priceHtml = `<div class="price-sub">${s.note}</div>`;
+        }
+
+        // Stock badge HTML
+        let stockHtml = "";
+        if (s.stock > 0) {
+          stockHtml = `<span class="badge badge-in">재고 ${s.stock}개</span>`;
+          if (s.reservedCount) {
+            stockHtml += `<div class="price-sub">+ 예약중 ${s.reservedCount}개</div>`;
+          }
+        } else if (s.id === "11391") {
+          stockHtml = `<span class="badge badge-type">미출시</span>`;
+        } else {
+          stockHtml = `<span class="badge badge-out">단독 품절 (0)</span>`;
+          stockHtml += `<div class="price-sub">일괄 예약중 포함</div>`;
+        }
+
+        // Listings toggle HTML
+        let chipsHtml = "";
+        if (s.listings.length > 0) {
+          const minLabel = st.allMin ? `최저 ${(st.allMin / 10000).toFixed(st.allMin % 10000 === 0 ? 0 : 1)}만~` : "";
+          const summaryText = `매물 ${s.listings.length}건` + (minLabel ? ` (${minLabel})` : "");
+          const itemsHtml = s.listings.map(l => {
+            const cls = l.reserved ? "listing-chip reserved" : (l.used ? "listing-chip used" : "listing-chip");
+            const tag = l.reserved ? "예약" : (l.used ? "중고" : "미개봉");
+            return `<a class="${cls}" href="${CAFE_ART + l.art}" target="_blank" rel="noopener noreferrer">
+              <span>${tag} ${fmtKRW(l.price)}</span>
+              <span class="listing-cond">${l.cond} ↗</span>
+            </a>`;
+          }).join("");
+          chipsHtml = `<details class="listing-toggle"><summary>${summaryText}</summary><div class="listing-chips">${itemsHtml}</div></details>`;
+        } else if (s.id === "10182" || s.id === "10190") {
+          chipsHtml = `<details class="listing-toggle reserved-only"><summary>일괄 매물 1건 (예약중)</summary><div class="listing-chips"><a class="listing-chip reserved" href="${CAFE_ART}110572" target="_blank" rel="noopener noreferrer"><span>20종 일괄 4,000,000원</span><span class="listing-cond">예약중 ↗</span></a></div></details>`;
+        } else {
+          chipsHtml = `<span style="color:var(--text-muted); font-size:0.8rem;">-</span>`;
+        }
+
+        tr.innerHTML = `
+          <td class="center">
+            <input type="checkbox" ${isChecked ? "checked" : ""} ${s.pieces == null ? "disabled" : ""} onchange="toggleSelect('${s.id}')" />
+          </td>
+          <td class="center owned-cell">
+            <label class="owned-label ${isOwned ? "is-owned" : ""}">
+              <input type="checkbox" ${isOwned ? "checked" : ""} onchange="toggleOwned('${s.id}')" />
+              <span>${isOwned ? "소장" : "미소장"}</span>
+            </label>
+          </td>
+          <td class="center">
+            <input type="number" min="1" max="999" class="priority-input ${pVal !== "" ? "has-value" : ""}" placeholder="-" value="${pVal}" onchange="setPriority('modular', '${s.id}', this.value); this.classList.toggle('has-value', this.value.trim() !== '');" />
+          </td>
+          <td class="center"><strong>${s.year}</strong></td>
+          <td class="center">${buildThumbHtml(s.id, s.name)}</td>
+          <td>
+            <div>
+              <span class="set-id">${s.id}</span>
+              <a class="set-name" href="${s.namu}" target="_blank" rel="noopener noreferrer">${s.name} ↗</a>
+            </div>
+            <div class="set-meta">${s.eng}${s.minifigs ? " · 미니피겨 " + s.minifigs : ""}</div>
+          </td>
+          <td class="center"><span class="badge badge-type">${s.type}</span></td>
+          <td class="num">${s.pieces ? fmtNum(s.pieces) + "개" : "-"}</td>
+          <td class="num">
+            <div class="price-main">${fmtKRW(s.msrp)}</div>
+            <div class="price-sub">${s.msrpNote || ""}</div>
+          </td>
+          <td class="num">${priceHtml}</td>
+          <td class="center">${stockHtml}</td>
+          <td class="listings-cell">${chipsHtml}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderExtraTable() {
+      const tbody = document.getElementById("extra-tbody");
+      tbody.innerHTML = "";
+      extraSets.forEach(e => {
+        const tr = document.createElement("tr");
+        const nameHtml = e.namu
+          ? `<a class="set-name" href="${e.namu}" target="_blank" rel="noopener noreferrer">${e.name} ↗</a>`
+          : `<span class="set-name">${e.name}</span>`;
+        const stockHtml = e.stock > 0
+          ? `<span class="badge badge-in">재고 ${e.stock}개</span>`
+          : `<span class="badge badge-out">품절 (0)</span>`;
+        const chipsHtml = e.listings.length
+          ? `<details class="listing-toggle"><summary>매물 ${e.listings.length}건 보기</summary><div class="listing-chips">` + e.listings.map(l =>
+              `<a class="listing-chip" href="${CAFE_ART + l.art}" target="_blank" rel="noopener noreferrer"><span>${fmtKRW(l.price)}</span><span class="listing-cond">${l.cond} ↗</span></a>`
+            ).join("") + `</div></details>`
+          : `<span style="color:var(--text-muted); font-size:0.8rem;">현재 판매 매물 없음</span>`;
+
+        tr.innerHTML = `
+          <td class="center"><span class="badge badge-type">${e.cat}</span></td>
+          <td class="center">${e.year}</td>
+          <td class="center">${buildThumbHtml(e.id, e.name)}</td>
+          <td><span class="set-id">${e.id}</span> ${nameHtml}</td>
+          <td class="num">${e.pieces ? fmtNum(e.pieces) + "개" : "-"}</td>
+          <td class="num"><strong>${e.priceText}</strong></td>
+          <td class="center">${stockHtml}</td>
+          <td>${chipsHtml}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    updateModularSortUI();
+    renderTable();
+    renderExtraTable();
+    recalculate();
+
+    // ==================== TAB 2: WISHLIST LOGIC ====================
+    const WL_THEMES = {
+      "10326": "모듈러", "10350": "모듈러", "11371": "모듈러",
+      "10294": "아이콘", "10307": "아이콘", "10318": "아이콘", "10360": "아이콘", "10365": "아이콘",
+      "11374": "아이콘", "11377": "아이콘", "11378": "아이콘", "11379": "아이콘", "11381": "아이콘",
+      "11382": "아이콘", "11386": "아이콘", "11387": "아이콘", "11389": "아이콘",
+      "60316": "시티", "60367": "시티", "60414": "시티", "60423": "시티", "60445": "시티",
+      "60457": "시티", "60469": "시티", "60470": "시티", "60478": "시티", "60499": "시티",
+      "60500": "시티", "60502": "시티",
+      "76924": "스피드 챔피언", "77238": "스피드 챔피언", "77250": "스피드 챔피언", "77253": "스피드 챔피언",
+      "77259": "스피드 챔피언", "77262": "스피드 챔피언", "77263": "스피드 챔피언", "77264": "스피드 챔피언",
+      "77267": "스피드 챔피언", "77268": "스피드 챔피언",
+      "42179": "테크닉", "42210": "테크닉", "42213": "테크닉", "42214": "테크닉",
+      "42223": "테크닉", "42226": "테크닉", "42239": "테크닉",
+      "21330": "아이디어", "21354": "아이디어", "21357": "아이디어", "21366": "아이디어",
+      "75356": "스타워즈", "75375": "스타워즈", "75440": "스타워즈", "75441": "스타워즈", "75461": "스타워즈",
+      "76269": "슈퍼히어로", "76314": "슈퍼히어로", "76331": "슈퍼히어로", "76342": "슈퍼히어로", "76352": "슈퍼히어로",
+      "21065": "아키텍쳐", "21067": "아키텍쳐",
+      "76968": "쥬라기", "77984": "쥬라기", "77985": "쥬라기",
+      "76419": "해리 포터", "76446": "해리 포터",
+      "40809": "스페셜", "40820": "스페셜", "40955": "스페셜", "41843": "스페셜",
+      "43019": "스페셜", "43279": "스페셜", "72051": "스페셜"
+    };
+    const THEME_ORDER = ["모듈러", "아이콘", "시티", "스피드 챔피언", "테크닉", "아이디어", "스타워즈", "슈퍼히어로", "아키텍쳐", "쥬라기", "해리 포터", "스페셜"];
+
+    // Merge all 22 LEGO Modular sets into Wishlist items
+    const baseWishlist = (window.WISHLIST_ITEMS || []).map(x => ({ ...x, sources: [...x.sources] }));
+    const existingById = new Map(baseWishlist.map(x => [x.id, x]));
+    modularSets.forEach(s => {
+      WL_THEMES[s.id] = "모듈러";
+      if (existingById.has(s.id)) {
+        const ex = existingById.get(s.id);
+        ex.isModular = true;
+        ex.namu = s.namu;
+        ex.msrp = s.msrp;
+        if (!ex.sources.includes("modular")) ex.sources.push("modular");
+      } else {
+        baseWishlist.push({
+          id: s.id,
+          name: `${s.name} (모듈러)`,
+          sources: ["modular"],
+          isModular: true,
+          namu: s.namu,
+          msrp: s.msrp,
+          note: s.note || null,
+          img: setImages[s.id] || null,
+          naver: null,
+          lego: null,
+          cafe: { stock: s.stock, listings: s.listings }
+        });
+      }
+    });
+    const wishlistItems = baseWishlist;
+
+    function getWlTheme(item) {
+      if (item.isModular) return "모듈러";
+      return WL_THEMES[item.id] || "스페셜";
+    }
+
+    let wlPriceMode = savedUiState.wlPriceMode || "best"; // best | cafe_new | cafe_all | retail
+    let wlFilter = "all";
+    let wlSorts = Array.isArray(savedUiState.wlSorts) ? savedUiState.wlSorts : ["priority", "theme"];
+    const wlSelectedIds = Array.isArray(savedUiState.wlSelectedIds)
+      ? new Set(savedUiState.wlSelectedIds)
+      : new Set(wishlistItems.filter(item => !ownedSet.has(item.id)).map(item => item.id));
+
+    const WL_SORT_LABELS = {
+      priority: "우선순위순 ↑",
+      discount_desc: "정가 대비 싼순 ↓",
+      theme: "분류별 모음",
+      cafe_asc: "카페 최저가순 ↑",
+      retail_asc: "정가/쇼핑가순 ↑",
+      stock_desc: "카페 재고 많은순 ↓",
+      default: "품번순 ↑"
+    };
+
+    function updateWlSortUI() {
+      document.querySelectorAll("[data-wlsort]").forEach(btn => {
+        const key = btn.getAttribute("data-wlsort");
+        const idx = wlSorts.indexOf(key);
+        if (idx >= 0) {
+          btn.classList.add("active");
+          btn.innerHTML = `<span class="sort-order-badge">${idx + 1}</span>${WL_SORT_LABELS[key]}`;
+        } else {
+          btn.classList.remove("active");
+          btn.textContent = WL_SORT_LABELS[key];
+        }
+      });
+      const st = document.getElementById("wl-sort-status");
+      if (st) {
+        st.textContent = wlSorts.length
+          ? "적용: " + wlSorts.map((k, i) => `${i + 1}. ${WL_SORT_LABELS[k]}`).join(" → ")
+          : "정렬 없음 (품번순)";
+      }
+    }
+
+    function toggleWlSort(sortKey) {
+      const idx = wlSorts.indexOf(sortKey);
+      if (idx >= 0) wlSorts.splice(idx, 1);
+      else wlSorts.push(sortKey);
+      updateWlSortUI();
+      saveUiState();
+      renderWishlistTable();
+    }
+
+    function resetWlSort() {
+      wlSorts = ["priority", "theme"];
+      updateWlSortUI();
+      saveUiState();
+      renderWishlistTable();
+    }
+
+    function getWlRetailMin(item) {
+      const prices = [];
+      if (item.naver && item.naver.price) prices.push(item.naver.price);
+      if (item.lego) prices.push(item.lego.salePrice || item.lego.price);
+      return prices.length ? Math.min(...prices) : null;
+    }
+
+    function getWlCafeStats(item) {
+      const active = (item.cafe && item.cafe.listings ? item.cafe.listings : []).filter(l => !l.reserved);
+      const singles = active.filter(l => !l.bundle && !l.partial);
+      const singleNew = singles.filter(l => !l.used).map(l => l.price);
+      const singleUsed = singles.filter(l => l.used).map(l => l.price);
+      const singleAll = singles.map(l => l.price);
+      return {
+        totalActive: active.length,
+        singleCount: singles.length,
+        newMin: singleNew.length ? Math.min(...singleNew) : null,
+        newMax: singleNew.length ? Math.max(...singleNew) : null,
+        usedMin: singleUsed.length ? Math.min(...singleUsed) : null,
+        allMin: singleAll.length ? Math.min(...singleAll) : null,
+        onlyBundleOrPartial: active.length > 0 && singles.length === 0
+      };
+    }
+
+    function getWlEffectivePrice(item) {
+      const retail = getWlRetailMin(item);
+      const st = getWlCafeStats(item);
+      if (wlPriceMode === "retail") return { price: retail, isCafe: false };
+      if (wlPriceMode === "cafe_new") return { price: st.newMin, isCafe: true };
+      if (wlPriceMode === "cafe_all") return { price: st.allMin, isCafe: true };
+      // best: min of retail and cafe single allMin
+      if (st.allMin != null && retail != null) {
+        return st.allMin < retail ? { price: st.allMin, isCafe: true } : { price: retail, isCafe: false };
+      }
+      if (st.allMin != null) return { price: st.allMin, isCafe: true };
+      return { price: retail, isCafe: false };
+    }
+
+    function setWlPriceMode(mode, btn) {
+      wlPriceMode = mode;
+      document.querySelectorAll("[data-wlmode]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      saveUiState();
+      renderWishlistTable();
+      recalcWishlist();
+    }
+
+    function setWlFilter(filter, btn) {
+      wlFilter = filter;
+      document.querySelectorAll("[data-wlfilter]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderWishlistTable();
+    }
+
+    function toggleWlSelect(id) {
+      if (wlSelectedIds.has(id)) wlSelectedIds.delete(id);
+      else wlSelectedIds.add(id);
+      saveUiState();
+      renderWishlistTable();
+      recalcWishlist();
+    }
+
+    function wlSelectPreset(preset) {
+      wlSelectedIds.clear();
+      wishlistItems.forEach(item => {
+        const st = getWlCafeStats(item);
+        if (preset === "all") wlSelectedIds.add(item.id);
+        else if (preset === "cafe_single" && st.singleCount > 0) wlSelectedIds.add(item.id);
+        else if (preset === "prioritized" && priorities.wishlist[item.id] !== undefined) wlSelectedIds.add(item.id);
+      });
+      saveUiState();
+      renderWishlistTable();
+      recalcWishlist();
+    }
+
+    function initWishlistKpis() {
+      const unownedList = wishlistItems.filter(i => !ownedSet.has(i.id));
+      const total = unownedList.length;
+      const naverCnt = unownedList.filter(i => i.sources.includes("naver")).length;
+      const legoCnt = unownedList.filter(i => i.sources.includes("lego1") || i.sources.includes("lego2")).length;
+      const bothCnt = unownedList.filter(i => i.sources.includes("naver") && (i.sources.includes("lego1") || i.sources.includes("lego2"))).length;
+      const modCnt = unownedList.filter(i => i.isModular).length;
+
+      let singleInStock = 0, anyInStock = 0, totalListings = 0, retailSum = 0, savings = 0, savingsCount = 0;
+      unownedList.forEach(item => {
+        const st = getWlCafeStats(item);
+        const retail = getWlRetailMin(item);
+        if (retail) retailSum += retail;
+        if (st.singleCount > 0) singleInStock++;
+        if (st.totalActive > 0) anyInStock++;
+        totalListings += st.totalActive;
+        if (st.allMin != null && retail != null && st.allMin < retail) {
+          savings += (retail - st.allMin);
+          savingsCount++;
+        }
+      });
+
+      document.getElementById("wishlist-tab-count").textContent = total + "종";
+      const allBtn = document.getElementById("wl-filter-all-btn");
+      if (allBtn) allBtn.textContent = `전체 (${total})`;
+      document.getElementById("wl-kpi-total").textContent = total + "종";
+      document.getElementById("wl-kpi-sources").textContent = `미소장 기준 · 모듈러 ${modCnt}종 · 네이버 ${naverCnt}종 · 공홈 ${legoCnt}종 (중복 ${bothCnt}종)`;
+      document.getElementById("wl-kpi-listings-badge").textContent = `${totalListings}건 판매중`;
+      document.getElementById("wl-kpi-instock").textContent = `단품 ${singleInStock}종 / 전체 ${anyInStock}종`;
+      document.getElementById("wl-kpi-instock-sub").textContent = `${total}종 중 단품 매물 ${singleInStock}종, 일괄/부품만 ${anyInStock - singleInStock}종`;
+      document.getElementById("wl-kpi-retail-sum").textContent = fmtKRW(retailSum);
+      document.getElementById("wl-kpi-savings").textContent = "-" + fmtKRW(savings);
+      document.getElementById("wl-kpi-savings-sub").textContent = `카페가 더 저렴한 ${savingsCount}종 단품 최저가 기준 절약액`;
+    }
+
+    function recalcWishlist() {
+      const includeFee = document.getElementById("wl-fee-toggle").checked;
+      let count = 0, total = 0, retailSum = 0;
+      wishlistItems.forEach(item => {
+        if (!wlSelectedIds.has(item.id) || ownedSet.has(item.id)) return;
+        const { price, isCafe } = getWlEffectivePrice(item);
+        if (price == null) return;
+        count++;
+        total += (includeFee && isCafe) ? Math.round(price * 1.022) : price;
+        const r = getWlRetailMin(item);
+        if (r) retailSum += r;
+      });
+      const modeNames = {
+        best: "최저 구매가(카페/쇼핑)",
+        cafe_new: "카페 미개봉 단품",
+        cafe_all: "카페 중고포함 단품",
+        retail: "네이버/공홈가"
+      };
+      document.getElementById("wl-calc-count").textContent = count + "종";
+      document.getElementById("wl-calc-mode-label").textContent =
+        "선택 총액 (" + modeNames[wlPriceMode] + (includeFee && wlPriceMode !== "retail" ? " + 카페수수료 2.2%" : "") + ")";
+      document.getElementById("wl-calc-total").textContent = fmtKRW(total);
+      const diff = total - retailSum;
+      const diffEl = document.getElementById("wl-calc-diff");
+      if (wlPriceMode === "retail") diffEl.textContent = "기준가";
+      else diffEl.textContent = (diff >= 0 ? "+" : "") + fmtKRW(diff);
+
+      // Render priority-grouped breakdown for Wishlist tab
+      renderPriorityBreakdown("wl-priority-cards", wishlistItems, item => {
+        if (!wlSelectedIds.has(item.id) || ownedSet.has(item.id)) return null;
+        const { price, isCafe } = getWlEffectivePrice(item);
+        if (price == null) return null;
+        return (includeFee && isCafe) ? Math.round(price * 1.022) : price;
+      }, "wishlist");
+    }
+
+    function statusClass(statusText) {
+      if (!statusText) return "st-warn";
+      if (statusText.includes("판매중") || statusText.includes("구매 가능")) return "st-ok";
+      if (statusText.includes("품절") || statusText.includes("불가") || statusText.includes("단종")) return "st-out";
+      return "st-warn";
+    }
+
+    function renderWishlistTable() {
+      const q = (document.getElementById("wl-search-input").value || "").trim().toLowerCase();
+      const catFilter = document.getElementById("wl-cat-select").value;
+      const tbody = document.getElementById("wishlist-tbody");
+      tbody.innerHTML = "";
+
+      // Tab 2 shows ONLY unowned items (owned items move automatically to Tab 3)
+      let list = wishlistItems.filter(item => {
+        if (ownedSet.has(item.id)) return false;
+        const st = getWlCafeStats(item);
+        const hasNaver = item.sources.includes("naver");
+        const hasLego = item.sources.includes("lego1") || item.sources.includes("lego2");
+        const theme = getWlTheme(item);
+        if (catFilter !== "all" && theme !== catFilter) return false;
+        if (wlFilter === "modular" && !item.isModular) return false;
+        if (wlFilter === "both" && !(hasNaver && hasLego)) return false;
+        if (wlFilter === "naver" && !hasNaver) return false;
+        if (wlFilter === "lego" && !hasLego) return false;
+        if (wlFilter === "cafe_single" && st.singleCount === 0) return false;
+        if (wlFilter === "cafe_any" && st.totalActive === 0) return false;
+        if (wlFilter === "cafe_out" && st.totalActive > 0) return false;
+        if (wlFilter === "prioritized" && priorities.wishlist[item.id] === undefined) return false;
+        if (q && !(item.id.includes(q) || item.name.toLowerCase().includes(q) || theme.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      const getWlDiscountRatio = (item) => {
+        const cafeMin = getWlCafeStats(item).allMin;
+        const refPrice = getWlRetailMin(item) || item.msrp || null;
+        if (cafeMin == null || !refPrice) return Infinity;
+        return (cafeMin - refPrice) / refPrice;
+      };
+      const wlComparators = {
+        priority: (a, b) => getPriorityVal("wishlist", a.id) - getPriorityVal("wishlist", b.id),
+        discount_desc: (a, b) => getWlDiscountRatio(a) - getWlDiscountRatio(b),
+        theme: (a, b) => THEME_ORDER.indexOf(getWlTheme(a)) - THEME_ORDER.indexOf(getWlTheme(b)),
+        cafe_asc: (a, b) => (getWlCafeStats(a).allMin ?? Infinity) - (getWlCafeStats(b).allMin ?? Infinity),
+        retail_asc: (a, b) => (getWlRetailMin(a) ?? Infinity) - (getWlRetailMin(b) ?? Infinity),
+        stock_desc: (a, b) => getWlCafeStats(b).totalActive - getWlCafeStats(a).totalActive,
+        default: (a, b) => Number(a.id) - Number(b.id)
+      };
+      if (wlSorts.length > 0) {
+        list.sort((a, b) => {
+          for (const key of wlSorts) {
+            const cmp = wlComparators[key](a, b);
+            if (cmp !== 0) return cmp;
+          }
+          return Number(a.id) - Number(b.id);
+        });
+      }
+
+      const groupByPriorityWl = wlSorts[0] === "priority";
+      const includeFeeWl = !!document.getElementById("wl-fee-toggle")?.checked;
+      const wlGroupTotals = {};
+      if (groupByPriorityWl) {
+        list.forEach(item => {
+          const pRaw = priorities.wishlist[item.id];
+          const gKey = (pRaw !== undefined && pRaw !== null && pRaw !== "") ? String(Number(pRaw)) : "unassigned";
+          if (!wlGroupTotals[gKey]) wlGroupTotals[gKey] = { count: 0, sum: 0 };
+          wlGroupTotals[gKey].count++;
+          if (wlSelectedIds.has(item.id) && !ownedSet.has(item.id)) {
+            const { price, isCafe } = getWlEffectivePrice(item);
+            if (price != null) wlGroupTotals[gKey].sum += (includeFeeWl && isCafe) ? Math.round(price * 1.022) : price;
+          }
+        });
+      }
+      let lastWlGroup = null;
+
+      list.forEach(item => {
+        const pRaw = priorities.wishlist[item.id];
+        const gKey = (pRaw !== undefined && pRaw !== null && pRaw !== "") ? String(Number(pRaw)) : "unassigned";
+        if (groupByPriorityWl && gKey !== lastWlGroup) {
+          lastWlGroup = gKey;
+          const isCollapsed = collapsedPG.wishlist.has(gKey);
+          const gInfo = wlGroupTotals[gKey];
+          const gLabel = gKey === "unassigned" ? "우선순위 미지정" : `${gKey}순위`;
+          const gTr = document.createElement("tr");
+          gTr.className = "priority-group-row" + (gKey === "1" ? " p-group-1" : "");
+          gTr.onclick = () => togglePriorityGroup("wishlist", gKey);
+          gTr.innerHTML = `<td colspan="11"><div class="pg-header-flex">
+            <div class="pg-left">
+              <span class="pg-arrow">${isCollapsed ? "▶" : "▼"}</span>
+              <span>${gLabel}</span>
+              <span class="pg-count-pill">${gInfo.count}종</span>
+            </div>
+            <div class="pg-subtotal">선택 소계: ${fmtKRW(gInfo.sum)}</div>
+          </div></td>`;
+          tbody.appendChild(gTr);
+        }
+        if (groupByPriorityWl && collapsedPG.wishlist.has(gKey)) return;
+
+        const st = getWlCafeStats(item);
+        const retail = getWlRetailMin(item);
+        const theme = getWlTheme(item);
+        const themeCls = "theme-" + theme.replace(/\s+/g, "");
+        const isChecked = wlSelectedIds.has(item.id);
+        const isOwned = ownedSet.has(item.id);
+        const pVal = priorities.wishlist[item.id] !== undefined ? priorities.wishlist[item.id] : "";
+
+        const tr = document.createElement("tr");
+        if (st.totalActive === 0) tr.classList.add("sold-out-row");
+        if (!isChecked) tr.classList.add("unchecked-row");
+        if (isOwned) tr.classList.add("owned-row");
+
+        // Determine cheapest among the 3 channels (Naver, LEGO.com, Cafe single min)
+        const naverP = item.naver ? item.naver.price : null;
+        const legoP = item.lego ? (item.lego.salePrice || item.lego.price) : null;
+        const cafeP = (wlPriceMode === "cafe_new") ? st.newMin : st.allMin;
+        const channelPrices = [naverP, legoP, cafeP].filter(v => v != null);
+        const minChannelP = channelPrices.length >= 2 ? Math.min(...channelPrices) : null;
+        const naverBest = minChannelP != null && naverP === minChannelP;
+        const legoBest = minChannelP != null && legoP === minChannelP;
+        const cafeBest = minChannelP != null && cafeP === minChannelP;
+
+        // Source badges
+        const srcHtml = `<div class="src-badges">`
+          + (item.sources.includes("modular") ? `<span class="src-badge src-mod">모듈러</span>` : "")
+          + (item.sources.includes("naver") ? `<span class="src-badge src-naver">네이버</span>` : "")
+          + (item.sources.includes("lego1") ? `<span class="src-badge src-lego1">공홈1</span>` : "")
+          + (item.sources.includes("lego2") ? `<span class="src-badge src-lego2">공홈2</span>` : "")
+          + `</div>`;
+
+        // Separate Naver column
+        let naverHtml = `<span style="color:var(--text-muted);">-</span>`;
+        if (item.naver) {
+          naverHtml = (naverBest ? `<div><span class="best-badge">🏆 최저가</span></div>` : "")
+            + `<div><a class="store-link" href="${item.naver.url}" target="_blank" rel="noopener noreferrer">${fmtKRW(item.naver.price)} ↗</a></div>
+            <div style="margin-top:3px;"><span class="status-tag ${statusClass(item.naver.status)}">${item.naver.status}</span></div>`
+            + (item.naver.note ? `<div class="price-sub">${item.naver.note}</div>` : "");
+        }
+
+        // Separate LEGO official column
+        let legoHtml = `<span style="color:var(--text-muted);">-</span>`;
+        if (item.lego) {
+          const lp = item.lego.salePrice || item.lego.price;
+          const saleNote = item.lego.salePrice ? `<div class="price-sub" style="text-decoration:line-through;">${fmtKRW(item.lego.price)}</div>` : "";
+          legoHtml = (legoBest ? `<div><span class="best-badge">🏆 최저가</span></div>` : "")
+            + `${saleNote}<div><a class="store-link" href="${item.lego.url}" target="_blank" rel="noopener noreferrer">${fmtKRW(lp)} ↗</a></div>
+            <div style="margin-top:3px;"><span class="status-tag ${statusClass(item.lego.status)}">${item.lego.status}</span></div>`
+            + (item.lego.badge ? `<div class="price-sub">${item.lego.badge}</div>` : "");
+        } else if (item.isModular && item.msrp) {
+          legoHtml = `<div class="price-sub">출시가 ${fmtKRW(item.msrp)}</div><div class="price-sub">단종</div>`;
+        }
+
+        // Cafe price cell
+        let cafePriceHtml = `<span style="color:var(--text-muted)">매물 없음</span>`;
+        if (st.singleCount > 0) {
+          let mainRange = "";
+          let comparePrice = st.newMin ?? st.allMin;
+          if (st.newMin != null) {
+            mainRange = st.newMin === st.newMax ? fmtKRW(st.newMin) : `${fmtKRW(st.newMin)} ~ ${fmtKRW(st.newMax)}`;
+          } else {
+            mainRange = `중고 ${fmtKRW(st.usedMin)}`;
+          }
+          let diffHtml = "";
+          if (retail && comparePrice) {
+            const pct = Math.round(((comparePrice - retail) / retail) * 100);
+            const cls = pct > 0 ? "diff-up" : "diff-down";
+            const sign = pct > 0 ? "+" : "";
+            diffHtml = `<span class="diff-badge ${cls}">${sign}${pct}%</span>`;
+          }
+          cafePriceHtml = (cafeBest ? `<div><span class="best-badge">🏆 최저가</span></div>` : "")
+            + `<div class="price-main">${mainRange}${diffHtml}</div>`;
+          if (st.newMin != null && st.usedMin != null) {
+            cafePriceHtml += `<div class="price-sub price-used">중고 최저 ${fmtKRW(st.usedMin)}</div>`;
+          } else if (st.newMin != null) {
+            cafePriceHtml += `<div class="price-sub">미개봉 단품 기준</div>`;
+          } else {
+            cafePriceHtml += `<div class="price-sub">중고 단품 기준</div>`;
+          }
+        } else if (st.onlyBundleOrPartial) {
+          cafePriceHtml = `<div class="price-sub" style="color:#b45309; font-weight:600;">일괄/부품 매물만 존재</div>`;
+        }
+
+        // Cafe stock badge
+        let stockHtml = "";
+        if (st.singleCount > 0) {
+          stockHtml = `<span class="badge badge-in">단품 ${st.singleCount}개</span>`;
+          if (st.totalActive > st.singleCount) {
+            stockHtml += `<div class="price-sub">+일괄/부품 ${st.totalActive - st.singleCount}건</div>`;
+          }
+        } else if (st.onlyBundleOrPartial) {
+          stockHtml = `<span class="badge badge-res">일괄/부품 ${st.totalActive}건</span>`;
+        } else {
+          stockHtml = `<span class="badge badge-out">품절 (0)</span>`;
+        }
+
+        // Cafe listings toggle
+        const allListings = (item.cafe && item.cafe.listings) ? item.cafe.listings : [];
+        let toggleHtml = `<span style="color:var(--text-muted); font-size:0.8rem;">-</span>`;
+        if (allListings.length > 0) {
+          const minPrice = st.allMin;
+          const summaryText = `매물 ${allListings.length}건` + (minPrice ? ` (단품 최저 ${(minPrice / 10000).toFixed(minPrice % 10000 === 0 ? 0 : 1)}만~)` : " (일괄/부품)");
+          const itemsHtml = allListings.map(l => {
+            const cls = l.reserved ? "listing-chip reserved" : (l.used ? "listing-chip used" : "listing-chip");
+            const tag = l.reserved ? "예약" : (l.partial ? "부품" : (l.bundle ? "일괄" : (l.used ? "중고" : "미개봉")));
+            return `<a class="${cls}" href="${CAFE_ART + l.art}" target="_blank" rel="noopener noreferrer">
+              <span>${tag} ${fmtKRW(l.price)}</span>
+              <span class="listing-cond">${l.cond} ↗</span>
+            </a>`;
+          }).join("");
+          toggleHtml = `<details class="listing-toggle"><summary>${summaryText}</summary><div class="listing-chips">${itemsHtml}</div></details>`;
+        }
+
+        const nameTitleHtml = item.namu
+          ? `<a class="set-name" href="${item.namu}" target="_blank" rel="noopener noreferrer">${item.name} ↗</a>`
+          : `<span class="set-name">${item.name}</span>`;
+
+        tr.innerHTML = `
+          <td class="center">
+            <input type="checkbox" ${isChecked ? "checked" : ""} onchange="toggleWlSelect('${item.id}')" />
+          </td>
+          <td class="center owned-cell">
+            <label class="owned-label ${isOwned ? "is-owned" : ""}">
+              <input type="checkbox" ${isOwned ? "checked" : ""} onchange="toggleOwned('${item.id}')" />
+              <span>${isOwned ? "소장" : "미소장"}</span>
+            </label>
+          </td>
+          <td class="center">
+            <input type="number" min="1" max="999" class="priority-input ${pVal !== "" ? "has-value" : ""}" placeholder="-" value="${pVal}" onchange="setPriority('wishlist', '${item.id}', this.value); this.classList.toggle('has-value', this.value.trim() !== '');" />
+          </td>
+          <td class="center"><span class="theme-badge ${themeCls}">${theme}</span></td>
+          <td class="center">${buildThumbHtml(item.id, item.name, item.img)}</td>
+          <td>
+            <div>
+              <span class="set-id">${item.id}</span>
+              ${nameTitleHtml}
+            </div>
+            ${srcHtml}
+          </td>
+          <td class="num col-naver ${naverBest ? "cheapest-cell" : ""}">${naverHtml}</td>
+          <td class="num col-lego ${legoBest ? "cheapest-cell" : ""}">${legoHtml}</td>
+          <td class="num col-cafe ${cafeBest ? "cheapest-cell" : ""}">${cafePriceHtml}</td>
+          <td class="center">${stockHtml}</td>
+          <td class="listings-cell">${toggleHtml}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ==================== TAB 3: OWNED COLLECTION LOGIC ====================
+    const OWNED_THEME_ORDER = [
+      "모듈러", "아이콘", "시티", "테크닉", "스피드 챔피언",
+      "슈퍼히어로", "해리 포터", "닌자고", "키마", "크리에이터", "드림즈",
+      "아이디어", "스타워즈", "아키텍쳐", "쥬라기", "스페셜"
+    ];
+
+    let ownedSorts = Array.isArray(savedUiState.ownedSorts) ? savedUiState.ownedSorts : ["built", "theme"];
+    let ownedBuiltFilter = "all"; // all | built | unbuilt
+    const OWNED_SORT_LABELS = {
+      location: "장식장·칸순 ↑",
+      theme: "분류별 모음",
+      built: "미조립 우선 ↑",
+      msrp_desc: "공홈가 높은순 ↓",
+      msrp_asc: "공홈가 낮은순 ↑",
+      cafe_desc: "카페 시세 높은순 ↓",
+      cafe_asc: "카페 시세 낮은순 ↑",
+      default: "품번순 ↑"
+    };
+
+    function setOwnedBuiltFilter(val, btn) {
+      ownedBuiltFilter = val;
+      document.querySelectorAll("[data-obfilter]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderOwnedTable();
+    }
+
+    function updateOwnedSortUI() {
+      document.querySelectorAll("[data-osort]").forEach(btn => {
+        const key = btn.getAttribute("data-osort");
+        const idx = ownedSorts.indexOf(key);
+        if (idx >= 0) {
+          btn.classList.add("active");
+          btn.innerHTML = `<span class="sort-order-badge">${idx + 1}</span>${OWNED_SORT_LABELS[key]}`;
+        } else {
+          btn.classList.remove("active");
+          btn.textContent = OWNED_SORT_LABELS[key];
+        }
+      });
+      const st = document.getElementById("owned-sort-status");
+      if (st) {
+        st.textContent = ownedSorts.length
+          ? "적용: " + ownedSorts.map((k, i) => `${i + 1}. ${OWNED_SORT_LABELS[k]}`).join(" → ")
+          : "정렬 없음 (품번순)";
+      }
+    }
+
+    function toggleOwnedSort(sortKey) {
+      const idx = ownedSorts.indexOf(sortKey);
+      if (idx >= 0) ownedSorts.splice(idx, 1);
+      else ownedSorts.push(sortKey);
+      updateOwnedSortUI();
+      saveUiState();
+      renderOwnedTable();
+    }
+
+    function resetOwnedSort() {
+      ownedSorts = ["built", "theme"];
+      updateOwnedSortUI();
+      saveUiState();
+      renderOwnedTable();
+    }
+
+    function getAllOwnedRecords() {
+      const map = new Map();
+      // 1. From wishlistItems (which already includes all 22 modulars)
+      wishlistItems.forEach(item => {
+        if (!ownedSet.has(item.id)) return;
+        const st = item.cafe ? getWlCafeStats(item) : null;
+        const defaultNote = item.id === "11389" ? "서랍 박스 보관 (사진 등록 · 찜 연동)"
+          : (item.id === "40820" ? "인스/지퍼백 보관 (사진 등록 · 찜 연동)" : "체크로 소장 등록");
+        const msrpVal = item.lego ? (item.lego.salePrice || item.lego.price) : (item.msrp || (item.naver ? item.naver.price : null));
+        map.set(item.id, {
+          id: item.id,
+          name: item.name,
+          theme: getWlTheme(item),
+          img: item.img || setImages[item.id] || null,
+          note: defaultNote,
+          naver: item.naver,
+          lego: item.lego,
+          legoPrice: msrpVal,
+          legoUrl: item.lego ? item.lego.url : null,
+          marketPrice: st && st.allMin != null ? st.allMin : null,
+          marketNote: st && st.singleCount > 0 ? `판매중 단품 ${st.singleCount}개` : null,
+          marketArt: (item.cafe && item.cafe.listings && item.cafe.listings[0]) ? item.cafe.listings[0].art : null,
+          namu: item.namu || null,
+          fromWishlist: true
+        });
+      });
+      // 2. From PHOTO_OWNED_CATALOG
+      PHOTO_OWNED_CATALOG.forEach(p => {
+        if (!ownedSet.has(p.id) || map.has(p.id)) return;
+        map.set(p.id, {
+          id: p.id,
+          name: p.name,
+          theme: p.theme,
+          img: p.img || null,
+          note: p.note,
+          naver: p.naver || null,
+          lego: p.legoPrice ? { price: p.legoPrice, url: p.legoUrl } : null,
+          legoPrice: p.legoPrice || null,
+          legoUrl: p.legoUrl || null,
+          marketPrice: p.marketPrice || null,
+          marketNote: p.marketNote || null,
+          marketArt: p.marketArt || null,
+          namu: null,
+          fromPhoto: true
+        });
+      });
+      // 3. From customOwnedItems
+      customOwnedItems.forEach(c => {
+        if (!ownedSet.has(c.id) || map.has(c.id)) return;
+        map.set(c.id, {
+          id: c.id,
+          name: c.name,
+          theme: c.theme || "스페셜",
+          img: `https://images.brickset.com/sets/images/${c.id}-1.jpg`,
+          note: c.note || "직접 추가",
+          naver: null,
+          lego: null,
+          legoPrice: null,
+          legoUrl: null,
+          marketPrice: null,
+          marketNote: null,
+          marketArt: null,
+          namu: null,
+          fromCustom: true
+        });
+      });
+      return Array.from(map.values());
+    }
+
+    function renderOwnedTable() {
+      const allOwned = getAllOwnedRecords();
+      document.getElementById("owned-tab-count").textContent = allOwned.length + "종";
+      document.getElementById("owned-kpi-total").textContent = allOwned.length + "종";
+
+      const themeCounts = {};
+      let fromWl = 0, builtCnt = 0, msrpSum = 0, msrpCnt = 0, cafeSum = 0, cafeCnt = 0;
+      allOwned.forEach(r => {
+        themeCounts[r.theme] = (themeCounts[r.theme] || 0) + 1;
+        if (r.fromWishlist) fromWl++;
+        if (builtSet.has(r.id)) builtCnt++;
+        if (r.legoPrice) { msrpSum += r.legoPrice; msrpCnt++; }
+        if (r.marketPrice) { cafeSum += r.marketPrice; cafeCnt++; }
+      });
+      const themeEntries = Object.entries(themeCounts).sort((a, b) => b[1] - a[1]);
+      document.getElementById("owned-kpi-sub").textContent = `조립완료 ${builtCnt}종 · 미조립 ${allOwned.length - builtCnt}종 (찜 연동 ${fromWl}종)`;
+      document.getElementById("owned-kpi-msrp-cnt").textContent = `${msrpCnt}종 확인`;
+      document.getElementById("owned-kpi-msrp-sum").textContent = fmtKRW(msrpSum);
+      document.getElementById("owned-kpi-cafe-cnt").textContent = `${cafeCnt}종 확인`;
+      document.getElementById("owned-kpi-cafe-sum").textContent = fmtKRW(cafeSum);
+      document.getElementById("owned-kpi-themes").textContent = `${themeEntries.length}개 테마`;
+      document.getElementById("owned-kpi-themes-sub").textContent = themeEntries.slice(0, 5).map(([k, v]) => `${k} ${v}`).join(" · ");
+
+      const catFilter = document.getElementById("owned-cat-select").value;
+      const locFilter = document.getElementById("owned-loc-select")?.value || "all";
+      const q = (document.getElementById("owned-search-input").value || "").trim().toLowerCase();
+      const tbody = document.getElementById("owned-tbody");
+      tbody.innerHTML = "";
+
+      const list = allOwned.filter(r => {
+        const loc = itemLocations[r.id] || { cab: "", shelf: "" };
+        if (catFilter !== "all" && r.theme !== catFilter) return false;
+        if (locFilter === "unassigned" && (loc.cab || loc.shelf)) return false;
+        if (locFilter !== "all" && locFilter !== "unassigned" && loc.cab !== locFilter) return false;
+        if (ownedBuiltFilter === "built" && !builtSet.has(r.id)) return false;
+        if (ownedBuiltFilter === "unbuilt" && builtSet.has(r.id)) return false;
+        if (q && !(r.id.includes(q) || r.name.toLowerCase().includes(q) || r.theme.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      const cabOrder = (c) => {
+        if (!c) return 999;
+        if (!isNaN(Number(c))) return Number(c);
+        if (c === "외부") return 100;
+        if (c === "보관") return 200;
+        return 500;
+      };
+      const shelfOrder = (s) => {
+        if (!s) return 999;
+        if (s === "상단") return 0;
+        if (!isNaN(Number(s))) return Number(s);
+        return 500;
+      };
+      const ownedComparators = {
+        location: (a, b) => {
+          const la = itemLocations[a.id] || {};
+          const lb = itemLocations[b.id] || {};
+          const c = cabOrder(la.cab) - cabOrder(lb.cab);
+          return c !== 0 ? c : shelfOrder(la.shelf) - shelfOrder(lb.shelf);
+        },
+        theme: (a, b) => OWNED_THEME_ORDER.indexOf(a.theme) - OWNED_THEME_ORDER.indexOf(b.theme),
+        built: (a, b) => (builtSet.has(a.id) ? 1 : 0) - (builtSet.has(b.id) ? 1 : 0),
+        msrp_desc: (a, b) => (b.legoPrice ?? -1) - (a.legoPrice ?? -1),
+        msrp_asc: (a, b) => (a.legoPrice ?? Infinity) - (b.legoPrice ?? Infinity),
+        cafe_desc: (a, b) => (b.marketPrice ?? -1) - (a.marketPrice ?? -1),
+        cafe_asc: (a, b) => (a.marketPrice ?? Infinity) - (b.marketPrice ?? Infinity),
+        default: (a, b) => Number(a.id) - Number(b.id)
+      };
+      if (ownedSorts.length > 0) {
+        list.sort((a, b) => {
+          for (const key of ownedSorts) {
+            const cmp = ownedComparators[key](a, b);
+            if (cmp !== 0) return cmp;
+          }
+          return Number(a.id) - Number(b.id);
+        });
+      }
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="center" style="padding:28px; color:var(--text-muted);">조건에 맞는 소장품이 없습니다.</td></tr>`;
+        return;
+      }
+
+      const groupByBuiltOwned = ownedSorts[0] === "built";
+      const ownedGroupTotals = {};
+      if (groupByBuiltOwned) {
+        list.forEach(r => {
+          const gKey = builtSet.has(r.id) ? "built" : "unbuilt";
+          if (!ownedGroupTotals[gKey]) ownedGroupTotals[gKey] = { count: 0, msrpSum: 0, cafeSum: 0 };
+          ownedGroupTotals[gKey].count++;
+          if (r.legoPrice) ownedGroupTotals[gKey].msrpSum += r.legoPrice;
+          if (r.marketPrice) ownedGroupTotals[gKey].cafeSum += r.marketPrice;
+        });
+      }
+      let lastOwnedGroup = null;
+
+      list.forEach(r => {
+        const gKey = builtSet.has(r.id) ? "built" : "unbuilt";
+        if (groupByBuiltOwned && gKey !== lastOwnedGroup) {
+          lastOwnedGroup = gKey;
+          const isCollapsed = collapsedPG.owned.has(gKey);
+          const gInfo = ownedGroupTotals[gKey];
+          const gLabel = gKey === "unbuilt" ? "📦 미조립" : "✅ 조립완료";
+          const gTr = document.createElement("tr");
+          gTr.className = "priority-group-row" + (gKey === "unbuilt" ? " p-group-1" : "");
+          gTr.onclick = () => togglePriorityGroup("owned", gKey);
+          gTr.innerHTML = `<td colspan="10"><div class="pg-header-flex">
+            <div class="pg-left">
+              <span class="pg-arrow">${isCollapsed ? "▶" : "▼"}</span>
+              <span>${gLabel}</span>
+              <span class="pg-count-pill">${gInfo.count}종</span>
+            </div>
+            <div class="pg-subtotal">공홈가 소계 ${fmtKRW(gInfo.msrpSum)} · 카페 시세 ${fmtKRW(gInfo.cafeSum)}</div>
+          </div></td>`;
+          tbody.appendChild(gTr);
+        }
+        if (groupByBuiltOwned && collapsedPG.owned.has(gKey)) return;
+
+        const themeCls = "theme-" + r.theme.replace(/\s+/g, "");
+
+        const naverHtml = r.naver
+          ? `<a class="store-link" href="${r.naver.url}" target="_blank" rel="noopener noreferrer">${fmtKRW(r.naver.price)} ↗</a>`
+          : `<span style="color:var(--text-muted);">-</span>`;
+        const legoHtml = r.legoPrice
+          ? (r.legoUrl
+              ? `<a class="store-link" href="${r.legoUrl}" target="_blank" rel="noopener noreferrer">${fmtKRW(r.legoPrice)} ↗</a>`
+              : `<strong>${fmtKRW(r.legoPrice)}</strong>`)
+          : `<span style="color:var(--text-muted);">-</span>`;
+        const cafeHtml = r.marketPrice
+          ? (r.marketArt
+              ? `<a class="store-link" href="${CAFE_ART + r.marketArt}" target="_blank" rel="noopener noreferrer">${fmtKRW(r.marketPrice)} ↗</a><div class="price-sub">${r.marketNote || ""}</div>`
+              : `<strong>${fmtKRW(r.marketPrice)}</strong><div class="price-sub">${r.marketNote || ""}</div>`)
+          : `<span style="color:var(--text-muted); font-size:0.78rem;">${r.marketNote || "-"}</span>`;
+
+        const links = [];
+        if (r.legoUrl) {
+          links.push(`<a class="listing-chip" style="display:inline-flex;" href="${r.legoUrl}" target="_blank" rel="noopener noreferrer">공홈 ↗</a>`);
+        } else {
+          links.push(`<a class="listing-chip" style="display:inline-flex;" href="https://www.lego.com/ko-kr/search?q=${r.id}" target="_blank" rel="noopener noreferrer">공홈 검색 ↗</a>`);
+        }
+        links.push(`<a class="listing-chip used" style="display:inline-flex;" href="https://brickset.com/sets/${r.id}-1" target="_blank" rel="noopener noreferrer">브릭셋 ↗</a>`);
+        if (r.namu) {
+          links.push(`<a class="listing-chip reserved" style="display:inline-flex;" href="${r.namu}" target="_blank" rel="noopener noreferrer">나무위키 ↗</a>`);
+        }
+
+        const isBuilt = builtSet.has(r.id);
+        const loc = itemLocations[r.id] || { cab: "", shelf: "" };
+        const cabOpts = [
+          ["", "장식장"], ["1", "1번"], ["2", "2번"], ["3", "3번"], ["4", "4번"], ["5", "5번"], ["외부", "외부"], ["보관", "보관"]
+        ].map(([v, l]) => `<option value="${v}" ${loc.cab === v ? "selected" : ""}>${l}</option>`).join("");
+        const shelfOpts = [
+          ["", "칸"], ["상단", "상단위"], ["1", "1단"], ["2", "2단"], ["3", "3단"], ["4", "4단"], ["5", "5단"], ["6", "6단"]
+        ].map(([v, l]) => `<option value="${v}" ${loc.shelf === v ? "selected" : ""}>${l}</option>`).join("");
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="center owned-cell">
+            <label class="owned-label is-owned">
+              <input type="checkbox" checked onchange="toggleOwned('${r.id}')" />
+              <span>소장</span>
+            </label>
+          </td>
+          <td class="center"><span class="theme-badge ${themeCls}">${r.theme}</span></td>
+          <td class="center">${buildThumbHtml(r.id, r.name, r.img)}</td>
+          <td>
+            <div>
+              <span class="set-id">${r.id}</span>
+              <span class="set-name">${r.name}</span>
+            </div>
+            ${r.fromWishlist ? `<div class="src-badges"><span class="src-badge src-naver">찜/모듈러 연동</span></div>` : ""}
+          </td>
+          <td class="center">
+            <label class="built-label ${isBuilt ? "is-built" : ""}">
+              <input type="checkbox" ${isBuilt ? "checked" : ""} onchange="toggleBuilt('${r.id}')" />
+              <span>${isBuilt ? "조립완료" : "미조립"}</span>
+            </label>
+          </td>
+          <td class="center">
+            <div class="loc-cell">
+              <select class="loc-select ${loc.cab ? "has-val" : ""}" onchange="setItemLocation('${r.id}', 'cab', this.value); this.classList.toggle('has-val', !!this.value);">${cabOpts}</select>
+              <select class="loc-select ${loc.shelf ? "has-val" : ""}" onchange="setItemLocation('${r.id}', 'shelf', this.value); this.classList.toggle('has-val', !!this.value);">${shelfOpts}</select>
+            </div>
+          </td>
+          <td class="num col-naver">${naverHtml}</td>
+          <td class="num col-lego">${legoHtml}</td>
+          <td class="num col-cafe">${cafeHtml}</td>
+          <td><div style="display:flex; flex-wrap:wrap; gap:5px;">${links.join("")}</div></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Restore saved UI controls (fee toggles, active price mode buttons, category, active tab)
+    (function restoreSavedUi() {
+      if (savedUiState.feeChecked) document.getElementById("fee-toggle").checked = true;
+      if (savedUiState.wlFeeChecked) document.getElementById("wl-fee-toggle").checked = true;
+      document.querySelectorAll('[data-mode]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-mode') === priceMode);
+      });
+      document.querySelectorAll('[data-wlmode]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-wlmode') === wlPriceMode);
+      });
+      if (savedUiState.wlCatFilter) {
+        const sel = document.getElementById("wl-cat-select");
+        if (sel) sel.value = savedUiState.wlCatFilter;
+      }
+      document.getElementById("fee-toggle").addEventListener("change", saveUiState);
+      document.getElementById("wl-fee-toggle").addEventListener("change", saveUiState);
+      document.getElementById("wl-cat-select").addEventListener("change", saveUiState);
+      if (savedUiState.activeTab && document.getElementById("tab-" + savedUiState.activeTab)) {
+        switchTab(savedUiState.activeTab);
+      }
+    })();
+
+    initWishlistKpis();
+    updateModularSortUI();
+    updateWlSortUI();
+    updateOwnedSortUI();
+    renderTable();
+    recalculate();
+    renderWishlistTable();
+    recalcWishlist();
+    renderOwnedTable();
+  </script>
+</body>
+</html>
