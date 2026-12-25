@@ -1122,6 +1122,181 @@
       margin-left: 6px;
     }
 
+    /* Zoom / Scale Control */
+    .zoom-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 4px 8px;
+      margin-left: auto;
+    }
+    .zoom-control span {
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      font-weight: 700;
+      margin-right: 2px;
+    }
+    .zoom-btn {
+      background: transparent;
+      color: #e2e8f0;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      padding: 3px 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .zoom-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .zoom-btn.active {
+      background: var(--lego-yellow);
+      color: #0f172a;
+    }
+
+    /* Mobile Responsive Optimization */
+    @media (max-width: 768px) {
+      .container {
+        padding: 10px 8px 40px;
+      }
+      .hero {
+        padding: 14px 14px;
+        margin-bottom: 12px;
+        border-radius: 12px;
+      }
+      .hero h1 {
+        font-size: 1.15rem;
+        margin-bottom: 4px;
+      }
+      .hero p {
+        font-size: 0.76rem;
+      }
+      .btn-source {
+        padding: 6px 9px;
+        font-size: 0.74rem;
+      }
+      .sync-bar {
+        margin-top: 10px;
+        padding-top: 8px;
+        gap: 6px;
+      }
+      .sync-toast {
+        font-size: 0.72rem;
+        width: 100%;
+        margin-left: 0;
+      }
+      .zoom-control {
+        margin-left: 0;
+        width: 100%;
+        justify-content: space-between;
+      }
+      .tab-nav {
+        gap: 6px;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+      }
+      .tab-btn {
+        padding: 7px 10px;
+        font-size: 0.8rem;
+        gap: 5px;
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+      .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .card {
+        padding: 10px 12px;
+      }
+      .card-label {
+        font-size: 0.7rem;
+      }
+      .card-value {
+        font-size: 1.05rem;
+      }
+      .card-sub {
+        font-size: 0.68rem;
+      }
+      .notice-box {
+        padding: 10px 12px;
+        font-size: 0.76rem;
+        margin-bottom: 12px;
+      }
+      .calc-bar {
+        position: static;
+        padding: 10px 12px;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .calc-metrics {
+        gap: 12px;
+      }
+      .calc-item strong {
+        font-size: 0.92rem;
+      }
+      .btn-mini {
+        padding: 4px 7px;
+        font-size: 0.7rem;
+      }
+      .priority-breakdown {
+        padding: 10px 12px;
+        margin-bottom: 10px;
+      }
+      .p-card {
+        min-width: 120px;
+        padding: 7px 10px;
+      }
+      .p-card-price {
+        font-size: 0.9rem;
+      }
+      .controls-bar {
+        padding: 10px 10px;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .pill-btn {
+        padding: 4px 8px;
+        font-size: 0.73rem;
+      }
+      .search-input {
+        width: 140px;
+        padding: 5px 8px;
+        font-size: 0.76rem;
+      }
+      table {
+        min-width: 820px;
+      }
+      thead th {
+        padding: 7px 6px;
+        font-size: 0.72rem;
+      }
+      tbody td {
+        padding: 7px 6px;
+        font-size: 0.76rem;
+      }
+      .thumb-wrap, .thumb-empty {
+        width: 50px;
+        height: 40px;
+      }
+      .priority-input {
+        width: 44px;
+        padding: 3px 4px;
+        font-size: 0.76rem;
+      }
+      .loc-select {
+        font-size: 0.7rem;
+        padding: 3px 3px;
+      }
+      .listings-cell {
+        min-width: 160px;
+      }
+    }
+
     .section-title {
       font-size: 1.2rem;
       font-weight: 800;
@@ -1219,6 +1394,14 @@
         <button class="btn-source btn-sync-load" onclick="document.getElementById('import-state-file').click()">📂 저장 파일 불러오기</button>
         <button class="btn-source btn-sync-load" onclick="syncFromServerJson(true)">☁️ GitHub 저장본 불러오기</button>
         <input type="file" id="import-state-file" accept=".json" style="display:none;" onchange="importUserState(event)" />
+        <div class="zoom-control" title="화면 표시 비율 조절">
+          <span>화면 비율</span>
+          <button class="zoom-btn" data-zoom="auto" onclick="setPageZoom('auto')">자동</button>
+          <button class="zoom-btn" data-zoom="0.6" onclick="setPageZoom('0.6')">60%</button>
+          <button class="zoom-btn" data-zoom="0.75" onclick="setPageZoom('0.75')">75%</button>
+          <button class="zoom-btn" data-zoom="0.85" onclick="setPageZoom('0.85')">85%</button>
+          <button class="zoom-btn" data-zoom="1" onclick="setPageZoom('1')">100%</button>
+        </div>
         <span class="sync-toast" id="sync-toast">PC 자동저장 활성 · GitHub에 Lego_user-state.json을 함께 올리면 모바일에서도 자동 반영됩니다</span>
       </div>
     </header>
@@ -3865,6 +4048,37 @@
       }
     }
 
+    // ==================== RESPONSIVE ZOOM / SCALE ====================
+    const ZOOM_KEY = "lego_tracker_zoom_v1";
+    let currentZoomSetting = localStorage.getItem(ZOOM_KEY) || "auto";
+
+    function applyPageZoom() {
+      let factor = 1;
+      if (currentZoomSetting === "auto") {
+        const vw = window.innerWidth;
+        if (vw <= 430) factor = 0.72;
+        else if (vw <= 600) factor = 0.8;
+        else if (vw <= 768) factor = 0.88;
+        else factor = 1;
+      } else {
+        factor = parseFloat(currentZoomSetting) || 1;
+      }
+      document.documentElement.style.zoom = String(factor);
+      document.querySelectorAll("[data-zoom]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-zoom") === currentZoomSetting);
+      });
+    }
+
+    function setPageZoom(val) {
+      currentZoomSetting = val;
+      try { localStorage.setItem(ZOOM_KEY, val); } catch (e) {}
+      applyPageZoom();
+    }
+
+    window.addEventListener("resize", () => {
+      if (currentZoomSetting === "auto") applyPageZoom();
+    });
+
     initWishlistKpis();
     updateModularSortUI();
     updateWlSortUI();
@@ -3874,6 +4088,7 @@
     renderWishlistTable();
     recalcWishlist();
     renderOwnedTable();
+    applyPageZoom();
     syncFromServerJson(false);
   </script>
 </body>
