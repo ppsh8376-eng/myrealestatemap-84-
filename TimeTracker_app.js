@@ -33,6 +33,24 @@ document.addEventListener('DOMContentLoaded', () => {
         autoSyncFromJson();
     });
 
+    function shiftDate(deltaDays) {
+        const parts = (selectedDate || datePicker.value).split('-').map(Number);
+        if (parts.length !== 3) return;
+        const d = new Date(parts[0], parts[1] - 1, parts[2] + deltaDays);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        selectedDate = `${y}-${m}-${day}`;
+        datePicker.value = selectedDate;
+        loadTasks();
+        autoSyncFromJson();
+    }
+
+    const prevDateBtn = document.getElementById('prev-date-btn');
+    const nextDateBtn = document.getElementById('next-date-btn');
+    if (prevDateBtn) prevDateBtn.addEventListener('click', () => shiftDate(-1));
+    if (nextDateBtn) nextDateBtn.addEventListener('click', () => shiftDate(1));
+
     document.getElementById('import-btn').addEventListener('click', importFromExcel);
     document.getElementById('load-json-btn').addEventListener('click', loadFromJson);
     document.getElementById('export-btn').addEventListener('click', exportToExcel);
@@ -495,16 +513,17 @@ window.updateTime = function(index, field, value) {
 };
 
 function importFromExcel() {
-    const text = document.getElementById('excel-input').value.trim();
-    if (!text) {
+    const rawText = document.getElementById('excel-input').value;
+    const trimmed = rawText.trim();
+    if (!trimmed) {
         alert('엑셀 데이터를 입력칸에 붙여넣어주세요.');
         return;
     }
 
     // 모바일 동기화 코드(JSON) 확인
-    if (text.startsWith('[') && text.endsWith(']')) {
+    if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
         try {
-            const parsed = JSON.parse(text);
+            const parsed = JSON.parse(trimmed);
             if (Array.isArray(parsed)) {
                 currentTasks = parsed;
                 saveTasks();
@@ -518,12 +537,139 @@ function importFromExcel() {
         }
     }
 
-    const lines = text.split('\n');
+    const lines = rawText.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+    const dateRegex = /(\d{4})[-./](\d{1,2})[-./](\d{1,2})/;
+
+    // 다중 날짜(일주일치 등) 가로 블록 감지: 날짜 헤더 행이 있는지 먼저 확인
+    const hasDateHeader = lines.some(line => {
+        const cols = line.split('\t');
+        return cols.some(c => dateRegex.test(c.trim()));
+    });
+
+    if (hasDateHeader) {
+        const importedByDate = {};
+        let activeBlocks = []; // [{ col, dateStr }]
+        let dataRowIndex = 0;
+
+        lines.forEach(line => {
+            const cols = line.split('\t');
+
+            // 1) 날짜 헤더 행 감지 (예: 2026-12-21(월) ... 2026-12-27(일))
+            const foundBlocks = [];
+            cols.forEach((cell, cIdx) => {
+                const m = cell.trim().match(dateRegex);
+                if (m) {
+                    const y = m[1];
+                    const mo = m[2].padStart(2, '0');
+                    const d = m[3].padStart(2, '0');
+                    foundBlocks.push({ col: cIdx, dateStr: `${y}-${mo}-${d}` });
+                }
+            });
+
+            if (foundBlocks.length > 0) {
+                activeBlocks = foundBlocks;
+                dataRowIndex = 0;
+                foundBlocks.forEach(b => {
+                    if (!importedByDate[b.dateStr]) importedByDate[b.dateStr] = [];
+                });
+                return;
+            }
+
+            if (activeBlocks.length === 0) return;
+
+            // 2) 컬럼 헤더 행 건너뛰기 ('내용', '비고', '시작 시간' 등)
+            const isColHeaderRow = activeBlocks.some(b => {
+                const c0 = (cols[b.col] || '').trim();
+                const c1 = (cols[b.col + 1] || '').trim();
+                return c0 === '내용' && c1 === '비고';
+            });
+            if (isColHeaderRow) return;
+
+            // 3) 하단 요약 행 건너뛰기 ('평일' / '휴일' 합계 행)
+            const isSummaryRow = activeBlocks.some(b => {
+                const c0 = (cols[b.col] || '').trim();
+                const c2 = (cols[b.col + 2] || '').trim();
+                const c5 = (cols[b.col + 5] || '').trim();
+                return (c0 === '평일' || c0 === '휴일') && !c2 && c5.includes('%');
+            });
+            if (isSummaryRow) return;
+
+            // 완전히 빈 줄(끝부분 개행 등)은 건너뛰되, 엑셀 내부 빈 행(탭이 있거나 00:00이 있는 행)은 행 번호 유지
+            if (line.trim() === '' && cols.length <= 1) return;
+
+            dataRowIndex++;
+
+            activeBlocks.forEach(b => {
+                const content = (cols[b.col] || '').trim();
+                const note = (cols[b.col + 1] || '').trim();
+                const startTime = (cols[b.col + 2] || '').trim();
+                const endTime = (cols[b.col + 3] || '').trim();
+                let duration = (cols[b.col + 4] || '').trim();
+                const compRaw = (cols[b.col + 5] || '').trim().toUpperCase();
+
+                if (!content && !note && !startTime && !endTime) return;
+                if ((content === '평일' || content === '휴일') && !startTime && !endTime) return;
+
+                if (duration === '00:00' && !startTime && !endTime) duration = '';
+                const isCompleted = compRaw === 'O' || compRaw === '0' || Boolean(startTime && endTime);
+
+                importedByDate[b.dateStr].push({
+                    rowNumber: dataRowIndex,
+                    content,
+                    note,
+                    startTime,
+                    endTime,
+                    duration,
+                    completed: isCompleted,
+                    selected: false
+                });
+            });
+        });
+
+        const dateKeys = Object.keys(importedByDate).sort();
+        let totalTasks = 0;
+        let savedDays = 0;
+        dateKeys.forEach(dateStr => {
+            const tasks = importedByDate[dateStr];
+            localStorage.setItem(`timeTrackerTasks_${dateStr}`, JSON.stringify(tasks));
+            totalTasks += tasks.length;
+            savedDays++;
+        });
+
+        if (savedDays > 0) {
+            // 현재 선택된 날짜가 포함된 경우 그대로 유지, 아니면 가져온 첫 날짜로 이동
+            if (!importedByDate[selectedDate]) {
+                selectedDate = dateKeys[0];
+                const datePicker = document.getElementById('date-picker');
+                if (datePicker) datePicker.value = selectedDate;
+            }
+            loadTasks();
+            autoSaveToServer();
+            document.getElementById('excel-input').value = '';
+            const rangeText = dateKeys.length > 1
+                ? `${dateKeys[0]} ~ ${dateKeys[dateKeys.length - 1]}`
+                : dateKeys[0];
+            alert(`총 ${savedDays}일(${rangeText})의 ${totalTasks}개 항목을 각 날짜에 자동으로 저장했습니다!`);
+            return;
+        }
+    }
+
+    // 기존 단일 날짜 붙여넣기 (날짜 헤더가 없는 경우)
     currentTasks = [];
-    
-    lines.forEach((line, i) => {
-        const cols = line.split('\t'); 
-        if (!cols[0]?.trim() && !cols[1]?.trim() && !cols[2]?.trim()) return;
+    let rowIdx = 0;
+
+    lines.forEach(line => {
+        const cols = line.split('\t');
+        const c0 = (cols[0] || '').trim();
+        const c1 = (cols[1] || '').trim();
+        const c2 = (cols[2] || '').trim();
+        const c3 = (cols[3] || '').trim();
+
+        if (c0 === '내용' && c1 === '비고') return;
+        if ((c0 === '평일' || c0 === '휴일') && !c2 && (cols[5] || '').includes('%')) return;
+
+        rowIdx++;
+        if (!c0 && !c1 && !c2 && !c3) return;
 
         let isCompleted = false;
         if (cols[5]) {
@@ -531,18 +677,21 @@ function importFromExcel() {
             if (val === 'O' || val === '0') isCompleted = true;
         }
 
+        let duration = (cols[4] || '').trim();
+        if (duration === '00:00' && !c2 && !c3) duration = '';
+
         currentTasks.push({
-            rowNumber: i + 1,
-            content: cols[0]?.trim() || '',
-            note: cols[1]?.trim() || '',
-            startTime: cols[2]?.trim() || '',
-            endTime: cols[3]?.trim() || '',
-            duration: cols[4]?.trim() || '',
+            rowNumber: rowIdx,
+            content: c0,
+            note: c1,
+            startTime: c2,
+            endTime: c3,
+            duration,
             completed: isCompleted,
             selected: false
         });
     });
-    
+
     saveTasks();
     renderTasks();
     document.getElementById('excel-input').value = '';
@@ -586,28 +735,26 @@ function renderTasks() {
         li.className = `task-item ${statusClass}`;
         
         li.innerHTML = `
-            <div class="item-row">
-                <div class="task-text">
-                    <div class="row-number-wrapper">
-                        <input type="checkbox" class="task-select-cb" ${task.selected ? 'checked' : ''} onchange="toggleTaskSelect(${index}, this.checked)" title="항목 선택">
-                        <span>엑셀 행:</span>
-                        <input type="number" class="edit-row" value="${task.rowNumber}" onchange="updateTask(${index}, 'rowNumber', this.value)" title="엑셀 복사 시 위치할 행 번호">
-                    </div>
+            <div class="item-row item-row-top">
+                <div class="task-text-inline">
+                    <input type="checkbox" class="task-select-cb" ${task.selected ? 'checked' : ''} onchange="toggleTaskSelect(${index}, this.checked)" title="항목 선택">
+                    <input type="number" class="edit-row" value="${task.rowNumber}" onchange="updateTask(${index}, 'rowNumber', this.value)" title="엑셀 행 번호">
                     <input type="text" class="edit-title" value="${escapeHtml(task.content)}" onchange="updateTask(${index}, 'content', this.value)" placeholder="제목 입력">
-                    <input type="text" class="edit-note" value="${escapeHtml(task.note)}" onchange="updateTask(${index}, 'note', this.value)" placeholder="비고 입력">
+                    <input type="text" class="edit-note" value="${escapeHtml(task.note)}" onchange="updateTask(${index}, 'note', this.value)" placeholder="비고">
                 </div>
                 <div class="task-mini-actions">
-                    <button class="btn-icon" onclick="openCopyModal(${index})" title="이 항목만 다른 날짜로 복사">🗓️ 날짜복사</button>
-                    <button class="btn-icon" onclick="resetTime(${index})" title="시간 초기화">🔄</button>
-                    <button class="btn-icon" onclick="copyItem(${index})" title="항목 복제(현재 날짜)">📋</button>
-                    <button class="btn-icon" onclick="deleteItem(${index})" title="항목 삭제">❌</button>
+                    <button class="btn-icon btn-excel-copy" onclick="exportSingleTaskToExcel(${index}, this)" title="이 항목만 엑셀용 복사">📤 엑셀복사</button>
+                    <button class="btn-icon" onclick="openCopyModal(${index})" title="다른 날짜로 복사">🗓️ 날짜복사</button>
+                    <button class="btn-icon" onclick="resetTime(${index})" title="시간 초기화">🔄 초기화</button>
+                    <button class="btn-icon" onclick="copyItem(${index})" title="현재 날짜에 항목 복제">📋 복제</button>
+                    <button class="btn-icon btn-icon-danger" onclick="deleteItem(${index})" title="항목 삭제">❌ 삭제</button>
                 </div>
             </div>
-            <div class="item-row">
+            <div class="item-row item-row-bottom">
                 <div class="task-times-inline">
-                    <div style="align-items: flex-start;">시작 <input type="time" class="edit-time" value="${task.startTime}" onchange="updateTime(${index}, 'startTime', this.value)" title="시작 시간 직접 수정"></div>
-                    <div style="align-items: flex-start;">끝 <input type="time" class="edit-time" value="${task.endTime}" onchange="updateTime(${index}, 'endTime', this.value)" title="마침 시간 직접 수정"></div>
-                    <div>소요 <span class="duration-text">${task.duration || (isInProgress ? '진행중' : '-')}</span></div>
+                    <label class="time-chip"><span>시작</span><input type="time" class="edit-time" value="${task.startTime}" onchange="updateTime(${index}, 'startTime', this.value)" title="시작 시간 직접 수정"></label>
+                    <label class="time-chip"><span>끝</span><input type="time" class="edit-time" value="${task.endTime}" onchange="updateTime(${index}, 'endTime', this.value)" title="마침 시간 직접 수정"></label>
+                    <div class="duration-chip"><span>소요</span><span class="duration-text">${task.duration || (isInProgress ? '진행중' : '-')}</span></div>
                 </div>
                 <div class="task-main-actions">
                     <button class="btn-start" onclick="recordTime(${index}, 'start')">시작</button>
@@ -755,6 +902,33 @@ function calculateDuration(start, end) {
     return `${diffH}:${diffM}`;
 }
 
+window.exportSingleTaskToExcel = function(index, btn) {
+    const task = currentTasks[index];
+    if (!task) return;
+
+    const cb = document.getElementById('exclude-duration-cb');
+    const excludeDuration = cb && cb.checked;
+    const completedMark = task.completed ? '0' : '';
+    const text = excludeDuration
+        ? `${task.content}\t${task.note}\t${task.startTime}\t${task.endTime}`
+        : `${task.content}\t${task.note}\t${task.startTime}\t${task.endTime}\t${task.duration || ''}\t${completedMark}`;
+
+    const showCopiedFeedback = () => {
+        if (!btn) return;
+        const orig = btn.textContent;
+        btn.textContent = '✅ 복사됨';
+        setTimeout(() => { btn.textContent = orig; }, 1200);
+    };
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(showCopiedFeedback).catch(() => {
+            fallbackCopyTextToClipboard(text, showCopiedFeedback);
+        });
+    } else {
+        fallbackCopyTextToClipboard(text, showCopiedFeedback);
+    }
+};
+
 function exportToExcel() {
     if (currentTasks.length === 0) {
         alert('내보낼 데이터가 없습니다.');
@@ -791,14 +965,18 @@ function exportToExcel() {
     }
 }
 
-function fallbackCopyTextToClipboard(text) {
+function fallbackCopyTextToClipboard(text, onSuccess) {
     const textarea = document.getElementById('excel-input');
     textarea.value = text;
     textarea.select();
     try {
         const successful = document.execCommand('copy');
         if (successful) {
-            alert(`${selectedDate} 결과가 복사되었습니다! 입력칸의 텍스트가 복사되었으니 엑셀에 붙여넣기 하세요.`);
+            if (typeof onSuccess === 'function') {
+                onSuccess();
+            } else {
+                alert(`${selectedDate} 결과가 복사되었습니다! 입력칸의 텍스트를 복사되었으니 엑셀에 붙여넣기 하세요.`);
+            }
         } else {
             alert('클립보드 복사에 실패했습니다. 위 입력칸의 텍스트를 직접 복사하세요.');
         }
