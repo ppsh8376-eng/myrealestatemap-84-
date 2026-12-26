@@ -1728,13 +1728,14 @@
                 subTextColor = '#333';
             }
 
-            var content = `
-                <div class="sch-wrapper">
-                    <div class="sch-subtext" style="background-color: ${subBgColor}; color: ${subTextColor};">${subText}</div>
-                    <div class="sch-badge" style="background-color: ${badgeColor};">${shortName}</div>
-                </div>
+            var el = document.createElement('div');
+            el.className = 'sch-wrapper';
+            el.innerHTML = `
+                <div class="sch-subtext" style="background-color: ${subBgColor}; color: ${subTextColor};">${subText}</div>
+                <div class="sch-badge" style="background-color: ${badgeColor};">${shortName}</div>
             `;
-            item.marker = new kakao.maps.CustomOverlay({ position: new kakao.maps.LatLng(sch.lat, sch.lng), content: content, zIndex: 10 });
+            item.el = el;
+            item.marker = new kakao.maps.CustomOverlay({ position: new kakao.maps.LatLng(sch.lat, sch.lng), content: el, zIndex: 10 });
             return item.marker;
         }
 
@@ -2155,10 +2156,11 @@
                 }
             }
 
-            // 2. 학교 (초/중/고)
+            // 2. 학교 (초/중/고) + 같은 부지/인접 학교 세로 자동 정렬
             syncLazyGroup(elemItems, showElem, box, ensureSchoolMarker);
             syncLazyGroup(midItems, showMid, box, ensureSchoolMarker);
             syncLazyGroup(highItems, showHigh, box, ensureSchoolMarker);
+            layoutVisibleSchoolLabels();
 
             // 3. 상권/병원
             syncLazyGroup(amenityItems, showAmenities, box, ensureAmenityMarker);
@@ -2183,6 +2185,41 @@
                     }
                 }
             });
+        }
+
+        // 📚 같은 부지/인접(반경 ~75m 이내)에 겹친 학교 배지를 세로로 깔끔하게 자동 정렬
+        function layoutVisibleSchoolLabels() {
+            var visibleSchools = [];
+            var groups = [elemItems, midItems, highItems];
+            for (var g = 0; g < groups.length; g++) {
+                var arr = groups[g];
+                for (var i = 0; i < arr.length; i++) {
+                    if (arr[i]._onMap && arr[i].el) visibleSchools.push(arr[i]);
+                }
+            }
+
+            var clusters = [];
+            var THRESHOLD = 0.00075; // 약 75m 이내를 동일 부지/겹침 학교로 판단
+            for (var i = 0; i < visibleSchools.length; i++) {
+                var item = visibleSchools[i];
+                var placed = false;
+                for (var c = 0; c < clusters.length; c++) {
+                    var rep = clusters[c][0];
+                    if (Math.abs(item.data.lat - rep.data.lat) <= THRESHOLD && Math.abs(item.data.lng - rep.data.lng) <= THRESHOLD) {
+                        clusters[c].push(item);
+                        placed = true;
+                        break;
+                    }
+                }
+                if (!placed) clusters.push([item]);
+            }
+
+            for (var c = 0; c < clusters.length; c++) {
+                var grp = clusters[c];
+                for (var idx = 0; idx < grp.length; idx++) {
+                    grp[idx].el.style.marginTop = (-8 - idx * 35) + 'px';
+                }
+            }
         }
 
         var _vpRaf = null;
