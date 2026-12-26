@@ -284,8 +284,9 @@
         <div id="memo-apts" style="font-size: 12px; font-weight: bold; color: #007BFF; margin-bottom: 8px; word-break: keep-all; line-height: 1.4;"></div>
         <div id="related-memos-box" style="display: none; margin-bottom: 10px; background: #F5F9FF; border: 1px solid #BBDEFB; border-radius: 6px; padding: 8px; max-height: 170px; overflow-y: auto;"></div>
         <textarea id="memo-text" placeholder="선택한 단지들에 대한 비교나 메모를 남겨보세요!" style="width: 100%; height: 85px; padding: 8px; font-family: 'Malgun Gothic', sans-serif; font-size: 12px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; resize: none; box-sizing: border-box;"></textarea>
-        <div style="display: flex; justify-content: flex-end;">
-            <button onclick="saveMemo()" style="padding: 6px 14px; background: #fff; color: #333; border: 1px solid #ccc; border-radius: 4px; font-weight: bold; cursor: pointer; transition: 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">저장하기</button>
+        <div style="display: flex; justify-content: flex-end; gap: 6px;">
+            <button id="btn-delete-memo" onclick="deleteCurrentMemo()" style="display: none; padding: 6px 12px; background: #FFEBEE; color: #C62828; border: 1px solid #EF9A9A; border-radius: 4px; font-weight: bold; cursor: pointer; transition: 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">🗑️ 삭제하기</button>
+            <button id="btn-save-memo" onclick="saveMemo()" style="padding: 6px 14px; background: #fff; color: #333; border: 1px solid #ccc; border-radius: 4px; font-weight: bold; cursor: pointer; transition: 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">저장하기</button>
         </div>
     </div>
 
@@ -737,7 +738,10 @@
             document.getElementById('memo-apts').innerText = "📌 비교/메모: " + names.join(' vs ');
             
             var currentKey = 'memo_uid_' + selectedApts.slice().sort().join('|');
-            document.getElementById('memo-text').value = localStorage.getItem(currentKey) || '';
+            var savedCurrent = localStorage.getItem(currentKey) || '';
+            document.getElementById('memo-text').value = savedCurrent;
+            var delBtn = document.getElementById('btn-delete-memo');
+            if (delBtn) delBtn.style.display = savedCurrent.trim() ? 'inline-block' : 'none';
 
             // 🔗 선택한 단지가 포함된 다른 묶음 비교 메모 자동 검색 및 표시
             var relatedBox = document.getElementById('related-memos-box');
@@ -775,9 +779,10 @@
                     related.forEach(function(item) {
                         var safeUidArg = item.uidStr.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
                         html += `
-                            <div onclick="loadMemoSelection('${safeUidArg}')" style="background: #fff; border: 1px solid #DCE7F5; border-radius: 5px; padding: 6px 8px; margin-bottom: 5px; cursor: pointer; transition: background 0.15s;" onmouseover="this.style.background='#EBF3FE'" onmouseout="this.style.background='#fff'">
+                            <div onclick="loadMemoSelection('${safeUidArg}')" style="position: relative; background: #fff; border: 1px solid #DCE7F5; border-radius: 5px; padding: 6px 32px 6px 8px; margin-bottom: 5px; cursor: pointer; transition: background 0.15s;" onmouseover="this.style.background='#EBF3FE'" onmouseout="this.style.background='#fff'">
                                 <div style="font-size: 11px; font-weight: bold; color: #0D47A1; margin-bottom: 3px;">📌 ${esc(item.title)}</div>
                                 <div style="font-size: 11px; color: #222; white-space: pre-wrap; line-height: 1.35;">${esc(item.text)}</div>
+                                <button onclick="event.stopPropagation(); deleteMemoByUidStr('${safeUidArg}');" title="이 비교 메모 삭제" style="position: absolute; top: 6px; right: 6px; background: #FFEBEE; color: #C62828; border: 1px solid #EF9A9A; border-radius: 4px; padding: 2px 5px; font-size: 10px; cursor: pointer; line-height: 1.2;">🗑️</button>
                             </div>
                         `;
                     });
@@ -814,18 +819,54 @@
                 }
             });
             
-            var btn = document.querySelector('#memo-panel button:last-child');
+            var btn = document.getElementById('btn-save-memo') || document.querySelector('#memo-panel button:last-child');
             var originalText = btn.innerText;
             var originalBg = btn.style.background;
             var originalColor = btn.style.color;
             btn.innerText = "✅ 저장 완료!";
             btn.style.background = "#2E7D32";
             btn.style.color = "#fff";
+            updateMemoPanel();
             setTimeout(function() {
                 btn.innerText = originalText;
                 btn.style.background = originalBg;
                 btn.style.color = originalColor;
             }, 1500);
+        }
+
+        function refreshAptMemoBadges() {
+            checkMemos();
+            Object.values(aptData).forEach(function(pos) {
+                var existIndex = selectedApts.indexOf(pos.uid);
+                if (pos.boxMarker) {
+                    if (pos._onMap || existIndex !== -1) {
+                        pos.boxMarker.setContent(getBoxContent(pos, existIndex !== -1));
+                        pos._dirty = false;
+                    } else {
+                        pos._dirty = true;
+                    }
+                }
+            });
+            if (showMemoListPanel) loadMemoList();
+        }
+
+        function deleteCurrentMemo() {
+            if (selectedApts.length === 0) return;
+            if (!confirm("현재 선택한 단지의 메모를 삭제할까요?")) return;
+            var key = 'memo_uid_' + selectedApts.slice().sort().join('|');
+            localStorage.removeItem(key);
+            refreshAptMemoBadges();
+            updateMemoPanel();
+            showToast('🗑️ 메모가 삭제되었습니다.');
+        }
+
+        function deleteMemoByUidStr(uidStr) {
+            if (!uidStr) return;
+            if (!confirm("이 비교 메모를 삭제할까요?")) return;
+            localStorage.removeItem('memo_uid_' + uidStr);
+            refreshAptMemoBadges();
+            updateMemoPanel();
+            showToast('🗑️ 비교 메모가 삭제되었습니다.');
         }
 
         function clearSelection() {
