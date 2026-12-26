@@ -116,7 +116,7 @@
             .price-legend-box { bottom: 55px; left: 5px; width: 60px; }
             .legend-row { font-size: 9px; height: 18px; line-height: 18px; }
             #bottom-right-container { bottom: 5px !important; right: 5px !important; }
-            #memo-panel { width: 90%; bottom: 5px; padding: 10px; }
+            #memo-panel { width: 92%; bottom: 54px !important; padding: 10px; }
             #backup-panel { width: 90%; padding: 15px; }
             .process-panel, #memo-list-panel, #user-memo-panel { width: 250px !important; right: 0 !important; top: 100% !important; margin-top: 8px !important; }
             .calendar-panel { width: 330px !important; max-width: 92vw !important; right: 0 !important; top: 100% !important; margin-top: 8px !important; }
@@ -140,6 +140,7 @@
             <div class="nav-row">
                 <button class="nav-btn btn-on" id="btn-apt" onclick="toggleApt()">단지 시세 (74)</button>
                 <button class="nav-btn btn-off" id="btn-struct" onclick="toggleStruct()">구조/방화장실</button>
+                <button class="nav-btn btn-on" id="btn-boundary" onclick="toggleBoundary()">행정경계</button>
             </div>
             <div class="nav-row">
                 <button class="nav-btn btn-on" id="btn-elem" onclick="toggleSchool('elem')">초등학교</button>
@@ -275,13 +276,14 @@
 
 
     <!-- 하단 중앙 다중 선택 메모 패널 (초기엔 숨김 처리됨) -->
-    <div id="memo-panel" style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 2000; background: rgba(255,255,255,0.95); padding: 15px; border: 2px solid #333; border-radius: 8px; display: none; flex-direction: column; width: 380px; box-shadow: 0 6px 16px rgba(0,0,0,0.4); pointer-events: auto;">
+    <div id="memo-panel" style="position: absolute; bottom: 68px; left: 50%; transform: translateX(-50%); z-index: 2500; background: rgba(255,255,255,0.97); padding: 14px; border: 2px solid #333; border-radius: 8px; display: none; flex-direction: column; width: 400px; max-height: 70vh; overflow-y: auto; box-shadow: 0 6px 16px rgba(0,0,0,0.4); pointer-events: auto;">
         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #333; padding-bottom: 8px; margin-bottom: 10px;">
             <div style="font-weight: 900; font-size: 14px;">📝 다중 단지 비교/메모</div>
             <button onclick="clearSelection()" style="background: #fff; border: 1px solid #ccc; border-radius: 4px; padding: 4px 8px; cursor: pointer; font-size: 12px; font-weight: bold; color: #333; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">✖ 닫기</button>
         </div>
         <div id="memo-apts" style="font-size: 12px; font-weight: bold; color: #007BFF; margin-bottom: 8px; word-break: keep-all; line-height: 1.4;"></div>
-        <textarea id="memo-text" placeholder="선택한 단지들에 대한 비교나 메모를 남겨보세요! (자동 저장됨)" style="width: 100%; height: 90px; padding: 8px; font-family: 'Malgun Gothic', sans-serif; font-size: 12px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; resize: none; box-sizing: border-box;"></textarea>
+        <div id="related-memos-box" style="display: none; margin-bottom: 10px; background: #F5F9FF; border: 1px solid #BBDEFB; border-radius: 6px; padding: 8px; max-height: 170px; overflow-y: auto;"></div>
+        <textarea id="memo-text" placeholder="선택한 단지들에 대한 비교나 메모를 남겨보세요!" style="width: 100%; height: 85px; padding: 8px; font-family: 'Malgun Gothic', sans-serif; font-size: 12px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; resize: none; box-sizing: border-box;"></textarea>
         <div style="display: flex; justify-content: flex-end;">
             <button onclick="saveMemo()" style="padding: 6px 14px; background: #fff; color: #333; border: 1px solid #ccc; border-radius: 4px; font-weight: bold; cursor: pointer; transition: 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">저장하기</button>
         </div>
@@ -397,6 +399,7 @@
                     showHigh: showHigh,
                     showAmenities: showAmenities,
                     showFutureSubway: showFutureSubway,
+                    showBoundary: showBoundary,
                     subwayLines: subLineStates
                 };
                 savedToggles = state;
@@ -412,6 +415,8 @@
         var showHigh = getSavedBool('showHigh', true);
         var showAmenities = getSavedBool('showAmenities', false);
         var showFutureSubway = getSavedBool('showFutureSubway', true);
+        var showBoundary = getSavedBool('showBoundary', true);
+        var boundaryPolygons = [];
 
         // 초기 버튼/패널 UI 상태 즉시 반영
         (function applyInitialToggleUI() {
@@ -424,6 +429,8 @@
             if (btnApt) btnApt.className = showApt ? "nav-btn btn-on" : "nav-btn btn-off";
             var btnStruct = document.getElementById('btn-struct');
             if (btnStruct) btnStruct.className = showStruct ? "nav-btn btn-on" : "nav-btn btn-off";
+            var btnBnd = document.getElementById('btn-boundary');
+            if (btnBnd) btnBnd.className = showBoundary ? "nav-btn btn-on" : "nav-btn btn-off";
             var btnElem = document.getElementById('btn-elem');
             if (btnElem) btnElem.className = showElem ? "nav-btn btn-on" : "nav-btn btn-off";
             var btnMid = document.getElementById('btn-mid');
@@ -729,8 +736,58 @@
             var names = selectedApts.map(function(uid) { return aptData[uid] ? aptData[uid].name : '알수없음'; });
             document.getElementById('memo-apts').innerText = "📌 비교/메모: " + names.join(' vs ');
             
-            var key = 'memo_uid_' + selectedApts.slice().sort().join('|');
-            document.getElementById('memo-text').value = localStorage.getItem(key) || '';
+            var currentKey = 'memo_uid_' + selectedApts.slice().sort().join('|');
+            document.getElementById('memo-text').value = localStorage.getItem(currentKey) || '';
+
+            // 🔗 선택한 단지가 포함된 다른 묶음 비교 메모 자동 검색 및 표시
+            var relatedBox = document.getElementById('related-memos-box');
+            if (relatedBox) {
+                var related = [];
+                for (var i = 0; i < localStorage.length; i++) {
+                    var k = localStorage.key(i);
+                    if (!k.startsWith('memo_uid_') || k === currentKey) continue;
+                    var rawVal = localStorage.getItem(k);
+                    if (!rawVal || !rawVal.trim()) continue;
+                    var uidStr = k.replace('memo_uid_', '');
+                    var uids = uidStr.split('|');
+                    var matchesAll = selectedApts.every(function(selUid) {
+                        return uids.indexOf(selUid) !== -1;
+                    });
+                    if (matchesAll) {
+                        var groupNames = uids.map(function(u) {
+                            if (aptData[u]) return aptData[u].name;
+                            var parts = u.split('_');
+                            return parts.length > 1 ? parts.slice(1).join('_') : u;
+                        });
+                        related.push({
+                            uidStr: uidStr,
+                            title: groupNames.join(' vs '),
+                            text: rawVal
+                        });
+                    }
+                }
+
+                if (related.length > 0) {
+                    var esc = function(s) {
+                        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+                    };
+                    var html = `<div style="font-size: 11px; font-weight: 900; color: #1565C0; margin-bottom: 6px;">🔗 이 단지가 포함된 비교 메모 (${related.length}건) <span style="font-weight: normal; color: #666;">- 클릭 시 해당 묶음으로 편집</span></div>`;
+                    related.forEach(function(item) {
+                        var safeUidArg = item.uidStr.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                        html += `
+                            <div onclick="loadMemoSelection('${safeUidArg}')" style="background: #fff; border: 1px solid #DCE7F5; border-radius: 5px; padding: 6px 8px; margin-bottom: 5px; cursor: pointer; transition: background 0.15s;" onmouseover="this.style.background='#EBF3FE'" onmouseout="this.style.background='#fff'">
+                                <div style="font-size: 11px; font-weight: bold; color: #0D47A1; margin-bottom: 3px;">📌 ${esc(item.title)}</div>
+                                <div style="font-size: 11px; color: #222; white-space: pre-wrap; line-height: 1.35;">${esc(item.text)}</div>
+                            </div>
+                        `;
+                    });
+                    relatedBox.innerHTML = html;
+                    relatedBox.style.display = 'block';
+                } else {
+                    relatedBox.innerHTML = '';
+                    relatedBox.style.display = 'none';
+                }
+            }
         }
 
         function saveMemo() {
@@ -1327,6 +1384,14 @@
                 .catch(function() {});
         })();
 
+        function toggleBoundary() {
+            showBoundary = !showBoundary;
+            var btn = document.getElementById('btn-boundary');
+            btn.className = showBoundary ? "nav-btn btn-on" : "nav-btn btn-off";
+            boundaryPolygons.forEach(function(p) { p.setMap(showBoundary ? map : null); });
+            saveToggleStates();
+        }
+
         var geojson = {"type":"FeatureCollection","features":[{"type":"Feature","properties":{"code":"39020","name":"서귀포시","name_eng":"Seogwipo-si","base_year":"2013"},"geometry":{"type":"Polygon","coordinates":[[[126.1701670531016,33.27833920373795],[126.17796199822318,33.28904450342792],[126.20366562455006,33.292582069125935],[126.23227804627976,33.28054651709448],[126.27081469983565,33.29305651947374],[126.28692516789717,33.3095121006344],[126.32582807936741,33.32307849544494],[126.33863040850332,33.33700002289742],[126.37692773779688,33.34348978209229],[126.42008790072302,33.33448285889923],[126.43967991919219,33.34042205120408],[126.44742456956253,33.35529267692266],[126.4918716225209,33.351283204155564],[126.54001194569452,33.35949354681064],[126.55310458705854,33.368769331336765],[126.5830715764017,33.368027779973275],[126.65655971322707,33.39658294968576],[126.68911351796443,33.39691133705054],[126.70784071345439,33.41819831436605],[126.73472429940135,33.422146338653775],[126.75951968887561,33.41497179862364],[126.79074582138537,33.43825351998022],[126.82385785054652,33.44338028367965],[126.8898274152664,33.47823603716075],[126.90529687529418,33.480086403367224],[126.91451306461225,33.46996423390579],[126.93834260748045,33.47055272752707],[126.91017277435895,33.402610687558585],[126.90919306806411,33.3879255679562],[126.87535882585192,33.36822409322237],[126.8705501162605,33.34975159885652],[126.84671810776004,33.33005904428782],[126.83805963301805,33.30541883125935],[126.81058128765947,33.29810905802241],[126.78058721090692,33.30348117728641],[126.74744517061241,33.27477917807315],[126.69397491052028,33.26589785324775],[126.66139509103422,33.26764883602634],[126.64370899012728,33.26176379473827],[126.62124671799259,33.238001461003755],[126.60023270919079,33.23253794499945],[126.58793276547512,33.24078903556731],[126.55000275643071,33.233994617394124],[126.52287888872885,33.237410624439875],[126.5112182224236,33.226741039104716],[126.47233571972863,33.219241198557235],[126.45245786615838,33.23676200849374],[126.43326944303328,33.22862021392413],[126.41456422346796,33.24077765309614],[126.38663415314419,33.2281960784446],[126.32186188505729,33.2348134021202],[126.29961093191966,33.219470994774156],[126.29462959454436,33.20325737472914],[126.27360444082919,33.19065258266024],[126.2344607950971,33.231192587887506],[126.20182608174507,33.242644947267415],[126.18421578146823,33.2556336839387],[126.1701670531016,33.27833920373795]]]}},
 {"type":"Feature","properties":{"code":"39010","name":"제주시","name_eng":"Jeju-si","base_year":"2013"},"geometry":{"type":"MultiPolygon","coordinates":[[[[126.95749379080732,33.52245641440839],[126.9731989684708,33.498754077952555],[126.94954584507536,33.4895447597362],[126.94279608187666,33.50103054337929],[126.95749379080732,33.52245641440839]]],[[[126.90529687529418,33.480086403367224],[126.8898274152664,33.47823603716075],[126.82385785054652,33.44338028367965],[126.79074582138537,33.43825351998022],[126.75951968887561,33.41497179862364],[126.73472429940135,33.422146338653775],[126.70784071345439,33.41819831436605],[126.68911351796443,33.39691133705054],[126.65655971322707,33.39658294968576],[126.5830715764017,33.368027779973275],[126.55310458705854,33.368769331336765],[126.54001194569452,33.35949354681064],[126.4918716225209,33.351283204155564],[126.44742456956253,33.35529267692266],[126.43967991919219,33.34042205120408],[126.42008790072302,33.33448285889923],[126.37692773779688,33.34348978209229],[126.33863040850332,33.33700002289742],[126.32582807936741,33.32307849544494],[126.28692516789717,33.3095121006344],[126.27081469983565,33.29305651947374],[126.23227804627976,33.28054651709448],[126.20366562455006,33.292582069125935],[126.17796199822318,33.28904450342792],[126.1701670531016,33.27833920373795],[126.16319295942347,33.32059642402829],[126.1692541537235,33.34310558958249],[126.21461375807213,33.37309156042842],[126.2619192214544,33.413737972061774],[126.26197058380335,33.43142547688364],[126.3070400569873,33.44823091074929],[126.31005406486322,33.463098336550836],[126.33749501698236,33.46367421762971],[126.38761176138898,33.4865145900699],[126.39670361974751,33.4811364736424],[126.48208433034038,33.50677622835366],[126.49529547568828,33.5184121837681],[126.51667984271614,33.51331402436857],[126.54176863235955,33.527562476211756],[126.55087422195945,33.51759024881304],[126.58362236141552,33.523927713435334],[126.59940627536525,33.53451980393117],[126.63484958960886,33.53527429124482],[126.64568938881722,33.553414822717535],[126.66008979414049,33.548871831149306],[126.75800613842082,33.55555170516014],[126.78655545465347,33.562854180697364],[126.80185825451599,33.553702356637885],[126.82997198815602,33.55685083846837],[126.8331417008821,33.543008206988866],[126.85956040111658,33.5237459631211],[126.87389326759744,33.52840985278047],[126.9044869524447,33.52306487335703],[126.91799070617053,33.498337310154],[126.90529687529418,33.480086403367224]]]]}},
 {"type":"Feature","properties":{"code":"38400","name":"합천군","name_eng":"Hapcheon-gun","base_year":"2013"},"geometry":{"type":"Polygon","coordinates":[[[128.16624529480816,35.77401846166936],[128.1664702916369,35.75973538713466],[128.1894575867061,35.751146695515],[128.20376038881219,35.71979380237135],[128.20429067824932,35.68136577618283],[128.16631648353624,35.67023484769286],[128.1659217940842,35.650471858798795],[128.18707873977326,35.65477072180895],[128.20320925841966,35.64077141381145],[128.26329705154626,35.63966480980178],[128.2805996850208,35.64872993618149],[128.30824855773733,35.652120313603305],[128.35712252872025,35.63944851830449],[128.36455141800863,35.60886521477258],[128.35409802241534,35.60371927292992],[128.36393478624836,35.574975399652736],[128.3524935496341,35.55000008227065],[128.35496578489835,35.531894795852615],[128.3744422383229,35.515918290232825],[128.37407817895624,35.49890497146474],[128.34872680409157,35.497321764508584],[128.31804497181153,35.51223556949818],[128.27145497185825,35.507959905286114],[128.25718580241585,35.49069085259646],[128.21164046549285,35.47987941280686],[128.20932135887128,35.44514848238987],[128.18760031125066,35.416098144676965],[128.19163963328742,35.395600668867864],[128.15025100085697,35.3829356736949],[128.13122380773524,35.38470212549547],[128.0974979573329,35.36509977790733],[128.08252050187886,35.367071488869165],[128.0911919700177,35.376295973942185],[128.06149064233767,35.40249128057027],[128.0370495961085,35.412354291679875],[127.98909413543431,35.44239897076061],[127.9644438069297,35.49708390818465],[127.96199110121547,35.515544170593],[127.9572157884059,35.54689130661954],[127.98168204634861,35.5604840613817],[128.00000000005576,35.62512172418849],[128.02274033148038,35.648851589143554],[128.04669466251949,35.65846299958867],[128.05252951106863,35.67512928831512],[128.09341425381487,35.679002127942525],[128.04635387023492,35.7491552480925],[128.0530956577539,35.775203641092915],[128.03781558941037,35.78313812768474],[128.05675234917973,35.80278899493612],[128.07162436990026,35.803127367997455],[128.09285821427525,35.82781190417947],[128.12631731840716,35.81934758210269],[128.13099154092245,35.78636777785382],[128.16624529480816,35.77401846166936]]]}},
@@ -1581,7 +1646,8 @@
         if (geojson) {
             geojson.features.forEach(function(f) {
                 var path = f.geometry.coordinates[0].map(c => new kakao.maps.LatLng(c[1], c[0]));
-                new kakao.maps.Polygon({ map: map, path: path, strokeWeight: 2, strokeColor: '#555555', strokeOpacity: 0.4, fillColor: '#FFFFFF', fillOpacity: 0.0 });
+                var poly = new kakao.maps.Polygon({ map: showBoundary ? map : null, path: path, strokeWeight: 2, strokeColor: '#555555', strokeOpacity: 0.4, fillColor: '#FFFFFF', fillOpacity: 0.0 });
+                boundaryPolygons.push(poly);
             });
         }
 
@@ -1804,6 +1870,7 @@
                             lng: Number(st.lng.toFixed(6))
                         };
                         saveSubwayPosOverrides();
+                        layoutOverlappingSubwayLabels();
                         showToast('🚇 ' + st.station + ' 위치가 저장되었습니다.');
                     }
                 }
@@ -1887,7 +1954,7 @@
                     });
                     var el = createDraggableStationElement(st, st._key, lineData, stIdx, ov, bgPolyline, mainPolyline);
                     ov.setContent(el);
-                    stationItems.push({ st: st, stIdx: stIdx, overlay: ov, _onMap: false });
+                    stationItems.push({ st: st, stIdx: stIdx, overlay: ov, el: el, _onMap: false });
                 });
 
                 subwayLinesObj[lineName] = {
@@ -1913,7 +1980,48 @@
             if (filterListEl) {
                 filterListEl.innerHTML = filterHtml;
             }
+            layoutOverlappingSubwayLabels();
         })();
+
+        // 📚 같은 위치(환승역 등 반경 ~45m 이내)에 겹친 예정 역 라벨을 세로로 깔끔하게 자동 정렬
+        function layoutOverlappingSubwayLabels() {
+            var active = [];
+            Object.keys(subwayLinesObj).forEach(function(lineName) {
+                var obj = subwayLinesObj[lineName];
+                if (!showFutureSubway || !obj.visible) return;
+                for (var i = 0; i < obj.stationItems.length; i++) {
+                    active.push(obj.stationItems[i]);
+                }
+            });
+
+            var clusters = [];
+            var THRESHOLD = 0.00045; // 약 45m 이내를 동일/겹침 역으로 판단
+            for (var i = 0; i < active.length; i++) {
+                var item = active[i];
+                var placed = false;
+                for (var c = 0; c < clusters.length; c++) {
+                    var rep = clusters[c][0];
+                    if (Math.abs(item.st.lat - rep.st.lat) <= THRESHOLD && Math.abs(item.st.lng - rep.st.lng) <= THRESHOLD) {
+                        clusters[c].push(item);
+                        placed = true;
+                        break;
+                    }
+                }
+                if (!placed) clusters.push([item]);
+            }
+
+            for (var c = 0; c < clusters.length; c++) {
+                var group = clusters[c];
+                for (var idx = 0; idx < group.length; idx++) {
+                    var el = group[idx].el;
+                    if (!el) continue;
+                    var labelBox = el.querySelector('.sub-label-box');
+                    if (labelBox) {
+                        labelBox.style.bottom = (11 + idx * 44) + 'px';
+                    }
+                }
+            }
+        }
 
         function resetSubwayPositions() {
             if (!confirm('드래그로 수정한 모든 예정 지하철 역 위치를 기본 좌표로 초기화할까요?')) return;
@@ -1930,6 +2038,7 @@
                 });
                 obj.polylines.forEach(function(pl) { pl.setPath(obj.lineData.path); });
             });
+            layoutOverlappingSubwayLabels();
             refreshVisibleOverlays();
             showToast('🔄 예정 지하철 역 위치가 초기화되었습니다.');
         }
@@ -1940,6 +2049,7 @@
                 var shouldShow = showFutureSubway && obj.visible;
                 obj.polylines.forEach(function(pl) { pl.setMap(shouldShow ? map : null); });
             });
+            layoutOverlappingSubwayLabels();
             refreshVisibleOverlays();
         }
 
