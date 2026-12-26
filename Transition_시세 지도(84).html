@@ -2025,16 +2025,19 @@
             layoutOverlappingSubwayLabels();
         })();
 
-        // 📚 같은 위치(환승역 등 반경 ~45m 이내)에 겹친 예정 역 라벨을 세로로 깔끔하게 자동 정렬
+        // 📚 같은 위치(환승역 등)에 겹친 역 라벨 세로 정렬 + 인근 단지 팻말과 겹치면 역 팻말을 위로 자동 올림
         function layoutOverlappingSubwayLabels() {
             var active = [];
             Object.keys(subwayLinesObj).forEach(function(lineName) {
                 var obj = subwayLinesObj[lineName];
                 if (!showFutureSubway || !obj.visible) return;
                 for (var i = 0; i < obj.stationItems.length; i++) {
-                    active.push(obj.stationItems[i]);
+                    if (obj.stationItems[i]._onMap || obj.stationItems[i].st._dragging) {
+                        active.push(obj.stationItems[i]);
+                    }
                 }
             });
+            if (active.length === 0) return;
 
             var clusters = [];
             var THRESHOLD = 0.00045; // 약 45m 이내를 동일/겹침 역으로 판단
@@ -2052,14 +2055,56 @@
                 if (!placed) clusters.push([item]);
             }
 
+            var proj = (showApt && map && map.getProjection) ? map.getProjection() : null;
+            var visibleAptPts = [];
+            if (proj) {
+                for (var a = 0; a < aptList.length; a++) {
+                    var p = aptList[a];
+                    if (!p._onMap) continue;
+                    var aptPt = proj.containerPointFromCoords(new kakao.maps.LatLng(p.lat, p.lng));
+                    if (aptPt) {
+                        // 단지 팻말 높이 추정 (등급/용적률/재건축 배지 포함)
+                        var boxH = 72;
+                        if (p.rank_grade_html) boxH += 22;
+                        if (p.far_html) boxH += 20;
+                        if (p.regen_type) boxH += 20;
+                        visibleAptPts.push({ x: aptPt.x, topY: aptPt.y - boxH, bottomY: aptPt.y - 6 });
+                    }
+                }
+            }
+
             for (var c = 0; c < clusters.length; c++) {
                 var group = clusters[c];
+                var extraLift = 0;
+
+                if (proj && visibleAptPts.length > 0) {
+                    var repSt = group[0].st;
+                    var stPt = proj.containerPointFromCoords(new kakao.maps.LatLng(repSt.lat, repSt.lng));
+                    if (stPt) {
+                        var baseBottom = 11;
+                        var groupHeight = group.length * 44;
+                        for (var pass = 0; pass < 2; pass++) {
+                            var labelBottomY = stPt.y - (baseBottom + extraLift);
+                            var labelTopY = labelBottomY - groupHeight;
+                            for (var a = 0; a < visibleAptPts.length; a++) {
+                                var ap = visibleAptPts[a];
+                                if (Math.abs(stPt.x - ap.x) < 105 && labelBottomY > ap.topY && labelTopY < ap.bottomY) {
+                                    var neededLift = Math.ceil(stPt.y - ap.topY) + 6 - baseBottom;
+                                    if (neededLift > extraLift) {
+                                        extraLift = Math.min(neededLift, 165);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
                 for (var idx = 0; idx < group.length; idx++) {
                     var el = group[idx].el;
                     if (!el) continue;
                     var labelBox = el.querySelector('.sub-label-box');
                     if (labelBox) {
-                        labelBox.style.bottom = (11 + idx * 44) + 'px';
+                        labelBox.style.bottom = (11 + extraLift + idx * 44) + 'px';
                     }
                 }
             }
@@ -2226,6 +2271,7 @@
                     }
                 }
             });
+            layoutOverlappingSubwayLabels();
         }
 
         // 📚 같은 부지/인접(반경 ~75m 이내)에 겹친 학교 배지를 세로로 깔끔하게 자동 정렬
