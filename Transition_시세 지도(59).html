@@ -288,15 +288,17 @@
     </div>
 
     <!-- 백업/복원 패널 -->
-    <div id="backup-panel" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 3000; background: rgba(255,255,255,0.95); padding: 20px; border: 2px solid #333; border-radius: 8px; display: none; flex-direction: column; width: 400px; box-shadow: 0 6px 16px rgba(0,0,0,0.5); pointer-events: auto;">
+    <div id="backup-panel" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 3000; background: rgba(255,255,255,0.95); padding: 20px; border: 2px solid #333; border-radius: 8px; display: none; flex-direction: column; width: 420px; box-shadow: 0 6px 16px rgba(0,0,0,0.5); pointer-events: auto;">
         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #333; padding-bottom: 8px; margin-bottom: 10px;">
             <div style="font-weight: 900; font-size: 15px;" id="backup-title">💾 데이터 백업/복원</div>
             <button onclick="document.getElementById('backup-panel').style.display='none'" style="background: none; border: none; cursor: pointer; font-size: 14px; font-weight: bold; color: #555;">✖ 닫기</button>
         </div>
         <div id="backup-desc" style="font-size: 12px; margin-bottom: 10px; color: #333; line-height: 1.4;"></div>
         <textarea id="backup-textarea" style="width: 100%; height: 120px; padding: 8px; font-size: 11px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; resize: none; box-sizing: border-box;"></textarea>
-        <div style="display: flex; justify-content: flex-end; gap: 8px;">
-            <button id="backup-action-btn" style="padding: 8px 16px; background: #333; color: #fff; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; transition: 0.2s;">실행</button>
+        <input type="file" id="backup-file-input" accept=".json,application/json" style="display: none;">
+        <div style="display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;">
+            <button id="backup-file-btn" style="padding: 8px 14px; background: #1976D2; color: #fff; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; transition: 0.2s;">💾 JSON 파일 저장</button>
+            <button id="backup-action-btn" style="padding: 8px 14px; background: #333; color: #fff; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; transition: 0.2s;">실행</button>
         </div>
     </div>
 
@@ -1164,56 +1166,124 @@
             }
         }
 
-        function exportData() {
-            var data = {};
+        function isSyncableKey(key) {
+            return key.startsWith('memo_uid_') || key.startsWith('memo_multi_') || key.startsWith('imjang_cal_') || key.startsWith('user_memo_') || key.endsWith('_folder_states') || key.endsWith('_custom_order') || key === 'map_toggle_states_v1' || key === 'future_subway_pos_overrides';
+        }
+
+        function buildSortedBackupObj() {
+            var keys = [];
             for (var i = 0; i < localStorage.length; i++) {
                 var key = localStorage.key(i);
-                if (key.startsWith('memo_uid_') || key.startsWith('memo_multi_') || key.startsWith('imjang_cal_') || key.startsWith('user_memo_') || key.endsWith('_folder_states') || key.endsWith('_custom_order') || key === 'map_toggle_states_v1' || key === 'future_subway_pos_overrides') {
-                    data[key] = localStorage.getItem(key);
+                if (isSyncableKey(key)) keys.push(key);
+            }
+            keys.sort();
+            var data = {};
+            keys.forEach(function(k) { data[k] = localStorage.getItem(k); });
+            return data;
+        }
+
+        function applyBackupData(data, replaceDeletedMemos) {
+            if (replaceDeletedMemos) {
+                var toRemove = [];
+                for (var i = 0; i < localStorage.length; i++) {
+                    var k = localStorage.key(i);
+                    if ((k.startsWith('user_memo_') || k.startsWith('memo_uid_')) && !(k in data)) {
+                        toRemove.push(k);
+                    }
+                }
+                toRemove.forEach(function(k) { localStorage.removeItem(k); });
+            }
+            var count = 0;
+            for (var key in data) {
+                if (isSyncableKey(key)) {
+                    localStorage.setItem(key, data[key]);
+                    count++;
                 }
             }
-            var jsonStr = JSON.stringify(data);
+            return count;
+        }
+
+        function exportData() {
+            var data = buildSortedBackupObj();
+            var prettyJson = JSON.stringify(data, null, 2);
+            var compactJson = JSON.stringify(data);
             
-            document.getElementById('backup-title').innerText = "💾 데이터 백업 (내보내기)";
-            document.getElementById('backup-desc').innerHTML = "아래의 <b>텍스트 코드를 모두 복사(Ctrl+C)</b>하여 다른 기기(카카오톡 등)로 전달하세요.";
+            document.getElementById('backup-title').innerText = "💾 데이터 백업 (JSON 파일 / 텍스트)";
+            document.getElementById('backup-desc').innerHTML = "<b>JSON 파일 저장</b>을 누르면 <code>Transition_imjang_backup.json</code>이 다운로드됩니다. 이 파일을 HTML과 함께 <b>GitHub에 올리면</b> 다른 기기에서도 자동으로 불러옵니다!";
             var ta = document.getElementById('backup-textarea');
-            ta.value = jsonStr;
+            ta.value = compactJson;
             ta.readOnly = true;
+
+            var fileBtn = document.getElementById('backup-file-btn');
+            fileBtn.style.background = '#1976D2';
+            fileBtn.innerText = '💾 JSON 파일 저장 (Transition_imjang_backup.json)';
+            fileBtn.onclick = function() {
+                var blob = new Blob([prettyJson], { type: 'application/json;charset=utf-8' });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = 'Transition_imjang_backup.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                fileBtn.innerText = '✅ 저장 완료!';
+                setTimeout(function() { fileBtn.innerText = '💾 JSON 파일 저장 (Transition_imjang_backup.json)'; }, 2000);
+            };
             
             var btn = document.getElementById('backup-action-btn');
-            btn.innerText = "📋 복사하기";
+            btn.innerText = "📋 텍스트 복사";
             btn.onclick = function() {
                 ta.select();
                 document.execCommand('copy');
                 btn.innerText = "✅ 복사 완료!";
-                setTimeout(() => btn.innerText = "📋 복사하기", 2000);
+                setTimeout(() => btn.innerText = "📋 텍스트 복사", 2000);
             };
             
             document.getElementById('backup-panel').style.display = 'flex';
         }
 
         function importData() {
-            document.getElementById('backup-title').innerText = "📂 데이터 복원 (가져오기)";
-            document.getElementById('backup-desc').innerHTML = "다른 기기에서 복사해온 <b>텍스트 코드를 아래에 붙여넣기(Ctrl+V)</b> 하세요.";
+            document.getElementById('backup-title').innerText = "📂 데이터 복원 (JSON 파일 / 텍스트)";
+            document.getElementById('backup-desc').innerHTML = "<b>JSON 파일 열기</b>로 <code>Transition_imjang_backup.json</code>을 선택하거나, 아래에 텍스트 코드를 붙여넣기(Ctrl+V) 하세요.";
             var ta = document.getElementById('backup-textarea');
             ta.value = "";
             ta.readOnly = false;
+
+            var fileInput = document.getElementById('backup-file-input');
+            var fileBtn = document.getElementById('backup-file-btn');
+            fileBtn.style.background = '#D84315';
+            fileBtn.innerText = '📂 JSON 파일 열기';
+            fileBtn.onclick = function() {
+                fileInput.value = '';
+                fileInput.click();
+            };
+            fileInput.onchange = function(evt) {
+                var file = evt.target.files && evt.target.files[0];
+                if (!file) return;
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        var data = JSON.parse(e.target.result);
+                        var count = applyBackupData(data, false);
+                        alert(count + "개의 메모/캘린더/지하철 데이터가 성공적으로 복원되었습니다! 🚀\n지도를 새로고침 합니다.");
+                        location.reload();
+                    } catch (err) {
+                        alert("🚨 JSON 파일 형식이 올바르지 않습니다.");
+                    }
+                };
+                reader.readAsText(file, 'utf-8');
+            };
             
             var btn = document.getElementById('backup-action-btn');
-            btn.innerText = "🚀 복원 실행";
+            btn.innerText = "🚀 텍스트 복원 실행";
             btn.onclick = function() {
                 var inputStr = ta.value.trim();
                 if (!inputStr) return;
                 try {
                     var data = JSON.parse(inputStr);
-                    var count = 0;
-                    for (var key in data) {
-                        if (key.startsWith('memo_uid_') || key.startsWith('memo_multi_') || key.startsWith('imjang_cal_') || key.startsWith('user_memo_') || key.endsWith('_folder_states') || key.endsWith('_custom_order') || key === 'map_toggle_states_v1' || key === 'future_subway_pos_overrides') {
-                            localStorage.setItem(key, data[key]);
-                            count++;
-                        }
-                    }
-                    alert(count + "개의 메모/캘린더 데이터가 성공적으로 복원되었습니다! 🚀\n지도를 새로고침 합니다.");
+                    var count = applyBackupData(data, false);
+                    alert(count + "개의 메모/캘린더/지하철 데이터가 성공적으로 복원되었습니다! 🚀\n지도를 새로고침 합니다.");
                     location.reload();
                 } catch (e) {
                     alert("🚨 코드가 올바르지 않습니다. 복사한 텍스트를 다시 확인해 주세요.");
@@ -1222,6 +1292,40 @@
             
             document.getElementById('backup-panel').style.display = 'flex';
         }
+
+        // ☁️ GitHub Pages(http/https) 접속 시 같은 폴더의 Transition_imjang_backup.json 자동 동기화
+        (function autoSyncFromBackupJson() {
+            var syncedMsg = sessionStorage.getItem('_just_synced_toast');
+            if (syncedMsg) {
+                sessionStorage.removeItem('_just_synced_toast');
+                setTimeout(function() { showToast(syncedMsg); }, 600);
+            }
+            if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+
+            fetch('./Transition_imjang_backup.json?t=' + Date.now(), { cache: 'no-store' })
+                .then(function(res) { return res.ok ? res.text() : null; })
+                .then(function(rawText) {
+                    if (!rawText) return;
+                    // 문자열 길이 + 간단한 해시로 변경 여부 감지
+                    var h = 5381;
+                    for (var i = 0; i < rawText.length; i++) {
+                        h = ((h << 5) + h) ^ rawText.charCodeAt(i);
+                    }
+                    var sig = rawText.length + '_' + (h >>> 0);
+                    var lastSig = localStorage.getItem('_last_synced_json_sig');
+                    if (sig === lastSig) return;
+
+                    var remoteData = JSON.parse(rawText);
+                    var keyCount = Object.keys(remoteData).length;
+                    if (keyCount === 0) return;
+
+                    var count = applyBackupData(remoteData, keyCount >= 10);
+                    localStorage.setItem('_last_synced_json_sig', sig);
+                    sessionStorage.setItem('_just_synced_toast', '☁️ GitHub 백업(Transition_imjang_backup.json) ' + count + '건 자동 동기화 완료!');
+                    location.reload();
+                })
+                .catch(function() {});
+        })();
 
         var geojson = {"type":"FeatureCollection","features":[{"type":"Feature","properties":{"code":"39020","name":"서귀포시","name_eng":"Seogwipo-si","base_year":"2013"},"geometry":{"type":"Polygon","coordinates":[[[126.1701670531016,33.27833920373795],[126.17796199822318,33.28904450342792],[126.20366562455006,33.292582069125935],[126.23227804627976,33.28054651709448],[126.27081469983565,33.29305651947374],[126.28692516789717,33.3095121006344],[126.32582807936741,33.32307849544494],[126.33863040850332,33.33700002289742],[126.37692773779688,33.34348978209229],[126.42008790072302,33.33448285889923],[126.43967991919219,33.34042205120408],[126.44742456956253,33.35529267692266],[126.4918716225209,33.351283204155564],[126.54001194569452,33.35949354681064],[126.55310458705854,33.368769331336765],[126.5830715764017,33.368027779973275],[126.65655971322707,33.39658294968576],[126.68911351796443,33.39691133705054],[126.70784071345439,33.41819831436605],[126.73472429940135,33.422146338653775],[126.75951968887561,33.41497179862364],[126.79074582138537,33.43825351998022],[126.82385785054652,33.44338028367965],[126.8898274152664,33.47823603716075],[126.90529687529418,33.480086403367224],[126.91451306461225,33.46996423390579],[126.93834260748045,33.47055272752707],[126.91017277435895,33.402610687558585],[126.90919306806411,33.3879255679562],[126.87535882585192,33.36822409322237],[126.8705501162605,33.34975159885652],[126.84671810776004,33.33005904428782],[126.83805963301805,33.30541883125935],[126.81058128765947,33.29810905802241],[126.78058721090692,33.30348117728641],[126.74744517061241,33.27477917807315],[126.69397491052028,33.26589785324775],[126.66139509103422,33.26764883602634],[126.64370899012728,33.26176379473827],[126.62124671799259,33.238001461003755],[126.60023270919079,33.23253794499945],[126.58793276547512,33.24078903556731],[126.55000275643071,33.233994617394124],[126.52287888872885,33.237410624439875],[126.5112182224236,33.226741039104716],[126.47233571972863,33.219241198557235],[126.45245786615838,33.23676200849374],[126.43326944303328,33.22862021392413],[126.41456422346796,33.24077765309614],[126.38663415314419,33.2281960784446],[126.32186188505729,33.2348134021202],[126.29961093191966,33.219470994774156],[126.29462959454436,33.20325737472914],[126.27360444082919,33.19065258266024],[126.2344607950971,33.231192587887506],[126.20182608174507,33.242644947267415],[126.18421578146823,33.2556336839387],[126.1701670531016,33.27833920373795]]]}},
 {"type":"Feature","properties":{"code":"39010","name":"제주시","name_eng":"Jeju-si","base_year":"2013"},"geometry":{"type":"MultiPolygon","coordinates":[[[[126.95749379080732,33.52245641440839],[126.9731989684708,33.498754077952555],[126.94954584507536,33.4895447597362],[126.94279608187666,33.50103054337929],[126.95749379080732,33.52245641440839]]],[[[126.90529687529418,33.480086403367224],[126.8898274152664,33.47823603716075],[126.82385785054652,33.44338028367965],[126.79074582138537,33.43825351998022],[126.75951968887561,33.41497179862364],[126.73472429940135,33.422146338653775],[126.70784071345439,33.41819831436605],[126.68911351796443,33.39691133705054],[126.65655971322707,33.39658294968576],[126.5830715764017,33.368027779973275],[126.55310458705854,33.368769331336765],[126.54001194569452,33.35949354681064],[126.4918716225209,33.351283204155564],[126.44742456956253,33.35529267692266],[126.43967991919219,33.34042205120408],[126.42008790072302,33.33448285889923],[126.37692773779688,33.34348978209229],[126.33863040850332,33.33700002289742],[126.32582807936741,33.32307849544494],[126.28692516789717,33.3095121006344],[126.27081469983565,33.29305651947374],[126.23227804627976,33.28054651709448],[126.20366562455006,33.292582069125935],[126.17796199822318,33.28904450342792],[126.1701670531016,33.27833920373795],[126.16319295942347,33.32059642402829],[126.1692541537235,33.34310558958249],[126.21461375807213,33.37309156042842],[126.2619192214544,33.413737972061774],[126.26197058380335,33.43142547688364],[126.3070400569873,33.44823091074929],[126.31005406486322,33.463098336550836],[126.33749501698236,33.46367421762971],[126.38761176138898,33.4865145900699],[126.39670361974751,33.4811364736424],[126.48208433034038,33.50677622835366],[126.49529547568828,33.5184121837681],[126.51667984271614,33.51331402436857],[126.54176863235955,33.527562476211756],[126.55087422195945,33.51759024881304],[126.58362236141552,33.523927713435334],[126.59940627536525,33.53451980393117],[126.63484958960886,33.53527429124482],[126.64568938881722,33.553414822717535],[126.66008979414049,33.548871831149306],[126.75800613842082,33.55555170516014],[126.78655545465347,33.562854180697364],[126.80185825451599,33.553702356637885],[126.82997198815602,33.55685083846837],[126.8331417008821,33.543008206988866],[126.85956040111658,33.5237459631211],[126.87389326759744,33.52840985278047],[126.9044869524447,33.52306487335703],[126.91799070617053,33.498337310154],[126.90529687529418,33.480086403367224]]]]}},
