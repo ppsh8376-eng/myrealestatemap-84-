@@ -928,14 +928,75 @@
             if (!parsed.settings) parsed.settings = {};
             parsed.settings.splitBookcase12V1 = true;
           }
-          // Ensure architectural 구조물 items (내벽, 창문, 통창, 미닫이 문) exist in catalog for existing users
+          // Ensure architectural 구조물 items (내벽, 일반 창문, 통창, 현관문, 여닫이 문, 미닫이 문) exist & have tidy consistent names
           if (Array.isArray(parsed.catalog)) {
-            ['f-inner-wall', 'f-window', 'f-window-full', 'f-door-sliding'].forEach(cid => {
+            ['f-inner-wall', 'f-window', 'f-window-full', 'f-door-front', 'f-door-panel', 'f-door-sliding'].forEach(cid => {
               if (!parsed.catalog.some(c => c.id === cid)) {
                 const def = (window.DEFAULT_CATALOG || []).find(d => d.id === cid);
                 if (def) parsed.catalog.push(deepClone(def));
               }
             });
+            const renameMap = {
+              'f-inner-wall': '내벽',
+              'f-window': '일반 창문',
+              'f-window-full': '통창 (거실창)',
+              'f-door-front': '현관문',
+              'f-door-panel': '여닫이 문',
+              'f-door-sliding': '미닫이 문',
+            };
+            parsed.catalog.forEach(c => {
+              if (renameMap[c.id]) c.name = renameMap[c.id];
+            });
+            (parsed.plans || []).forEach(p => {
+              (p.items || []).forEach(it => {
+                if (renameMap[it.catalogId]) it.name = renameMap[it.catalogId];
+              });
+            });
+          }
+          // One-time non-destructive alignment: standardize 내벽·창문·통창·문 thickness to 5cm (excluding 외벽) & snap collinear wall/window/door lines!
+          if (!parsed.settings?.alignStructThickness5cmV1) {
+            const isThinStruct = (it) => {
+              if (!it || it.category !== 'structure' || it.shape === 'arc') return false;
+              const nm = it.name || '';
+              if (/외벽|사각지대|욕조|세면대|변기/.test(nm)) return false;
+              return /내벽|벽|창문|통창|현관문|여닫이|미닫이|문 \(단독\)/.test(nm);
+            };
+            // Update catalog defaults to 5cm thickness
+            (parsed.catalog || []).forEach(c => {
+              if (['f-inner-wall', 'f-window', 'f-window-full', 'f-door-front', 'f-door-panel', 'f-door-sliding'].includes(c.id)) {
+                if (c.w <= c.d) c.w = 5; else c.d = 5;
+              }
+            });
+            // Standardize placed items & align collinear horizontal/vertical wall-window-door lines on every plan
+            (parsed.plans || []).forEach(p => {
+              const thinItems = (p.items || []).filter(isThinStruct);
+              thinItems.forEach(it => {
+                if (it.w <= it.d) it.w = 5;
+                else it.d = 5;
+              });
+              // Cluster collinear horizontal segments (within 11cm Y) and snap to shared median Y
+              const hSegs = thinItems.filter(it => { const b = getItemAABB(it); return b.w > b.h && !it.locked; });
+              const vSegs = thinItems.filter(it => { const b = getItemAABB(it); return b.h >= b.w && !it.locked; });
+              function snapLineClusters(list, axis) {
+                const sorted = [...list].sort((a, b) => a[axis] - b[axis]);
+                let i = 0;
+                while (i < sorted.length) {
+                  let j = i + 1;
+                  while (j < sorted.length && (sorted[j][axis] - sorted[i][axis]) <= 11) j++;
+                  if (j - i >= 2) {
+                    const cluster = sorted.slice(i, j);
+                    const vals = cluster.map(x => x[axis]).sort((a, b) => a - b);
+                    const med = Math.round(vals[Math.floor(vals.length / 2)] * 10) / 10;
+                    cluster.forEach(x => { x[axis] = med; });
+                  }
+                  i = j;
+                }
+              }
+              snapLineClusters(hSegs, 'y');
+              snapLineClusters(vSegs, 'x');
+            });
+            if (!parsed.settings) parsed.settings = {};
+            parsed.settings.alignStructThickness5cmV1 = true;
           }
           // On web hosting (e.g. GitHub Pages), auto-apply newly uploaded furniture_floorplans.js when exportedAt changes!
           if (
@@ -2312,6 +2373,18 @@
       if (!rawGroups.has(g)) rawGroups.set(g, []);
       rawGroups.get(g).push(c);
     });
+    const STRUCT_ORDER = [
+      'f-ext-wall', 'f-inner-wall', 'f-window', 'f-window-full',
+      'f-door-front', 'f-door-panel', 'f-door-sliding', 'f-door-arc',
+      'f-bath-tub', 'f-bath-sink', 'f-bath-toilet'
+    ];
+    if (rawGroups.has('구조물')) {
+      rawGroups.get('구조물').sort((a, b) => {
+        const ia = STRUCT_ORDER.indexOf(a.id);
+        const ib = STRUCT_ORDER.indexOf(b.id);
+        return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+      });
+    }
     const groups = new Map(
       Array.from(rawGroups.entries()).sort((a, b) => {
         const ia = GROUP_ORDER.indexOf(a[0]);
@@ -2585,6 +2658,17 @@
             <span>위치 잠금 (일괄)</span>
             <input type="checkbox" id="bins-locked" ${allLocked ? 'checked' : ''} />
           </label>
+          <div class="field">
+            <label>맞춤 정렬 (PPT 스타일)</label>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;">
+              <button class="btn btn-sm" data-align="left" title="선택한 항목들의 왼쪽 변 맞춤">⬅ 왼쪽</button>
+              <button class="btn btn-sm" data-align="centerX" title="선택한 항목들의 가로 중앙 맞춤">⬌ 중앙</button>
+              <button class="btn btn-sm" data-align="right" title="선택한 항목들의 오른쪽 변 맞춤">➡ 오른쪽</button>
+              <button class="btn btn-sm" data-align="top" title="선택한 항목들의 위쪽 변 맞춤">⬆ 위쪽</button>
+              <button class="btn btn-sm" data-align="centerY" title="선택한 항목들의 세로 중앙 맞춤">⬍ 중간</button>
+              <button class="btn btn-sm" data-align="bottom" title="선택한 항목들의 아래쪽 변 맞춤">⬇ 아래쪽</button>
+            </div>
+          </div>
           <div class="action-row">
             <button class="btn btn-sm" id="bins-front" style="flex:1">맨 앞으로</button>
             <button class="btn btn-sm" id="bins-back" style="flex:1">맨 뒤로</button>
@@ -2659,6 +2743,41 @@
           selItems.forEach(it => { it.locked = e.target.checked; });
           saveToLocalStorage(); renderItems();
         };
+        inspectorBodyEl.querySelectorAll('[data-align]').forEach(btn => {
+          btn.onclick = () => {
+            const movable = selItems.filter(it => !it.locked);
+            if (movable.length < 2) { showToast('잠금 해제된 항목이 2개 이상 필요합니다.'); return; }
+            pushHistory();
+            const boxes = movable.map(it => ({ it, b: getItemAABB(it) }));
+            const mode = btn.dataset.align;
+            if (mode === 'left') {
+              const target = Math.min(...boxes.map(x => x.b.minX));
+              boxes.forEach(x => { x.it.x = Math.round((x.it.x + (target - x.b.minX)) * 10) / 10; });
+            } else if (mode === 'right') {
+              const target = Math.max(...boxes.map(x => x.b.maxX));
+              boxes.forEach(x => { x.it.x = Math.round((x.it.x + (target - x.b.maxX)) * 10) / 10; });
+            } else if (mode === 'top') {
+              const target = Math.min(...boxes.map(x => x.b.minY));
+              boxes.forEach(x => { x.it.y = Math.round((x.it.y + (target - x.b.minY)) * 10) / 10; });
+            } else if (mode === 'bottom') {
+              const target = Math.max(...boxes.map(x => x.b.maxY));
+              boxes.forEach(x => { x.it.y = Math.round((x.it.y + (target - x.b.maxY)) * 10) / 10; });
+            } else if (mode === 'centerX') {
+              const minX = Math.min(...boxes.map(x => x.b.minX));
+              const maxX = Math.max(...boxes.map(x => x.b.maxX));
+              const mid = (minX + maxX) / 2;
+              boxes.forEach(x => { x.it.x = Math.round(mid * 10) / 10; });
+            } else if (mode === 'centerY') {
+              const minY = Math.min(...boxes.map(x => x.b.minY));
+              const maxY = Math.max(...boxes.map(x => x.b.maxY));
+              const mid = (minY + maxY) / 2;
+              boxes.forEach(x => { x.it.y = Math.round(mid * 10) / 10; });
+            }
+            saveToLocalStorage();
+            renderItems();
+            showToast('맞춤 정렬 완료! (Ctrl+Z 취소 가능)');
+          };
+        });
         document.getElementById('bins-front').onclick = () => {
           pushHistory();
           const ids = new Set(view.selectedIds);
@@ -5992,6 +6111,14 @@
     document.getElementById('tool-ruler').onclick = () => setMode(view.mode === 'ruler' ? 'select' : 'ruler');
     document.getElementById('tool-wire').onclick = () => setMode(view.mode === 'wire' ? 'select' : 'wire');
     document.getElementById('tool-calibrate').onclick = () => setMode('calibrate');
+    const autoArchBtn = document.getElementById('btn-auto-arch');
+    if (autoArchBtn) {
+      autoArchBtn.onclick = () => {
+        const plan = activePlan();
+        if (!plan) return;
+        autoPlaceArchitectureForPlan(plan);
+      };
+    }
     document.getElementById('btn-start-calibrate').onclick = () => setMode('calibrate');
     document.getElementById('mode-banner-cancel').onclick = () => setMode('select');
 
@@ -6638,6 +6765,286 @@
     };
   }
 
+  // Auto-detect & place editable 내벽, 통창/일반창, 여닫이 문 onto the active floor plan (Ctrl+Z undoable!)
+  function autoPlaceArchitectureForPlan(plan) {
+    if (!plan || !plan.imageData) {
+      showToast('평면도 이미지가 없습니다.');
+      return;
+    }
+    const img = new Image();
+    img.onload = () => {
+      const planWcm = plan.imgWidth / plan.pxPerCm;
+      const planHcm = plan.imgHeight / plan.pxPerCm;
+      const cellCm = 4;
+      const sw = Math.max(40, Math.min(420, Math.round(planWcm / cellCm)));
+      const sh = Math.max(40, Math.min(420, Math.round(planHcm / cellCm)));
+      const stepX = planWcm / sw;
+      const stepY = planHcm / sh;
+
+      const off = document.createElement('canvas');
+      off.width = sw;
+      off.height = sh;
+      const octx = off.getContext('2d', { willReadFrequently: true });
+      octx.fillStyle = '#ffffff';
+      octx.fillRect(0, 0, sw, sh);
+      octx.save();
+      octx.translate(plan.flipX ? sw : 0, plan.flipY ? sh : 0);
+      octx.scale(plan.flipX ? -1 : 1, plan.flipY ? -1 : 1);
+      octx.drawImage(img, 0, 0, sw, sh);
+      octx.restore();
+
+      let data;
+      try {
+        data = octx.getImageData(0, 0, sw, sh).data;
+      } catch (e) {
+        showToast('도면 이미지를 분석할 수 없습니다.');
+        return;
+      }
+
+      // 1) Dark neutral wall pixel detection + 3x3 solid-core filter + watermark gap bridging
+      const raw = new Uint8Array(sw * sh);
+      const softGray = new Uint8Array(sw * sh);
+      for (let i = 0; i < sw * sh; i++) {
+        const r = data[i * 4], g = data[i * 4 + 1], b = data[i * 4 + 2], a = data[i * 4 + 3];
+        if (a <= 128) continue;
+        const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
+        const chroma = maxC - minC;
+        if (maxC < 118 && chroma < 28) raw[i] = 1;
+        if (maxC < 172 && chroma < 32) softGray[i] = 1;
+      }
+      const mask = new Uint8Array(sw * sh);
+      for (let y = 1; y < sh - 1; y++) {
+        for (let x = 1; x < sw - 1; x++) {
+          const idx = y * sw + x;
+          if (!raw[idx]) continue;
+          let cnt = 0;
+          for (let dy = -1; dy <= 1; dy++) {
+            for (let dx = -1; dx <= 1; dx++) cnt += raw[(y + dy) * sw + (x + dx)];
+          }
+          if (cnt >= 5) mask[idx] = 1;
+        }
+      }
+      const maxGap = 6;
+      for (let y = 1; y < sh - 1; y++) {
+        let lastW = -1;
+        for (let x = 1; x < sw - 1; x++) {
+          if (mask[y * sw + x]) {
+            if (lastW >= 0 && x - lastW > 1 && x - lastW <= maxGap + 1) {
+              let ok = true;
+              for (let gx = lastW + 1; gx < x; gx++) if (!softGray[y * sw + gx]) { ok = false; break; }
+              if (ok) for (let gx = lastW + 1; gx < x; gx++) mask[y * sw + gx] = 1;
+            }
+            lastW = x;
+          }
+        }
+      }
+      for (let x = 1; x < sw - 1; x++) {
+        let lastW = -1;
+        for (let y = 1; y < sh - 1; y++) {
+          if (mask[y * sw + x]) {
+            if (lastW >= 0 && y - lastW > 1 && y - lastW <= maxGap + 1) {
+              let ok = true;
+              for (let gy = lastW + 1; gy < y; gy++) if (!softGray[gy * sw + x]) { ok = false; break; }
+              if (ok) for (let gy = lastW + 1; gy < y; gy++) mask[gy * sw + x] = 1;
+            }
+            lastW = y;
+          }
+        }
+      }
+
+      // 2) Merge contiguous wall runs into clean long editable wall rectangles (no 60cm chunking!)
+      const activeRuns = new Map();
+      const rawRects = [];
+      for (let y = 0; y < sh; y++) {
+        const rowRuns = new Map();
+        let x = 0;
+        while (x < sw) {
+          if (!mask[y * sw + x]) { x++; continue; }
+          const x0 = x;
+          while (x < sw && mask[y * sw + x]) x++;
+          const x1 = x;
+          const key = `${x0}:${x1}`;
+          if (activeRuns.has(key)) {
+            const r = activeRuns.get(key);
+            r.y1 = y + 1;
+            rowRuns.set(key, r);
+            activeRuns.delete(key);
+          } else {
+            rowRuns.set(key, { x0, x1, y0: y, y1: y + 1 });
+          }
+        }
+        activeRuns.forEach(r => rawRects.push(r));
+        activeRuns.clear();
+        rowRuns.forEach((r, k) => activeRuns.set(k, r));
+      }
+      activeRuns.forEach(r => rawRects.push(r));
+
+      // Keep substantial wall bars (length >= 30cm, thickness <= 40cm)
+      const wallCandidates = [];
+      rawRects.forEach(r => {
+        const wCm = Math.round((r.x1 - r.x0) * stepX);
+        const dCm = Math.round((r.y1 - r.y0) * stepY);
+        const longSide = Math.max(wCm, dCm);
+        const shortSide = Math.min(wCm, dCm);
+        if (longSide < 30 || shortSide > 45 || wCm * dCm < 240) return;
+        wallCandidates.push({
+          x: Math.round(((r.x0 + r.x1) / 2) * stepX),
+          y: Math.round(((r.y0 + r.y1) / 2) * stepY),
+          w: Math.max(12, wCm),
+          d: Math.max(12, dCm),
+        });
+      });
+
+      // 3) Detect windows between collinear wall segments
+      const winCandidates = [];
+      const isBright = (idx) => Math.min(data[idx * 4], data[idx * 4 + 1], data[idx * 4 + 2]) > 195;
+      const isEdgeLine = (idx) => {
+        const r = data[idx * 4], g = data[idx * 4 + 1], b = data[idx * 4 + 2];
+        return Math.max(r, g, b) < 228 && (Math.max(r, g, b) - Math.min(r, g, b)) < 35;
+      };
+      const winUsed = new Uint8Array(sw * sh);
+      for (let y = 3; y < sh - 3; y++) {
+        let lastX = -1;
+        for (let x = 2; x < sw - 2; x++) {
+          if (mask[y * sw + x]) {
+            if (lastX >= 0) {
+              const gapCells = x - lastX - 1;
+              const gapCm = gapCells * stepX;
+              if (gapCm >= 50 && gapCm <= 420) {
+                let brightCnt = 0, edgeCnt = 0, already = 0;
+                for (let gx = lastX + 1; gx < x; gx++) {
+                  if (winUsed[y * sw + gx]) already++;
+                  if (isBright(y * sw + gx) || isBright((y - 1) * sw + gx) || isBright((y + 1) * sw + gx)) brightCnt++;
+                  const topD = isEdgeLine((y - 2) * sw + gx) || isEdgeLine((y - 1) * sw + gx) || isEdgeLine((y - 3) * sw + gx);
+                  const botD = isEdgeLine((y + 2) * sw + gx) || isEdgeLine((y + 1) * sw + gx) || isEdgeLine((y + 3) * sw + gx);
+                  if (topD && botD) edgeCnt++;
+                }
+                if (already < gapCells * 0.4 && brightCnt >= gapCells * 0.55 && edgeCnt >= gapCells * 0.55) {
+                  for (let dy = -3; dy <= 3; dy++) for (let gx = lastX + 1; gx < x; gx++) winUsed[(y + dy) * sw + gx] = 1;
+                  winCandidates.push({
+                    x: Math.round(((lastX + 1 + x) / 2) * stepX),
+                    y: Math.round((y + 0.5) * stepY),
+                    w: Math.round(gapCm + 4),
+                    d: 14,
+                    isFull: gapCm >= 175,
+                  });
+                }
+              }
+            }
+            lastX = x;
+          }
+        }
+      }
+      for (let x = 3; x < sw - 3; x++) {
+        let lastY = -1;
+        for (let y = 2; y < sh - 2; y++) {
+          if (mask[y * sw + x]) {
+            if (lastY >= 0) {
+              const gapCells = y - lastY - 1;
+              const gapCm = gapCells * stepY;
+              if (gapCm >= 50 && gapCm <= 420) {
+                let brightCnt = 0, edgeCnt = 0, already = 0;
+                for (let gy = lastY + 1; gy < y; gy++) {
+                  if (winUsed[gy * sw + x]) already++;
+                  if (isBright(gy * sw + x) || isBright(gy * sw + (x - 1)) || isBright(gy * sw + (x + 1))) brightCnt++;
+                  const leftD = isEdgeLine(gy * sw + (x - 2)) || isEdgeLine(gy * sw + (x - 1)) || isEdgeLine(gy * sw + (x - 3));
+                  const rightD = isEdgeLine(gy * sw + (x + 2)) || isEdgeLine(gy * sw + (x + 1)) || isEdgeLine(gy * sw + (x + 3));
+                  if (leftD && rightD) edgeCnt++;
+                }
+                if (already < gapCells * 0.4 && brightCnt >= gapCells * 0.55 && edgeCnt >= gapCells * 0.55) {
+                  for (let dx = -3; dx <= 3; dx++) for (let gy = lastY + 1; gy < y; gy++) winUsed[gy * sw + (x + dx)] = 1;
+                  winCandidates.push({
+                    x: Math.round((x + 0.5) * stepX),
+                    y: Math.round(((lastY + 1 + y) / 2) * stepY),
+                    w: 14,
+                    d: Math.round(gapCm + 4),
+                    isFull: gapCm >= 175,
+                  });
+                }
+              }
+            }
+            lastY = y;
+          }
+        }
+      }
+
+      // Helper: check if center (x, y) is already covered by an existing wall/window/door structure
+      const existingStructs = (plan.items || []).filter(it => it.category === 'structure');
+      function hasExistingAt(x, y, matcher, pad = 12) {
+        return existingStructs.some(it => {
+          if (!matcher(it)) return false;
+          const b = getItemAABB(it);
+          return x >= b.minX - pad && x <= b.maxX + pad && y >= b.minY - pad && y <= b.maxY + pad;
+        });
+      }
+
+      pushHistory();
+      let addedWalls = 0, addedWins = 0, addedDoors = 0;
+
+      // Place 내벽 (두께 5cm 통일)
+      wallCandidates.forEach(wc => {
+        if (hasExistingAt(wc.x, wc.y, it => /외벽|내벽|벽|창문|통창/.test(it.name || ''), 8)) return;
+        const isHoriz = wc.w >= wc.d;
+        const newWall = {
+          id: uid('it'), catalogId: 'f-inner-wall', name: '내벽',
+          w: isHoriz ? wc.w : 5, d: isHoriz ? 5 : wc.d, h: 230, owner: '공용', category: 'structure', shape: 'rect',
+          note: '자동 배치 (두께 5cm)', x: wc.x, y: wc.y, rot: 0,
+          opacity: 0.78, allowOverlap: true, locked: false
+        };
+        plan.items.push(newWall);
+        existingStructs.push(newWall);
+        addedWalls++;
+      });
+
+      // Place 통창 (거실창) / 일반 창문 (두께 5cm 통일)
+      winCandidates.forEach(wn => {
+        if (hasExistingAt(wn.x, wn.y, it => /창문|통창|미닫이/.test(it.name || ''), 14)) return;
+        const isHoriz = wn.w >= wn.d;
+        const newWin = {
+          id: uid('it'),
+          catalogId: wn.isFull ? 'f-window-full' : 'f-window',
+          name: wn.isFull ? '통창 (거실창)' : '일반 창문',
+          w: isHoriz ? wn.w : 5, d: isHoriz ? 5 : wn.d, h: wn.isFull ? 230 : 220,
+          owner: '공용', category: 'structure', shape: 'rect',
+          note: '자동 배치 (두께 5cm)', x: wn.x, y: wn.y, rot: 0,
+          opacity: 0.85, allowOverlap: true, locked: false
+        };
+        plan.items.push(newWin);
+        existingStructs.push(newWin);
+        addedWins++;
+      });
+
+      // Place 여닫이 문 (두께 5cm 통일) along every existing '문 사각지대' hinge edge if no door is already there!
+      (plan.items || []).filter(it => it.shape === 'arc' || (it.name || '').includes('문 사각지대')).forEach(arc => {
+        const rad = ((arc.rot || 0) * Math.PI) / 180;
+        const cosR = Math.cos(rad), sinR = Math.sin(rad);
+        const dx = arc.x + (arc.w / 2) * cosR;
+        const dy = arc.y + (arc.w / 2) * sinR;
+        if (hasExistingAt(dx, dy, it => /여닫이|미닫이|현관문|문 \(단독\)/.test(it.name || ''), 20)) return;
+        const newDoor = {
+          id: uid('it'), catalogId: 'f-door-panel', name: '여닫이 문',
+          w: Math.round(arc.d || 85), d: 5, h: 195,
+          owner: '공용', category: 'structure', shape: 'rect',
+          note: '문 사각지대 기준 자동 배치', x: Math.round(dx), y: Math.round(dy),
+          rot: ((arc.rot || 0) + 90) % 360,
+          opacity: 0.88, allowOverlap: true, locked: false
+        };
+        plan.items.push(newDoor);
+        existingStructs.push(newDoor);
+        addedDoors++;
+      });
+
+      saveToLocalStorage();
+      renderAll();
+      if (addedWalls + addedWins + addedDoors === 0) {
+        showToast('이미 벽·창문·문이 배치되어 있거나 새로 감지된 구조물이 없습니다.');
+      } else {
+        showToast(`자동 배치 완료! 내벽 ${addedWalls}개 · 창문 ${addedWins}개 · 문 ${addedDoors}개 (Ctrl+Z 취소 가능)`);
+      }
+    };
+    img.src = plan.imageData;
+  }
+
   // ==================== 3D ORBIT / ISOMETRIC VIEWER ====================
   const canvas3d = document.getElementById('canvas-3d');
   let view3d = {
@@ -7256,16 +7663,17 @@
     const isBathFixture = (it) => /욕조|변기|세면대/.test(it.name || '');
     const isUserWall = (it) => (it.category === 'structure' && /외벽|내벽|벽/.test(it.name || '')) || (it.name || '').includes('외벽');
     const isUserWindow = (it) => /창문|통창/.test(it.name || '');
+    const isFrontDoor = (it) => /현관문/.test(it.name || '');
     const isSlidingDoor = (it) => /미닫이/.test(it.name || '');
-    const isSwingDoor = (it) => !isSlidingDoor(it) && it.shape !== 'arc' && !(it.name || '').includes('문 사각지대') && ((it.name || '').includes('여닫이') || (it.name || '').includes('문 (단독)'));
+    const isSwingDoor = (it) => !isSlidingDoor(it) && !isFrontDoor(it) && it.shape !== 'arc' && !(it.name || '').includes('문 사각지대') && ((it.name || '').includes('여닫이') || (it.name || '').includes('문 (단독)'));
     const isFloorMat = (it) => (it.name || '').includes('발매트');
     const visibleItems = plan.items.filter(it => {
       if (it.category === 'space') return false;
       if (isFloorMat(it)) return false;
       if (it.category === 'structure' || isUserWall(it)) {
         if (isBathFixture(it)) return true;
-        if (isUserWall(it) || isUserWindow(it) || isSlidingDoor(it)) return !!view3d.showWalls;
-        if (isSwingDoor(it)) return !!view3d.showWalls && !isFP; // keep swing doors open/hidden in VR mode
+        if (isUserWall(it) || isUserWindow(it) || isSlidingDoor(it) || isFrontDoor(it)) return !!view3d.showWalls;
+        if (isSwingDoor(it)) return !!view3d.showWalls; // in VR, draws only upper wall lintel so doorway stays open!
         return false;
       }
       return true;
@@ -7350,13 +7758,43 @@
       });
     }
 
-    // Use user-placed wall/window 구조물 items directly (no noisy image auto-extraction!)
-    const wallEntries = [];
-    const windowEntries = [];
+    // Use user-placed wall/window 구조물 items directly, auto-splitting long walls (>65cm) into <=60cm chunks for 100% exact 3D depth sorting!
     const userWallBoxes = itemMeta.filter(m => isUserWall(m.it)).map(m => m.aabb);
+    const nonWallMeta = itemMeta.filter(m => !isUserWall(m.it));
+    const wallChunks = [];
+    const maxWallChunkCm = 60;
+    itemMeta.filter(m => isUserWall(m.it)).forEach(m => {
+      const it = m.it;
+      const rad = ((it.rot || 0) * Math.PI) / 180;
+      const cosR = Math.cos(rad), sinR = Math.sin(rad);
+      const longX = it.w >= it.d;
+      const span = longX ? it.w : it.d;
+      const n = span > maxWallChunkCm ? Math.ceil(span / maxWallChunkCm) : 1;
+      const segLen = span / n;
+      for (let k = 0; k < n; k++) {
+        const offset = -span / 2 + (k + 0.5) * segLen;
+        const lx = longX ? offset : 0;
+        const ly = longX ? 0 : offset;
+        const cx = it.x + lx * cosR - ly * sinR;
+        const cy = it.y + lx * sinR + ly * cosR;
+        const cw = longX ? (segLen + 0.6) : it.w;
+        const cd = longX ? it.d : (segLen + 0.6);
+        const chunkIt = { ...it, x: cx, y: cy, w: cw, d: cd };
+        const aabb = getItemAABB(chunkIt);
+        wallChunks.push({
+          it: chunkIt,
+          isWallChunk: true,
+          aabb,
+          baseZ: 0,
+          hCm: m.hCm,
+          supporters: [],
+          effDepth: proj(cx, cy, 0).depth,
+        });
+      }
+    });
 
-    // Exact 2D separating-axis topological sort (prevents walls from EVER clipping through wide furniture!)
-    const allNodes = [...itemMeta];
+    // Exact 2D separating-axis topological sort (prevents walls from EVER clipping through furniture or letting hidden furniture poke through!)
+    const allNodes = [...nonWallMeta, ...wallChunks];
     const N = allNodes.length;
     const adj = Array.from({ length: N }, () => []);
     const indeg = new Int32Array(N);
@@ -7382,13 +7820,14 @@
             }
           }
         }
-        // 2) Separating-axis check along X or Y (with up to 8cm tolerance for side-by-side touching furniture like 다림판 & 냉장고!)
+        // 2) Separating-axis check along X or Y (tight 3cm tolerance for walls, 8cm for side-by-side touching furniture)
         let dir = 0; // +1 => A before B, -1 => B before A
         const gapX = Math.max(B.aabb.minX - A.aabb.maxX, A.aabb.minX - B.aabb.maxX);
         const gapY = Math.max(B.aabb.minY - A.aabb.maxY, A.aabb.minY - B.aabb.maxY);
+        const tol = (A.isWallChunk || B.isWallChunk) ? -3 : -8;
         const aCx = (A.aabb.minX + A.aabb.maxX) / 2, bCx = (B.aabb.minX + B.aabb.maxX) / 2;
         const aCy = (A.aabb.minY + A.aabb.maxY) / 2, bCy = (B.aabb.minY + B.aabb.maxY) / 2;
-        if (gapX >= -8 && gapX >= gapY) {
+        if (gapX >= tol && gapX >= gapY) {
           if (aCx < bCx) {
             if (vx > 0.03) dir = 1;
             else if (vx < -0.03) dir = -1;
@@ -7396,7 +7835,7 @@
             if (vx > 0.03) dir = -1;
             else if (vx < -0.03) dir = 1;
           }
-        } else if (gapY >= -8) {
+        } else if (gapY >= tol) {
           if (aCy < bCy) {
             if (vy > 0.03) dir = 1;
             else if (vy < -0.03) dir = -1;
@@ -7787,12 +8226,12 @@
       let suppressLabel = false;
 
       if (isUserWall(it)) {
-        // User-placed Architectural Wall (외벽 / 내벽) -> clean full-height 3D/VR wall!
+        // User-placed Architectural Wall (외벽 / 내벽, auto-chunked <= 60cm for exact 3D depth sorting!)
         const wH = (it.h && it.h > 0 && view3d.wallHeight !== 'auto' && !isFP) ? Math.min(wallH, it.h) : wallH;
         drawSubBox(it, 0, 0, 0, wH, w, d, '#ECEFF3', {
           shadow: false,
-          stroke: 'rgba(100, 116, 139, 0.22)',
-          topStroke: 'rgba(30, 41, 59, 0.55)',
+          stroke: 'rgba(100, 116, 139, 0.08)',
+          topStroke: 'rgba(71, 85, 105, 0.25)',
           fpBias: 450,
         });
         if (!isFP) {
@@ -7807,42 +8246,113 @@
         }
         suppressLabel = true;
       } else if (isSlidingDoor(it)) {
-        // User-placed Sliding Door (미닫이 문): track frame + 2 overlapping translucent glass/frame sliding panels!
+        // User-placed Sliding Door (미닫이 문): slim track frame + 2 overlapping TRANSPARENT glass sliding panels!
         const dH = Math.min(wallH, it.h > 0 ? it.h : 210);
         const longX = w >= d;
         const span = longX ? w : d;
         const thick = longX ? d : w;
-        // Top & bottom rail track
-        drawSubBox(it, 0, 0, 0, 4, w, d, '#94A3B8');
-        drawSubBox(it, 0, 0, dH - 6, dH, w, d, '#CBD5E1');
-        // 2 slightly offset sliding glass/wood door panels
-        const pSpan = span * 0.52;
-        const pThick = Math.max(3.5, thick * 0.36);
+        // Top & bottom slim rail tracks + outer jamb posts + center meeting frame
+        drawSubBox(it, 0, 0, 0, 4, w, d, '#64748B', { fpBias: 390 });
+        drawSubBox(it, 0, 0, dH - 5, dH, w, d, '#64748B', { fpBias: 390 });
         if (longX) {
-          drawSubBox(it, -span * 0.24, -thick * 0.2, 4, dH - 6, pSpan, pThick, '#E0F2FE', { stroke: '#64748B' });
-          drawSubBox(it,  span * 0.24,  thick * 0.2, 4, dH - 6, pSpan, pThick, '#BAE6FD', { stroke: '#475569' });
+          drawSubBox(it, -span / 2 + 2.5, 0, 4, dH - 5, 5, d, '#475569', { fpBias: 385 });
+          drawSubBox(it,  span / 2 - 2.5, 0, 4, dH - 5, 5, d, '#475569', { fpBias: 385 });
+          drawSubBox(it, 0, 0, 4, dH - 5, 4, d * 0.8, '#64748B', { fpBias: 385 });
         } else {
-          drawSubBox(it, -thick * 0.2, -span * 0.24, 4, dH - 6, pThick, pSpan, '#E0F2FE', { stroke: '#64748B' });
-          drawSubBox(it,  thick * 0.2,  span * 0.24, 4, dH - 6, pThick, pSpan, '#BAE6FD', { stroke: '#475569' });
+          drawSubBox(it, 0, -span / 2 + 2.5, 4, dH - 5, w, 5, '#475569', { fpBias: 385 });
+          drawSubBox(it, 0,  span / 2 - 2.5, 4, dH - 5, w, 5, '#475569', { fpBias: 385 });
+          drawSubBox(it, 0, 0, 4, dH - 5, w * 0.8, 4, '#64748B', { fpBias: 385 });
+        }
+        // 2 overlapping transparent glass panes (true alpha transparency in BOTH Orbit & VR!)
+        const panels = longX ? [
+          [localToWorld(it, -span / 2 + 4, -thick * 0.18, 4), localToWorld(it, 2, -thick * 0.18, 4), localToWorld(it, 2, -thick * 0.18, dH - 5), localToWorld(it, -span / 2 + 4, -thick * 0.18, dH - 5)],
+          [localToWorld(it, -2, thick * 0.18, 4), localToWorld(it, span / 2 - 4, thick * 0.18, 4), localToWorld(it, span / 2 - 4, thick * 0.18, dH - 5), localToWorld(it, -2, thick * 0.18, dH - 5)],
+        ] : [
+          [localToWorld(it, -thick * 0.18, -span / 2 + 4, 4), localToWorld(it, -thick * 0.18, 2, 4), localToWorld(it, -thick * 0.18, 2, dH - 5), localToWorld(it, -thick * 0.18, -span / 2 + 4, dH - 5)],
+          [localToWorld(it, thick * 0.18, -2, 4), localToWorld(it, thick * 0.18, span / 2 - 4, 4), localToWorld(it, thick * 0.18, span / 2 - 4, dH - 5), localToWorld(it, thick * 0.18, -2, dH - 5)],
+        ];
+        panels.forEach(gPts => {
+          if (isFP) {
+            pushFPFace(gPts, 'rgba(186, 230, 253, 0.30)', 'rgba(56, 189, 248, 0.65)', 1.1, 380);
+          } else {
+            const sp = gPts.map(p => proj(p[0], p[1], p[2]));
+            ctx.save();
+            ctx.fillStyle = 'rgba(186, 230, 253, 0.34)';
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(sp[0].x, sp[0].y);
+            sp.slice(1).forEach(p => ctx.lineTo(p.x, p.y));
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
+        });
+        // Upper wall lintel above sliding door up to wallH (flush thickness matching w/d!)
+        if (wallH > dH + 2) {
+          drawSubBox(it, 0, 0, dH, wallH, w, d, '#ECEFF3', { stroke: 'rgba(100,116,139,0.12)', fpBias: 420 });
+          if (!isFP) {
+            const hw = w / 2, hd = d / 2;
+            const cap = [[-hw, -hd], [hw, -hd], [hw, hd], [-hw, hd]].map(([lx, ly]) => projLocal(it, lx, ly, wallH));
+            ctx.fillStyle = '#475569';
+            ctx.beginPath(); ctx.moveTo(cap[0].x, cap[0].y); cap.slice(1).forEach(p => ctx.lineTo(p.x, p.y)); ctx.closePath(); ctx.fill();
+          }
+        }
+        suppressLabel = true;
+      } else if (isFrontDoor(it)) {
+        // 3D/VR Steel Front Entrance Door (현관문): dark charcoal steel door + smart digital lock + flush upper wall lintel!
+        const doorH = Math.min(wallH, it.h > 0 ? it.h : 205);
+        const longX = w >= d;
+        drawSubBox(it, 0, 0, 0, doorH, w, d, '#334155', {
+          shadow: true,
+          stroke: 'rgba(15, 23, 42, 0.5)',
+          fpBias: 390,
+        });
+        // Digital smart lock & handle on door
+        if (longX) {
+          drawSubBox(it, w * 0.34, 0, 96, 118, 6, d + 3, '#0F172A', { fpBias: 370 });
+          drawSubBox(it, w * 0.34, 0, 92, 96, 10, d + 5, '#94A3B8', { fpBias: 365 });
+        } else {
+          drawSubBox(it, 0, d * 0.34, 96, 118, w + 3, 6, '#0F172A', { fpBias: 370 });
+          drawSubBox(it, 0, d * 0.34, 92, 96, w + 5, 10, '#94A3B8', { fpBias: 365 });
+        }
+        if (wallH > doorH + 2) {
+          drawSubBox(it, 0, 0, doorH, wallH, w, d, '#ECEFF3', { stroke: 'rgba(100,116,139,0.12)', fpBias: 420 });
+          if (!isFP) {
+            const hw = w / 2, hd = d / 2;
+            const cap = [[-hw, -hd], [hw, -hd], [hw, hd], [-hw, hd]].map(([lx, ly]) => projLocal(it, lx, ly, wallH));
+            ctx.fillStyle = '#475569';
+            ctx.beginPath(); ctx.moveTo(cap[0].x, cap[0].y); cap.slice(1).forEach(p => ctx.lineTo(p.x, p.y)); ctx.closePath(); ctx.fill();
+          }
         }
         suppressLabel = true;
       } else if (it.shape === 'arc' || n.includes('문 사각지대')) {
-        // 3D Open Door Leaf standing along the right hinge edge (matches 2D door arc!)
-        const doorH = Math.min(198, Math.max(wallH - 2, 115));
-        drawSubBox(it, w / 2 - 2.5, 0, 0, doorH, 5, d, '#E8DFD1', {
-          shadow: true,
-          stroke: 'rgba(120, 90, 60, 0.35)',
-        });
-        // Metallic doorknob
-        drawSubBox(it, w / 2 - 2.5, d * 0.34, Math.min(92, doorH * 0.72), Math.min(98, doorH * 0.78), 9, 4, '#94A3B8');
         suppressLabel = true;
       } else if (n.includes('문 (단독)') || n.includes('여닫이')) {
-        const doorH = Math.min(198, Math.max(wallH - 2, 115));
-        drawSubBox(it, 0, 0, 0, doorH, w, Math.max(6, d), '#E8DFD1', {
-          shadow: true,
-          stroke: 'rgba(120, 90, 60, 0.35)',
-        });
-        drawSubBox(it, w * 0.36, 0, Math.min(92, doorH * 0.72), Math.min(98, doorH * 0.78), 4, Math.max(10, d + 4), '#94A3B8');
+        // 3D Swing Door (여닫이 문) + flush solid wall lintel filling the gap above the door up to wallH!
+        const doorH = Math.min(wallH, it.h > 0 ? it.h : 195);
+        const longX = w >= d;
+        if (!isFP) {
+          drawSubBox(it, 0, 0, 0, doorH, w, d, '#E8DFD1', {
+            shadow: true,
+            stroke: 'rgba(120, 90, 60, 0.35)',
+          });
+          if (longX) {
+            drawSubBox(it, w * 0.36, 0, Math.min(92, doorH * 0.48), Math.min(98, doorH * 0.52), 4, d + 4, '#94A3B8');
+          } else {
+            drawSubBox(it, 0, d * 0.36, Math.min(92, doorH * 0.48), Math.min(98, doorH * 0.52), w + 4, 4, '#94A3B8');
+          }
+        }
+        if (wallH > doorH + 2) {
+          drawSubBox(it, 0, 0, doorH, wallH, w, d, '#ECEFF3', { stroke: 'rgba(100,116,139,0.12)', fpBias: 420 });
+          if (!isFP) {
+            const hw = w / 2, hd = d / 2;
+            const cap = [[-hw, -hd], [hw, -hd], [hw, hd], [-hw, hd]].map(([lx, ly]) => projLocal(it, lx, ly, wallH));
+            ctx.fillStyle = '#475569';
+            ctx.beginPath(); ctx.moveTo(cap[0].x, cap[0].y); cap.slice(1).forEach(p => ctx.lineTo(p.x, p.y)); ctx.closePath(); ctx.fill();
+          }
+        }
         suppressLabel = true;
       } else if (n.includes('통창')) {
         // 3D/VR Floor-to-Ceiling Panoramic Living Room Window (dark charcoal aluminum frame + full-height glass + balcony handrail!)
@@ -8876,6 +9386,119 @@
   window.addEventListener('orientationchange', () => {
     userZoomed = false;
     setTimeout(() => { fitToScreen(); render3D(); }, 250);
+  });
+
+  // ==================== STRUCTURE RIGHT-CLICK SWAP MENU ====================
+  function closeStructContextMenu() {
+    const old = document.getElementById('struct-ctx-menu');
+    if (old) old.remove();
+  }
+
+  function openStructContextMenu(clientX, clientY, item) {
+    closeStructContextMenu();
+    const menu = document.createElement('div');
+    menu.id = 'struct-ctx-menu';
+    menu.style.cssText = `
+      position:fixed; left:${Math.min(window.innerWidth - 190, clientX)}px; top:${Math.min(window.innerHeight - 290, clientY)}px;
+      z-index:2000; min-width:176px; background:#ffffff; border:1px solid #cbd5e1;
+      border-radius:10px; box-shadow:0 12px 28px rgba(15,23,42,0.22); padding:6px;
+      display:flex; flex-direction:column; gap:2px; font-family:inherit;
+    `;
+    const header = document.createElement('div');
+    header.style.cssText = 'font-size:11px;font-weight:700;color:#64748b;padding:4px 8px 6px;border-bottom:1px solid #e2e8f0;margin-bottom:2px;';
+    header.textContent = `🔄 구조물 교체 (${item.name})`;
+    menu.appendChild(header);
+
+    const swapPresets = [
+      { id: 'f-ext-wall',     icon: '🧱', name: '외벽',          h: 230, shape: 'rect' },
+      { id: 'f-inner-wall',   icon: '🧱', name: '내벽',          h: 230, shape: 'rect' },
+      { id: 'f-window',       icon: '🪟', name: '일반 창문',     h: 220, shape: 'rect' },
+      { id: 'f-window-full',  icon: '🪟', name: '통창 (거실창)', h: 230, shape: 'rect' },
+      { id: 'f-door-front',   icon: '🚪', name: '현관문',        h: 205, shape: 'rect' },
+      { id: 'f-door-panel',   icon: '🚪', name: '여닫이 문',     h: 195, shape: 'rect' },
+      { id: 'f-door-sliding', icon: '🚪', name: '미닫이 문',     h: 210, shape: 'rect' },
+      { id: 'f-door-arc',     icon: '📐', name: '문 사각지대',   h: 5,   shape: 'arc'  },
+    ];
+
+    swapPresets.forEach(p => {
+      const isCur = item.catalogId === p.id || item.name === p.name;
+      const btn = document.createElement('button');
+      btn.style.cssText = `
+        border:none; background:${isCur ? '#eff6ff' : 'transparent'}; color:${isCur ? '#1d4ed8' : '#1e293b'};
+        font-family:inherit; font-size:12px; font-weight:${isCur ? '700' : '500'};
+        padding:6px 8px; border-radius:6px; cursor:pointer; text-align:left;
+        display:flex; align-items:center; justify-content:space-between;
+      `;
+      btn.innerHTML = `<span>${p.icon} ${p.name}</span>${isCur ? '<span style="font-size:10px;">현재</span>' : ''}`;
+      btn.onmouseenter = () => { if (!isCur) btn.style.background = '#f1f5f9'; };
+      btn.onmouseleave = () => { if (!isCur) btn.style.background = 'transparent'; };
+      btn.onclick = () => {
+        pushHistory();
+        item.catalogId = p.id;
+        item.name = p.name;
+        item.h = p.h;
+        item.shape = p.shape;
+        item.category = 'structure';
+        if (p.shape === 'arc') {
+          const sz = Math.max(65, Math.min(100, Math.round(Math.max(item.w, item.d))));
+          item.w = sz; item.d = sz;
+        }
+        saveToLocalStorage();
+        renderItems();
+        renderCatalog();
+        renderInspector();
+        closeStructContextMenu();
+        showToast(`'${p.name}'(으)로 교체되었습니다.`);
+      };
+      menu.appendChild(btn);
+    });
+
+    const sep = document.createElement('div');
+    sep.style.cssText = 'height:1px;background:#e2e8f0;margin:4px 0;';
+    menu.appendChild(sep);
+
+    const delBtn = document.createElement('button');
+    delBtn.style.cssText = `
+      border:none; background:transparent; color:#dc2626; font-family:inherit;
+      font-size:12px; font-weight:600; padding:6px 8px; border-radius:6px; cursor:pointer; text-align:left;
+    `;
+    delBtn.textContent = '🗑 이 구조물 삭제';
+    delBtn.onmouseenter = () => { delBtn.style.background = '#fef2f2'; };
+    delBtn.onmouseleave = () => { delBtn.style.background = 'transparent'; };
+    delBtn.onclick = () => {
+      const plan = activePlan();
+      pushHistory();
+      plan.items = plan.items.filter(x => x.id !== item.id);
+      if (view.selectedId === item.id) { view.selectedId = null; view.selectedType = null; view.selectedIds = []; }
+      saveToLocalStorage();
+      renderCanvas();
+      renderCatalog();
+      renderInspector();
+      closeStructContextMenu();
+      showToast(`'${item.name}' 삭제됨`);
+    };
+    menu.appendChild(delBtn);
+
+    document.body.appendChild(menu);
+  }
+
+  svg.addEventListener('contextmenu', (e) => {
+    const targetG = e.target.closest ? e.target.closest('[data-kind="item"]') : null;
+    if (!targetG) { closeStructContextMenu(); return; }
+    const plan = activePlan();
+    const item = plan?.items.find(it => it.id === targetG.dataset.id);
+    if (!item || item.category !== 'structure') { closeStructContextMenu(); return; }
+    e.preventDefault();
+    view.selectedType = 'item';
+    view.selectedId = item.id;
+    view.selectedIds = [item.id];
+    renderItems();
+    renderInspector();
+    openStructContextMenu(e.clientX, e.clientY, item);
+  });
+
+  window.addEventListener('mousedown', (e) => {
+    if (!e.target.closest || !e.target.closest('#struct-ctx-menu')) closeStructContextMenu();
   });
 
   // ==================== BOOT ====================
