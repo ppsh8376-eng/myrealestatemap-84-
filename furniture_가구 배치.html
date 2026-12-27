@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>가구 배치 플래너 — 전용 59 / 84 이사 배치도</title>
-  <link rel="stylesheet" href="furniture_styles.css" />
+  <link rel="stylesheet" href="furniture_styles.css?v=20261227" />
 </head>
 <body>
   <!-- TOP HEADER: BRAND + PLAN TABS + FILE ACTIONS -->
@@ -18,6 +18,7 @@
     </div>
 
     <div class="topbar-right">
+      <button class="btn btn-sm" id="btn-sync-update" title="수동 업데이트 · GitHub 동기화">🔄 업데이트</button>
       <button class="btn btn-sm" id="btn-shortcuts" title="단축키 설정">⚙️ 단축키</button>
       <button class="btn btn-sm" id="btn-save-json" title="배치 파일(.json)로 저장">💾 저장</button>
       <button class="btn btn-sm" id="btn-load-json" title="배치 파일(.json) 불러오기">📂 불러오기</button>
@@ -547,11 +548,57 @@
     </div>
   </div>
 
+  <!-- MODAL: MANUAL UPDATE & GITHUB SYNC -->
+  <div class="modal-backdrop" id="modal-sync">
+    <div class="modal" style="width:460px;">
+      <div class="modal-header">
+        <span>🔄 수동 업데이트 · GitHub 동기화</span>
+        <button class="modal-close" data-close-modal="modal-sync">×</button>
+      </div>
+      <div class="modal-body" style="gap:10px;">
+        <div class="setting-card" style="background:#f8fafc;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:12.5px;">현재 앱 버전</strong>
+            <span id="sync-app-version" style="font-size:11.5px;font-weight:700;color:var(--primary);">2026-12-27 (최신)</span>
+          </div>
+          <div id="sync-data-info" style="font-size:11px;color:var(--text-muted);margin-top:4px;"></div>
+        </div>
+
+        <div class="setting-card" style="border-color:#bfdbfe;background:#eff6ff;">
+          <div class="setting-title" style="color:#1d4ed8;">1. 내 현재 배치를 GitHub용 파일로 내보내기</div>
+          <div class="setting-desc" style="margin-bottom:8px;">
+            현재 브라우저에 저장된 <strong>모든 평면도·가구·벽/창문·수납함·공간</strong> 데이터를 <code>furniture_floorplans.js</code> 파일로 생성합니다. 이 파일을 GitHub 폴더에 덮어쓰고 푸시하면 다른 기기/GitHub Pages에서도 똑같이 열립니다.
+          </div>
+          <button class="btn btn-primary btn-sm btn-block" id="btn-export-github-js">📦 GitHub용 furniture_floorplans.js 내보내기</button>
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-title">2. 서버(GitHub) 최신 데이터 수동 불러오기</div>
+          <div class="setting-desc" style="margin-bottom:8px;">
+            브라우저 캐시를 무시하고 <code>furniture_floorplans.js</code>의 최신 데이터를 수동으로 다시 불러와 현재 화면에 적용합니다.
+          </div>
+          <button class="btn btn-sm btn-block" id="btn-manual-pull-data">📥 최신 데이터 수동 업데이트 적용</button>
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-title">3. 코드 · 화면 강제 새로고침 (캐시 무시)</div>
+          <div class="setting-desc" style="margin-bottom:8px;">
+            GitHub Pages에 새 코드를 올렸는데 예전 화면이 보일 때 브라우저 캐시를 무시하고 최신 코드를 강제로 다시 불러옵니다. (내 배치 데이터는 유지됨)
+          </div>
+          <button class="btn btn-sm btn-block" id="btn-force-reload">⚡ 캐시 무시하고 강제 새로고침</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" data-close-modal="modal-sync">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
   <div class="canvas-tooltip" id="canvas-tooltip"></div>
 
-  <script src="furniture_floorplans.js"></script>
-  <script src="furniture_catalog.js"></script>
-  <script src="furniture_app.js"></script>
+  <script src="furniture_floorplans.js?v=20261227"></script>
+  <script src="furniture_catalog.js?v=20261227"></script>
+  <script src="furniture_app.js?v=20261227"></script>
 </body>
 </html>

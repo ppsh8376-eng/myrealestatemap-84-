@@ -945,8 +945,25 @@
     } catch (e) {
       console.warn('Failed to restore state:', e);
     }
+    // If localStorage is empty (e.g., first visit on GitHub Pages / new device), prefer exported window.SAVED_APP_STATE!
+    if (window.SAVED_APP_STATE && Array.isArray(window.SAVED_APP_STATE.plans) && window.SAVED_APP_STATE.plans.length > 0) {
+      const saved = deepClone(window.SAVED_APP_STATE);
+      state = saved;
+      if (!state.settings) state.settings = {};
+      if (!state.settings.shortcuts) state.settings.shortcuts = { ...DEFAULT_SHORTCUTS };
+      else state.settings.shortcuts = { ...DEFAULT_SHORTCUTS, ...state.settings.shortcuts };
+      if (!state.activePlanId || !state.plans.some(p => p.id === state.activePlanId)) {
+        state.activePlanId = state.plans[0].id;
+      }
+      view.collapsedGroups = (state.settings && state.settings.collapsedGroups) ? { ...state.settings.collapsedGroups } : {};
+      saveToLocalStorage();
+      return;
+    }
     state.plans = deepClone(window.BUILTIN_FLOORPLANS);
     state.catalog = deepClone(window.DEFAULT_CATALOG);
+    (window.DEFAULT_SPACES || []).forEach(sp => {
+      if (!state.catalog.some(c => c.id === sp.id)) state.catalog.push(deepClone(sp));
+    });
     const srcCur = state.plans.find(p => p.id === 'plan-current');
     const p59 = state.plans.find(p => p.id === 'plan-59');
     const p84 = state.plans.find(p => p.id === 'plan-84');
@@ -6005,6 +6022,66 @@
       listeningShortcutAction = null;
       renderShortcutsModal();
       openModal('modal-shortcuts');
+    };
+    document.getElementById('btn-sync-update').onclick = () => {
+      const infoEl = document.getElementById('sync-data-info');
+      if (infoEl) {
+        const planCnt = (state.plans || []).length;
+        const catCnt = (state.catalog || []).filter(c => c.category !== 'space' && c.category !== 'structure').length;
+        const exportedAt = window.SAVED_APP_STATE?.exportedAt ? ` · 파일 기준일: ${window.SAVED_APP_STATE.exportedAt}` : '';
+        infoEl.textContent = `평면도 ${planCnt}개 · 등록 가구 ${catCnt}개${exportedAt}`;
+      }
+      openModal('modal-sync');
+    };
+    document.getElementById('btn-export-github-js').onclick = () => {
+      const payload = deepClone(state);
+      payload.exportedAt = new Date().toLocaleString('ko-KR');
+      const jsContent =
+        `// Exported from 가구 배치 플래너 (${payload.exportedAt})\n` +
+        `// Replace furniture_floorplans.js in your folder / GitHub repo to sync all floor plans & layouts.\n` +
+        `window.SAVED_APP_STATE = ${JSON.stringify(payload)};\n` +
+        `window.BUILTIN_FLOORPLANS = window.SAVED_APP_STATE.plans;\n`;
+      const blob = new Blob([jsContent], { type: 'application/javascript;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'furniture_floorplans.js';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('furniture_floorplans.js 생성 완료! GitHub 폴더에 덮어쓰기 후 푸시하세요.');
+    };
+    document.getElementById('btn-manual-pull-data').onclick = () => {
+      const oldScript = document.getElementById('dynamic-pull-floorplans');
+      if (oldScript) oldScript.remove();
+      const s = document.createElement('script');
+      s.id = 'dynamic-pull-floorplans';
+      s.src = `furniture_floorplans.js?t=${Date.now()}`;
+      s.onload = () => {
+        if (window.SAVED_APP_STATE && Array.isArray(window.SAVED_APP_STATE.plans) && window.SAVED_APP_STATE.plans.length > 0) {
+          const dt = window.SAVED_APP_STATE.exportedAt || '최신';
+          if (!confirm(`파일(GitHub)의 최신 데이터(${dt}, 평면도 ${window.SAVED_APP_STATE.plans.length}개)로 현재 브라우저 데이터를 업데이트할까요?`)) return;
+          pushHistory();
+          state = deepClone(window.SAVED_APP_STATE);
+          if (!state.activePlanId || !state.plans.some(p => p.id === state.activePlanId)) {
+            state.activePlanId = state.plans[0].id;
+          }
+          saveToLocalStorage();
+          closeModal('modal-sync');
+          renderAll();
+          fitToScreen();
+          showToast(`최신 데이터(${dt})로 수동 업데이트 완료!`);
+        } else {
+          showToast('furniture_floorplans.js에 내보낸 최신 데이터가 아직 없습니다. 먼저 "1. 내보내기"로 생성해 주세요.');
+        }
+      };
+      s.onerror = () => showToast('furniture_floorplans.js를 불러오지 못했습니다.');
+      document.body.appendChild(s);
+    };
+    document.getElementById('btn-force-reload').onclick = () => {
+      const base = window.location.href.split('?')[0].split('#')[0];
+      window.location.href = `${base}?v=${Date.now()}`;
     };
     document.getElementById('btn-reset-shortcuts').onclick = () => {
       state.settings.shortcuts = { ...DEFAULT_SHORTCUTS };
