@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>가구 배치 플래너 — 전용 59 / 84 이사 배치도</title>
+  <link rel="stylesheet" href="furniture_styles.css" />
+</head>
+<body>
+  <!-- TOP HEADER: BRAND + PLAN TABS + FILE ACTIONS -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <div class="brand-icon">⌂</div>
+        <span>가구 배치 플래너</span>
+      </div>
+      <div class="plan-tabs" id="plan-tabs"></div>
+    </div>
+
+    <div class="topbar-right">
+      <button class="btn btn-sm" id="btn-shortcuts" title="단축키 설정">⚙️ 단축키</button>
+      <button class="btn btn-sm" id="btn-save-json" title="배치 파일(.json)로 저장">💾 저장</button>
+      <button class="btn btn-sm" id="btn-load-json" title="배치 파일(.json) 불러오기">📂 불러오기</button>
+      <button class="btn btn-sm btn-primary" id="btn-export-png" title="현재 평면도 고해상도 PNG 저장">🖼 PNG 내보내기</button>
+      <input type="file" id="input-load-json" accept=".json" style="display:none" />
+      <input type="file" id="input-add-plan" accept="image/*" style="display:none" />
+    </div>
+  </header>
+
+  <!-- SECOND TOOLBAR: 평면도 | 가구 | 표시 | 3D -->
+  <div class="subbar">
+    <div class="tool-group">
+      <span class="tool-group-label">평면도</span>
+      <button class="tool-btn" id="btn-sub-add-plan" title="새 평면도 이미지 추가" style="color:var(--primary);font-weight:600;">+ 추가</button>
+      <button class="tool-btn" id="btn-sub-dup-plan" title="현재 평면도와 배치를 그대로 복제">⧉ 복제</button>
+      <button class="tool-btn" id="btn-sub-del-plan" title="현재 평면도 탭 삭제" style="color:var(--danger);">🗑 삭제</button>
+      <button class="tool-btn" id="tool-calibrate" title="도면 축척 2-클릭 보정 (C)">📐 축척보정</button>
+    </div>
+    <div class="tool-group">
+      <span class="tool-group-label">가구</span>
+      <button class="tool-btn active" id="tool-select" title="선택 및 이동 (S)">↖ 선택</button>
+      <button class="tool-btn" id="tool-pan" title="화면 이동 (M 또는 Space+드래그)">✋ 이동</button>
+      <button class="tool-btn" id="tool-ruler" title="거리 측정 줄자 (D)">📏 줄자</button>
+      <button class="tool-btn" id="tool-wire" title="콘센트 → 멀티탭 → 가구 연결선 그리기 (W)">🔌 연결선</button>
+      <button class="tool-btn" id="btn-undo" title="실행취소 (Ctrl+Z)" disabled>↩ 실행취소</button>
+      <button class="tool-btn" id="btn-redo" title="다시실행 (Ctrl+Y)" disabled>↪ 다시실행</button>
+    </div>
+    <div class="tool-group">
+      <span class="tool-group-label">표시</span>
+      <button class="tool-btn toggle-on" id="toggle-grid" title="50cm / 100cm 모눈 표시">그리드</button>
+      <button class="tool-btn toggle-on" id="toggle-snap" title="5cm 자석 스냅 & 정렬선">스냅</button>
+      <button class="tool-btn toggle-on" id="toggle-overlap" title="가구 겹침 경고 표시">겹침감지</button>
+      <button class="tool-btn toggle-on" id="toggle-utils" title="콘센트·멀티탭·설비·연결선 보이기/숨기기">👁 콘센트·설비</button>
+      <button class="tool-btn" id="toggle-interior" title="실제 인테리어 탑뷰 스타일로 보기 (우드/패브릭/그림자)">🎨 인테리어 뷰</button>
+    </div>
+    <div class="tool-group">
+      <button class="tool-btn" id="btn-3d-view" title="현재 배치를 3D 입체 뷰로 보기" style="background:#0f172a;color:#ffffff;font-weight:700;">🧊 3D 뷰</button>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="workspace">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar-left">
+      <div class="sidebar-tabs">
+        <button class="sidebar-tab active" data-tab="catalog">가구 목록</button>
+        <button class="sidebar-tab" data-tab="spaces">공간 목록</button>
+        <button class="sidebar-tab" data-tab="utilities">콘센트·설비</button>
+        <button class="sidebar-tab" data-tab="plan">평면도</button>
+      </div>
+
+      <!-- TAB 1: FURNITURE CATALOG -->
+      <div class="sidebar-panel active" id="panel-catalog">
+        <div class="panel-controls">
+          <input type="text" class="search-input" id="catalog-search" placeholder="가구 이름, 모델명, 소유자(형/름) 검색..." />
+          <div class="filter-chips" id="category-filters">
+            <button class="chip active" data-cat="all">전체</button>
+            <button class="chip" data-cat="owned"><span class="chip-dot" style="background:#E07A5F"></span>기소유</button>
+            <button class="chip" data-cat="storage"><span class="chip-dot" style="background:#3D85A8"></span>수납</button>
+            <button class="chip" data-cat="item"><span class="chip-dot" style="background:#64748B"></span>물건</button>
+            <button class="chip" data-cat="structure"><span class="chip-dot" style="background:#1E293B"></span>외벽/문</button>
+            <button class="chip" data-cat="buy"><span class="chip-dot" style="background:#489B75"></span>추가조달</button>
+            <button class="chip" data-cat="discard"><span class="chip-dot" style="background:#8B6FA8"></span>보류</button>
+          </div>
+          <div class="filter-chips" id="placement-filters">
+            <button class="chip active" data-placed="all">전체 상태</button>
+            <button class="chip" data-placed="unplaced">미배치만</button>
+            <button class="chip" data-placed="placed">배치됨만</button>
+          </div>
+          <div>
+            <div class="progress-row">
+              <span>현재 평면도 배치 현황</span>
+              <strong id="placement-count">0 / 0</strong>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="placement-bar" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn btn-primary btn-sm" id="btn-new-furniture" style="flex:1">+ 새 가구 추가</button>
+            <button class="btn btn-sm" id="btn-open-import-plan" title="다른 평면도에 배치해둔 가구·수납 구성을 그대로 가져오기" style="flex:1">📥 다른 평면도에서</button>
+          </div>
+          <div class="action-row">
+            <button class="btn btn-sm" id="btn-collapse-all" style="flex:1">▸ 모두 접기</button>
+            <button class="btn btn-sm" id="btn-expand-all" style="flex:1">▾ 모두 펼치기</button>
+          </div>
+          <button class="btn btn-sm btn-block" id="btn-stage-essential" title="주요 기소유/수납 가구를 도면 옆에 일괄 꺼내놓기" style="display:none">📦 주요 가구 꺼내기</button>
+        </div>
+        <div class="catalog-list" id="catalog-list"></div>
+      </div>
+
+      <!-- TAB 2: SPACES (ROOM RESERVATION ZONES) -->
+      <div class="sidebar-panel" id="panel-spaces">
+        <div class="panel-controls">
+          <div class="setting-desc" style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:8px;padding:8px 10px;color:#0f766e;line-height:1.45;">
+            <strong>🗺 공간 목록 (빈 영역)</strong><br/>
+            아이 방·서재 등 용도별 빈 공간을 표시합니다. <strong>3D 뷰에서는 빈 바닥 영역</strong>으로 표시되며 가구 개수·면적 집계에서 제외됩니다.
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input type="text" class="search-input" id="new-space-name" placeholder="새 공간 이름 (예: 놀이방, 팬트리)" style="flex:1;min-width:0;" />
+            <button class="btn btn-primary btn-sm" id="btn-add-space" style="background:#0d9488;border-color:#0d9488;white-space:nowrap;flex-shrink:0;padding:7px 12px;">+ 추가</button>
+          </div>
+        </div>
+        <div class="catalog-list" id="space-list" style="display:flex;flex-direction:column;gap:6px;padding:10px;"></div>
+      </div>
+
+      <!-- TAB 3: UTILITIES & ANNOTATIONS -->
+      <div class="sidebar-panel" id="panel-utilities">
+        <div class="panel-controls">
+          <label class="checkbox-row" style="background:#f0fdf4;border-color:#bbf7d0;">
+            <span>👁 도면에 콘센트·설비 보이기</span>
+            <input type="checkbox" id="toggle-utility-visible" checked />
+          </label>
+          <label class="checkbox-row" style="background:#eff6ff;border-color:#bfdbfe;">
+            <span>🔘 도면에 기호로만 표기 (작게 표시)</span>
+            <input type="checkbox" id="toggle-utility-symbol" />
+          </label>
+          <div class="action-row" style="margin-top:2px;">
+            <button class="btn btn-sm" id="btn-add-door-arc" style="flex:1;background:#1e293b;color:#fff;border-color:#1e293b;">🚪 문 사각지대</button>
+            <button class="btn btn-sm" id="btn-add-ext-wall" style="flex:1;background:#1e293b;color:#fff;border-color:#1e293b;">🧱 외벽 추가</button>
+          </div>
+          <div class="setting-desc">
+            클릭하거나 도면으로 드래그해 배치하세요. 기호 모드를 켜면 공간을 가리지 않고 작은 아이콘으로만 표시됩니다.
+          </div>
+        </div>
+        <div class="utility-grid" id="utility-grid"></div>
+      </div>
+
+      <!-- TAB 3: FLOOR PLAN SETTINGS -->
+      <div class="sidebar-panel" id="panel-plan">
+        <div class="settings-scroll">
+          <div class="setting-card">
+            <div class="setting-title">현재 평면도 정보</div>
+            <div class="field">
+              <label>평면도 이름</label>
+              <input type="text" id="plan-name-input" />
+            </div>
+            <div class="field">
+              <label>설명 / 면적 메모</label>
+              <input type="text" id="plan-subtitle-input" />
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-title">축척 (실제 cm 보정)</div>
+            <div class="setting-desc">
+              현재 축척: <strong id="plan-scale-readout">1cm = 0.611px</strong><br/>
+              도면 치수선(예: 3600mm → 360cm)의 양 끝점을 클릭하여 정확한 실제 비율로 보정할 수 있습니다.
+            </div>
+            <div class="field">
+              <label>직접 입력 (px / cm)</label>
+              <input type="number" step="0.001" min="0.1" max="5" id="plan-scale-input" />
+            </div>
+            <button class="btn btn-primary btn-sm btn-block" id="btn-start-calibrate">📐 2-클릭 축척 보정 시작</button>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-title">도면 표시 및 반전</div>
+            <div class="field">
+              <label>도면 배경 투명도 (<span id="plan-opacity-val">95%</span>)</label>
+              <input type="range" min="20" max="100" value="95" id="plan-opacity-slider" />
+            </div>
+            <div class="action-row">
+              <button class="btn btn-sm" id="btn-flip-x" style="flex:1">⇄ 좌우 반전</button>
+              <button class="btn btn-sm" id="btn-flip-y" style="flex:1">⇅ 상하 반전</button>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-title">다른 평면도에서 가구 불러오기</div>
+            <div class="setting-desc">다른 평면도에 배치한 가구(크기·수납함 내부 구성 포함)를 현재 평면도 축척에 맞춰 그대로 가져옵니다.</div>
+            <button class="btn btn-primary btn-sm btn-block" id="btn-copy-from">📥 다른 평면도에서 불러오기...</button>
+            <button class="btn btn-sm btn-block" id="btn-ai-autolayout" style="background:#eef6fa;border-color:#93c5fd;color:#0369a1;">✨ 현재 집 가구로 AI 추천 자동 배치</button>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-title">초기화 및 관리</div>
+            <button class="btn btn-sm btn-block" id="btn-duplicate-plan" style="background:#eff6ff;border-color:#93c5fd;color:#1d4ed8;">⧉ 현재 평면도 복제하기 (배치안 비교)</button>
+            <button class="btn btn-sm btn-block" id="btn-clear-rulers">📏 줄자 측정선 모두 지우기</button>
+            <button class="btn btn-danger btn-sm btn-block" id="btn-clear-plan">현재 평면도 배치 비우기</button>
+            <button class="btn btn-danger btn-sm btn-block" id="btn-delete-plan" style="display:none">이 평면도 탭 삭제</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER INTERACTIVE CANVAS -->
+    <main class="canvas-area" id="canvas-area">
+      <div class="mode-banner" id="mode-banner">
+        <span id="mode-banner-text"></span>
+        <button id="mode-banner-cancel">취소 (ESC)</button>
+      </div>
+
+      <div class="floating-actions" id="floating-actions">
+        <button class="btn btn-sm" id="fa-rotate" title="90° 회전 (R)">↻ 90° 회전</button>
+        <button class="btn btn-sm" id="fa-fold" title="접어서 세워두기 / 다시 펼치기">📐 세움</button>
+        <button class="btn btn-sm" id="fa-duplicate" title="복제 (Ctrl+D)">⧉ 복제</button>
+        <button class="btn btn-sm" id="fa-lock" title="위치 잠금/해제">🔒 잠금</button>
+        <button class="btn btn-danger btn-sm" id="fa-remove" title="평면도에서 빼기 (Del)">✕ 빼기</button>
+      </div>
+
+      <svg id="planner-svg" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="overlap-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(239,68,68,0.65)" stroke-width="3" />
+          </pattern>
+          <marker id="arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 10 1 L 0 5 L 10 9 z" fill="#dc2626" />
+          </marker>
+          <marker id="arrow-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+          </marker>
+          <marker id="wire-arrow-power" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" fill-opacity="0.72" />
+          </marker>
+          <marker id="wire-arrow-lan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" fill-opacity="0.72" />
+          </marker>
+          <filter id="interior-shadow" x="-20%" y="-20%" width="145%" height="145%">
+            <feDropShadow dx="1.8" dy="2.6" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.26" />
+          </filter>
+          <pattern id="pat-wood" width="14" height="14" patternUnits="userSpaceOnUse">
+            <rect width="14" height="14" fill="#D5B289" />
+            <line x1="0" y1="3.5" x2="14" y2="3.5" stroke="#C59D71" stroke-width="0.7" />
+            <line x1="0" y1="9.5" x2="14" y2="9.5" stroke="#DFC09B" stroke-width="0.6" />
+          </pattern>
+          <pattern id="pat-fabric" width="6" height="6" patternUnits="userSpaceOnUse">
+            <rect width="6" height="6" fill="#CFC6BC" />
+            <line x1="0" y1="3" x2="6" y2="3" stroke="#C2B8AC" stroke-width="0.5" />
+            <line x1="3" y1="0" x2="3" y2="6" stroke="#D9D1C7" stroke-width="0.5" />
+          </pattern>
+          <linearGradient id="grad-metal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F1F5F9" />
+            <stop offset="50%" stop-color="#CBD5E1" />
+            <stop offset="100%" stop-color="#94A3B8" />
+          </linearGradient>
+          <linearGradient id="grad-bed-duvet" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#EDE6D6" />
+            <stop offset="100%" stop-color="#DCD2BE" />
+          </linearGradient>
+        </defs>
+        <g id="viewport-group">
+          <g id="layer-floorplan"></g>
+          <g id="layer-grid"></g>
+          <g id="layer-items"></g>
+          <g id="layer-utilities"></g>
+          <g id="layer-wires"></g>
+          <g id="layer-guides"></g>
+          <g id="layer-rulers"></g>
+          <g id="layer-overlay"></g>
+        </g>
+      </svg>
+
+      <div class="canvas-hud-bottom-left" id="shortcut-hud">
+        <span><span class="kbd">S</span> 선택</span>
+        <span><span class="kbd">M</span> 이동</span>
+        <span><span class="kbd">D</span> 줄자</span>
+        <span><span class="kbd">W</span> 연결선</span>
+        <span><span class="kbd">R</span> 90°회전</span>
+        <span><span class="kbd">F</span> 세움</span>
+        <span><span class="kbd">↑↓←→</span> 1cm</span>
+      </div>
+
+      <div class="canvas-hud-bottom-right">
+        <button class="btn btn-sm" id="btn-zoom-out" title="축소">−</button>
+        <span class="zoom-label" id="zoom-label">100%</span>
+        <button class="btn btn-sm" id="btn-zoom-in" title="확대">+</button>
+        <button class="btn btn-sm btn-primary" id="btn-zoom-fit" title="도면을 현재 화면 크기에 자동 맞춤 (0)">⛶ 화면 맞춤</button>
+      </div>
+    </main>
+
+    <!-- RIGHT SIDEBAR (INSPECTOR) -->
+    <aside class="sidebar-right">
+      <div class="inspector-header">
+        <span id="inspector-title">배치 요약</span>
+      </div>
+      <div class="inspector-body" id="inspector-body"></div>
+    </aside>
+  </div>
+
+  <!-- MODAL: ADD / EDIT FURNITURE -->
+  <div class="modal-backdrop" id="modal-furniture">
+    <div class="modal">
+      <div class="modal-header">
+        <span id="modal-furniture-title">새 가구 등록</span>
+        <button class="modal-close" data-close-modal="modal-furniture">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>가구 이름 *</label>
+          <input type="text" id="mf-name" placeholder="예: 3인용 소파, 식기세척기" />
+        </div>
+        <div class="field-row-3">
+          <div class="field">
+            <label>가로 W (cm) *</label>
+            <input type="number" step="0.5" min="5" id="mf-w" value="100" />
+          </div>
+          <div class="field">
+            <label>세로 D (cm) *</label>
+            <input type="number" step="0.5" min="5" id="mf-d" value="60" />
+          </div>
+          <div class="field">
+            <label>높이 H (cm)</label>
+            <input type="number" step="0.5" min="0" id="mf-h" value="0" />
+          </div>
+        </div>
+        <div class="field-row-2">
+          <div class="field">
+            <label>분류 (색상)</label>
+            <select id="mf-cat">
+              <option value="owned">기소유 가구/가전 (테라코타)</option>
+              <option value="storage">수납 기능 있음 (스틸블루)</option>
+              <option value="item">물건 (슬레이트 · 드래그 크기조절)</option>
+              <option value="structure">구조물 (외벽 / 문 사각지대)</option>
+              <option value="buy">추가 조달 필요 (세이지그린)</option>
+              <option value="discard">버려도 될 것 (라벤더)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>소유자</label>
+            <select id="mf-owner">
+              <option value="공용">공용</option>
+              <option value="형">형</option>
+              <option value="름">름</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row-2">
+          <div class="field">
+            <label>모양</label>
+            <select id="mf-shape">
+              <option value="rect">사각형</option>
+              <option value="circle">원형 (지름)</option>
+              <option value="arc">문 사각지대 (부채꼴 90°)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>그룹</label>
+            <select id="mf-group">
+              <option value="대형 가구">대형 가구</option>
+              <option value="거실/식탁">거실/식탁</option>
+              <option value="가전">가전</option>
+              <option value="책상/의자">책상/의자</option>
+              <option value="수납">수납</option>
+              <option value="물건">물건</option>
+              <option value="취미/기타">취미/기타</option>
+              <option value="버려도 될 것">버려도 될 것</option>
+              <option value="구조물">구조물</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>메모 / 모델명</label>
+          <input type="text" id="mf-note" placeholder="예: 모델명, 구매 링크 메모 등" />
+        </div>
+        <label class="checkbox-row">
+          <span>등록과 동시에 현재 평면도에 배치하기</span>
+          <input type="checkbox" id="mf-place-now" checked />
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" data-close-modal="modal-furniture">취소</button>
+        <button class="btn btn-primary" id="mf-submit">등록하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SCALE CALIBRATION RESULT -->
+  <div class="modal-backdrop" id="modal-calibrate">
+    <div class="modal">
+      <div class="modal-header">
+        <span>축척 보정 — 실제 길이 입력</span>
+        <button class="modal-close" data-close-modal="modal-calibrate">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-desc">
+          선택한 두 점 사이의 이미지 거리는 <strong id="cal-px-dist">0</strong> px 입니다.<br/>
+          도면에 적힌 실제 길이를 <strong>cm 단위</strong>로 입력하세요.<br/>
+          (예: 도면에 <code>3600</code> mm라고 적혀있으면 <strong>360</strong> 입력)
+        </div>
+        <div class="field">
+          <label>실제 길이 (cm)</label>
+          <input type="number" step="1" min="10" id="cal-real-cm" value="360" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" data-close-modal="modal-calibrate">취소</button>
+        <button class="btn btn-primary" id="cal-apply">축척 적용</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: STORAGE INTERIOR ORGANIZER -->
+  <div class="modal-backdrop" id="modal-storage">
+    <div class="modal modal-storage">
+      <div class="modal-header">
+        <div>
+          <span id="ms-title">📦 수납함 내부 배치</span>
+          <span id="ms-subtitle" style="font-size:11.5px;font-weight:500;color:var(--text-muted);margin-left:8px;"></span>
+        </div>
+        <button class="modal-close" data-close-modal="modal-storage">×</button>
+      </div>
+      <div class="storage-layout">
+        <div class="storage-canvas-wrap">
+          <div class="storage-toolbar">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="ms-add-item">+ 새 물건 추가</button>
+              <button class="btn btn-sm" id="ms-add-box">+ 수납박스</button>
+              <button class="btn btn-sm" id="ms-add-comp">+ 수납 칸</button>
+              <select id="ms-catalog-picker" style="padding:4px 8px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:11.5px;max-width:175px;"></select>
+              <button class="btn btn-sm" id="ms-add-from-catalog" style="background:#eef6fa;border-color:#93c5fd;color:#0369a1;">📥 목록에서 넣기</button>
+            </div>
+            <span style="font-size:11px;color:var(--text-muted);">Ctrl+C/V 복사 · 드래그 크기조절</span>
+          </div>
+          <svg id="storage-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="storage-sidebar" id="ms-inspector"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: KEYBOARD SHORTCUTS -->
+  <div class="modal-backdrop" id="modal-shortcuts">
+    <div class="modal">
+      <div class="modal-header">
+        <span>⚙️ 단축키 설정</span>
+        <button class="modal-close" data-close-modal="modal-shortcuts">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-desc">
+          변경할 항목의 키 버튼을 클릭한 뒤, 원하는 키보드 키를 누르면 즉시 저장됩니다.
+        </div>
+        <div id="shortcuts-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-sm" id="btn-reset-shortcuts">기본값 복원</button>
+        <button class="btn btn-primary btn-sm" data-close-modal="modal-shortcuts">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: 3D ISOMETRIC / ORBIT VIEWER -->
+  <div class="modal-backdrop" id="modal-3d">
+    <div class="modal modal-storage" style="width:1060px;height:86vh;max-height:820px;">
+      <div class="modal-header">
+        <div>
+          <span id="m3d-title">🧊 3D 입체 배치 뷰</span>
+          <span style="font-size:11.5px;font-weight:500;color:var(--text-muted);margin-left:8px;">드래그로 360° 회전 · 상하 기울기 조절 · 휠로 확대/축소</span>
+        </div>
+        <button class="modal-close" data-close-modal="modal-3d">×</button>
+      </div>
+      <div class="storage-toolbar">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-primary" id="m3d-mode-orbit" title="위에서 내려다보는 3D 조감도">🧊 조감도</button>
+          <button class="btn btn-sm" id="m3d-mode-fp" title="집 안에 직접 서서 둘러보는 VR모드 (WASD 이동 · 미니맵 클릭 이동)">🕶️ VR모드</button>
+          <span style="width:1px;height:18px;background:var(--border);margin:0 2px;"></span>
+          <button class="btn btn-sm" data-3d-cam="45,35">기본 (남동)</button>
+          <button class="btn btn-sm" data-3d-cam="135,35">북동</button>
+          <button class="btn btn-sm" data-3d-cam="225,35">북서</button>
+          <button class="btn btn-sm" data-3d-cam="315,35">남서</button>
+          <button class="btn btn-sm" data-3d-cam="0,78">위에서 보기</button>
+          <span style="width:1px;height:18px;background:var(--border);margin:0 2px;"></span>
+          <label style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;cursor:pointer;">
+            <input type="checkbox" id="m3d-walls" checked style="accent-color:var(--primary);" /> 🧱 벽·문 표시
+          </label>
+          <select id="m3d-wall-h" style="font-size:11px;padding:2px 6px;border:1px solid var(--border);border-radius:5px;background:#fff;color:var(--text);">
+            <option value="auto" selected>가구 최대 높이 자동</option>
+            <option value="120">낮은 벽 (120cm)</option>
+            <option value="175">보통 벽 (175cm)</option>
+            <option value="230">높은 벽 (230cm)</option>
+          </select>
+          <label style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;margin-left:4px;cursor:pointer;">
+            <input type="checkbox" id="m3d-labels" checked style="accent-color:var(--primary);" /> 이름 표시
+          </label>
+        </div>
+        <span id="m3d-hint" style="font-size:11px;color:var(--text-muted);">높이(H)가 미입력된 가구는 표준 높이로 자동 표현됩니다</span>
+      </div>
+      <div style="flex:1;position:relative;overflow:hidden;background:linear-gradient(180deg,#e2e8f0 0%,#f8fafc 100%);">
+        <canvas id="canvas-3d" style="width:100%;height:100%;display:block;cursor:grab;"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORT FURNITURE FROM ANOTHER FLOOR PLAN -->
+  <div class="modal-backdrop" id="modal-import-plan">
+    <div class="modal" style="width:520px;">
+      <div class="modal-header">
+        <span>📥 다른 평면도에서 가구 불러오기</span>
+        <button class="modal-close" data-close-modal="modal-import-plan">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>어느 평면도에서 가져올까요?</label>
+          <select id="imp-source-plan"></select>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-primary btn-sm" id="imp-sel-missing">✨ 이 평면도에 없는 것만</button>
+          <button class="btn btn-sm" id="imp-sel-all">전체 선택</button>
+          <button class="btn btn-sm" id="imp-sel-core">기소유+수납만</button>
+          <button class="btn btn-sm" id="imp-sel-no-discard">보류 제외</button>
+          <button class="btn btn-sm" id="imp-sel-none">선택 해제</button>
+        </div>
+        <label class="checkbox-row" style="background:#eff6ff;border-color:#bfdbfe;padding:5px 8px;">
+          <span>🔍 이 평면도에 없는 가구만 목록에 표시</span>
+          <input type="checkbox" id="imp-only-missing" />
+        </label>
+        <div id="imp-item-list" style="max-height:240px;overflow-y:auto;border:1px solid var(--border);border-radius:6px;padding:6px;display:flex;flex-direction:column;gap:4px;background:var(--bg-subtle);"></div>
+        <div class="field">
+          <label>배치 위치 방식</label>
+          <select id="imp-layout-mode">
+            <option value="stage">도면 오른쪽 대기 공간에 깔끔하게 정렬해서 놓기 (추천)</option>
+            <option value="keep">원본 평면도의 위치(좌표) 그대로 가져오기</option>
+          </select>
+        </div>
+        <label class="checkbox-row">
+          <span>이미 현재 평면도에 배치된 가구는 중복 제외</span>
+          <input type="checkbox" id="imp-skip-dup" checked />
+        </label>
+        <div class="setting-desc">
+          • 실제 cm 크기, 소유자, 세움 상태, <strong>수납함 내부 구성(칸·물건)</strong>까지 100% 그대로 호환되어 현재 평면도 축척에 자동 맞춰집니다.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" data-close-modal="modal-import-plan">취소</button>
+        <button class="btn btn-primary" id="imp-submit">선택한 가구 가져오기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="canvas-tooltip" id="canvas-tooltip"></div>
+
+  <script src="furniture_floorplans.js"></script>
+  <script src="furniture_catalog.js"></script>
+  <script src="furniture_app.js"></script>
+</body>
+</html>
