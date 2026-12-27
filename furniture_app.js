@@ -7257,7 +7257,7 @@
     const isUserWall = (it) => (it.category === 'structure' && /외벽|내벽|벽/.test(it.name || '')) || (it.name || '').includes('외벽');
     const isUserWindow = (it) => /창문|통창/.test(it.name || '');
     const isSlidingDoor = (it) => /미닫이/.test(it.name || '');
-    const isSwingDoor = (it) => !isSlidingDoor(it) && (it.shape === 'arc' || (it.name || '').includes('문 사각지대') || (it.name || '').includes('여닫이') || (it.name || '').includes('문 (단독)'));
+    const isSwingDoor = (it) => !isSlidingDoor(it) && it.shape !== 'arc' && !(it.name || '').includes('문 사각지대') && ((it.name || '').includes('여닫이') || (it.name || '').includes('문 (단독)'));
     const isFloorMat = (it) => (it.name || '').includes('발매트');
     const visibleItems = plan.items.filter(it => {
       if (it.category === 'space') return false;
