@@ -937,6 +937,28 @@
               }
             });
           }
+          // On web hosting (e.g. GitHub Pages), auto-apply newly uploaded furniture_floorplans.js when exportedAt changes!
+          if (
+            window.location.protocol !== 'file:' &&
+            window.SAVED_APP_STATE &&
+            Array.isArray(window.SAVED_APP_STATE.plans) &&
+            window.SAVED_APP_STATE.plans.length > 0 &&
+            window.SAVED_APP_STATE.exportedAt &&
+            parsed.settings?.lastSyncedExportedAt !== window.SAVED_APP_STATE.exportedAt
+          ) {
+            const remote = deepClone(window.SAVED_APP_STATE);
+            if (!remote.settings) remote.settings = {};
+            remote.settings.lastSyncedExportedAt = window.SAVED_APP_STATE.exportedAt;
+            if (!remote.settings.shortcuts) remote.settings.shortcuts = { ...DEFAULT_SHORTCUTS };
+            else remote.settings.shortcuts = { ...DEFAULT_SHORTCUTS, ...remote.settings.shortcuts };
+            if (!remote.activePlanId || !remote.plans.some(p => p.id === remote.activePlanId)) {
+              remote.activePlanId = remote.plans[0].id;
+            }
+            state = remote;
+            view.collapsedGroups = (state.settings && state.settings.collapsedGroups) ? { ...state.settings.collapsedGroups } : {};
+            saveToLocalStorage();
+            return;
+          }
           state = parsed;
           view.collapsedGroups = (state.settings && state.settings.collapsedGroups) ? { ...state.settings.collapsedGroups } : {};
           return;
