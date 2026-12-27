@@ -2,9 +2,9 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>가구 배치 플래너 — 전용 59 / 84 이사 배치도</title>
-  <link rel="stylesheet" href="furniture_styles.css?v=20261228" />
+  <link rel="stylesheet" href="furniture_styles.css?v=20261228_2" />
 </head>
 <body>
   <!-- TOP HEADER: BRAND + PLAN TABS + FILE ACTIONS -->
@@ -18,6 +18,8 @@
     </div>
 
     <div class="topbar-right">
+      <button class="btn btn-sm mobile-only-btn" id="btn-mobile-left" title="가구·공간 목록 열기">☰ 목록</button>
+      <button class="btn btn-sm mobile-only-btn" id="btn-mobile-right" title="속성·요약 열기">ℹ️ 정보</button>
       <button class="btn btn-sm" id="btn-sync-update" title="수동 업데이트 · GitHub 동기화">🔄 업데이트</button>
       <button class="btn btn-sm" id="btn-shortcuts" title="단축키 설정">⚙️ 단축키</button>
       <button class="btn btn-sm" id="btn-save-json" title="배치 파일(.json)로 저장">💾 저장</button>
@@ -594,11 +596,12 @@
     </div>
   </div>
 
+  <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
   <div class="toast" id="toast"></div>
   <div class="canvas-tooltip" id="canvas-tooltip"></div>
 
-  <script src="furniture_floorplans.js?v=20261228"></script>
-  <script src="furniture_catalog.js?v=20261228"></script>
-  <script src="furniture_app.js?v=20261228"></script>
+  <script src="furniture_floorplans.js?v=20261228_2"></script>
+  <script src="furniture_catalog.js?v=20261228_2"></script>
+  <script src="furniture_app.js?v=20261228_2"></script>
 </body>
 </html>
