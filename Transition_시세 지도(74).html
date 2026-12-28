@@ -2260,7 +2260,8 @@
                 if (!placed) clusters.push([item]);
             }
 
-            var proj = (showApt && map && map.getProjection) ? map.getProjection() : null;
+            var curMapLevel = (map && map.getLevel) ? map.getLevel() : 5;
+            var proj = (showApt && curMapLevel <= 7 && map && map.getProjection) ? map.getProjection() : null;
             var visibleAptBoxes = [];
             if (proj) {
                 for (var a = 0; a < aptList.length; a++) {
@@ -2276,6 +2277,7 @@
                             l: aptPt.x - 62, r: aptPt.x + 62,
                             t: aptPt.y - boxH, b: aptPt.y - 4
                         });
+                        if (visibleAptBoxes.length >= 400) break;
                     }
                 }
             }
@@ -2616,16 +2618,38 @@
             if (srActiveTab === 'future') {
                 var obj = subwayLinesObj[lineName];
                 if (!obj || !obj.lineData || !obj.lineData.stations.length) return;
-                var bounds = new kakao.maps.LatLngBounds();
-                obj.lineData.stations.forEach(function(st) {
-                    bounds.extend(new kakao.maps.LatLng(st.lat, st.lng));
+                var stations = obj.lineData.stations;
+                var minLat = 999, maxLat = -999, minLng = 999, maxLng = -999;
+                stations.forEach(function(st) {
+                    if (st.lat < minLat) minLat = st.lat;
+                    if (st.lat > maxLat) maxLat = st.lat;
+                    if (st.lng < minLng) minLng = st.lng;
+                    if (st.lng > maxLng) maxLng = st.lng;
                 });
-                map.setBounds(bounds, 70, 350, 70, 70);
+                var spanLat = maxLat - minLat;
+                var spanLng = maxLng - minLng;
+                // 광역/GTX 등 장거리 노선은 과도한 줌아웃(렉 유발) 대신 중심 역으로 부드럽게 이동
+                if (spanLat > 0.18 || spanLng > 0.22) {
+                    var midSt = stations[Math.floor(stations.length / 2)];
+                    var midLL = new kakao.maps.LatLng(midSt.lat, midSt.lng);
+                    map.setLevel(6, { animate: false });
+                    map.panTo(midLL);
+                    showToast('🚇 ' + lineName + ' 중심역(' + midSt.station + ')으로 이동했습니다.');
+                } else {
+                    var bounds = new kakao.maps.LatLngBounds(
+                        new kakao.maps.LatLng(minLat, minLng),
+                        new kakao.maps.LatLng(maxLat, maxLng)
+                    );
+                    map.setBounds(bounds, 70, 350, 70, 70);
+                    if (map.getLevel() > 7) {
+                        map.setLevel(7, { animate: false });
+                    }
+                }
             } else {
                 var ex = EXISTING_SUBWAY_LINES[lineName];
                 if (!ex || !ex.stations || !ex.stations.length) return;
                 var midIdx = Math.floor(ex.stations.length / 2);
-                focusExistingStation(lineName, ex.stations[midIdx][0], 7);
+                focusExistingStation(lineName, ex.stations[midIdx][0], 6);
             }
         }
 
