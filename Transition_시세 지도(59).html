@@ -107,6 +107,34 @@
         .subway-line-item { display: flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: bold; color: #222; background: #f8f9fa; padding: 4px 6px; border-radius: 4px; border: 1px solid #ddd; cursor: pointer; user-select: none; }
         .subway-line-item:hover { background: #eef2f7; }
 
+        /* 🚇 우측 상단 지하철 노선도 패널 (세로 노선도 스타일) */
+        .subway-route-panel { position: absolute; top: 100%; right: 0; margin-top: 8px; z-index: 2100; background: rgba(255,255,255,0.98); border: 2px solid #333; border-radius: 10px; width: 320px; max-height: 68vh; display: none; flex-direction: column; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.35); pointer-events: auto; box-sizing: border-box; }
+        .sr-header { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; background: #f8f9fa; border-bottom: 1.5px solid #ddd; }
+        .sr-tabs { display: flex; border-bottom: 1.5px solid #ddd; background: #fff; }
+        .sr-tab { flex: 1; padding: 7px 4px; text-align: center; font-size: 11.5px; font-weight: 900; color: #666; background: #f5f5f5; border: none; cursor: pointer; transition: all 0.15s; }
+        .sr-tab.active { background: #fff; color: #1565C0; border-bottom: 2.5px solid #1565C0; }
+        .sr-select-bar { padding: 8px 10px; background: #fafafa; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 6px; }
+        .sr-select { flex: 1; padding: 5px 6px; font-size: 11.5px; font-weight: bold; border: 1.5px solid #ccc; border-radius: 5px; background: #fff; color: #111; cursor: pointer; }
+        .sr-body { overflow-y: auto; padding: 10px 12px 14px 12px; flex: 1; background: #fff; }
+        .sr-body::-webkit-scrollbar { width: 6px; }
+        .sr-body::-webkit-scrollbar-thumb { background: #bbb; border-radius: 3px; }
+        .sr-line-banner { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border-radius: 6px; color: #fff; font-size: 12px; font-weight: 900; margin-bottom: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .sr-timeline { position: relative; padding-left: 26px; }
+        .sr-line-rail { position: absolute; left: 10px; top: 10px; bottom: 10px; width: 5px; border-radius: 3px; }
+        .sr-station-row { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 30px; padding: 4px 8px; margin-bottom: 2px; border-radius: 6px; cursor: pointer; transition: background 0.15s; }
+        .sr-station-row:hover { background: #f0f7ff; }
+        .sr-station-row.current { color: #fff !important; font-weight: 900; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+        .sr-node { position: absolute; left: -21px; top: 50%; transform: translateY(-50%); width: 11px; height: 11px; border-radius: 50%; background: #fff; border: 3px solid #333; box-sizing: border-box; z-index: 2; }
+        .sr-station-row.current .sr-node { width: 13px; height: 13px; left: -22px; background: #FFEB3B; border-color: #fff; box-shadow: 0 0 0 2px rgba(0,0,0,0.3); }
+        .sr-st-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+        .sr-st-name { font-size: 12px; font-weight: 900; color: #111; line-height: 1.2; }
+        .sr-station-row.current .sr-st-name { color: #fff; }
+        .sr-st-sub { font-size: 9.5px; color: #666; font-weight: bold; }
+        .sr-station-row.current .sr-st-sub { color: rgba(255,255,255,0.9); }
+        .sr-badges { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; justify-content: flex-end; margin-left: 6px; }
+        .sr-xfer-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; font-size: 9px; font-weight: 900; color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.25); white-space: nowrap; }
+        .sr-here-pill { background: #E53935; color: #fff; font-size: 9px; font-weight: 900; padding: 1px 5px; border-radius: 8px; margin-right: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.25); }
+
         @media (max-width: 768px) {
             .nav-btn { font-size: 10px; padding: 5px 8px; }
             .nav-row { gap: 4px; }
@@ -119,7 +147,7 @@
             #memo-panel { width: 92%; bottom: 54px !important; padding: 10px; }
             #backup-panel { width: 90%; padding: 15px; }
             .process-panel, #memo-list-panel, #user-memo-panel { width: 250px !important; right: 0 !important; top: 100% !important; margin-top: 8px !important; }
-            .calendar-panel { width: 330px !important; max-width: 92vw !important; right: 0 !important; top: 100% !important; margin-top: 8px !important; }
+            .calendar-panel, .subway-route-panel { width: 320px !important; max-width: 92vw !important; right: 0 !important; top: 100% !important; margin-top: 8px !important; }
             .subway-filter-panel { width: 260px !important; max-height: 280px !important; }
             .subway-filter-grid { grid-template-columns: 1fr; }
         }
@@ -164,12 +192,17 @@
             </div>
         </div>
 
-        <div id="right-nav-container" style="position: relative; top: auto; right: auto; pointer-events: auto; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; max-width: 35%;">
+        <div id="right-nav-container" style="position: relative; top: auto; right: auto; pointer-events: auto; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; max-width: 40%;">
             <div style="display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end;">
                 <button class="nav-btn btn-off" id="btn-user-memo" onclick="toggleUserMemoList()" style="margin: 0; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">사용자 메모 🗒️</button>
                 <button class="nav-btn btn-off" id="btn-memo-list" onclick="toggleMemoList()" style="margin: 0; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">단지 메모 📝</button>
                 <button class="nav-btn btn-off" id="btn-calendar" onclick="toggleCalendar()" style="margin: 0; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">임장 캘린더 📅</button>
+                <button class="nav-btn btn-off" id="btn-subway-route" onclick="toggleSubwayRoutePanel()" style="margin: 0; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">🚇 노선도</button>
                 <button class="nav-btn btn-on" id="btn-process" onclick="toggleProcess()" style="margin: 0; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">정비사업 📋</button>
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end;">
+                <button class="nav-btn btn-off" onclick="exportData()" style="background-color: #E3F2FD; border-color: #1976D2; color: #1976D2; margin: 0; box-shadow: 0 3px 5px rgba(0,0,0,0.25);">데이터 백업 💾</button>
+                <button class="nav-btn btn-off" onclick="importData()" style="background-color: #FBE9E7; border-color: #D84315; color: #D84315; margin: 0; box-shadow: 0 3px 5px rgba(0,0,0,0.25);">데이터 복원 📂</button>
             </div>
             
             <div class="process-panel" id="process-panel" style="position: absolute; top: 100%; right: 0; margin-top: 8px;">
@@ -265,13 +298,22 @@
                 </div>
                 <div id="user-memo-content"></div>
             </div>
-        </div>
-    </div>
 
-    <!-- 하단 우측 데이터 백업/복원 -->
-    <div style="position: absolute; bottom: 20px; right: 20px; z-index: 2000; display: flex; flex-direction: column; gap: 8px; align-items: flex-end;">
-        <button class="nav-btn btn-off" onclick="exportData()" style="background-color: #E3F2FD; border-color: #1976D2; color: #1976D2; margin: 0; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">데이터 백업 💾</button>
-        <button class="nav-btn btn-off" onclick="importData()" style="background-color: #FBE9E7; border-color: #D84315; color: #D84315; margin: 0; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">데이터 복원 📂</button>
+            <div id="subway-route-panel" class="subway-route-panel">
+                <div class="sr-header">
+                    <span style="font-weight: 900; font-size: 13px; color: #111;">🚇 지하철 노선도</span>
+                    <button onclick="toggleSubwayRoutePanel(false)" style="background: none; border: none; cursor: pointer; font-size: 13px; font-weight: bold; color: #555;">✖ 닫기</button>
+                </div>
+                <div class="sr-tabs">
+                    <button id="sr-tab-future" class="sr-tab active" onclick="switchSubwayRouteTab('future')">🚧 예정 노선</button>
+                    <button id="sr-tab-existing" class="sr-tab" onclick="switchSubwayRouteTab('existing')">✅ 기존 노선 (준공)</button>
+                </div>
+                <div class="sr-select-bar">
+                    <select id="sr-line-select" class="sr-select" onchange="renderSelectedSubwayRoute(this.value, null)"></select>
+                </div>
+                <div id="sr-body" class="sr-body"></div>
+            </div>
+        </div>
     </div>
 
 
@@ -506,6 +548,7 @@
             if (showCalendar) {
                 if (showMemoListPanel) toggleMemoList();
                 if (showUserMemoListPanel) toggleUserMemoList();
+                if (showSubwayRoutePanel) toggleSubwayRoutePanel(false);
                 var now = new Date();
                 calCurrentYear = now.getFullYear();
                 calCurrentMonth = now.getMonth() + 1;
@@ -892,6 +935,7 @@
             if (showMemoListPanel) {
                 if (showCalendar) toggleCalendar(); 
                 if (showUserMemoListPanel) toggleUserMemoList();
+                if (showSubwayRoutePanel) toggleSubwayRoutePanel(false);
                 loadMemoList();
             }
         }
@@ -905,6 +949,7 @@
             if (showUserMemoListPanel) {
                 if (showCalendar) toggleCalendar();
                 if (showMemoListPanel) toggleMemoList();
+                if (showSubwayRoutePanel) toggleSubwayRoutePanel(false);
                 loadUserMemoList();
             }
         }
@@ -1914,6 +1959,9 @@
                         saveSubwayPosOverrides();
                         layoutOverlappingSubwayLabels();
                         showToast('🚇 ' + st.station + ' 위치가 저장되었습니다.');
+                    } else {
+                        // 드래그가 아닌 일반 클릭 → 우측 상단 전체 노선도 패널 열기
+                        openSubwayRoutePanel('future', st.line, st.station);
                     }
                 }
 
@@ -1985,6 +2033,9 @@
                     strokeStyle: 'shortdash',
                     zIndex: 16
                 });
+                kakao.maps.event.addListener(mainPolyline, 'click', function() {
+                    openSubwayRoutePanel('future', lineName, null);
+                });
 
                 var stationItems = [];
                 lineData.stations.forEach(function(st, stIdx) {
@@ -2025,7 +2076,7 @@
             layoutOverlappingSubwayLabels();
         })();
 
-        // 📚 같은 위치(환승역 등)에 겹친 역 라벨 세로 정렬 + 인근 단지 팻말과 겹치면 역 팻말을 위로 자동 올림
+        // 📚 환승역 세로 정렬 + 단지 팻말과 겹치면 멀리 뛰지 않고 동쪽/서쪽/남쪽 중 빈 자리로 밀착 회피
         function layoutOverlappingSubwayLabels() {
             var active = [];
             Object.keys(subwayLinesObj).forEach(function(lineName) {
@@ -2040,7 +2091,7 @@
             if (active.length === 0) return;
 
             var clusters = [];
-            var THRESHOLD = 0.00045; // 약 45m 이내를 동일/겹침 역으로 판단
+            var THRESHOLD = 0.00045;
             for (var i = 0; i < active.length; i++) {
                 var item = active[i];
                 var placed = false;
@@ -2056,57 +2107,418 @@
             }
 
             var proj = (showApt && map && map.getProjection) ? map.getProjection() : null;
-            var visibleAptPts = [];
+            var visibleAptBoxes = [];
             if (proj) {
                 for (var a = 0; a < aptList.length; a++) {
                     var p = aptList[a];
                     if (!p._onMap) continue;
                     var aptPt = proj.containerPointFromCoords(new kakao.maps.LatLng(p.lat, p.lng));
                     if (aptPt) {
-                        // 단지 팻말 높이 추정 (등급/용적률/재건축 배지 포함)
-                        var boxH = 72;
+                        var boxH = 70;
                         if (p.rank_grade_html) boxH += 22;
                         if (p.far_html) boxH += 20;
                         if (p.regen_type) boxH += 20;
-                        visibleAptPts.push({ x: aptPt.x, topY: aptPt.y - boxH, bottomY: aptPt.y - 6 });
+                        visibleAptBoxes.push({
+                            l: aptPt.x - 62, r: aptPt.x + 62,
+                            t: aptPt.y - boxH, b: aptPt.y - 4
+                        });
                     }
                 }
             }
 
+            function calcOverlapArea(rect, boxes) {
+                var total = 0;
+                for (var i = 0; i < boxes.length; i++) {
+                    var b = boxes[i];
+                    var ox = Math.max(0, Math.min(rect.r, b.r) - Math.max(rect.l, b.l));
+                    if (ox <= 0) continue;
+                    var oy = Math.max(0, Math.min(rect.b, b.b) - Math.max(rect.t, b.t));
+                    total += ox * oy;
+                }
+                return total;
+            }
+
             for (var c = 0; c < clusters.length; c++) {
                 var group = clusters[c];
-                var extraLift = 0;
+                var groupH = group.length * 42;
+                var labelW = 128;
+                var mode = 'top'; // 'top' | 'east' | 'west' | 'south'
 
-                if (proj && visibleAptPts.length > 0) {
+                if (proj && visibleAptBoxes.length > 0) {
                     var repSt = group[0].st;
                     var stPt = proj.containerPointFromCoords(new kakao.maps.LatLng(repSt.lat, repSt.lng));
                     if (stPt) {
-                        var baseBottom = 11;
-                        var groupHeight = group.length * 44;
-                        for (var pass = 0; pass < 2; pass++) {
-                            var labelBottomY = stPt.y - (baseBottom + extraLift);
-                            var labelTopY = labelBottomY - groupHeight;
-                            for (var a = 0; a < visibleAptPts.length; a++) {
-                                var ap = visibleAptPts[a];
-                                if (Math.abs(stPt.x - ap.x) < 105 && labelBottomY > ap.topY && labelTopY < ap.bottomY) {
-                                    var neededLift = Math.ceil(stPt.y - ap.topY) + 6 - baseBottom;
-                                    if (neededLift > extraLift) {
-                                        extraLift = Math.min(neededLift, 165);
-                                    }
+                        var candidates = [
+                            { name: 'top',   rect: { l: stPt.x - labelW/2, r: stPt.x + labelW/2, t: stPt.y - 11 - groupH, b: stPt.y - 11 } },
+                            { name: 'east',  rect: { l: stPt.x + 12,       r: stPt.x + 12 + labelW, t: stPt.y - groupH/2, b: stPt.y + groupH/2 } },
+                            { name: 'west',  rect: { l: stPt.x - 12 - labelW, r: stPt.x - 12,    t: stPt.y - groupH/2, b: stPt.y + groupH/2 } },
+                            { name: 'south', rect: { l: stPt.x - labelW/2, r: stPt.x + labelW/2, t: stPt.y + 12, b: stPt.y + 12 + groupH } }
+                        ];
+                        var bestName = 'top';
+                        var bestScore = calcOverlapArea(candidates[0].rect, visibleAptBoxes);
+                        if (bestScore > 0) {
+                            for (var k = 1; k < candidates.length; k++) {
+                                var sc = calcOverlapArea(candidates[k].rect, visibleAptBoxes);
+                                if (sc < bestScore) {
+                                    bestScore = sc;
+                                    bestName = candidates[k].name;
+                                    if (sc === 0) break;
                                 }
                             }
                         }
+                        mode = bestName;
                     }
                 }
 
                 for (var idx = 0; idx < group.length; idx++) {
                     var el = group[idx].el;
                     if (!el) continue;
-                    var labelBox = el.querySelector('.sub-label-box');
-                    if (labelBox) {
-                        labelBox.style.bottom = (11 + extraLift + idx * 44) + 'px';
+                    var lb = el.querySelector('.sub-label-box');
+                    if (!lb) continue;
+                    lb.style.left = 'auto';
+                    lb.style.right = 'auto';
+                    lb.style.top = 'auto';
+                    lb.style.bottom = 'auto';
+                    lb.style.transform = '';
+
+                    if (mode === 'top') {
+                        lb.style.bottom = (11 + idx * 43) + 'px';
+                    } else if (mode === 'east') {
+                        lb.style.left = '14px';
+                        lb.style.top = (-(groupH / 2) + idx * 43) + 'px';
+                    } else if (mode === 'west') {
+                        lb.style.right = '14px';
+                        lb.style.top = (-(groupH / 2) + idx * 43) + 'px';
+                    } else if (mode === 'south') {
+                        lb.style.top = (14 + idx * 43) + 'px';
                     }
                 }
+            }
+        }
+
+        // 🚇 우측 상단 지하철 노선도 패널 (예정 노선 + 기존 준공 노선)
+        var showSubwayRoutePanel = false;
+        var srActiveTab = 'future'; // 'future' | 'existing'
+
+        var EXISTING_SUBWAY_LINES = {
+            "수도권 1호선 (경부·경인)": {
+                color: "#0052A4", desc: "소요산 ~ 서울 ~ 구로 ~ 수원 ~ 천안 ~ 신창",
+                stations: [
+                    ["창동", ["4", "C"]], ["광운대", ["경춘", "C"]], ["청량리", ["분당", "경의", "B", "C"]],
+                    ["제기동", ["동북"]], ["동대문", ["4"]], ["종로3가", ["3", "5"]], ["시청", ["2"]],
+                    ["서울역", ["4", "공", "A", "B"]], ["용산", ["경의", "B"]], ["노량진", ["9", "서부"]],
+                    ["영등포", ["신안산"]], ["신도림", ["2", "B"]], ["구로", ["1"]],
+                    ["개봉", []], ["역곡", []], ["부천", []], ["중동", []], ["송내", []],
+                    ["가산디지털단지", ["7"]], ["독산", []], ["금천구청", []], ["석수", ["신안산"]],
+                    ["안양", ["월판"]], ["명학", []], ["금정", ["4", "C"]], ["군포", []], ["당정", []],
+                    ["의왕", ["C"]], ["성균관대", []], ["화서", ["신분당"]], ["수원", ["분당", "C"]],
+                    ["병점", []], ["오산", []], ["평택지제", ["SRT"]], ["직산", []], ["두정", []], ["천안", ["C"]], ["아산", ["KTX"]]
+                ]
+            },
+            "수도권 2호선 (순환)": {
+                color: "#00A84D", desc: "시청 ~ 강남 ~ 신도림 ~ 홍대입구 ~ 왕십리",
+                stations: [
+                    ["시청", ["1"]], ["을지로3가", ["3"]], ["왕십리", ["5", "분당", "동북", "C"]],
+                    ["성수", []], ["건대입구", ["7"]], ["잠실", ["8"]], ["삼성", ["A", "C", "위신"]],
+                    ["선릉", ["분당"]], ["역삼", []], ["강남", ["신분당"]], ["교대", ["3"]],
+                    ["서초", []], ["방배", []], ["사당", ["4"]], ["낙성대", []], ["서울대입구", ["서부"]],
+                    ["봉천", []], ["신림", ["신림"]], ["신대방", ["난곡"]], ["구로디지털단지", ["신안산"]],
+                    ["대림", ["7"]], ["신도림", ["1", "B"]], ["영등포구청", ["5"]], ["당산", ["9"]],
+                    ["합정", ["6"]], ["홍대입구", ["경의", "공", "대홍"]], ["신촌", []], ["충정로", ["5"]]
+                ]
+            },
+            "수도권 3호선": {
+                color: "#EF7C1C", desc: "대화 ~ 종로3가 ~ 압구정 ~ 고속터미널 ~ 오금",
+                stations: [
+                    ["연신내", ["6", "A"]], ["불광", ["6"]], ["경복궁", []], ["종로3가", ["1", "5"]],
+                    ["충무로", ["4"]], ["약수", ["6"]], ["옥수", ["경의"]], ["압구정", []],
+                    ["신사", ["신분당", "위신"]], ["잠원", []], ["고속터미널", ["7", "9"]],
+                    ["교대", ["2"]], ["남부터미널", []], ["양재", ["신분당", "C"]], ["매봉", []],
+                    ["도곡", ["분당"]], ["대치", []], ["학여울", ["위신"]], ["대청", []],
+                    ["일원", []], ["수서", ["분당", "A", "SRT"]], ["가락시장", ["8", "위신"]], ["오금", ["5", "3연장"]]
+                ]
+            },
+            "수도권 4호선": {
+                color: "#00A5DE", desc: "진접 ~ 창동 ~ 미아사거리 ~ 사당 ~ 인덕원 ~ 평촌 ~ 금정",
+                stations: [
+                    ["상계", ["동북"]], ["노원", ["7"]], ["창동", ["1", "C"]], ["미아사거리", ["동북"]],
+                    ["길음", []], ["성신여대입구", ["우이"]], ["한성대입구", []], ["혜화", []],
+                    ["동대문", ["1"]], ["충무로", ["3"]], ["명동", []], ["서울역", ["1", "A", "B"]],
+                    ["이촌", ["경의"]], ["동작", ["9"]], ["총신대입구(이수)", ["7"]], ["사당", ["2"]],
+                    ["과천", []], ["정부과천청사", ["C", "위과"]], ["인덕원", ["월판", "인동", "C"]],
+                    ["평촌", []], ["범계", []], ["금정", ["1", "C"]], ["산본", []], ["중앙", ["분당", "신안산"]]
+                ]
+            },
+            "수도권 5호선": {
+                color: "#996CAC", desc: "방화 ~ 여의도 ~ 광화문 ~ 왕십리 ~ 천호 ~ 하남검단산",
+                stations: [
+                    ["방화", []], ["김포공항", ["9", "공", "서해"]], ["화곡", ["대홍"]], ["까치산", ["2"]],
+                    ["목동", []], ["오목교", []], ["영등포구청", ["2"]], ["신길", ["1"]],
+                    ["여의도", ["9", "신안산", "B", "서부"]], ["공덕", ["6", "경의", "공"]],
+                    ["충정로", ["2"]], ["광화문", []], ["종로3가", ["1", "3"]], ["왕십리", ["2", "분당", "C"]],
+                    ["군자", ["7"]], ["천호", ["8"]], ["강동", []], ["고덕", ["9연장"]],
+                    ["상일동", []], ["미사", []], ["하남풍산", []], ["하남시청", ["3연장"]], ["하남검단산", []]
+                ]
+            },
+            "수도권 6호선": {
+                color: "#CD7C2F", desc: "응암 ~ 합정 ~ 공덕 ~ 삼각지 ~ 고려대 ~ 석계",
+                stations: [
+                    ["새절", ["서부"]], ["디지털미디어시티", ["경의", "공"]], ["합정", ["2"]],
+                    ["광흥창", ["서부"]], ["공덕", ["5", "경의", "공"]], ["삼각지", ["4"]],
+                    ["녹사평", []], ["이태원", []], ["한강진", []], ["약수", ["3"]],
+                    ["신당", ["2"]], ["보문", ["우이"]], ["안암", []], ["고려대", ["동북"]],
+                    ["월곡", []], ["상월곡", []], ["돌곶이", []], ["석계", ["1"]], ["태릉입구", ["7"]]
+                ]
+            },
+            "수도권 7호선": {
+                color: "#747F00", desc: "장암 ~ 노원 ~ 건대입구 ~ 청담 ~ 고속터미널 ~ 가산 ~ 광명 ~ 부천",
+                stations: [
+                    ["노원", ["4"]], ["중계", []], ["하계", ["동북"]], ["태릉입구", ["6"]],
+                    ["상봉", ["경춘", "B"]], ["군자", ["5"]], ["건대입구", ["2"]], ["청담", ["위신"]],
+                    ["강남구청", ["분당"]], ["학동", []], ["논현", ["신분당"]], ["반포", []],
+                    ["고속터미널", ["3", "9"]], ["내방", []], ["이수", ["4"]], ["장승배기", ["서부"]],
+                    ["보라매", ["신림"]], ["신풍", ["신안산"]], ["대림", ["2"]], ["남구로", []],
+                    ["가산디지털단지", ["1"]], ["철산", []], ["광명사거리", []], ["천왕", []],
+                    ["온수", ["1"]], ["까치울", []], ["부천종합운동장", ["서해", "B"]], ["신중동", []], ["부천시청", []], ["상동", []]
+                ]
+            },
+            "수도권 8호선 (별내선 포함)": {
+                color: "#E6186C", desc: "별내 ~ 구리 ~ 암사 ~ 천호 ~ 잠실 ~ 가락시장 ~ 모란",
+                stations: [
+                    ["별내", ["경춘", "B"]], ["다산", []], ["동구릉", []], ["구리", ["경의"]],
+                    ["장자호수공원", []], ["암사역사공원", []], ["암사", []], ["천호", ["5"]],
+                    ["강동구청", []], ["몽촌토성", []], ["잠실", ["2"]], ["석촌", ["9"]],
+                    ["송파", []], ["가락시장", ["3", "위신"]], ["문정", []], ["장지", []],
+                    ["복정", ["분당"]], ["모란", ["분당"]]
+                ]
+            },
+            "수도권 9호선": {
+                color: "#BDB092", desc: "개화 ~ 김포공항 ~ 여의도 ~ 고속터미널 ~ 신논현 ~ 종합운동장 ~ 중앙보훈병원",
+                stations: [
+                    ["김포공항", ["5", "공", "서해"]], ["마곡나루", ["공"]], ["가양", ["대홍"]],
+                    ["염창", []], ["당산", ["2"]], ["여의도", ["5", "신안산", "B", "서부"]],
+                    ["노량진", ["1", "서부"]], ["흑석", []], ["동작", ["4"]], ["구반포", []],
+                    ["신반포", []], ["고속터미널", ["3", "7"]], ["사평", []], ["신논현", ["신분당"]],
+                    ["언주", []], ["선정릉", ["분당"]], ["봉은사", ["위신"]], ["종합운동장", ["2"]],
+                    ["석촌", ["8"]], ["올림픽공원", ["5"]], ["중앙보훈병원", ["9연장"]]
+                ]
+            },
+            "신분당선 (운행구간)": {
+                color: "#D4003B", desc: "신사 ~ 강남 ~ 양재 ~ 판교 ~ 정자 ~ 수지 ~ 광교",
+                stations: [
+                    ["신사", ["3", "위신"]], ["논현", ["7"]], ["신논현", ["9"]], ["강남", ["2"]],
+                    ["양재", ["3", "C"]], ["양재시민의숲", ["위과"]], ["청계산입구", []],
+                    ["판교", ["경강", "월판"]], ["정자", ["분당"]], ["미금", ["분당"]],
+                    ["동천", []], ["수지구청", []], ["성복", []], ["상현", []],
+                    ["광교중앙", ["신분당연장"]], ["광교", []]
+                ]
+            },
+            "수인분당선": {
+                color: "#FABE00", desc: "청량리 ~ 왕십리 ~ 선릉 ~ 수서 ~ 정자 ~ 영통 ~ 망포 ~ 수원",
+                stations: [
+                    ["청량리", ["1", "B", "C"]], ["왕십리", ["2", "5", "동북"]], ["서울숲", []],
+                    ["압구정로데오", []], ["강남구청", ["7"]], ["선정릉", ["9"]], ["선릉", ["2"]],
+                    ["한티", []], ["도곡", ["3"]], ["수서", ["3", "A"]], ["복정", ["8"]],
+                    ["야탑", []], ["이매", ["경강"]], ["서현", []], ["수내", []], ["정자", ["신분당"]],
+                    ["미금", ["신분당"]], ["죽전", []], ["구성", ["A"]], ["기흥", []],
+                    ["청명", []], ["영통", ["인동"]], ["망포", ["트램"]], ["매탄권선", []],
+                    ["수원시청", []], ["수원", ["1", "C"]]
+                ]
+            },
+            "신림선": {
+                color: "#6789CA", desc: "샛강 ~ 대방 ~ 보라매 ~ 신림 ~ 관악산(서울대)",
+                stations: [
+                    ["샛강", ["9"]], ["대방", ["1"]], ["서울지방병무청", []], ["보라매", ["7"]],
+                    ["보라매공원", ["난곡"]], ["보라매병원", ["난곡"]], ["당곡", []],
+                    ["신림", ["2"]], ["서원", []], ["서울대벤처타운", []], ["관악산(서울대)", []]
+                ]
+            },
+            "대구 1호선": {
+                color: "#D93F5C", desc: "설화명곡 ~ 상인 ~ 반월당 ~ 동대구 ~ 안심 ~ 하양",
+                stations: [
+                    ["설화명곡", []], ["화원", []], ["대곡", []], ["진천", []], ["월배", []],
+                    ["상인", []], ["월촌", []], ["송현", []], ["서부정류장", []], ["대명", []],
+                    ["명덕", ["대구3"]], ["반월당", ["대구2"]], ["중앙로", []], ["대구역", ["대경"]],
+                    ["동대구역", ["KTX", "엑스코"]], ["아양교", []], ["안심", []], ["하양", []]
+                ]
+            },
+            "대구 2호선": {
+                color: "#00AA80", desc: "문양 ~ 죽전 ~ 반월당 ~ 범어 ~ 만촌 ~ 사월 ~ 영남대",
+                stations: [
+                    ["계명대", []], ["성서산업단지", []], ["이곡", []], ["용산", []], ["죽전", []],
+                    ["감삼", []], ["두류", []], ["청라언덕", ["대구3"]], ["반월당", ["대구1"]],
+                    ["경대병원", []], ["대구은행", []], ["범어", ["엑스코"]], ["수성구청", []],
+                    ["만촌", []], ["담티", []], ["연호", []], ["대공원", []], ["고산", []],
+                    ["신매", []], ["사월", []], ["정평", []], ["임당", []], ["영남대", []]
+                ]
+            },
+            "대구 3호선": {
+                color: "#FFB100", desc: "칠곡경대병원 ~ 서문시장 ~ 청라언덕 ~ 명덕 ~ 수성구민운동장 ~ 범물 ~ 용지",
+                stations: [
+                    ["칠곡경대병원", []], ["팔거", []], ["만평", []], ["달성공원", []],
+                    ["서문시장", []], ["청라언덕", ["대구2"]], ["남산", []], ["명덕", ["대구1"]],
+                    ["건들바위", []], ["대봉교", []], ["수성시장", []], ["수성구민운동장", ["엑스코"]],
+                    ["어린이세상", []], ["황금", []], ["수성못", []], ["지산", []], ["범물", []], ["용지", []]
+                ]
+            }
+        };
+
+        var XFER_BADGE_COLORS = {
+            "1": "#0052A4", "2": "#00A84D", "3": "#EF7C1C", "4": "#00A5DE",
+            "5": "#996CAC", "6": "#CD7C2F", "7": "#747F00", "8": "#E6186C", "9": "#BDB092",
+            "신분당": "#D4003B", "분당": "#FABE00", "경의": "#77C4A3", "경춘": "#0C8E72",
+            "공": "#0090D2", "서해": "#81A914", "경강": "#003DA5", "신림": "#6789CA",
+            "우이": "#B0CE18", "A": "#9A6292", "B": "#00838F", "C": "#2E7D32",
+            "신안산": "#1A237E", "월판": "#FF5722", "인동": "#0066CC", "동북": "#C62828",
+            "서부": "#00695C", "난곡": "#0288D1", "대홍": "#E65100", "위신": "#D81B60",
+            "위과": "#3949AB", "3연장": "#EF6C00", "9연장": "#AA8010", "트램": "#6D4C41",
+            "대구1": "#D93F5C", "대구2": "#00AA80", "대구3": "#FFB100", "엑스코": "#7B1FA2",
+            "KTX": "#0D47A1", "SRT": "#6A1B9A", "대경": "#1565C0", "신분당연장": "#B71C1C"
+        };
+
+        function parseTransferBadges(noteText) {
+            if (!noteText) return [];
+            var m = noteText.match(/환승\(([^)]+)\)/);
+            if (!m) return [];
+            return m[1].split(/[·,\/]/).map(function(s) { return s.trim().replace('호선', ''); }).filter(Boolean);
+        }
+
+        function getXferColor(tag) {
+            if (XFER_BADGE_COLORS[tag]) return XFER_BADGE_COLORS[tag];
+            if (tag.indexOf('GTX-A') !== -1) return '#9A6292';
+            if (tag.indexOf('GTX-B') !== -1) return '#00838F';
+            if (tag.indexOf('GTX-C') !== -1) return '#2E7D32';
+            if (tag.indexOf('수인분당') !== -1 || tag.indexOf('분당') !== -1) return '#FABE00';
+            if (tag.indexOf('신분당') !== -1) return '#D4003B';
+            if (tag.indexOf('월판') !== -1) return '#FF5722';
+            if (tag.indexOf('인동') !== -1) return '#0066CC';
+            if (tag.indexOf('신안산') !== -1) return '#1A237E';
+            if (tag.indexOf('위례신사') !== -1) return '#D81B60';
+            if (tag.indexOf('위례과천') !== -1) return '#3949AB';
+            return '#607D8B';
+        }
+
+        function toggleSubwayRoutePanel(forceState) {
+            var nextState = (typeof forceState === 'boolean') ? forceState : !showSubwayRoutePanel;
+            showSubwayRoutePanel = nextState;
+            var btn = document.getElementById('btn-subway-route');
+            var panel = document.getElementById('subway-route-panel');
+            if (btn) btn.className = showSubwayRoutePanel ? "nav-btn btn-on" : "nav-btn btn-off";
+            if (panel) panel.style.display = showSubwayRoutePanel ? "flex" : "none";
+
+            if (showSubwayRoutePanel) {
+                if (showCalendar) toggleCalendar();
+                if (showMemoListPanel) toggleMemoList();
+                if (showUserMemoListPanel) toggleUserMemoList();
+                var sel = document.getElementById('sr-line-select');
+                if (sel && sel.options.length === 0) {
+                    switchSubwayRouteTab(srActiveTab);
+                }
+            }
+        }
+
+        function openSubwayRoutePanel(tab, lineName, highlightStation) {
+            srActiveTab = tab || 'future';
+            toggleSubwayRoutePanel(true);
+            switchSubwayRouteTab(srActiveTab, lineName, highlightStation);
+        }
+
+        function switchSubwayRouteTab(tab, targetLine, highlightStation) {
+            srActiveTab = tab;
+            document.getElementById('sr-tab-future').className = tab === 'future' ? 'sr-tab active' : 'sr-tab';
+            document.getElementById('sr-tab-existing').className = tab === 'existing' ? 'sr-tab active' : 'sr-tab';
+
+            var sel = document.getElementById('sr-line-select');
+            var keys = (tab === 'future') ? Object.keys(subwayLinesObj) : Object.keys(EXISTING_SUBWAY_LINES);
+            var opts = '';
+            keys.forEach(function(k) {
+                var label = k;
+                if (tab === 'future' && subwayLinesObj[k].open_year) {
+                    label += ' (' + subwayLinesObj[k].open_year + ')';
+                }
+                opts += `<option value="${k}">${label}</option>`;
+            });
+            sel.innerHTML = opts;
+
+            var chosen = (targetLine && keys.indexOf(targetLine) !== -1) ? targetLine : (keys[0] || '');
+            sel.value = chosen;
+            renderSelectedSubwayRoute(chosen, highlightStation || null);
+        }
+
+        function renderSelectedSubwayRoute(lineName, highlightStation) {
+            var body = document.getElementById('sr-body');
+            if (!body || !lineName) return;
+
+            var html = '';
+            if (srActiveTab === 'future') {
+                var obj = subwayLinesObj[lineName];
+                if (!obj) return;
+                var col = obj.color || '#1A237E';
+                var stations = obj.lineData.stations;
+                html += `<div class="sr-line-banner" style="background: ${col};">
+                    <span>🚇 ${lineName}</span>
+                    <span style="font-size: 10px; opacity: 0.92;">${obj.open_year} · 총 ${stations.length}역</span>
+                </div>`;
+                html += `<div class="sr-timeline"><div class="sr-line-rail" style="background: ${col};"></div>`;
+                stations.forEach(function(st) {
+                    var isCur = highlightStation && st.station === highlightStation;
+                    var rowStyle = isCur ? `background: ${col};` : '';
+                    var xfers = parseTransferBadges(st.note);
+                    var badgeHtml = '';
+                    if (isCur) badgeHtml += `<span class="sr-here-pill">현위치</span>`;
+                    xfers.forEach(function(t) {
+                        badgeHtml += `<span class="sr-xfer-badge" style="background: ${getXferColor(t)};">${t}</span>`;
+                    });
+                    var subNote = st.note || st.open_year;
+                    html += `
+                        <div class="sr-station-row${isCur ? ' current' : ''}" style="${rowStyle}" onclick="moveTo(${st.lat}, ${st.lng}); renderSelectedSubwayRoute('${lineName}', '${st.station}');">
+                            <div class="sr-node" style="border-color: ${isCur ? '#fff' : col};"></div>
+                            <div class="sr-st-main">
+                                <div class="sr-st-name">${st.station}</div>
+                                <div class="sr-st-sub">${subNote}</div>
+                            </div>
+                            <div class="sr-badges">${badgeHtml}</div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            } else {
+                var ex = EXISTING_SUBWAY_LINES[lineName];
+                if (!ex) return;
+                var col = ex.color;
+                html += `<div class="sr-line-banner" style="background: ${col};">
+                    <span>✅ ${lineName}</span>
+                    <span style="font-size: 10px; opacity: 0.92;">주요 ${ex.stations.length}역</span>
+                </div>
+                <div style="font-size: 10px; color: #666; margin-bottom: 8px; padding: 0 2px;">${ex.desc}</div>`;
+                html += `<div class="sr-timeline"><div class="sr-line-rail" style="background: ${col};"></div>`;
+                ex.stations.forEach(function(pair) {
+                    var stName = pair[0];
+                    var xfers = pair[1] || [];
+                    var isCur = highlightStation && stName === highlightStation;
+                    var rowStyle = isCur ? `background: ${col};` : '';
+                    var badgeHtml = '';
+                    if (isCur) badgeHtml += `<span class="sr-here-pill">선택</span>`;
+                    xfers.forEach(function(t) {
+                        badgeHtml += `<span class="sr-xfer-badge" style="background: ${getXferColor(t)};">${t}</span>`;
+                    });
+                    html += `
+                        <div class="sr-station-row${isCur ? ' current' : ''}" style="${rowStyle}" onclick="renderSelectedSubwayRoute('${lineName}', '${stName}');">
+                            <div class="sr-node" style="border-color: ${isCur ? '#fff' : col};"></div>
+                            <div class="sr-st-main">
+                                <div class="sr-st-name">${stName}역</div>
+                            </div>
+                            <div class="sr-badges">${badgeHtml}</div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            body.innerHTML = html;
+            var curRow = body.querySelector('.sr-station-row.current');
+            if (curRow) {
+                setTimeout(function() { curRow.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 30);
             }
         }
 
