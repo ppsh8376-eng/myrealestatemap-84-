@@ -6441,33 +6441,6 @@
       URL.revokeObjectURL(url);
       showToast('furniture_floorplans.js 생성 완료! GitHub 폴더에 덮어쓰기 후 푸시하세요.');
     };
-    document.getElementById('btn-manual-pull-data').onclick = () => {
-      const oldScript = document.getElementById('dynamic-pull-floorplans');
-      if (oldScript) oldScript.remove();
-      const s = document.createElement('script');
-      s.id = 'dynamic-pull-floorplans';
-      s.src = `furniture_floorplans.js?t=${Date.now()}`;
-      s.onload = () => {
-        if (window.SAVED_APP_STATE && Array.isArray(window.SAVED_APP_STATE.plans) && window.SAVED_APP_STATE.plans.length > 0) {
-          const dt = window.SAVED_APP_STATE.exportedAt || '최신';
-          if (!confirm(`파일(GitHub)의 최신 데이터(${dt}, 평면도 ${window.SAVED_APP_STATE.plans.length}개)로 현재 브라우저 데이터를 업데이트할까요?`)) return;
-          pushHistory();
-          state = deepClone(window.SAVED_APP_STATE);
-          if (!state.activePlanId || !state.plans.some(p => p.id === state.activePlanId)) {
-            state.activePlanId = state.plans[0].id;
-          }
-          saveToLocalStorage();
-          closeModal('modal-sync');
-          renderAll();
-          fitToScreen();
-          showToast(`최신 데이터(${dt})로 수동 업데이트 완료!`);
-        } else {
-          showToast('furniture_floorplans.js에 내보낸 최신 데이터가 아직 없습니다. 먼저 "1. 내보내기"로 생성해 주세요.');
-        }
-      };
-      s.onerror = () => showToast('furniture_floorplans.js를 불러오지 못했습니다.');
-      document.body.appendChild(s);
-    };
     document.getElementById('btn-force-reload').onclick = () => {
       const base = window.location.href.split('?')[0].split('#')[0];
       window.location.href = `${base}?v=${Date.now()}`;
