@@ -128,14 +128,14 @@ window.DEFAULT_CATALOG = [
   { id: 'f-obj-free',   name: '물건 (자유크기)', w: 50,   d: 40,   h: 30,   owner: '공용', category: 'item',      shape: 'rect',   group: '물건',      note: '모서리 드래그로 크기 조절' },
   { id: 'f-obj-box',    name: '짐 / 박스 영역',  w: 60,   d: 45,   h: 35,   owner: '공용', category: 'item',      shape: 'rect',   group: '물건',      note: '모서리 드래그로 크기 조절' },
 
-  // === 구조물 (벽 / 창문 / 문 / 욕실 설비) ===
-  { id: 'f-ext-wall',     name: '외벽',            w: 18,   d: 240,  h: 230,  owner: '공용', category: 'structure', shape: 'rect',   group: '구조물',    note: '실측 외벽 (3D/VR 벽체)' },
+  // === 구조물 (벽 / 창문 / 문 / 욕실 설비 — 가로 W=두께, 세로 D=길이 통일) ===
+  { id: 'f-ext-wall',     name: '외벽',            w: 18,   d: 240,  h: 230,  owner: '공용', category: 'structure', shape: 'rect',   group: '구조물',    note: '실측 외벽 (두께 18cm)' },
   { id: 'f-inner-wall',   name: '내벽',            w: 5,    d: 200,  h: 230,  owner: '공용', category: 'structure', shape: 'rect',   group: '구조물',    note: '방 구분 내벽 (두께 5cm)' },
-  { id: 'f-window',       name: '일반 창문',       w: 160,  d: 5,    h: 220,  owner: '공용', category: 'structure', shape: 'rect',   group: '구조물',    note: '허리 높이 일반 창문 (두께 5cm)' },
-  { id: 'f-window-full',  name: '통창 (거실창)',   w: 260,  d: 5,    h: 230,  owner: '공용', category: 'structure', shape: 'rect',   group: '구조물',    note: '바닥~천장 전면 통창 (두께 5cm)' },
-  { id: 'f-door-front',   name: '현관문',          w: 95,   d: 5,    h: 205,  owner: '공용', category: 'structure', shape: 'rect',   group: '구조물',    note: '철제 현관문 + 도어락 (두께 5cm)' },
-  { id: 'f-door-panel',   name: '여닫이 문',       w: 85,   d: 5,    h: 195,  owner: '공용', category: 'structure', shape: 'rect',   group: '구조물',    note: '방문 / 화장실문 (두께 5cm)' },
-  { id: 'f-door-sliding', name: '미닫이 문',       w: 160,  d: 5,    h: 210,  owner: '공용', category: 'structure', shape: 'rect',   group: '구조물',    note: '투명 유리 슬라이딩 도어 (두께 5cm)' },
+  { id: 'f-window',       name: '일반 창문',       w: 5,    d: 160,  h: 220,  owner: '공용', category: 'structure', shape: 'rect',   group: '구조물',    note: '허리 높이 일반 창문 (두께 5cm)' },
+  { id: 'f-window-full',  name: '통창 (거실창)',   w: 5,    d: 260,  h: 230,  owner: '공용', category: 'structure', shape: 'rect',   group: '구조물',    note: '바닥~천장 전면 통창 (두께 5cm)' },
+  { id: 'f-door-front',   name: '현관문',          w: 5,    d: 95,   h: 205,  owner: '공용', category: 'structure', shape: 'rect',   group: '구조물',    note: '철제 현관문 + 도어락 (두께 5cm)' },
+  { id: 'f-door-panel',   name: '여닫이 문',       w: 5,    d: 85,   h: 195,  owner: '공용', category: 'structure', shape: 'rect',   group: '구조물',    note: '방문 / 화장실문 (두께 5cm)' },
+  { id: 'f-door-sliding', name: '미닫이 문',       w: 5,    d: 160,  h: 210,  owner: '공용', category: 'structure', shape: 'rect',   group: '구조물',    note: '투명 유리 슬라이딩 도어 (두께 5cm)' },
   { id: 'f-door-arc',     name: '문 사각지대',     w: 85,   d: 85,   h: 5,    owner: '공용', category: 'structure', shape: 'arc',    group: '구조물',    note: '문 열림 반경 (바닥 표시)' },
   { id: 'f-bath-tub',     name: '욕조',            w: 145,  d: 70,   h: 52,   owner: '공용', category: 'structure', shape: 'rect',   group: '구조물',    note: '화장실 욕조' },
   { id: 'f-bath-sink',    name: '세면대',          w: 58,   d: 46,   h: 82,   owner: '공용', category: 'structure', shape: 'rect',   group: '구조물',    note: '화장실 세면대' },

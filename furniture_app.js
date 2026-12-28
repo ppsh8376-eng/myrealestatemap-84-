@@ -14,6 +14,8 @@
     rotate: 'r',
     fold: 'f',
     lock: 'l',
+    overlap: 'o',
+    extend: 'e',
     fit: '0',
     view3d: '3',
   };
@@ -27,6 +29,8 @@
     rotate: '90° 회전',
     fold: '세움 / 펼침 토글',
     lock: '위치 잠금 / 해제',
+    overlap: '겹침 허용 토글',
+    extend: '겹치지 않게 크기 자동 맞춤 (50cm 이내)',
     fit: '화면 맞춤 (Zoom)',
     view3d: '3D 입체 뷰 열기/닫기',
   };
@@ -336,6 +340,10 @@
 
   function itemsOverlap(a, b) {
     if (a.allowOverlap || b.allowOverlap || a.category === 'space' || b.category === 'space') return false;
+    // Only exempt door-swing arc ('문 사각지대') against its own adjacent door/wall hinge
+    const isArcA = a.shape === 'arc' || (a.name || '').includes('문 사각지대');
+    const isArcB = b.shape === 'arc' || (b.name || '').includes('문 사각지대');
+    if ((isArcA && b.category === 'structure') || (isArcB && a.category === 'structure')) return false;
     const A = getItemAABB(a);
     const B = getItemAABB(b);
     const eps = 0.8; // 0.8cm tolerance so touching edges don't falsely warn
@@ -998,6 +1006,78 @@
             if (!parsed.settings) parsed.settings = {};
             parsed.settings.alignStructThickness5cmV1 = true;
           }
+          // One-time non-destructive migration: disable allowOverlap on walls/windows/doors & copy all structures from 59(아이X) -> 59(아이O)
+          if (!parsed.settings?.sync59StructAndOverlapV1) {
+            (parsed.plans || []).forEach(p => {
+              (p.items || []).forEach(it => {
+                if (it.category === 'structure' && /외벽|내벽|벽|창문|통창|현관문|여닫이|미닫이|문/.test(it.name || '')) {
+                  it.allowOverlap = false;
+                }
+              });
+            });
+            const src59 = (parsed.plans || []).find(p => (p.name || '').includes('59') && (p.name || '').includes('아이X'));
+            const dst59 = (parsed.plans || []).find(p => (p.name || '').includes('59') && (p.name || '').includes('아이O'));
+            if (src59 && dst59 && Array.isArray(src59.items) && Array.isArray(dst59.items)) {
+              const srcStructs = src59.items.filter(it => it.category === 'structure');
+              if (srcStructs.length > 0) {
+                dst59.items = dst59.items.filter(it => it.category !== 'structure');
+                srcStructs.forEach(st => {
+                  const copy = deepClone(st);
+                  copy.id = uid('it');
+                  dst59.items.push(copy);
+                });
+              }
+            }
+            if (!parsed.settings) parsed.settings = {};
+            parsed.settings.sync59StructAndOverlapV1 = true;
+          }
+          // One-time non-destructive migration: standardize linear structures so W = thickness (외벽 18cm, others 5cm), D = length
+          // For already-placed items whose w > d, swap w <-> d and add +90° rotation so visual layout stays 100% identical!
+          if (!parsed.settings?.normalizeStructWThicknessV1) {
+            const isLinearStruct = (obj) => {
+              if (!obj || obj.category !== 'structure') return false;
+              const nm = obj.name || '';
+              if (obj.shape === 'arc' || /사각지대|욕조|변기|세면대/.test(nm)) return false;
+              return /외벽|내벽|벽|창문|통창|현관문|여닫이|미닫이|문/.test(nm);
+            };
+            (parsed.catalog || []).forEach(c => {
+              if (!isLinearStruct(c)) return;
+              const isExt = /외벽/.test(c.name || '') || c.id === 'f-ext-wall';
+              const thick = isExt ? 18 : 5;
+              const len = Math.max(c.w || 0, c.d || 0, 60);
+              c.w = thick;
+              c.d = len;
+            });
+            (parsed.plans || []).forEach(p => {
+              (p.items || []).forEach(it => {
+                if (!isLinearStruct(it)) return;
+                const isExt = /외벽/.test(it.name || '') || it.catalogId === 'f-ext-wall';
+                const thick = isExt ? 18 : 5;
+                if (it.w > it.d) {
+                  const len = it.w;
+                  it.w = thick;
+                  it.d = len;
+                  it.rot = ((it.rot || 0) + 90) % 360;
+                } else {
+                  it.w = thick;
+                }
+              });
+            });
+            if (!parsed.settings) parsed.settings = {};
+            parsed.settings.normalizeStructWThicknessV1 = true;
+          }
+          // One-time non-destructive migration: also disable allowOverlap on bathroom fixtures (욕조/변기/세면대) so wall/fixture overlaps are caught
+          if (!parsed.settings?.enableBathStructOverlapV1) {
+            (parsed.plans || []).forEach(p => {
+              (p.items || []).forEach(it => {
+                if (it.category === 'structure' && /욕조|변기|세면대/.test(it.name || '')) {
+                  it.allowOverlap = false;
+                }
+              });
+            });
+            if (!parsed.settings) parsed.settings = {};
+            parsed.settings.enableBathStructOverlapV1 = true;
+          }
           // On web hosting (e.g. GitHub Pages), auto-apply newly uploaded furniture_floorplans.js when exportedAt changes!
           if (
             window.location.protocol !== 'file:' &&
@@ -1258,12 +1338,34 @@
     if (!plan) return;
     const rect = canvasArea.getBoundingClientRect();
     if (rect.width < 50 || rect.height < 50) return;
-    const pad = window.innerWidth <= 900 ? 10 : 24;
-    const sx = (rect.width - pad * 2) / plan.imgWidth;
-    const sy = (rect.height - pad * 2) / plan.imgHeight;
+    const isMobile = window.innerWidth <= 900;
+    const pad = isMobile ? 6 : 24;
+    // On mobile, zoom tightly to the actual apartment content (ignoring blank outer image margins!)
+    let contentMinX = 0, contentMinY = 0, contentMaxX = plan.imgWidth, contentMaxY = plan.imgHeight;
+    if (isMobile && plan.items && plan.items.length > 0) {
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      plan.items.forEach(it => {
+        const b = getItemAABB(it);
+        minX = Math.min(minX, b.minX * plan.pxPerCm);
+        minY = Math.min(minY, b.minY * plan.pxPerCm);
+        maxX = Math.max(maxX, b.maxX * plan.pxPerCm);
+        maxY = Math.max(maxY, b.maxY * plan.pxPerCm);
+      });
+      if (isFinite(minX) && (maxX - minX) > 100 && (maxY - minY) > 100) {
+        const margin = 45;
+        contentMinX = Math.max(0, minX - margin);
+        contentMinY = Math.max(0, minY - margin);
+        contentMaxX = Math.min(plan.imgWidth, maxX + margin);
+        contentMaxY = Math.min(plan.imgHeight, maxY + margin);
+      }
+    }
+    const contentW = Math.max(100, contentMaxX - contentMinX);
+    const contentH = Math.max(100, contentMaxY - contentMinY);
+    const sx = (rect.width - pad * 2) / contentW;
+    const sy = (rect.height - pad * 2) / contentH;
     view.scale = Math.max(0.1, Math.min(3.0, Math.min(sx, sy)));
-    view.tx = (rect.width - plan.imgWidth * view.scale) / 2;
-    view.ty = (rect.height - plan.imgHeight * view.scale) / 2;
+    view.tx = (rect.width - contentW * view.scale) / 2 - contentMinX * view.scale;
+    view.ty = (rect.height - contentH * view.scale) / 2 - contentMinY * view.scale;
     updateViewportTransform();
   }
 
@@ -3451,6 +3553,8 @@
         <span><span class="kbd">${K('rotate')}</span> 회전</span>
         <span><span class="kbd">${K('fold')}</span> 세움</span>
         <span><span class="kbd">${K('lock')}</span> 잠금</span>
+        <span><span class="kbd">${K('overlap')}</span> 겹침</span>
+        <span><span class="kbd">${K('extend')}</span> 자동맞춤</span>
         <span><span class="kbd">${K('view3d')}</span> 3D뷰</span>
         <span><span class="kbd">↑↓←→</span> 1cm</span>
       `;
@@ -3626,6 +3730,120 @@
     saveToLocalStorage();
     renderAll();
     showToast(`주요 가구 ${toPlace.length}개를 도면 오른쪽에 꺼내놓았습니다.`);
+  }
+
+  // Auto-fit selected item along its long screen axis against neighboring walls/items:
+  // - If overlapping a neighbor, TRIM back so it fits flush without overlap.
+  // - If within maxAddCm (50cm) of a neighbor, EXPAND flush to meet it without overlap.
+  function extendSelectedWithoutOverlap(maxAddCm = 50) {
+    const plan = activePlan();
+    if (!plan || view.selectedType !== 'item' || !view.selectedId) return;
+    const item = plan.items.find(x => x.id === view.selectedId);
+    if (!item) return;
+    if (item.locked) {
+      showToast('잠금 상태인 항목은 크기를 조절할 수 없습니다.');
+      return;
+    }
+
+    const b = getItemAABB(item);
+    const isHoriz = b.w >= b.h;
+    const curMin = isHoriz ? b.minX : b.minY;
+    const curMax = isHoriz ? b.maxX : b.maxY;
+    const curCenter = (curMin + curMax) / 2;
+
+    const others = plan.items.filter(o =>
+      o.id !== item.id &&
+      o.category !== 'space' &&
+      o.shape !== 'arc' &&
+      !(o.name || '').includes('문 사각지대')
+    );
+
+    const padCross = 1.0; // ignore grazing perpendicular touches
+    const gapMargin = 0.2; // 0.2cm clearance so zero overlap
+    let negEdge = -Infinity;
+    let posEdge = Infinity;
+
+    others.forEach(o => {
+      const ob = getItemAABB(o);
+      if (isHoriz) {
+        if (ob.maxY <= b.minY + padCross || ob.minY >= b.maxY - padCross) return;
+      } else {
+        if (ob.maxX <= b.minX + padCross || ob.minX >= b.maxX - padCross) return;
+      }
+      const oMin = isHoriz ? ob.minX : ob.minY;
+      const oMax = isHoriz ? ob.maxX : ob.maxY;
+      const oCenter = (oMin + oMax) / 2;
+
+      // Neighbor on negative (left/top) side — includes both nearby and currently overlapping neighbors!
+      if (oCenter < curCenter && oMax < curMax - 1) {
+        if (oMax > negEdge) negEdge = oMax;
+      }
+      // Neighbor on positive (right/bottom) side — includes both nearby and currently overlapping neighbors!
+      if (oCenter > curCenter && oMin > curMin + 1) {
+        if (oMin < posEdge) posEdge = oMin;
+      }
+    });
+
+    let newMin = curMin;
+    let newMax = curMax;
+
+    if (Number.isFinite(negEdge)) {
+      const targetMin = negEdge + gapMargin;
+      if (targetMin > curMin) {
+        // Overlapping on negative side -> trim back flush!
+        newMin = targetMin;
+      } else if (curMin - targetMin <= maxAddCm) {
+        // Gap within 50cm on negative side -> expand flush!
+        newMin = targetMin;
+      }
+    }
+
+    if (Number.isFinite(posEdge)) {
+      const targetMax = posEdge - gapMargin;
+      if (targetMax < curMax) {
+        // Overlapping on positive side -> trim back flush!
+        newMax = targetMax;
+      } else if (targetMax - curMax <= maxAddCm) {
+        // Gap within 50cm on positive side -> expand flush!
+        newMax = targetMax;
+      }
+    }
+
+    if (newMax - newMin < 5) {
+      showToast(`'${item.name}' 인접 구조물 사이 공간이 너무 좁아 자동 맞춤할 수 없습니다.`);
+      return;
+    }
+
+    const oldLen = curMax - curMin;
+    const newLen = newMax - newMin;
+    const deltaLen = newLen - oldLen;
+    const newCenter = (newMin + newMax) / 2;
+    const deltaCenter = newCenter - curCenter;
+
+    if (Math.abs(deltaLen) < 0.2 && Math.abs(deltaCenter) < 0.2) {
+      showToast(`'${item.name}' 이미 인접 구조물과 겹치지 않게 딱 맞거나 50cm 이내 대상이 없습니다.`);
+      return;
+    }
+
+    pushHistory();
+    const r1 = v => Math.round(v * 10) / 10;
+    const rotMod = ((Math.round(item.rot || 0) % 180) + 180) % 180;
+
+    if (isHoriz) {
+      if (rotMod < 45 || rotMod >= 135) item.w = r1(newLen);
+      else item.d = r1(newLen);
+      item.x = r1(newCenter);
+    } else {
+      if (rotMod < 45 || rotMod >= 135) item.d = r1(newLen);
+      else item.w = r1(newLen);
+      item.y = r1(newCenter);
+    }
+
+    saveToLocalStorage();
+    renderItems();
+    renderInspector();
+    const signStr = deltaLen >= 0 ? `+${r1(deltaLen)}cm` : `${r1(deltaLen)}cm`;
+    showToast(`↔ '${item.name}' 겹치지 않게 크기 맞춤 완료 (${signStr} → ${item.w}×${item.d}cm)`);
   }
 
   function toggleFoldItem(item, shouldFold) {
@@ -4727,6 +4945,28 @@
           showToast(nextLocked ? `🔒 ${targets.length > 1 ? targets.length + '개 ' : ''}위치 잠금됨` : `🔓 ${targets.length > 1 ? targets.length + '개 ' : ''}위치 잠금 해제됨`);
         }
       }
+    }
+    else if (k === sc.overlap) {
+      const plan = activePlan();
+      if (view.selectedType === 'item' && view.selectedId) {
+        const targets = (view.selectedIds && view.selectedIds.length > 1)
+          ? plan.items.filter(x => view.selectedIds.includes(x.id))
+          : [plan.items.find(x => x.id === view.selectedId)].filter(Boolean);
+        if (targets.length) {
+          pushHistory();
+          const nextAllow = !targets.every(x => !!x.allowOverlap);
+          targets.forEach(x => { x.allowOverlap = nextAllow; });
+          saveToLocalStorage();
+          renderItems();
+          renderInspector();
+          showToast(nextAllow
+            ? `✅ ${targets.length > 1 ? targets.length + '개 ' : ''}겹침 허용 ON`
+            : `🚫 ${targets.length > 1 ? targets.length + '개 ' : ''}겹침 허용 OFF`);
+        }
+      }
+    }
+    else if (k === sc.extend) {
+      extendSelectedWithoutOverlap(50);
     }
     else if (k === sc.fit) fitToScreen();
     else if (k === sc.view3d) {
@@ -6981,22 +7221,22 @@
       pushHistory();
       let addedWalls = 0, addedWins = 0, addedDoors = 0;
 
-      // Place 내벽 (두께 5cm 통일)
+      // Place 내벽 (가로=두께 5cm, 세로=길이 통일)
       wallCandidates.forEach(wc => {
         if (hasExistingAt(wc.x, wc.y, it => /외벽|내벽|벽|창문|통창/.test(it.name || ''), 8)) return;
         const isHoriz = wc.w >= wc.d;
         const newWall = {
           id: uid('it'), catalogId: 'f-inner-wall', name: '내벽',
-          w: isHoriz ? wc.w : 5, d: isHoriz ? 5 : wc.d, h: 230, owner: '공용', category: 'structure', shape: 'rect',
-          note: '자동 배치 (두께 5cm)', x: wc.x, y: wc.y, rot: 0,
-          opacity: 0.78, allowOverlap: true, locked: false
+          w: 5, d: isHoriz ? wc.w : wc.d, h: 230, owner: '공용', category: 'structure', shape: 'rect',
+          note: '자동 배치 (두께 5cm)', x: wc.x, y: wc.y, rot: isHoriz ? 90 : 0,
+          opacity: 0.78, allowOverlap: false, locked: false
         };
         plan.items.push(newWall);
         existingStructs.push(newWall);
         addedWalls++;
       });
 
-      // Place 통창 (거실창) / 일반 창문 (두께 5cm 통일)
+      // Place 통창 (거실창) / 일반 창문 (가로=두께 5cm, 세로=길이 통일)
       winCandidates.forEach(wn => {
         if (hasExistingAt(wn.x, wn.y, it => /창문|통창|미닫이/.test(it.name || ''), 14)) return;
         const isHoriz = wn.w >= wn.d;
@@ -7004,17 +7244,17 @@
           id: uid('it'),
           catalogId: wn.isFull ? 'f-window-full' : 'f-window',
           name: wn.isFull ? '통창 (거실창)' : '일반 창문',
-          w: isHoriz ? wn.w : 5, d: isHoriz ? 5 : wn.d, h: wn.isFull ? 230 : 220,
+          w: 5, d: isHoriz ? wn.w : wn.d, h: wn.isFull ? 230 : 220,
           owner: '공용', category: 'structure', shape: 'rect',
-          note: '자동 배치 (두께 5cm)', x: wn.x, y: wn.y, rot: 0,
-          opacity: 0.85, allowOverlap: true, locked: false
+          note: '자동 배치 (두께 5cm)', x: wn.x, y: wn.y, rot: isHoriz ? 90 : 0,
+          opacity: 0.85, allowOverlap: false, locked: false
         };
         plan.items.push(newWin);
         existingStructs.push(newWin);
         addedWins++;
       });
 
-      // Place 여닫이 문 (두께 5cm 통일) along every existing '문 사각지대' hinge edge if no door is already there!
+      // Place 여닫이 문 (가로=두께 5cm, 세로=길이 통일) along every existing '문 사각지대' hinge edge if no door is already there!
       (plan.items || []).filter(it => it.shape === 'arc' || (it.name || '').includes('문 사각지대')).forEach(arc => {
         const rad = ((arc.rot || 0) * Math.PI) / 180;
         const cosR = Math.cos(rad), sinR = Math.sin(rad);
@@ -7023,11 +7263,11 @@
         if (hasExistingAt(dx, dy, it => /여닫이|미닫이|현관문|문 \(단독\)/.test(it.name || ''), 20)) return;
         const newDoor = {
           id: uid('it'), catalogId: 'f-door-panel', name: '여닫이 문',
-          w: Math.round(arc.d || 85), d: 5, h: 195,
+          w: 5, d: Math.round(arc.d || 85), h: 195,
           owner: '공용', category: 'structure', shape: 'rect',
           note: '문 사각지대 기준 자동 배치', x: Math.round(dx), y: Math.round(dy),
-          rot: ((arc.rot || 0) + 90) % 360,
-          opacity: 0.88, allowOverlap: true, locked: false
+          rot: (arc.rot || 0) % 360,
+          opacity: 0.88, allowOverlap: false, locked: false
         };
         plan.items.push(newDoor);
         existingStructs.push(newDoor);
@@ -9271,6 +9511,8 @@
     };
   }
   if (mobileBackdrop) mobileBackdrop.onclick = closeMobileDrawers;
+  const mobile3dBtn = document.getElementById('btn-mobile-3d');
+  if (mobile3dBtn) mobile3dBtn.onclick = () => { closeMobileDrawers(); open3DModal(); };
 
   // 2D SVG Touch Pan (1-finger) & Pinch-to-Zoom (2-finger)
   let svgTouch = null;
