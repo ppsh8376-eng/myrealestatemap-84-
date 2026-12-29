@@ -6,7 +6,7 @@ import urllib.parse
 from PyQt5.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
                              QLabel, QLineEdit, QTableWidget, QTableWidgetItem, QHeaderView,
                              QPushButton, QFrame, QGridLayout, QItemDelegate, QStyledItemDelegate, QInputDialog, QMessageBox, QTabWidget,
-                             QScrollArea, QCheckBox)
+                             QScrollArea, QCheckBox, QComboBox)
 from PyQt5.QtCore import Qt, QEvent, QTimer
 from PyQt5.QtGui import QColor, QFont, QPen
 
@@ -71,7 +71,7 @@ def calc_after_tax(gross_income):
 class SimulatorApp(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("자산 성장 시뮬레이터 Rev 1.34")
+        self.setWindowTitle("자산 성장 시뮬레이터 Rev 1.36")
         self.resize(1720, 960)
         
         QApplication.instance().installEventFilter(self)
@@ -83,6 +83,7 @@ class SimulatorApp(QMainWindow):
         self.last_nw_by_year = {}
         self.is_expense_mode = False
         self.strategy_checklist = {}
+        self.primary_jump_target = ""
         self.real_estate_list = self.get_default_real_estate_list()
         self.bonus_db = [
             {"year": 2023, "op": 0.0, "pct": 820.0},
@@ -211,7 +212,7 @@ class SimulatorApp(QMainWindow):
         title_lbl.setStyleSheet("font-size: 22px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px;")
         top_bar.addWidget(title_lbl)
 
-        ver_badge = QLabel("Rev 1.34")
+        ver_badge = QLabel("Rev 1.36")
         ver_badge.setStyleSheet("font-size: 11px; font-weight: bold; color: #1d4ed8; background-color: #dbeafe; padding: 4px 10px; border-radius: 10px;")
         top_bar.addWidget(ver_badge)
         
@@ -1026,15 +1027,15 @@ class SimulatorApp(QMainWindow):
     def get_default_re_note(self, year, nw):
         if year < 2025: return "시드머니 적립기"
         if year == 2025: return "영통 1주택 매수 완료"
-        if year == 2026: return "영통 보유 · 강남 임장 · 회사지원 전세"
-        if year == 2027: return "영통 2년(4월) · 서초/송파/용산/성동/광진 임장 완료"
-        if year == 2028: return "출산 · 4급지 패스 (복리 집중 · 시세 트래킹)"
-        if year == 2029: return "임장 완료 핵심지(성동·송파·용산) 매물 비교"
-        if year == 2030: return "★ 1차 점프(옥수/헬리오/용산) 적기 (대출 활용)"
-        if year in (2031, 2032, 2033): return "상급지 보유 또는 전세 유지 (원베일리 준비)"
-        if year == 2034: return "★ 원베일리 24평(59㎡) 진입 가능"
-        if year in (2035, 2036): return "원베일리 34평 갈아타기 자금 축적"
-        if year == 2037: return "★ 원베일리 34평(84㎡) 최종 정착"
+        if year == 2026: return "영통 1주택 보유 · 전세 유지"
+        if year == 2027: return "영통 2년 도달(4월) · 매도 검토"
+        if year == 2028: return "출산 · 기흥/처인/영통 59~84㎡ 전세"
+        if year == 2029: return "영통 만기 매도 · 판교/분당 압축"
+        if year == 2030: return "★ 1차 점프 (대출 활용)"
+        if year in (2031, 2032, 2033): return "1차 점프 보유 또는 전세 유지"
+        if year == 2034: return "★ 원베일리 24평 진입 가능"
+        if year in (2035, 2036): return "원베일리 34평 자금 축적"
+        if year == 2037: return "★ 원베일리 34평 최종 정착"
         return "핵심지 실거주 유지 · 자산 보전"
 
     def get_default_stock_note(self, year, nw):
@@ -1050,11 +1051,11 @@ class SimulatorApp(QMainWindow):
     def get_default_real_estate_list(self, re24=4000000000, re34=5000000000, rate=6.0, base_year=2026):
         adj = 1.06 ** (base_year - 2026)
         return [
-            {"name": "성동 옥수파크힐스 84㎡", "role": "1차 점프 (2029~31)", "price": int(round(2500000000 * adj / 10000000) * 10000000), "rate": 6.0, "loan": 400000000},
-            {"name": "송파 헬리오시티 59㎡", "role": "1차 점프 (2029~31)", "price": int(round(2450000000 * adj / 10000000) * 10000000), "rate": 6.0, "loan": 400000000},
-            {"name": "개포 래미안포레스트 59㎡", "role": "상급지 대안 (2030~32)", "price": int(round(2670000000 * adj / 10000000) * 10000000), "rate": 6.0, "loan": 200000000},
-            {"name": "반포 원베일리 24평(59㎡)", "role": "최종 목표 1 (2032~35)", "price": int(re24), "rate": float(rate), "loan": 200000000},
-            {"name": "반포 원베일리 34평(84㎡)", "role": "최종 정착 (2034~38)", "price": int(re34), "rate": float(rate), "loan": 200000000},
+            {"name": "판교 백현·봇들 84㎡", "role": "1차 점프 1순위 (2030~31)", "price": int(round(2400000000 * adj / 10000000) * 10000000), "rate": 6.0, "loan": 400000000},
+            {"name": "분당 정자·수내 84㎡", "role": "1차 점프 2순위 (2029~31)", "price": int(round(2000000000 * adj / 10000000) * 10000000), "rate": 6.0, "loan": 400000000},
+            {"name": "송파 헬리오시티 59㎡", "role": "강남권 이직 시 (2030~31)", "price": int(round(2450000000 * adj / 10000000) * 10000000), "rate": 6.0, "loan": 400000000},
+            {"name": "반포 원베일리 24평(59㎡)", "role": "최종 목표 1 (2034~35)", "price": int(re24), "rate": float(rate), "loan": 200000000},
+            {"name": "반포 원베일리 34평(84㎡)", "role": "최종 정착 (2036~38)", "price": int(re34), "rate": float(rate), "loan": 200000000},
         ]
 
     def setup_real_estate_tab(self):
@@ -1081,6 +1082,13 @@ class SimulatorApp(QMainWindow):
         btn_apply_rate.setStyleSheet("background-color: #fffbeb; color: #b45309; border: 1px solid #fcd34d; padding: 6px 12px;")
         btn_apply_rate.clicked.connect(self.apply_global_re_rate)
         ctrl_layout.addWidget(btn_apply_rate)
+
+        ctrl_layout.addWidget(QLabel("1차 점프 대표 단지:", styleSheet="border:none;background:transparent;font-weight:bold;color:#0369a1;margin-left:8px;"))
+        self.combo_jump_target = QComboBox()
+        self.combo_jump_target.setMinimumWidth(220)
+        self.combo_jump_target.setStyleSheet("QComboBox { border: 1px solid #7dd3fc; border-radius: 7px; padding: 6px 10px; font-size: 12px; font-weight: bold; background-color: #f0f9ff; color: #0c4a6e; }")
+        self.combo_jump_target.currentTextChanged.connect(self.on_jump_target_changed)
+        ctrl_layout.addWidget(self.combo_jump_target)
 
         ctrl_layout.addStretch()
 
@@ -1153,6 +1161,24 @@ class SimulatorApp(QMainWindow):
             self.render_re_config_table()
             self.render_real_estate_projection()
 
+    def on_jump_target_changed(self, text):
+        if self.is_re_calculating or not text: return
+        self.primary_jump_target = text
+        self.render_real_estate_projection()
+
+    def sync_jump_target_combo(self):
+        if not hasattr(self, 'combo_jump_target'): return
+        self.combo_jump_target.blockSignals(True)
+        names = [str(p.get("name", "")) for p in self.real_estate_list if p.get("name")]
+        self.combo_jump_target.clear()
+        self.combo_jump_target.addItems(names)
+        if self.primary_jump_target in names:
+            self.combo_jump_target.setCurrentText(self.primary_jump_target)
+        elif names:
+            self.primary_jump_target = names[0]
+            self.combo_jump_target.setCurrentIndex(0)
+        self.combo_jump_target.blockSignals(False)
+
     def render_re_config_table(self):
         if not hasattr(self, 're_config_table'): return
         self.is_re_calculating = True
@@ -1187,6 +1213,7 @@ class SimulatorApp(QMainWindow):
 
         self.re_config_table.blockSignals(False)
         self.is_re_calculating = False
+        self.sync_jump_target_combo()
 
     def on_re_item_changed(self, item):
         if self.is_re_calculating: return
@@ -1293,6 +1320,7 @@ class SimulatorApp(QMainWindow):
                     c_itm.setFont(bold_font)
         self.re_config_table.blockSignals(False)
         self.is_re_calculating = False
+        self.sync_jump_target_combo()
 
         # Update 4 modern KPI cards on Tab 1
         if hasattr(self, 'kpi_nw_val'):
@@ -1310,9 +1338,16 @@ class SimulatorApp(QMainWindow):
                         return idx, p
                 return (fallback_idx, props[fallback_idx]) if fallback_idx < len(props) else (None, None)
 
-            j_idx, j_p = find_prop(["옥수", "헬리오", "개포"], 0)
+            j_idx, j_p = None, None
+            if self.primary_jump_target:
+                for idx, p in enumerate(props):
+                    if p.get("name", "") == self.primary_jump_target:
+                        j_idx, j_p = idx, p
+                        break
+            if j_idx is None:
+                j_idx, j_p = find_prop(["판교", "분당", "헬리오", "옥수"], 0)
             if j_idx is not None:
-                snm = j_p.get("name", "").replace("성동 ", "").replace("송파 ", "")
+                snm = j_p.get("name", "").replace("송파 ", "")
                 self.kpi_jump_val.setText(loan_hit[j_idx] or "범위 밖")
                 self.kpi_jump_sub.setText(f"{snm} · 대출 {int(j_p.get('loan',0)/1e8)}억 기준")
 
@@ -1368,18 +1403,19 @@ class SimulatorApp(QMainWindow):
         row1.setSpacing(14)
 
         re_html = """
-        <p style='margin:0 0 8px 0;'><b>[핵심 철학]</b> "빚 내서 서두르지 말고, 복리로 몸집 키워 최소 갈아타기로 원베일리 직행"</p>
+        <p style='margin:0 0 8px 0;'><b>[핵심 철학]</b> "분당(본인) + 다보스병원(여자친구) 출퇴근을 지키며, 저비용 전세+복리로 최소 갈아타기 원베일리 직행"</p>
         <ul style='margin:0; padding-left:18px;'>
-          <li style='margin-bottom:6px;'><b>왜 2027~28년 4급지(15억대)를 건너뛰는 게 유리한가?</b>
-            <br>- 어중간한 4급지(철산·신도림 등)를 거치면 <b>취득세·복비·인테리어 약 1억 원 즉시 증발</b> + 연 12~16% 주식 복리 기회비용으로 원베일리 도달이 3~5년 지연.
-            <br>- 영통 1주택 보유 중 + <b>회사 지원 저금리 전세(실질 ~2.5~3.0%)</b> 활용 가능하므로 아이 영유아기(0~4세)엔 전세 거주하며 주식 복리 극대화가 수학적으로 압승.</li>
-          <li style='margin-bottom:4px;'><b>원베일리 최종 정착 3단계 로드맵 (부동산 예측 탭 기본 세팅 완료)</b>
-            <br>- <b>[2027~2028] 복리 집중기:</b> 무리한 매수 생략, 전세 유지 + 영통 1주택 2년 보유(2027.04) 후 적기 매도해 주식 시드 극대화.
-            <br>- <b>[2029~2031] 선택적 1차 점프 (순자산 20~30억):</b> <b>성동 옥수파크힐스 84㎡</b> 또는 <b>송파 헬리오시티 59㎡</b>(개포 59㎡) 진입 (※ 전세 유지로 원베일리 직행 시 부대비용 약 1.2억 추가 절약).
-            <br>- <b>[2033~2038] 최종 정착 (아이 초등 입학 전후):</b> <b>반포 래미안원베일리 24평(59㎡) → 34평(84㎡)</b> 정착 완성.</li>
+          <li style='margin-bottom:6px;'><b>[2027~2028] 출산 전후: 기흥·처인·영통 59~84㎡ 저비용 전세 &amp; 복리 집중</b>
+            <br>- 전용 49㎡ → <b>기흥·처인·영통 59~84㎡ 전세(3.5~5.5억)</b>로 이동해 보증금 3~5억 절감 → 주식 복리 시드 극대화.
+            <br>- 다보스병원 <b>10~20분 컷(나이트 퇴근 안전)</b> + 본인 분당 캠퍼스 <b>20~35분</b> + 회사지원 전세대출(실질 ~2.5~3.0%) 유지.
+            <br>- 영통 1주택(2025.04 취득)은 2027.04 제값 가능 시 매도, 세입자 갱신 시 <b>2029년 만기 때 입주 가능가로 제값 매도</b>(비과세).</li>
+          <li style='margin-bottom:4px;'><b>[2030~2031] 선택적 1차 점프 → [2034~2037] 반포 원베일리 정착</b>
+            <br>- <b>1차 점프 1~2순위: 판교(백현·봇들 84㎡) / 분당(정자·수내 84㎡)</b> — 본인 분당 캠퍼스 <b>5~10분 컷</b> + 다보스병원 30~40분 + 옥수와 동급 상승력!
+            <br>- <b>강남권 이직 시:</b> <b>송파 헬리오시티 59㎡</b> 등 한강 이남 핵심지 선택 (※ 전세 유지로 원베일리 직행 시 부대비용 약 1.2억 추가 절약).
+            <br>- <b>최종 정착(아이 초등 입학 전후):</b> <b>반포 원베일리 24평(2034~35) → 34평(2037)</b> 완성 (분당 출퇴근 신분당선/분당내곡로 25~30분).</li>
         </ul>
         """
-        row1.addWidget(make_card("🏠 1. 원베일리 최종 정착 로드맵 (최소 갈아타기 전략)", "#d97706", "#b45309", re_html), 1)
+        row1.addWidget(make_card("🏠 1. 분당·다보스 맞춤 원베일리 로드맵 (최소 갈아타기)", "#d97706", "#b45309", re_html), 1)
 
         stock_html = """
         <p style='margin:0 0 8px 0;'><b>[운용 원칙]</b> 연 12~16% 복리 엔진 유지 + 반도체 이중 노출(Double Exposure) 관리</p>
@@ -1442,14 +1478,14 @@ class SimulatorApp(QMainWindow):
         chk_layout.addLayout(chk_hdr)
 
         phases = [
-            ("1단계: 2027~2028 (임장 완료 & 복리 극대화)", "#2563eb", [
+            ("1단계: 2027~2028 (임장 완료 & 저비용 전세)", "#2563eb", [
                 ("chk_0", "2027년 핵심지 임장 완료 (서초·송파·분당·용산·과천·성동·광진) & 영통 2년 도달(4월)"),
-                ("chk_1", "회사 지원 전세대출(실질 ~2.5~3%) 유지하며 무리한 4급지 갈아타기 생략"),
+                ("chk_1", "출산 전 기흥·처인·영통 59~84㎡ 저비용 전세 이동 (회사지원 전세대출 유지 · 보증금 절감)"),
                 ("chk_2", "자산 10억+ 도달 시 반도체 편중 완화 → VOO 70 / GLD 15 / SGOV 15 점진 전환"),
                 ("chk_3", "레고 1순위 단종 임박 모듈러만 미개봉(MISB) 매수 (연 250~300만 한도)"),
             ]),
-            ("2단계: 2029~2031 (선택적 1차 점프)", "#d97706", [
-                ("chk_4", "임장 완료 핵심지(성동·송파·용산·개포) 시세 트래킹 후 1차 점프 vs 원베일리 직행 결정"),
+            ("2단계: 2029~2031 (판교·분당 1차 점프 or 직행)", "#d97706", [
+                ("chk_4", "영통 1주택 제값 매도(2027 or 2029 만기) & 판교·분당 84㎡(이직 시 송파) vs 원베일리 직행 결정"),
                 ("chk_5", "매수 결정 시: 계약 1년 전 잔금용 자금 SGOV·파킹 이동 + 직전 전세대출 DSR 정리"),
                 ("chk_6", "입주 시 아기 손 닿지 않는 상단 잠금 유리 장식장 설치 후 레고 조립 개시"),
             ]),
@@ -1536,6 +1572,7 @@ class SimulatorApp(QMainWindow):
             "tableData": self.table_data,
             "bonusDB": self.bonus_db,
             "realEstateList": self.real_estate_list,
+            "primaryJumpTarget": self.primary_jump_target,
             "strategyChecklist": self.strategy_checklist
         }
 
@@ -1596,6 +1633,7 @@ class SimulatorApp(QMainWindow):
             try: rby = int(str(data.get("reBaseYear", "2026")).replace(',', ''))
             except: rby = 2026
             self.real_estate_list = self.get_default_real_estate_list(r24, r34, rr, rby)
+        self.primary_jump_target = str(data.get("primaryJumpTarget", "") or "")
         self.render_re_config_table()
 
         self.strategy_checklist = data.get("strategyChecklist", {})
