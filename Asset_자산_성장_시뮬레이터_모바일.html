@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>자산 성장 시뮬레이터 (Rev 1.30)</title>
+    <title>자산 성장 시뮬레이터 (Rev 1.34)</title>
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -47,7 +47,9 @@
         .cell-input:focus { background-color: rgba(37, 99, 235, 0.12); border-radius: 4px; }
         .blurred { color: #94a3b8 !important; font-style: italic; }
         .bg-blurred { background-color: #f1f5f9 !important; }
-        .anchor { background-color: #fef08a !important; color: #b45309 !important; font-weight: 700 !important; font-style: normal !important; }
+        .anchor-row td { border-top: 2px solid #ef4444 !important; border-bottom: 2px solid #ef4444 !important; background-color: #fef2f2 !important; }
+        .anchor-row td:first-child { border-left: 2px solid #ef4444 !important; color: #b91c1c !important; font-weight: 800 !important; }
+        .anchor-row td:last-child { border-right: 2px solid #ef4444 !important; }
         th, td { border-bottom: 1px solid #e2e8f0; padding: 9px 11px; white-space: nowrap; }
         th { font-weight: 700; text-align: center; user-select: none; }
         .table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -69,7 +71,7 @@
                 <div>
                     <h1 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
                         자산 성장 시뮬레이터
-                        <span class="text-[11px] font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full">Rev 1.30</span>
+                        <span class="text-[11px] font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full">Rev 1.34</span>
                     </h1>
                     <p class="text-xs text-slate-500 font-medium">Web & Mobile Wealth Dashboard</p>
                 </div>
@@ -87,15 +89,17 @@
         </div>
 
         <!-- Tabs -->
-        <div class="inline-flex bg-slate-200/75 p-1 rounded-xl mb-5 border border-slate-200">
+        <div class="inline-flex flex-wrap bg-slate-200/75 p-1 rounded-xl mb-5 border border-slate-200 gap-1">
             <button id="tabBtn1" class="px-5 py-2 rounded-lg bg-white text-blue-700 font-bold text-sm shadow-sm transition-all focus:outline-none" onclick="switchTab(1)">📊 메인 시뮬레이터</button>
             <button id="tabBtn2" class="px-5 py-2 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-sm transition-all focus:outline-none" onclick="switchTab(2)">📈 성과급 DB 설정</button>
+            <button id="tabBtnRe" class="px-5 py-2 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-sm transition-all focus:outline-none" onclick="switchTab('re')">🏠 부동산 예측</button>
+            <button id="tabBtn3" class="px-5 py-2 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-sm transition-all focus:outline-none" onclick="switchTab(3)">🧭 통합 전략 가이드</button>
         </div>
 
         <!-- TAB 1: Main Simulator -->
         <div id="tab1" class="block">
             <!-- Input Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mb-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 mb-5">
                 <!-- Group 1: Career -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 border-t-4 border-t-blue-600 p-5">
                     <h3 class="text-sm font-extrabold text-blue-900 mb-4 flex items-center gap-2">
@@ -172,36 +176,30 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Group 3: Real Estate -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 border-t-4 border-t-amber-500 p-5">
-                    <h3 class="text-sm font-extrabold text-amber-900 mb-4 flex items-center gap-2">
-                        <span class="w-7 h-7 rounded-lg bg-amber-50 flex items-center justify-center text-sm">🏠</span> 부동산 설정
-                    </h3>
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-500 mb-1">가격 기준 연도(년)</label>
-                            <input type="text" id="reBaseYear" inputmode="numeric" class="input-box trigger-calc" value="2024">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-500 mb-1">부동산 상승률(%)</label>
-                            <input type="text" id="reRate" inputmode="decimal" class="input-box trigger-calc" value="4">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-500 mb-1">원베일리 24평(원)</label>
-                            <input type="text" id="re24" inputmode="numeric" class="input-box trigger-calc" value="2,800,000,000">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-500 mb-1">원베일리 34평(원)</label>
-                            <input type="text" id="re34" inputmode="numeric" class="input-box trigger-calc" value="4,000,000,000">
-                        </div>
-                    </div>
-                </div>
             </div>
 
-            <!-- Affordability Banner -->
-            <div id="affordabilityBanner" class="mb-4 bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 text-amber-900 font-extrabold px-4 py-3.5 rounded-xl text-center shadow-sm border border-amber-200/90 text-sm md:text-base">
-                🎯 매수 가능 시점 ｜ 원베일리 24평: 계산 범위 밖 ｜ 원베일리 34평: 계산 범위 밖
+            <!-- Modern Fintech KPI Summary Strip -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+                <div class="bg-white rounded-xl border border-slate-200 border-l-4 border-l-blue-600 p-3.5 shadow-sm">
+                    <div class="text-[11px] font-bold text-slate-500">💎 순자산 성장 (현재 → 2029년)</div>
+                    <div id="kpiNwVal" class="text-base md:text-lg font-extrabold text-slate-900 mt-1">-</div>
+                    <span id="kpiNwSub" class="inline-block mt-1 text-[11px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">계산 중...</span>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200 border-l-4 border-l-sky-500 p-3.5 shadow-sm">
+                    <div class="text-[11px] font-bold text-slate-500">🏙️ 1차 점프 (대출 활용 권장)</div>
+                    <div id="kpiJumpVal" class="text-base md:text-lg font-extrabold text-slate-900 mt-1">-</div>
+                    <span id="kpiJumpSub" class="inline-block mt-1 text-[11px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded">계산 중...</span>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200 border-l-4 border-l-violet-600 p-3.5 shadow-sm">
+                    <div class="text-[11px] font-bold text-slate-500">🏠 목표 1 · 원베일리 24평</div>
+                    <div id="kpiOb24Val" class="text-base md:text-lg font-extrabold text-slate-900 mt-1">-</div>
+                    <span id="kpiOb24Sub" class="inline-block mt-1 text-[11px] font-bold text-violet-700 bg-violet-50 px-2 py-0.5 rounded">계산 중...</span>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200 border-l-4 border-l-emerald-600 p-3.5 shadow-sm">
+                    <div class="text-[11px] font-bold text-slate-500">👑 최종 정착 · 원베일리 34평</div>
+                    <div id="kpiOb34Val" class="text-base md:text-lg font-extrabold text-slate-900 mt-1">-</div>
+                    <span id="kpiOb34Sub" class="inline-block mt-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">계산 중...</span>
+                </div>
             </div>
 
             <!-- Info & Reset -->
@@ -214,37 +212,42 @@
                 </button>
             </div>
 
+            <!-- Editable Columns Guide -->
+            <div class="mb-3 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-xs text-slate-700">
+                ✎ <b>편집 가능 열 (클릭 수정, 빈칸 시 자동복원):</b> 영업이익 · 세전연봉 · 기본급 ｜ 당해/누적지출 · 여친저축 ｜ 투자/누적투자수입 · 누적순자산 ｜ 부동산/주식 전략 <span class="text-rose-600 font-bold">(빨간 테두리 = 현재 기준 연도)</span>
+            </div>
+
             <!-- Table -->
             <div class="table-container bg-white rounded-2xl shadow-sm border border-slate-200/90 no-select" id="tableWrapper">
                 <table class="w-full text-xs md:text-[13px] text-left border-collapse">
                     <thead class="sticky top-0 z-10 shadow-sm bg-white">
-                        <tr class="bg-slate-200 text-slate-800 border-b border-slate-300 font-extrabold text-center text-xs">
-                            <th colspan="2" class="py-2.5 px-2 border-r-2 border-slate-300 bg-slate-200 text-slate-800">기본</th>
-                            <th colspan="7" class="py-2.5 px-2 bg-blue-200 text-blue-950 border-r-2 border-slate-300">소득 및 성과급</th>
-                            <th colspan="4" class="py-2.5 px-2 bg-rose-200 text-rose-950 border-r-2 border-slate-300">지출 및 저축</th>
-                            <th colspan="4" class="py-2.5 px-2 bg-emerald-200 text-emerald-950 border-r-2 border-slate-300">투자 및 순자산</th>
-                            <th colspan="2" class="py-2.5 px-2 bg-amber-200 text-amber-950">부동산 예측</th>
+                        <tr class="font-extrabold text-center text-xs">
+                            <th colspan="2" class="py-2.5 px-2 border-r border-slate-700 bg-slate-800 text-white">기본</th>
+                            <th colspan="7" class="py-2.5 px-2 bg-blue-700 text-white border-r border-blue-600">소득 및 성과급</th>
+                            <th colspan="4" class="py-2.5 px-2 bg-rose-700 text-white border-r border-rose-600">지출 및 저축</th>
+                            <th colspan="4" class="py-2.5 px-2 bg-emerald-700 text-white border-r border-emerald-600">투자 및 순자산</th>
+                            <th colspan="2" class="py-2.5 px-2 bg-violet-700 text-white">연도별 액션 비고 (클릭 수정)</th>
                         </tr>
                         <tr class="text-[11px] md:text-xs font-bold border-b-2 border-slate-300">
-                            <th class="py-2.5 px-2 border-r border-slate-200 whitespace-nowrap sticky left-0 z-20 bg-slate-50 text-slate-700">연도</th>
-                            <th class="py-2.5 px-2 border-r-2 border-slate-300 whitespace-nowrap bg-slate-50 text-slate-700">나이</th>
-                            <th class="py-2.5 px-2 border-r border-blue-100 bg-blue-50/90 text-blue-900 whitespace-nowrap">영업이익(조)✏️</th>
-                            <th class="py-2.5 px-2 border-r border-blue-100 bg-blue-50/90 text-blue-900 whitespace-nowrap">세전 연봉✏️</th>
-                            <th class="py-2.5 px-2 border-r border-blue-100 bg-blue-50/90 text-blue-900 whitespace-nowrap">기본급✏️</th>
-                            <th class="py-2.5 px-2 border-r border-blue-100 bg-blue-50/90 text-blue-900 whitespace-nowrap">성과급 산정비율(%)</th>
-                            <th class="py-2.5 px-2 border-r border-blue-100 bg-blue-50/90 text-blue-900 whitespace-nowrap">세전 성과급</th>
-                            <th class="py-2.5 px-2 border-r border-blue-100 bg-blue-50/90 text-blue-900 whitespace-nowrap">세전 총수입</th>
-                            <th class="py-2.5 px-2 border-r-2 border-slate-300 bg-blue-50/90 text-blue-900 whitespace-nowrap">세후 수입</th>
-                            <th class="py-2.5 px-2 border-r border-rose-100 bg-rose-50/90 text-rose-900 whitespace-nowrap">당해 지출액✏️</th>
-                            <th class="py-2.5 px-2 border-r border-rose-100 bg-rose-50/90 text-rose-900 whitespace-nowrap">누적 지출액✏️</th>
-                            <th class="py-2.5 px-2 border-r border-rose-100 bg-fuchsia-50/90 text-fuchsia-900 whitespace-nowrap">여친 저축액✏️</th>
-                            <th class="py-2.5 px-2 border-r-2 border-slate-300 bg-rose-50/90 text-rose-900 whitespace-nowrap">당해 총저축액</th>
-                            <th class="py-2.5 px-2 border-r border-emerald-100 bg-emerald-50/90 text-emerald-900 whitespace-nowrap">투자수입✏️</th>
-                            <th class="py-2.5 px-2 border-r border-emerald-100 bg-emerald-50/90 text-emerald-900 whitespace-nowrap">누적 투자수입✏️</th>
-                            <th class="py-2.5 px-2 border-r border-emerald-100 bg-emerald-50/90 text-emerald-900 whitespace-nowrap">누적 순자산✏️</th>
-                            <th class="py-2.5 px-2 border-r-2 border-slate-300 bg-emerald-50/90 text-emerald-900 whitespace-nowrap">당해 수익률(%)</th>
-                            <th class="py-2.5 px-2 border-r border-amber-100 bg-amber-50/90 text-amber-900 whitespace-nowrap">원베일리 24평</th>
-                            <th class="py-2.5 px-2 bg-amber-50/90 text-amber-900 whitespace-nowrap">원베일리 34평</th>
+                            <th class="py-2.5 px-2 border-r border-slate-200 whitespace-nowrap sticky left-0 z-20 bg-slate-100 text-slate-700">연도</th>
+                            <th class="py-2.5 px-2 border-r-2 border-slate-300 whitespace-nowrap bg-slate-100 text-slate-700">나이</th>
+                            <th class="py-2.5 px-2 border-r border-blue-100 bg-blue-50 text-blue-900 whitespace-nowrap">영업이익(조) ✎</th>
+                            <th class="py-2.5 px-2 border-r border-blue-100 bg-blue-50 text-blue-900 whitespace-nowrap">세전 연봉 ✎</th>
+                            <th class="py-2.5 px-2 border-r border-blue-100 bg-blue-50 text-blue-900 whitespace-nowrap">기본급 ✎</th>
+                            <th class="py-2.5 px-2 border-r border-blue-100 bg-blue-50 text-blue-900 whitespace-nowrap">성과급 비율(%)</th>
+                            <th class="py-2.5 px-2 border-r border-blue-100 bg-blue-50 text-blue-900 whitespace-nowrap">세전 성과급</th>
+                            <th class="py-2.5 px-2 border-r border-blue-100 bg-blue-50 text-blue-900 whitespace-nowrap">세전 총수입</th>
+                            <th class="py-2.5 px-2 border-r-2 border-slate-300 bg-blue-50 text-blue-900 whitespace-nowrap">세후 수입</th>
+                            <th class="py-2.5 px-2 border-r border-rose-100 bg-rose-50 text-rose-900 whitespace-nowrap">당해 지출액 ✎</th>
+                            <th class="py-2.5 px-2 border-r border-rose-100 bg-rose-50 text-rose-900 whitespace-nowrap">누적 지출액 ✎</th>
+                            <th class="py-2.5 px-2 border-r border-rose-100 bg-fuchsia-50 text-fuchsia-900 whitespace-nowrap">여친 저축액 ✎</th>
+                            <th class="py-2.5 px-2 border-r-2 border-slate-300 bg-rose-50 text-rose-900 whitespace-nowrap">당해 총저축액</th>
+                            <th class="py-2.5 px-2 border-r border-emerald-100 bg-emerald-50 text-emerald-900 whitespace-nowrap">투자수입 ✎</th>
+                            <th class="py-2.5 px-2 border-r border-emerald-100 bg-emerald-50 text-emerald-900 whitespace-nowrap">누적 투자수입 ✎</th>
+                            <th class="py-2.5 px-2 border-r border-emerald-100 bg-emerald-50 text-emerald-900 whitespace-nowrap">누적 순자산 ✎</th>
+                            <th class="py-2.5 px-2 border-r-2 border-slate-300 bg-emerald-50 text-emerald-900 whitespace-nowrap">당해 수익률(%)</th>
+                            <th class="py-2.5 px-3 border-r border-violet-100 bg-violet-50 text-violet-900 whitespace-nowrap">부동산 전략 ✎</th>
+                            <th class="py-2.5 px-3 bg-violet-50 text-violet-900 whitespace-nowrap">주식 · 포트폴리오 전략 ✎</th>
                         </tr>
                     </thead>
                     <tbody id="tableBody"></tbody>
@@ -259,6 +262,23 @@
                 <p class="text-sm text-slate-500 mb-4">과거 연도별 전년도 영업이익과 실제 지급된 성과급 파이 비율을 입력하세요.<br>입력된 데이터를 바탕으로 영업이익 1조당 평균 배수를 산출하여 시뮬레이터에 자동 적용합니다.</p>
                 
                 <div id="avgMultiplier" class="text-blue-800 bg-blue-50 px-4 py-2.5 rounded-xl font-bold text-sm md:text-base mb-4 inline-block border border-blue-200 shadow-sm">평균 1조당 배수: -</div>
+
+                <!-- Inline Quick-Add Bar -->
+                <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-blue-600 rounded-xl p-3.5 mb-4 flex flex-wrap items-center gap-3">
+                    <div class="flex items-center gap-1.5">
+                        <label class="text-xs font-bold text-slate-600">지급 연도</label>
+                        <input type="number" id="quickDbYear" class="input-box !w-24 text-center" value="2028">
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <label class="text-xs font-bold text-slate-600">전년도 영업이익(조)</label>
+                        <input type="number" step="0.01" id="quickDbOp" placeholder="예: 80.5" class="input-box !w-28 text-center">
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <label class="text-xs font-bold text-slate-600">지급 성과급(%)</label>
+                        <input type="number" id="quickDbPct" placeholder="예: 5000" class="input-box !w-28 text-center">
+                    </div>
+                    <button onclick="quickAddBonusDB()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs md:text-sm font-bold shadow-sm transition-colors">➕ 성과급 기록 추가</button>
+                </div>
                 
                 <div class="overflow-x-auto rounded-xl border border-slate-200 mb-4">
                     <table class="w-full text-sm text-left">
@@ -277,6 +297,139 @@
                 <button onclick="addBonusDB()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm font-bold transition-colors border border-slate-300">➕ 새로운 기록 추가</button>
             </div>
         </div>
+
+        <!-- TAB RE: Multi-Property Real Estate Projection -->
+        <div id="tabRe" class="hidden space-y-4">
+            <!-- Control Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 border-t-4 border-t-amber-500 p-4 md:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-3">
+                    <h2 class="text-base font-extrabold text-amber-900 flex items-center gap-2">🏠 다중 부동산 목표 시뮬레이터</h2>
+                    <div class="flex items-center gap-1.5">
+                        <label class="text-xs font-bold text-slate-600">가격 기준 연도(년)</label>
+                        <input type="text" id="reBaseYear" inputmode="numeric" class="input-box trigger-calc !w-20 text-center" value="2026">
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <label class="text-xs font-bold text-slate-600">기본 상승률(%)</label>
+                        <input type="text" id="reRate" inputmode="decimal" class="input-box trigger-calc !w-16 text-center" value="6">
+                    </div>
+                    <button onclick="applyGlobalReRate()" class="px-3 py-2 bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 rounded-lg text-xs font-bold transition-colors">일괄 적용</button>
+                </div>
+                <button onclick="addRealEstateRow()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs md:text-sm font-bold shadow-sm transition-colors">➕ 부동산 단지 추가</button>
+            </div>
+
+            <!-- Legend -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-700 leading-relaxed">
+                <b>[표시 안내]</b> <span class="text-blue-700 font-bold">🔑 대출 활용 달성(권장)</span> = 순자산 + 대출 &ge; 매매가 + 취득세·복비(3.8%) ｜ <span class="text-emerald-700 font-bold">✅ 무대출(현금) 기준</span> = 100% 순자산 참고치 ｜ 주담대 금리(~4%)가 투자수익률(10~13%)보다 낮으므로 <b>허용 대출 최대 활용</b>이 자산 증식에 유리합니다.
+            </div>
+
+            <!-- Editable Property Config Table -->
+            <div class="table-container bg-white rounded-2xl shadow-sm border border-slate-200/90">
+                <table class="w-full text-xs md:text-[13px] text-left border-collapse">
+                    <thead class="bg-amber-50 text-amber-950 border-b-2 border-amber-200">
+                        <tr>
+                            <th class="py-2.5 px-3">단지명</th>
+                            <th class="py-2.5 px-3">단계 / 역할</th>
+                            <th class="py-2.5 px-3">기준가(원)</th>
+                            <th class="py-2.5 px-3">상승률(%)</th>
+                            <th class="py-2.5 px-3">대출 반영(원)</th>
+                            <th class="py-2.5 px-3 text-blue-800">🔑 대출 활용 달성(권장)</th>
+                            <th class="py-2.5 px-3 text-emerald-800">✅ 무대출(현금) 기준</th>
+                            <th class="py-2.5 px-3">작업</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reConfigBody"></tbody>
+                </table>
+            </div>
+
+            <!-- Year-by-year Projection Table -->
+            <div class="table-container bg-white rounded-2xl shadow-sm border border-slate-200/90">
+                <table class="w-full text-xs md:text-[13px] text-left border-collapse">
+                    <thead id="reProjHead" class="sticky top-0 z-10 bg-slate-100 text-slate-800 border-b-2 border-slate-300"></thead>
+                    <tbody id="reProjBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 3: Integrated Strategy Guide -->
+        <div id="tab3" class="hidden space-y-5">
+            <!-- Live Synced Banner -->
+            <div id="strategyLiveBanner" class="bg-gradient-to-r from-blue-50 via-emerald-50 to-amber-50 border border-blue-200 rounded-2xl p-4 text-slate-900 font-bold text-xs md:text-sm shadow-sm">
+                🧭 메인 시뮬레이터 실시간 연동 계산 중...
+            </div>
+
+            <!-- Strategy Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Card 1: Real Estate -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 border-t-4 border-t-amber-500 p-5">
+                    <h3 class="text-base font-extrabold text-amber-900 mb-3 flex items-center gap-2">🏠 1. 원베일리 최종 정착 로드맵 (최소 갈아타기 전략)</h3>
+                    <p class="text-xs md:text-sm text-slate-700 mb-3"><b>🎯 핵심 철학:</b> "빚 내서 서두르지 말고, 연 12~16% 복리로 몸집 키워 <b>최소 갈아타기로 원베일리 직행</b>"</p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-xs md:text-[13px] text-slate-600 leading-relaxed">
+                        <li><b>왜 2027~28년 4급지(15억대)를 건너뛰는 게 유리한가?</b>
+                            <div class="mt-1 space-y-0.5 text-slate-700">
+                                <div>• 어중간한 4급지(철산·신도림 등)를 거치면 <b>취득세·복비·인테리어 약 1억 원 즉시 증발</b> + 주식 복리 기회비용으로 원베일리 도달이 3~5년 지연.</div>
+                                <div>• 영통 1주택 보유 중 + <b>회사 지원 저금리 전세(실질 ~2.5~3.0%)</b> 활용 가능하므로 아이 영유아기(0~4세)엔 전세 거주하며 복리 극대화가 압승!</div>
+                            </div>
+                        </li>
+                        <li><b>🗺️ 원베일리 최종 정착 3단계 로드맵 (🏠 부동산 예측 탭 기본 세팅 완료):</b>
+                            <div class="mt-1 space-y-0.5 text-slate-700">
+                                <div>• <b>[2027~2028] 복리 집중기:</b> 무리한 매수 생략, 전세 유지 + 영통 1주택 2년 보유(2027.04) 후 적기 매도해 주식 시드 극대화.</div>
+                                <div>• <b>[2029~2031] 선택적 1차 점프 (순자산 20~30억):</b> <b>성동 옥수파크힐스 84㎡</b> 또는 <b>송파 헬리오시티 59㎡</b>(개포 59㎡) 진입 — 반포 시세 연동성 최상! <i>(※ 전세 유지로 원베일리 직행 시 부대비용 1.2억 추가 절약)</i></div>
+                                <div>• <b>[2033~2038] 최종 정착 (아이 초등 입학 전후):</b> <b>반포 래미안원베일리 24평(59㎡) → 34평(84㎡)</b> 정착 완성!</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Stock & Debt -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 border-t-4 border-t-blue-600 p-5">
+                    <h3 class="text-base font-extrabold text-blue-900 mb-3 flex items-center gap-2">📈 2. 주식 복리 엔진 &amp; 전세대출 실질금리 전략</h3>
+                    <p class="text-xs md:text-sm text-slate-700 mb-3"><b>⚠️ 반도체 이중 노출(Double Exposure):</b> 본업 고성과급 + 해외주식 1.73억(NVDA·TSM·ASML 등)이 같은 사이클에 연동. 자산 15억+ 구간부터 개별주 변동성을 점진 축소.</p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-xs md:text-[13px] text-slate-600 leading-relaxed">
+                        <li><b>장기 복리 코어:</b> <b>VOO 70% + GLD 15% + SGOV 15%</b> (또는 VAA Balanced) + 연금저축·IRP 매년 세액공제 한도(600~900만) S&amp;P500 적립.</li>
+                        <li><b>매수 1년 전 전환:</b> 1차 점프(2029~31) 또는 원베일리 직행 1년 전부터 계약·잔금 자금만 <b>SGOV / 파킹통장</b>으로 단계적 안전 이동.</li>
+                        <li><b>💳 전세대출 5,000만 원 정밀 전략 (회사 지원 4.0% 반영):</b>
+                            <div class="mt-1 p-2.5 rounded-xl bg-blue-50/70 border border-blue-100 text-slate-700 space-y-1">
+                                <div>• 명목 5.5% − 회사 지원 4.0% = <b>기본 실질 1.5%</b> (급여 과세분 포함 <b>세후 실질 약 2.5~3.0%</b>).</div>
+                                <div>• <b>평소:</b> 저금리 + 원천징수 소득 증가로 DSR 소득 기준 소폭 플러스 → <b>조기 상환 불필요, 투자 운용이 압도적 이득!</b></div>
+                                <div>• <b>주담대 직전(1~3개월 전):</b> 금리 아닌 <b>DSR 부채 한도 확보 목적</b>으로만 사전심사 후 상환 여부 결정.</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Lego -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 border-t-4 border-t-purple-600 p-5">
+                    <h3 class="text-base font-extrabold text-purple-900 mb-3 flex items-center gap-2">🧱 3. 레고 취미 예산 &amp; 이사·육아 실행 룰</h3>
+                    <p class="text-xs md:text-sm text-slate-700 mb-3"><b>📊 찜목록 집계:</b> 미보유 모듈러 22개(893만) + 일반 75개(1,319만) = 총 97개(2,212만) / <b>1순위 41개 약 1,141만 원</b> (자산 대비 ~1%)</p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-xs md:text-[13px] text-slate-600 leading-relaxed">
+                        <li><b>결론:</b> 무조건 참지 말고 사도 됩니다! 단, 돈보다 <b>'이사'와 '2028년 아기'</b> 기준으로 시기를 나누세요.</li>
+                        <li><b>연간 예산 캡:</b> <b>연 250~300만 원(월 20~25만 원)</b> 한도 → 원베일리 도달 시점에 영향 0% + 장기 레이스 번아웃 방지.</li>
+                        <li><b>전세·이동 구간:</b> 상시 판매 2~4순위 보류, <b>단종 임박·꾸삐카페 급매 1순위 모듈러만 미개봉(MISB) 보관</b> (이사 파손 방지 + 단종 프리미엄 방어).</li>
+                        <li><b>정착 집 입주 후:</b> 아기 손이 닿지 않는 <b>상단 잠금 유리 장식장</b> 설치 후 하나씩 개봉·조립!</li>
+                    </ul>
+                </div>
+
+                <!-- Card 4: Financial Diagnosis -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 border-t-4 border-t-emerald-600 p-5">
+                    <h3 class="text-base font-extrabold text-emerald-900 mb-3 flex items-center gap-2">🩺 4. 현재 재무 상태 요약</h3>
+                    <ul class="list-disc pl-5 space-y-1.5 text-xs md:text-[13px] text-slate-600 leading-relaxed">
+                        <li><b>순자산 궤적:</b> 2023년 0.46억 → 2024년 0.95억 → 2025년 2.19억 → 2026년 5.15억 (만 29세 최상위권).</li>
+                        <li><b>초고속 저축 체력:</b> 연 지출 1,350~1,420만 원(월 ~115만)으로 저축률 85%+.</li>
+                        <li><b>보유 구조:</b> 영통 1주택(시세 ~6.08억 / 투입 1.25억) + 해외주식 1.73억 + 연금저축 889만 / 전세대출 5,000만(실질 ~2.5~3.0%).</li>
+                        <li><b>핵심 보완점:</b> 채권·금 비중 0% → 자산 10억+ 구간부터 <b>SGOV(초단기채)·GLD(금)</b> 편입으로 하락장 방어막 구축.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Interactive Checklist Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 border-t-4 border-t-slate-800 p-5">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 mb-4">
+                    <h3 class="text-base font-extrabold text-slate-900">🗓️ 5. 원베일리 정착 통합 실행 체크리스트</h3>
+                    <span id="chkProgressBadge" class="text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">진행률: 0 / 10 (0%)</span>
+                </div>
+                <div id="strategyChecklistGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+            </div>
+        </div>
         
     </div>
 
@@ -284,19 +437,269 @@
         let tableData = {};
         let hideNw = false;
         let isExpenseMode = false;
+        let strategyChecklist = {};
+        let savedRe24 = 4000000000;
+        let savedRe34 = 5000000000;
+        let lastNwByYear = {};
         let bonusDB = [
             {year: 2023, op: 0.0, pct: 820.0},
             {year: 2024, op: 0.0, pct: 0.0},
             {year: 2025, op: 23.47, pct: 2964.0},
-            {year: 2026, op: 47.21, pct: 3704.0}
+            {year: 2026, op: 47.21, pct: 3704.0},
+            {year: 2027, op: 0.0, pct: 0.0}
         ];
         let avgMult = 78.4853;
 
+        function getDefaultRealEstateList(re24 = 4000000000, re34 = 5000000000, rate = 6.0, baseYear = 2026) {
+            const adj = Math.pow(1.06, baseYear - 2026);
+            const round10m = (v) => Math.round((v * adj) / 10000000) * 10000000;
+            return [
+                {name: "성동 옥수파크힐스 84㎡", role: "1차 점프 (2029~31)", price: round10m(2500000000), rate: 6.0, loan: 400000000},
+                {name: "송파 헬리오시티 59㎡", role: "1차 점프 (2029~31)", price: round10m(2450000000), rate: 6.0, loan: 400000000},
+                {name: "개포 래미안포레스트 59㎡", role: "상급지 대안 (2030~32)", price: round10m(2670000000), rate: 6.0, loan: 200000000},
+                {name: "반포 원베일리 24평(59㎡)", role: "최종 목표 1 (2032~35)", price: Math.round(re24), rate: rate, loan: 200000000},
+                {name: "반포 원베일리 34평(84㎡)", role: "최종 정착 (2034~38)", price: Math.round(re34), rate: rate, loan: 200000000}
+            ];
+        }
+        let realEstateList = getDefaultRealEstateList();
+
+        const STRATEGY_PHASES = [
+            {
+                title: "📌 1단계: 2027~2028 (임장 완료 & 복리 극대화)",
+                color: "text-blue-700",
+                items: [
+                    ["chk_0", "2027년 핵심지 임장 완료 (서초·송파·분당·용산·과천·성동·광진) & 영통 2년 도달(4월)"],
+                    ["chk_1", "회사 지원 전세대출(실질 ~2.5~3%) 유지하며 무리한 4급지 갈아타기 생략"],
+                    ["chk_2", "자산 10억+ 도달 시 반도체 편중 완화 → VOO 70 / GLD 15 / SGOV 15 점진 전환"],
+                    ["chk_3", "레고 1순위 단종 임박 모듈러만 미개봉(MISB) 매수 (연 250~300만 한도)"]
+                ]
+            },
+            {
+                title: "🏙️ 2단계: 2029~2031 (선택적 1차 점프)",
+                color: "text-amber-700",
+                items: [
+                    ["chk_4", "임장 완료 핵심지(성동·송파·용산·개포) 시세 트래킹 후 1차 점프 vs 원베일리 직행 결정"],
+                    ["chk_5", "매수 결정 시: 계약 1년 전 잔금용 자금 SGOV·파킹 이동 + 직전 전세대출 DSR 정리"],
+                    ["chk_6", "입주 시 아기 손 닿지 않는 상단 잠금 유리 장식장 설치 후 레고 조립 개시"]
+                ]
+            },
+            {
+                title: "👑 3단계: 2033~2038 (원베일리 최종 정착)",
+                color: "text-emerald-700",
+                items: [
+                    ["chk_7", "연금저축·IRP 매년 세액공제 한도(600~900만) 미국 S&P500 ETF 꾸준 적립"],
+                    ["chk_8", "아이 초등 입학 전후: 반포 래미안원베일리 24평(59㎡) 진입 또는 34평(84㎡) 직행"],
+                    ["chk_9", "원베일리 정착 이후 잔여 현금흐름으로 주식+채권+금 자동 복리 완성"]
+                ]
+            }
+        ];
+
+        function renderStrategyChecklist() {
+            const grid = document.getElementById('strategyChecklistGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            let total = 0, done = 0;
+            STRATEGY_PHASES.forEach(p => {
+                const box = document.createElement('div');
+                box.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5';
+                let html = `<div class="text-xs md:text-sm font-extrabold ${p.color} mb-2">${p.title}</div>`;
+                p.items.forEach(([key, text]) => {
+                    total++;
+                    const checked = !!strategyChecklist[key];
+                    if (checked) done++;
+                    html += `<label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer leading-relaxed">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleStrategyCheck('${key}', this.checked)" class="mt-0.5 w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                        <span class="${checked ? 'line-through text-slate-400' : ''}">${text}</span>
+                    </label>`;
+                });
+                box.innerHTML = html;
+                grid.appendChild(box);
+            });
+            const pct = total ? Math.round((done / total) * 100) : 0;
+            const badge = document.getElementById('chkProgressBadge');
+            if (badge) badge.innerText = `진행률: ${done} / ${total} (${pct}%)`;
+        }
+
+        function toggleStrategyCheck(key, checked) {
+            strategyChecklist[key] = checked;
+            renderStrategyChecklist();
+        }
+
+        function updateStrategyLiveBanner(nwByYear) {
+            const el = document.getElementById('strategyLiveBanner');
+            if (!el) return;
+            const fmt = (v) => v !== undefined ? `${(v / 1e8).toFixed(2)}억` : '-';
+            el.innerText = `🧭 메인 시뮬레이터 실시간 연동 ｜ 2026년: ${fmt(nwByYear[2026])} → 2029년 예상(1차 점프 구간): ${fmt(nwByYear[2029])} → 2033년 예상(원베일리 구간): ${fmt(nwByYear[2033])} ｜ 세부 단지별 달성 시점은 [🏠 부동산 예측] 탭에서 확인!`;
+        }
+
         function switchTab(tabId) {
+            const activeCls = "px-5 py-2 rounded-lg bg-white text-blue-700 font-bold text-sm shadow-sm transition-all focus:outline-none";
+            const idleCls = "px-5 py-2 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-sm transition-all focus:outline-none";
             document.getElementById('tab1').className = tabId === 1 ? 'block' : 'hidden';
             document.getElementById('tab2').className = tabId === 2 ? 'block' : 'hidden';
-            document.getElementById('tabBtn1').className = tabId === 1 ? "px-5 py-2 rounded-lg bg-white text-blue-700 font-bold text-sm shadow-sm transition-all focus:outline-none" : "px-5 py-2 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-sm transition-all focus:outline-none";
-            document.getElementById('tabBtn2').className = tabId === 2 ? "px-5 py-2 rounded-lg bg-white text-blue-700 font-bold text-sm shadow-sm transition-all focus:outline-none" : "px-5 py-2 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-sm transition-all focus:outline-none";
+            document.getElementById('tabRe').className = tabId === 're' ? 'block space-y-4' : 'hidden';
+            document.getElementById('tab3').className = tabId === 3 ? 'block space-y-5' : 'hidden';
+            document.getElementById('tabBtn1').className = tabId === 1 ? activeCls : idleCls;
+            document.getElementById('tabBtn2').className = tabId === 2 ? activeCls : idleCls;
+            document.getElementById('tabBtnRe').className = tabId === 're' ? activeCls : idleCls;
+            document.getElementById('tabBtn3').className = tabId === 3 ? activeCls : idleCls;
+        }
+
+        function applyGlobalReRate() {
+            const r = parseNumber(document.getElementById('reRate').value) || 6.0;
+            realEstateList.forEach(p => { p.rate = r; });
+            renderRealEstateProjection();
+        }
+
+        function addRealEstateRow() {
+            const r = parseNumber(document.getElementById('reRate').value) || 6.0;
+            realEstateList.push({
+                name: `관심 단지 ${realEstateList.length + 1}`,
+                role: "후보 비교",
+                price: 2000000000,
+                rate: r,
+                loan: 400000000
+            });
+            renderRealEstateProjection();
+        }
+
+        function removeRealEstateRow(idx) {
+            if (realEstateList.length <= 1) { alert("최소 1개 이상의 부동산 단지는 유지해야 합니다."); return; }
+            realEstateList.splice(idx, 1);
+            renderRealEstateProjection();
+        }
+
+        function updateRealEstateField(idx, field, val) {
+            if (!realEstateList[idx]) return;
+            if (field === 'name' || field === 'role') realEstateList[idx][field] = val.trim();
+            else if (field === 'rate') realEstateList[idx][field] = parseFloat(val) || 0;
+            else realEstateList[idx][field] = Math.max(0, Math.round(parseNumber(val) || 0));
+            renderRealEstateProjection();
+        }
+
+        function renderRealEstateProjection() {
+            const birthYear = parseNumber(document.getElementById('birthYear').value) || 1997;
+            const startYear = parseNumber(document.getElementById('startYear').value) || 2023;
+            const retYear = parseNumber(document.getElementById('retYear').value) || 2050;
+            const reBaseYear = parseNumber(document.getElementById('reBaseYear').value) || 2026;
+
+            const props = realEstateList;
+            const loanHit = props.map(() => null);
+            const cashHit = props.map(() => null);
+
+            const projHead = document.getElementById('reProjHead');
+            const projBody = document.getElementById('reProjBody');
+            if (!projHead || !projBody) return;
+
+            let headHtml = `<tr>
+                <th class="py-2.5 px-3 sticky left-0 z-20 bg-slate-100 border-r border-slate-200">연도</th>
+                <th class="py-2.5 px-3 bg-slate-100 border-r border-slate-200">나이</th>
+                <th class="py-2.5 px-3 bg-emerald-100 text-emerald-950 border-r-2 border-slate-300">내 누적 순자산</th>`;
+            props.forEach(p => {
+                headHtml += `<th class="py-2.5 px-3 bg-amber-50 text-amber-950 border-r border-amber-100">${p.name}</th>`;
+            });
+            headHtml += `</tr>`;
+            projHead.innerHTML = headHtml;
+
+            let bodyHtml = '';
+            for (let y = startYear; y <= retYear; y++) {
+                const age = y - birthYear + 1;
+                const nw = lastNwByYear[y] || 0;
+                const nwDisp = hideNw ? "🔒 비공개" : formatNumber(nw);
+                bodyHtml += `<tr class="text-right hover:bg-slate-50">
+                    <td class="py-2 px-3 text-center font-bold sticky left-0 bg-white border-r border-slate-200">${y}년</td>
+                    <td class="py-2 px-3 text-center border-r border-slate-200">${age}세</td>
+                    <td class="py-2 px-3 font-bold bg-emerald-50 text-emerald-800 border-r-2 border-slate-300">${nwDisp}</td>`;
+                props.forEach((p, idx) => {
+                    const baseP = parseFloat(p.price) || 0;
+                    const rateP = (parseFloat(p.rate) || 0) / 100.0;
+                    const loanP = parseFloat(p.loan) || 0;
+                    const val = baseP * Math.pow(1 + rateP, y - reBaseYear);
+                    const canCash = nw >= val;
+                    const canLoan = (nw + loanP) >= (val * 1.038);
+                    if (canCash && !cashHit[idx]) cashHit[idx] = `${y}년 (${age}세)`;
+                    if (canLoan && !loanHit[idx]) loanHit[idx] = `${y}년 (${age}세)`;
+                    const cls = canCash ? "bg-emerald-50 text-emerald-700 font-bold" : (canLoan ? "bg-blue-50 text-blue-700 font-bold" : "bg-amber-50/50 text-amber-900");
+                    const icon = canCash ? " ✅" : (canLoan ? " 🔑" : "");
+                    bodyHtml += `<td class="py-2 px-3 border-r border-slate-100 ${cls}">${formatNumber(val)}${icon}</td>`;
+                });
+                bodyHtml += `</tr>`;
+            }
+            projBody.innerHTML = bodyHtml;
+
+            // Render editable config rows with computed hit years
+            const cfgBody = document.getElementById('reConfigBody');
+            if (cfgBody) {
+                cfgBody.innerHTML = props.map((p, idx) => `
+                    <tr class="border-b border-slate-100 hover:bg-slate-50">
+                        <td class="p-2"><input type="text" class="input-box !py-1.5 font-bold" value="${p.name}" onchange="updateRealEstateField(${idx}, 'name', this.value)"></td>
+                        <td class="p-2"><input type="text" class="input-box !py-1.5" value="${p.role || ''}" onchange="updateRealEstateField(${idx}, 'role', this.value)"></td>
+                        <td class="p-2"><input type="text" inputmode="numeric" class="input-box !py-1.5 text-right" value="${formatNumber(p.price)}" onchange="updateRealEstateField(${idx}, 'price', this.value)"></td>
+                        <td class="p-2"><input type="number" step="0.1" class="input-box !py-1.5 text-right !w-20" value="${p.rate}" onchange="updateRealEstateField(${idx}, 'rate', this.value)"></td>
+                        <td class="p-2"><input type="text" inputmode="numeric" class="input-box !py-1.5 text-right" value="${formatNumber(p.loan || 0)}" onchange="updateRealEstateField(${idx}, 'loan', this.value)"></td>
+                        <td class="p-2 text-center font-bold ${loanHit[idx] ? 'text-blue-700' : 'text-slate-400'}">${loanHit[idx] || '범위 밖'}</td>
+                        <td class="p-2 text-center font-bold ${cashHit[idx] ? 'text-emerald-700' : 'text-slate-400'}">${cashHit[idx] || '범위 밖'}</td>
+                        <td class="p-2 text-center"><button onclick="removeRealEstateRow(${idx})" class="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 rounded-lg text-xs font-bold">삭제</button></td>
+                    </tr>
+                `).join('');
+            }
+
+            // Update Tab 1 modern KPI cards
+            const fEok = (v) => v !== undefined ? `${(v / 1e8).toFixed(2)}억` : '-';
+            const elNw = document.getElementById('kpiNwVal');
+            if (elNw) {
+                elNw.innerText = `${fEok(lastNwByYear[2026])} → ${fEok(lastNwByYear[2029])}`;
+                document.getElementById('kpiNwSub').innerText = `2033년 예상 ${fEok(lastNwByYear[2033])}`;
+
+                const findProp = (kws, fb) => {
+                    for (let i = 0; i < props.length; i++) {
+                        if (kws.some(k => (props[i].name || '').includes(k))) return [i, props[i]];
+                    }
+                    return fb < props.length ? [fb, props[fb]] : [null, null];
+                };
+                const [jIdx, jP] = findProp(["옥수", "헬리오", "개포"], 0);
+                if (jIdx !== null) {
+                    const snm = (jP.name || '').replace(/^성동 |^송파 /, '');
+                    document.getElementById('kpiJumpVal').innerText = loanHit[jIdx] || '범위 밖';
+                    document.getElementById('kpiJumpSub').innerText = `${snm} · 대출 ${Math.round((jP.loan || 0)/1e8)}억 기준`;
+                }
+                const [o24Idx] = findProp(["원베일리 24", "24평"], 3);
+                if (o24Idx !== null) {
+                    document.getElementById('kpiOb24Val').innerText = loanHit[o24Idx] || cashHit[o24Idx] || '범위 밖';
+                    document.getElementById('kpiOb24Sub').innerText = `무대출 ${cashHit[o24Idx] || '범위 밖'}`;
+                }
+                const [o34Idx] = findProp(["원베일리 34", "34평"], 4);
+                if (o34Idx !== null) {
+                    document.getElementById('kpiOb34Val').innerText = loanHit[o34Idx] || cashHit[o34Idx] || '범위 밖';
+                    document.getElementById('kpiOb34Sub').innerText = `무대출 ${cashHit[o34Idx] || '범위 밖'}`;
+                }
+            }
+        }
+
+        function getDefaultReNote(year) {
+            if (year < 2025) return "시드머니 적립기";
+            if (year === 2025) return "영통 1주택 매수 완료";
+            if (year === 2026) return "영통 보유 · 강남 임장 · 회사지원 전세";
+            if (year === 2027) return "영통 2년(4월) · 서초/송파/용산/성동/광진 임장 완료";
+            if (year === 2028) return "출산 · 4급지 패스 (복리 집중 · 시세 트래킹)";
+            if (year === 2029) return "임장 완료 핵심지(성동·송파·용산) 매물 비교";
+            if (year === 2030) return "★ 1차 점프(옥수/헬리오/용산) 적기";
+            if (year <= 2033) return "상급지 보유 또는 전세 유지";
+            if (year === 2034) return "★ 원베일리 24평(59㎡) 진입 가능";
+            if (year <= 2036) return "원베일리 34평 갈아타기 자금 축적";
+            if (year === 2037) return "★ 원베일리 34평(84㎡) 최종 정착";
+            return "핵심지 실거주 유지 · 자산 보전";
+        }
+
+        function getDefaultStockNote(year) {
+            if (year <= 2025) return "초기 투자 · 시드 구축";
+            if (year <= 2027) return "개별 성장주(빅테크·반도체) 집중";
+            if (year === 2028) return "15억+ 개별주 비중 점진 축소 시작";
+            if (year === 2029) return "VOO 70 / GLD 15 / SGOV 15 전환";
+            if (year === 2030) return "매수 1년 전 계약금 SGOV 분리";
+            if (year <= 2033) return "안정형 자산배분 + IRP/연금저축";
+            if (year <= 2036) return "핵심지수·채권·금 방어형 복리";
+            return "배당·채권·금 현금흐름 완성";
         }
 
         function toggleNw() {
@@ -367,8 +770,23 @@
             renderTable();
         }
 
+        function quickAddBonusDB() {
+            const yEl = document.getElementById('quickDbYear');
+            const opEl = document.getElementById('quickDbOp');
+            const pctEl = document.getElementById('quickDbPct');
+            const y = parseInt(yEl.value) || (bonusDB.length ? Math.max(...bonusDB.map(r => r.year)) + 1 : 2027);
+            const op = parseFloat(opEl.value) || 0;
+            const pct = parseFloat(pctEl.value) || 0;
+            const ex = bonusDB.find(r => r.year === y);
+            if (ex) { ex.op = op; ex.pct = pct; }
+            else { bonusDB.push({year: y, op: op, pct: pct}); bonusDB.sort((a, b) => a.year - b.year); }
+            yEl.value = Math.max(...bonusDB.map(r => r.year)) + 1;
+            opEl.value = '';
+            pctEl.value = '';
+            renderBonusDB();
+        }
         function updateBonusDB(idx, key, val) { bonusDB[idx][key] = parseFloat(val) || 0; renderBonusDB(); }
-        function addBonusDB() { let y = bonusDB.length > 0 ? bonusDB[bonusDB.length-1].year + 1 : 2027; bonusDB.push({year: y, op: 0, pct: 0}); renderBonusDB(); }
+        function addBonusDB() { let y = bonusDB.length > 0 ? Math.max(...bonusDB.map(r => r.year)) + 1 : 2027; bonusDB.push({year: y, op: 0, pct: 0}); renderBonusDB(); }
         function removeBonusDB(idx) { bonusDB.splice(idx, 1); renderBonusDB(); }
 
         function renderTable() {
@@ -384,11 +802,6 @@
             
             const savingsInput = parseNumber(document.getElementById('savingsRate').value) || 0;
             const returnRate = (parseNumber(document.getElementById('returnRate').value) || 0) / 100;
-            
-            let reBaseYear = parseNumber(document.getElementById('reBaseYear').value) || 2024;
-            let re24 = parseNumber(document.getElementById('re24').value) || 0;
-            let re34 = parseNumber(document.getElementById('re34').value) || 0;
-            const reRate = (parseNumber(document.getElementById('reRate').value) || 0) / 100;
 
             const p0 = (parseNumber(document.getElementById('bonusP0').value) || 0) / 100;
             const p1 = (parseNumber(document.getElementById('bonusP1').value) || 0) / 100;
@@ -442,7 +855,7 @@
                 
                 const op = ov.op !== undefined ? ov.op : 47.2;
                 const dbRow = bonusDB.find(r => r.year === y);
-                if (dbRow) {
+                if (dbRow && (dbRow.pct > 0 || y <= 2026)) {
                     basePctHistory[y] = dbRow.pct;
                 } else {
                     basePctHistory[y] = op * avgMult;
@@ -470,16 +883,14 @@
             
             let sumRet = 0, cntRet = 0;
             let sumExp = 0, cntExp = 0;
-            
-            let aff24 = null;
-            let aff34 = null;
+            let nwByYear = {};
 
             for (let year = startYear; year <= retYear; year++) {
                 const age = year - birthYear + 1;
                 const ov = tableData[year] || {};
                 const isPastRow = anchorYear !== null && year <= anchorYear;
                 const isAnchorRow = anchorYear === year;
-                const bgClass = isPastRow && !isAnchorRow ? 'bg-gray-50 italic text-gray-500' : 'bg-white hover:bg-yellow-50';
+                const bgClass = isAnchorRow ? 'anchor-row' : 'bg-white hover:bg-slate-50';
                 
                 const expectedOp = ov.op !== undefined ? ov.op : 47.2;
                 const basePct = basePctHistory[year] || 0;
@@ -526,6 +937,7 @@
                 } else {
                     currentNw = baseForRoi + invInc;
                 }
+                nwByYear[year] = currentNw;
                 
                 const actualReturnRate = currentNw > 0 ? (invInc / currentNw) * 100 : 0;
 
@@ -534,68 +946,58 @@
                     sumExp += expense; cntExp++;
                 }
                 
-                const re24Val = re24 * Math.pow(1 + reRate, year - reBaseYear);
-                const re34Val = re34 * Math.pow(1 + reRate, year - reBaseYear);
-                
-                if (currentNw >= re24Val && !aff24) aff24 = `${year}년 (${age}세)`;
-                if (currentNw >= re34Val && !aff34) aff34 = `${year}년 (${age}세)`;
-                
                 const tr = document.createElement('tr');
                 tr.className = `text-center ${bgClass}`;
                 
                 const td = (val, key, colorClass, editable = true, isFloat = false) => {
                     let isOv = ov[key] !== undefined;
                     let cls = `p-2 border whitespace-nowrap ${colorClass}`;
-                    if (isAnchorRow) cls = cls.replace(/bg-[a-z]+-[0-9]+/g, 'bg-yellow-100');
-                    if (isOv) cls += " font-bold text-red-600";
+                    if (isOv) cls += " font-bold text-rose-600";
                     let displayVal = isFloat ? val.toFixed(2) : formatNumber(val);
                     if (key === 'nw' && hideNw) displayVal = "🔒 비공개";
                     
                     if (editable) {
-                        if (isAnchorRow) cls += " cursor-pointer text-red-600";
-                        else cls += " cursor-pointer";
+                        cls += " cursor-pointer";
                         return `<td class="${cls}" onclick="editCell(${year}, '${key}', ${val})">${displayVal}</td>`;
                     }
                     return `<td class="${cls}">${displayVal}</td>`;
                 };
 
+                const reNote = ov.reNote !== undefined ? ov.reNote : getDefaultReNote(year);
+                const stNote = ov.stNote !== undefined ? ov.stNote : getDefaultStockNote(year);
+                const zebra = (year % 2 === 0) ? 'bg-white' : 'bg-slate-50/70';
+
                 let rowHtml = `
-                    <td class="p-2 border whitespace-nowrap sticky left-0 z-10 ${isAnchorRow ? 'bg-yellow-100' : (isPastRow ? 'bg-gray-100' : 'bg-white font-medium')}">${year}년</td>
-                    <td class="p-2 border border-r-2 border-gray-400 whitespace-nowrap ${isAnchorRow ? 'bg-yellow-100' : ''}">${age}세</td>
-                    ${td(expectedOp, 'op', 'bg-blue-50', true, true)}
-                    ${td(salaryHistory[year], 'sal', 'bg-blue-50')}
-                    ${td(baseSalHistory[year], 'baseSal', 'bg-blue-50')}
-                    ${td(basePct, 'pct', 'bg-blue-50 text-blue-800', false, true)}
-                    ${td(bonusAmount, 'bonus', 'bg-blue-50', false)}
-                    ${td(grossIncome, 'gross', 'bg-blue-50', false)}
-                    ${td(netIncome, 'net', 'bg-blue-50 border-r-2 border-gray-400 text-blue-900 font-medium', false)}
+                    <td class="p-2 border whitespace-nowrap sticky left-0 z-10 ${zebra} font-bold">${year}년</td>
+                    <td class="p-2 border border-r-2 border-slate-300 whitespace-nowrap ${zebra}">${age}세</td>
+                    ${td(expectedOp, 'op', zebra + ' text-blue-800', true, true)}
+                    ${td(salaryHistory[year], 'sal', zebra + ' text-blue-800')}
+                    ${td(baseSalHistory[year], 'baseSal', zebra + ' text-blue-800')}
+                    ${td(basePct, 'pct', zebra + ' text-sky-700', false, true)}
+                    ${td(bonusAmount, 'bonus', zebra + ' text-slate-800', false)}
+                    ${td(grossIncome, 'gross', zebra + ' text-slate-800', false)}
+                    ${td(netIncome, 'net', 'bg-blue-50 border-r-2 border-slate-300 text-blue-900 font-bold', false)}
                     
-                    ${td(expense, 'exp', 'bg-red-50')}
-                    ${td(cumExp, 'cumExp', 'bg-red-50')}
-                    ${td(gf, 'gf', 'bg-fuchsia-50')}
-                    ${td(totalSavings, 'totSav', 'bg-red-100 text-red-800 font-bold border-r-2 border-gray-400', false)}
+                    ${td(expense, 'exp', zebra + ' text-rose-700')}
+                    ${td(cumExp, 'cumExp', zebra + ' text-rose-700')}
+                    ${td(gf, 'gf', zebra + ' text-purple-700')}
+                    ${td(totalSavings, 'totSav', 'bg-rose-50 text-rose-800 font-bold border-r-2 border-slate-300', false)}
                     
-                    ${td(invInc, 'invInc', 'bg-emerald-50')}
-                    ${td(cumInv, 'cumInv', 'bg-emerald-50')}
-                    ${td(currentNw, 'nw', 'bg-emerald-100 text-emerald-800 font-bold')}
-                    <td class="p-2 border border-r-2 border-gray-400 bg-emerald-50 whitespace-nowrap text-right">${actualReturnRate.toFixed(2)}%</td>
+                    ${td(invInc, 'invInc', zebra + ' text-emerald-700')}
+                    ${td(cumInv, 'cumInv', zebra + ' text-emerald-700')}
+                    ${td(currentNw, 'nw', 'bg-emerald-100 text-emerald-900 font-bold')}
+                    <td class="p-2 border border-r-2 border-slate-300 ${zebra} text-emerald-700 font-bold whitespace-nowrap text-right">${actualReturnRate.toFixed(2)}%</td>
+                    <td class="p-2 border text-left whitespace-nowrap cursor-pointer bg-violet-50/50 text-violet-900 hover:bg-violet-100/70" onclick="editNoteCell(${year}, 'reNote', '${reNote.replace(/'/g, "\'")}')">${reNote}</td>
+                    <td class="p-2 border text-left whitespace-nowrap cursor-pointer ${zebra} text-slate-700 hover:bg-slate-100" onclick="editNoteCell(${year}, 'stNote', '${stNote.replace(/'/g, "\'")}')">${stNote}</td>
                 `;
-                
-                let re24Cls = currentNw >= re24Val ? "bg-orange-50 font-bold text-emerald-600" : "bg-orange-50 text-orange-800";
-                if (isAnchorRow) re24Cls = re24Cls.replace('bg-orange-50', 'bg-yellow-100 text-red-600');
-                let re24Txt = formatNumber(re24Val) + (currentNw >= re24Val ? " ✅" : "");
-                rowHtml += `<td class="p-2 border ${re24Cls} text-right">${re24Txt}</td>`;
-                
-                let re34Cls = currentNw >= re34Val ? "bg-orange-50 font-bold text-emerald-600" : "bg-orange-50 text-orange-800";
-                if (isAnchorRow) re34Cls = re34Cls.replace('bg-orange-50', 'bg-yellow-100 text-red-600');
-                let re34Txt = formatNumber(re34Val) + (currentNw >= re34Val ? " ✅" : "");
-                rowHtml += `<td class="p-2 border ${re34Cls} text-right">${re34Txt}</td>`;
                 
                 tr.innerHTML = rowHtml;
                 tbody.appendChild(tr);
             }
 
-            document.getElementById('affordabilityBanner').innerHTML = `🎯 <b>매수 가능 시점</b> ｜ 원베일리 24평: ${aff24 || '계산 범위 밖'} ｜ 원베일리 34평: ${aff34 || '계산 범위 밖'}`;
+            lastNwByYear = nwByYear;
+            renderRealEstateProjection();
+            updateStrategyLiveBanner(nwByYear);
 
             let parts = [];
             if (cntRet > 0) parts.push(`📌 평균 수익률: <b class="text-blue-700">${(sumRet/cntRet).toFixed(2)}%</b> ｜ 평균 지출: <b class="text-red-700">${formatNumber(sumExp/cntExp)}원</b>`);
@@ -624,6 +1026,23 @@
             renderTable();
         }
 
+        function editNoteCell(year, key, currentTxt) {
+            const label = key === 'reNote' ? '부동산 전략 비고' : '주식·포트폴리오 전략 비고';
+            const newVal = prompt(`${year}년 ${label} 수정
+(비우면 기본 가이드로 복원됩니다):`, currentTxt);
+            if (newVal === null) return;
+            if (newVal.trim() === "") {
+                if (tableData[year]) {
+                    delete tableData[year][key];
+                    if (Object.keys(tableData[year]).length === 0) delete tableData[year];
+                }
+            } else {
+                if (!tableData[year]) tableData[year] = {};
+                tableData[year][key] = newVal.trim();
+            }
+            renderTable();
+        }
+
         function resetAnchor() { tableData = {}; renderTable(); }
 
         function getSaveDataObj() {
@@ -638,16 +1057,19 @@
                 savingsRate: parseNumber(document.getElementById('savingsRate').value),
                 returnRate: parseNumber(document.getElementById('returnRate').value),
                 reBaseYear: parseNumber(document.getElementById('reBaseYear').value),
-                re24: parseNumber(document.getElementById('re24').value),
-                re34: parseNumber(document.getElementById('re34').value),
+                re24: savedRe24,
+                re34: savedRe34,
                 reRate: parseNumber(document.getElementById('reRate').value),
+                retYear: parseNumber(document.getElementById('retYear').value),
                 bonusP0: parseNumber(document.getElementById('bonusP0').value),
                 bonusP1: parseNumber(document.getElementById('bonusP1').value),
                 bonusP2: parseNumber(document.getElementById('bonusP2').value),
                 hideNw: hideNw,
                 isExpenseMode: isExpenseMode,
                 tableData: tableData,
-                bonusDB: bonusDB
+                bonusDB: bonusDB,
+                realEstateList: realEstateList,
+                strategyChecklist: strategyChecklist
             };
         }
 
@@ -664,10 +1086,11 @@
             document.getElementById('lblSavingsRate').innerText = isExpenseMode ? "연간 지출액(원)" : "저축률(%)";
             document.getElementById('savingsRate').value = isExpenseMode ? formatNumber(data.savingsRate || 30000000) : (data.savingsRate || '70');
             document.getElementById('returnRate').value = data.returnRate || '15';
-            document.getElementById('reBaseYear').value = data.reBaseYear || '2024';
-            document.getElementById('re24').value = formatNumber(data.re24 !== undefined ? data.re24 : 2800000000);
-            document.getElementById('re34').value = formatNumber(data.re34 !== undefined ? data.re34 : 4000000000);
-            document.getElementById('reRate').value = data.reRate || '4';
+            document.getElementById('reBaseYear').value = data.reBaseYear || '2026';
+            savedRe24 = parseNumber(data.re24 !== undefined ? data.re24 : 4000000000);
+            savedRe34 = parseNumber(data.re34 !== undefined ? data.re34 : 5000000000);
+            document.getElementById('reRate').value = data.reRate || '6';
+            if (data.retYear) document.getElementById('retYear').value = data.retYear;
             document.getElementById('bonusP0').value = data.bonusP0 !== undefined ? data.bonusP0 : 80;
             document.getElementById('bonusP1').value = data.bonusP1 !== undefined ? data.bonusP1 : 10;
             document.getElementById('bonusP2').value = data.bonusP2 !== undefined ? data.bonusP2 : 10;
@@ -679,8 +1102,21 @@
                 {year: 2023, op: 0.0, pct: 820.0},
                 {year: 2024, op: 0.0, pct: 0.0},
                 {year: 2025, op: 23.47, pct: 2964.0},
-                {year: 2026, op: 47.21, pct: 3704.0}
+                {year: 2026, op: 47.21, pct: 3704.0},
+                {year: 2027, op: 0.0, pct: 0.0}
             ];
+            if (!bonusDB.some(r => r.year === 2027)) {
+                bonusDB.push({year: 2027, op: 0.0, pct: 0.0});
+            }
+            if (Array.isArray(data.realEstateList) && data.realEstateList.length > 0) {
+                realEstateList = data.realEstateList;
+            } else {
+                const rby = parseNumber(data.reBaseYear) || 2026;
+                const rr = parseNumber(data.reRate) || 6.0;
+                realEstateList = getDefaultRealEstateList(savedRe24, savedRe34, rr, rby);
+            }
+            strategyChecklist = data.strategyChecklist || {};
+            renderStrategyChecklist();
             renderBonusDB();
         }
 
@@ -721,6 +1157,7 @@
         }
 
         window.onload = () => {
+            renderStrategyChecklist();
             fetch('Asset_simulator_config.json')
                 .then(response => {
                     if (!response.ok) return fetch('asset_simulator_config.json');
@@ -745,7 +1182,7 @@
 
             document.querySelectorAll('.trigger-calc').forEach(el => {
                 el.addEventListener('change', () => { renderTable(); });
-                if(!['salaryInc','returnRate','reRate','bonusP0','bonusP1','bonusP2','retYear','birthYear','startYear'].includes(el.id)) {
+                if(!['salaryInc','returnRate','reRate','reBaseYear','bonusP0','bonusP1','bonusP2','retYear','birthYear','startYear'].includes(el.id)) {
                     el.addEventListener('blur', function() { this.value = formatNumber(parseNumber(this.value)); });
                     el.addEventListener('focus', function() { this.value = this.value.replace(/,/g, ''); });
                 }

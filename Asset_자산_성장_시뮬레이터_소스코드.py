@@ -5,9 +5,32 @@ import base64
 import urllib.parse
 from PyQt5.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
                              QLabel, QLineEdit, QTableWidget, QTableWidgetItem, QHeaderView,
-                             QPushButton, QFrame, QGridLayout, QItemDelegate, QInputDialog, QMessageBox, QTabWidget)
+                             QPushButton, QFrame, QGridLayout, QItemDelegate, QStyledItemDelegate, QInputDialog, QMessageBox, QTabWidget,
+                             QScrollArea, QCheckBox)
 from PyQt5.QtCore import Qt, QEvent, QTimer
-from PyQt5.QtGui import QColor, QFont
+from PyQt5.QtGui import QColor, QFont, QPen
+
+
+class AnchorRowDelegate(QStyledItemDelegate):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.anchor_row = -1
+        self.total_cols = 19
+
+    def paint(self, painter, option, index):
+        super().paint(painter, option, index)
+        if index.row() == self.anchor_row and self.anchor_row >= 2:
+            painter.save()
+            pen = QPen(QColor("#ef4444"), 2)
+            painter.setPen(pen)
+            r = option.rect
+            painter.drawLine(r.left(), r.top() + 1, r.right(), r.top() + 1)
+            painter.drawLine(r.left(), r.bottom(), r.right(), r.bottom())
+            if index.column() == 0:
+                painter.drawLine(r.left() + 1, r.top(), r.left() + 1, r.bottom())
+            if index.column() == self.total_cols - 1:
+                painter.drawLine(r.right(), r.top(), r.right(), r.bottom())
+            painter.restore()
 
 BASE_DIR = os.path.dirname(sys.executable) if getattr(sys, 'frozen', False) else os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(BASE_DIR, "Asset_simulator_config.json")
@@ -48,20 +71,25 @@ def calc_after_tax(gross_income):
 class SimulatorApp(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("자산 성장 시뮬레이터 Rev 1.30")
+        self.setWindowTitle("자산 성장 시뮬레이터 Rev 1.34")
         self.resize(1720, 960)
         
         QApplication.instance().installEventFilter(self)
         
         self.is_calculating = False
         self.is_db_calculating = False
+        self.is_re_calculating = False
         self.table_data = {}
+        self.last_nw_by_year = {}
         self.is_expense_mode = False
+        self.strategy_checklist = {}
+        self.real_estate_list = self.get_default_real_estate_list()
         self.bonus_db = [
             {"year": 2023, "op": 0.0, "pct": 820.0},
             {"year": 2024, "op": 0.0, "pct": 0.0},
             {"year": 2025, "op": 23.47, "pct": 2964.0},
-            {"year": 2026, "op": 47.21, "pct": 3704.0}
+            {"year": 2026, "op": 47.21, "pct": 3704.0},
+            {"year": 2027, "op": 0.0, "pct": 0.0}
         ]
         self.avg_mult = 78.4853
 
@@ -125,12 +153,14 @@ class SimulatorApp(QMainWindow):
                 top: -1px;
             }
             QTabBar::tab {
+                font-family: 'Malgun Gothic';
                 font-size: 13px;
                 font-weight: bold;
                 color: #64748b;
                 background: #e2e8f0;
                 border: 1px solid transparent;
-                padding: 10px 22px;
+                min-width: 155px;
+                padding: 10px 26px;
                 border-top-left-radius: 10px;
                 border-top-right-radius: 10px;
                 margin-right: 4px;
@@ -181,7 +211,7 @@ class SimulatorApp(QMainWindow):
         title_lbl.setStyleSheet("font-size: 22px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px;")
         top_bar.addWidget(title_lbl)
 
-        ver_badge = QLabel("Rev 1.30")
+        ver_badge = QLabel("Rev 1.34")
         ver_badge.setStyleSheet("font-size: 11px; font-weight: bold; color: #1d4ed8; background-color: #dbeafe; padding: 4px 10px; border-radius: 10px;")
         top_bar.addWidget(ver_badge)
         
@@ -208,6 +238,8 @@ class SimulatorApp(QMainWindow):
         main_layout.addLayout(top_bar)
 
         self.tabs = QTabWidget()
+        self.tabs.setUsesScrollButtons(False)
+        self.tabs.tabBar().setExpanding(False)
         main_layout.addWidget(self.tabs)
         
         self.tab1 = QWidget()
@@ -219,6 +251,17 @@ class SimulatorApp(QMainWindow):
         self.tab2_layout = QVBoxLayout(self.tab2)
         self.tab2_layout.setContentsMargins(20, 20, 20, 20)
         self.tabs.addTab(self.tab2, "📈 성과급 DB 설정")
+
+        self.tab_re = QWidget()
+        self.tab_re_layout = QVBoxLayout(self.tab_re)
+        self.tab_re_layout.setContentsMargins(16, 16, 16, 16)
+        self.tab_re_layout.setSpacing(12)
+        self.tabs.addTab(self.tab_re, "🏠 부동산 예측")
+
+        self.tab3 = QWidget()
+        self.tab3_layout = QVBoxLayout(self.tab3)
+        self.tab3_layout.setContentsMargins(16, 16, 16, 16)
+        self.tabs.addTab(self.tab3, "🧭 통합 전략 가이드")
 
         # --- SETUP TAB 1 ---
         self.input_salary = QLineEdit("54060000")
@@ -236,10 +279,10 @@ class SimulatorApp(QMainWindow):
         self.input_return = QLineEdit("15")
         self.input_retirement = QLineEdit("2050")
         
-        self.input_re_base_year = QLineEdit("2024")
-        self.input_re_24 = QLineEdit("2800000000")
-        self.input_re_34 = QLineEdit("4000000000")
-        self.input_re_rate = QLineEdit("4")
+        self.input_re_base_year = QLineEdit("2026")
+        self.input_re_24 = QLineEdit("4000000000")
+        self.input_re_34 = QLineEdit("5000000000")
+        self.input_re_rate = QLineEdit("6")
         
         for e in [self.input_birth_year, self.input_start_year, self.input_retirement]:
             e.editingFinished.connect(self.sync_table_rows)
@@ -343,46 +386,20 @@ class SimulatorApp(QMainWindow):
         g2_layout.addLayout(g2_grid)
         g2_layout.addStretch()
         input_cards_layout.addWidget(g2_frame)
-
-        # Group 3: Real Estate
-        g3_frame = QFrame()
-        g3_frame.setStyleSheet("QFrame { background-color: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #d97706; border-radius: 10px; }")
-        g3_layout = QVBoxLayout(g3_frame)
-        g3_layout.setContentsMargins(16, 14, 16, 14)
-        g3_layout.setSpacing(10)
-        g3_title = QLabel("🏠 부동산 설정")
-        g3_title.setStyleSheet("font-weight: 800; font-size: 14px; color: #b45309; padding-bottom: 4px; border: none; background: transparent;")
-        g3_layout.addWidget(g3_title)
-        
-        g3_grid = QGridLayout()
-        g3_grid.setHorizontalSpacing(12)
-        g3_grid.setVerticalSpacing(6)
-        g3_grid.addWidget(QLabel("가격 기준 연도(년)", styleSheet="border:none;background:transparent;font-weight:bold;color:#475569;"), 0, 0)
-        g3_grid.addWidget(self.input_re_base_year, 1, 0)
-        g3_grid.addWidget(QLabel("부동산 상승률(%)", styleSheet="border:none;background:transparent;font-weight:bold;color:#475569;"), 0, 1)
-        g3_grid.addWidget(self.input_re_rate, 1, 1)
-        
-        g3_grid.addWidget(QLabel("원베일리 24평(원)", styleSheet="border:none;background:transparent;font-weight:bold;color:#475569;"), 2, 0)
-        g3_grid.addWidget(self.input_re_24, 3, 0)
-        g3_grid.addWidget(QLabel("원베일리 34평(원)", styleSheet="border:none;background:transparent;font-weight:bold;color:#475569;"), 2, 1)
-        g3_grid.addWidget(self.input_re_34, 3, 1)
-        
-        g3_layout.addLayout(g3_grid)
-        g3_layout.addStretch()
-        input_cards_layout.addWidget(g3_frame)
         
         self.tab1_layout.addLayout(input_cards_layout)
 
         # LAG FIX: Using editingFinished instead of textChanged
         all_calc_inputs = [self.input_net_worth, self.input_salary, self.input_base_salary, self.input_salary_inc, self.input_salary_ceiling, 
-                           self.input_savings, self.input_return, self.input_re_base_year, self.input_re_24, self.input_re_34, self.input_re_rate, 
+                           self.input_savings, self.input_return, self.input_re_base_year, self.input_re_rate, 
                            self.input_bonus_p0, self.input_bonus_p1, self.input_bonus_p2]
         for i in all_calc_inputs:
             i.editingFinished.connect(self.calculate)
             
         info_layout = QHBoxLayout()
-        info_lbl = QLabel("💡 <b>누적 순자산/지출/수입 직접 입력(덮어쓰기):</b> 엑셀처럼 ✏️표시된 셀을 수정하면 해당 연도가 과거 데이터로 확정됩니다.")
-        info_lbl.setStyleSheet("color: #334155; font-size: 12px; font-weight: 500;")
+        info_lbl = QLabel("✎ <b>편집 가능 열 (더블클릭 수정, 빈칸 시 자동복원):</b>  영업이익 · 세전연봉 · 기본급 ｜ 당해/누적지출 · 여친저축 ｜ 투자/누적투자수입 · 누적순자산 ｜ 부동산/주식 전략   <i>(빨간 테두리 = 현재 기준 연도)</i>")
+        info_lbl.setTextFormat(Qt.RichText)
+        info_lbl.setStyleSheet("font-family: 'Malgun Gothic'; color: #334155; font-size: 12px; font-weight: normal;")
         info_layout.addWidget(info_lbl)
         info_layout.addStretch()
         
@@ -392,21 +409,51 @@ class SimulatorApp(QMainWindow):
         info_layout.addWidget(self.btn_reset_anchor)
         self.tab1_layout.addLayout(info_layout)
         
-        self.lbl_affordability = QLabel("🎯 원베일리 매수 시점 계산 중...")
-        self.lbl_affordability.setStyleSheet("background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #fffbeb, stop:0.5 #fef3c7, stop:1 #ffedd5); color: #92400e; border: 1px solid #fcd34d; font-weight: 800; padding: 10px 16px; border-radius: 10px; font-size: 14px; margin-bottom: 4px;")
-        self.lbl_affordability.setAlignment(Qt.AlignCenter)
-        self.tab1_layout.addWidget(self.lbl_affordability)
+        # Modern Fintech KPI Summary Strip (replaces old yellow banner)
+        kpi_layout = QHBoxLayout()
+        kpi_layout.setSpacing(12)
+
+        def make_kpi_card(title, accent_hex, badge_bg, badge_fg):
+            card = QFrame()
+            card.setStyleSheet(
+                f"QFrame {{ background-color: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid {accent_hex}; border-radius: 10px; }}"
+            )
+            cl = QVBoxLayout(card)
+            cl.setContentsMargins(14, 10, 14, 10)
+            cl.setSpacing(4)
+            t_lbl = QLabel(title)
+            t_lbl.setStyleSheet("font-family: 'Malgun Gothic'; font-size: 11px; font-weight: bold; color: #64748b; border: none; background: transparent;")
+            v_lbl = QLabel("-")
+            v_lbl.setStyleSheet("font-family: 'Malgun Gothic'; font-size: 15px; font-weight: bold; color: #0f172a; border: none; background: transparent;")
+            s_lbl = QLabel("계산 중...")
+            s_lbl.setStyleSheet(f"font-family: 'Malgun Gothic'; font-size: 11px; font-weight: bold; color: {badge_fg}; background: {badge_bg}; border-radius: 5px; padding: 2px 7px; border: none;")
+            cl.addWidget(t_lbl)
+            cl.addWidget(v_lbl)
+            cl.addWidget(s_lbl, 0, Qt.AlignLeft)
+            return card, v_lbl, s_lbl
+
+        c1, self.kpi_nw_val, self.kpi_nw_sub = make_kpi_card("💎 순자산 성장 (현재 → 2029년)", "#2563eb", "#eff6ff", "#1d4ed8")
+        c2, self.kpi_jump_val, self.kpi_jump_sub = make_kpi_card("🏙️ 1차 점프 (대출 활용 권장)", "#0ea5e9", "#f0f9ff", "#0369a1")
+        c3, self.kpi_ob24_val, self.kpi_ob24_sub = make_kpi_card("🏠 목표 1 · 원베일리 24평", "#7c3aed", "#f5f3ff", "#6d28d9")
+        c4, self.kpi_ob34_val, self.kpi_ob34_sub = make_kpi_card("👑 최종 정착 · 원베일리 34평", "#059669", "#ecfdf5", "#047857")
+        for c in [c1, c2, c3, c4]:
+            kpi_layout.addWidget(c, 1)
+        self.tab1_layout.addLayout(kpi_layout)
 
         self.table = QTableWidget()
         self.table.setColumnCount(19)
+        self.anchor_delegate = AnchorRowDelegate(self.table)
+        self.table.setItemDelegate(self.anchor_delegate)
         self.table.horizontalHeader().setVisible(False)
         
         header = self.table.horizontalHeader()
-        for i in range(19):
+        for i in range(17):
             header.setSectionResizeMode(i, QHeaderView.ResizeToContents)
+        header.setSectionResizeMode(17, QHeaderView.Stretch)
+        header.setSectionResizeMode(18, QHeaderView.Stretch)
         self.table.verticalHeader().setVisible(False)
         self.table.setShowGrid(True)
-        self.tab1_layout.addWidget(self.table)
+        self.tab1_layout.addWidget(self.table, 1)
         
         # --- SETUP TAB 2 ---
         t2_title = QLabel("성과급 지급 기록 데이터베이스")
@@ -418,8 +465,39 @@ class SimulatorApp(QMainWindow):
         self.tab2_layout.addWidget(t2_desc)
         
         self.lbl_avg_mult = QLabel("📈 평균 1조당 성과급 배수: -")
-        self.lbl_avg_mult.setStyleSheet("font-size: 16px; font-weight: bold; color: #1d4ed8; background: #eff6ff; padding: 12px; border-radius: 8px; border: 1px solid #bfdbfe;")
+        self.lbl_avg_mult.setStyleSheet("font-family: 'Malgun Gothic'; font-size: 15px; font-weight: bold; color: #1d4ed8; background: #eff6ff; padding: 12px 16px; border-radius: 10px; border: 1px solid #bfdbfe;")
         self.tab2_layout.addWidget(self.lbl_avg_mult)
+
+        # Inline Quick-Add Bar for Bonus DB
+        add_bar = QFrame()
+        add_bar.setStyleSheet("QFrame { background-color: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #2563eb; border-radius: 10px; }")
+        add_bar_layout = QHBoxLayout(add_bar)
+        add_bar_layout.setContentsMargins(14, 10, 14, 10)
+        add_bar_layout.setSpacing(10)
+
+        add_bar_layout.addWidget(QLabel("지급 연도:", styleSheet="border:none;background:transparent;font-weight:bold;color:#334155;"))
+        self.input_db_year = QLineEdit("2028")
+        self.input_db_year.setFixedWidth(80)
+        add_bar_layout.addWidget(self.input_db_year)
+
+        add_bar_layout.addWidget(QLabel("전년도 영업이익(조):", styleSheet="border:none;background:transparent;font-weight:bold;color:#334155;"))
+        self.input_db_op = QLineEdit("")
+        self.input_db_op.setPlaceholderText("예: 80.5")
+        self.input_db_op.setFixedWidth(110)
+        add_bar_layout.addWidget(self.input_db_op)
+
+        add_bar_layout.addWidget(QLabel("지급 성과급(%):", styleSheet="border:none;background:transparent;font-weight:bold;color:#334155;"))
+        self.input_db_pct = QLineEdit("")
+        self.input_db_pct.setPlaceholderText("예: 5000")
+        self.input_db_pct.setFixedWidth(110)
+        add_bar_layout.addWidget(self.input_db_pct)
+
+        btn_quick_add_db = QPushButton("➕ 성과급 기록 추가")
+        btn_quick_add_db.setObjectName("PrimaryBtn")
+        btn_quick_add_db.clicked.connect(self.quick_add_db_row)
+        add_bar_layout.addWidget(btn_quick_add_db)
+        add_bar_layout.addStretch()
+        self.tab2_layout.addWidget(add_bar)
         
         self.db_table = QTableWidget()
         self.db_table.setColumnCount(5)
@@ -428,10 +506,16 @@ class SimulatorApp(QMainWindow):
         self.db_table.itemChanged.connect(self.on_db_item_changed)
         self.tab2_layout.addWidget(self.db_table)
         
-        btn_add_db = QPushButton("➕ 새로운 기록 추가")
-        btn_add_db.setStyleSheet("padding: 10px; font-size: 14px;")
+        btn_add_db = QPushButton("➕ 빈 행 바로 추가")
+        btn_add_db.setStyleSheet("padding: 10px; font-size: 13px;")
         btn_add_db.clicked.connect(self.add_db_row)
         self.tab2_layout.addWidget(btn_add_db)
+
+        # --- SETUP TAB 3: REAL ESTATE PREDICTION ---
+        self.setup_real_estate_tab()
+
+        # --- SETUP TAB 4: INTEGRATED STRATEGY GUIDE ---
+        self.setup_strategy_tab()
         
         self.render_bonus_db()
 
@@ -442,9 +526,34 @@ class SimulatorApp(QMainWindow):
         self.table.itemChanged.connect(self.on_item_changed)
 
     # --- DB Tab Logic ---
+    def quick_add_db_row(self):
+        try:
+            y = int(self.input_db_year.text().strip())
+        except:
+            y = 2027 if not self.bonus_db else max(r['year'] for r in self.bonus_db) + 1
+        try: op = float(self.input_db_op.text().replace(',', '').strip() or 0.0)
+        except: op = 0.0
+        try: pct = float(self.input_db_pct.text().replace(',', '').strip() or 0.0)
+        except: pct = 0.0
+
+        existing = next((r for r in self.bonus_db if r['year'] == y), None)
+        if existing:
+            existing['op'] = op
+            existing['pct'] = pct
+        else:
+            self.bonus_db.append({"year": y, "op": op, "pct": pct})
+            self.bonus_db.sort(key=lambda r: r['year'])
+
+        self.input_db_year.setText(str(max(r['year'] for r in self.bonus_db) + 1))
+        self.input_db_op.clear()
+        self.input_db_pct.clear()
+        self.render_bonus_db()
+
     def add_db_row(self):
-        y = 2027 if not self.bonus_db else self.bonus_db[-1]['year'] + 1
+        y = 2027 if not self.bonus_db else max(r['year'] for r in self.bonus_db) + 1
         self.bonus_db.append({"year": y, "op": 0.0, "pct": 0.0})
+        if hasattr(self, 'input_db_year'):
+            self.input_db_year.setText(str(y + 1))
         self.render_bonus_db()
 
     def remove_db_row(self, idx):
@@ -535,30 +644,29 @@ class SimulatorApp(QMainWindow):
         target_rows = max(1, ret_year - start_year + 1)
         self.table.setRowCount(target_rows + 2) # +2 for header rows
         
-        # Create category header row (2-tier fintech palette: deep category tier + crisp column tier)
+        # Create category header row (Modern Fintech 2-tier palette: deep bold category bar + crisp soft sub-header)
         groups = [
-            ("기본", 0, 2, "#e2e8f0", "#f8fafc", "#1e293b", ["연도", "나이"]),
-            ("소득 및 성과급", 2, 7, "#bfdbfe", "#eff6ff", "#1e3a8a", ["전년 영업이익(조)✏️", "세전 연봉✏️", "기본급✏️", "성과급 비율(%)", "세전 성과급", "세전 총수입", "세후 수입"]),
-            ("지출 및 저축", 9, 4, "#fecdd3", "#fff1f2", "#9f1239", ["당해 지출액✏️", "누적 지출액✏️", "여친 저축액✏️", "당해 총저축액"]),
-            ("투자 및 순자산", 13, 4, "#a7f3d0", "#ecfdf5", "#065f46", ["투자/외부수입✏️", "누적 투자수입✏️", "누적 순자산✏️", "당해 수익률(%)"]),
-            ("부동산 예측", 17, 2, "#fed7aa", "#fff7ed", "#9a3412", ["원베일리 24평", "원베일리 34평"])
+            ("기본", 0, 2, "#1e293b", "#f1f5f9", "#ffffff", "#334155", ["연도", "나이"]),
+            ("소득 및 성과급", 2, 7, "#1d4ed8", "#eff6ff", "#ffffff", "#1e3a8a", ["영업이익(조) ✎", "세전 연봉 ✎", "기본급 ✎", "성과급 비율(%)", "세전 성과급", "세전 총수입", "세후 수입"]),
+            ("지출 및 저축", 9, 4, "#be123c", "#fff1f2", "#ffffff", "#9f1239", ["당해 지출액 ✎", "누적 지출액 ✎", "여친 저축액 ✎", "당해 총저축액"]),
+            ("투자 및 순자산", 13, 4, "#047857", "#ecfdf5", "#ffffff", "#065f46", ["투자/외부수입 ✎", "누적 투자수입 ✎", "누적 순자산 ✎", "당해 수익률(%)"]),
+            ("연도별 액션 비고 (더블클릭 수정)", 17, 2, "#6d28d9", "#f5f3ff", "#ffffff", "#5b21b6", ["부동산 전략 ✎", "주식 · 포트폴리오 전략 ✎"])
         ]
         
-        self.table.setRowHeight(0, 32)
+        self.table.setRowHeight(0, 34)
         self.table.setRowHeight(1, 34)
-        for name, col, span, bg, sub_bg, fg, cols in groups:
+        for name, col, span, bg, sub_bg, fg, sub_fg, cols in groups:
             self.table.setSpan(0, col, 1, span)
             item = QTableWidgetItem(name)
             item.setTextAlignment(Qt.AlignCenter)
             font = item.font()
             font.setBold(True)
-            font.setPointSize(10)
+            font.setPointSize(9)
             item.setFont(font)
             item.setBackground(QColor(bg))
             item.setForeground(QColor(fg))
             item.setFlags(Qt.ItemIsEnabled)
             self.table.setItem(0, col, item)
-            # Fill spanned cells with empty items to apply background color
             for c in range(col + 1, col + span):
                 empty_item = QTableWidgetItem("")
                 empty_item.setBackground(QColor(bg))
@@ -573,18 +681,23 @@ class SimulatorApp(QMainWindow):
                 c_font.setPointSize(9)
                 c_item.setFont(c_font)
                 c_item.setBackground(QColor(sub_bg))
-                c_item.setForeground(QColor(fg))
+                c_item.setForeground(QColor(sub_fg))
                 c_item.setFlags(Qt.ItemIsEnabled)
                 self.table.setItem(1, col + j, c_item)
 
         for i in range(2, target_rows + 2):
-            self.table.setRowHeight(i, 30)
+            self.table.setRowHeight(i, 32)
             year = start_year + i - 2
             age = year - birth_year + 1
             for col in range(19):
                 item = QTableWidgetItem("")
-                item.setTextAlignment(Qt.AlignCenter if col < 2 else Qt.AlignRight | Qt.AlignVCenter)
-                if col in [2, 3, 4, 9, 10, 11, 13, 14, 15]:
+                if col < 2:
+                    item.setTextAlignment(Qt.AlignCenter)
+                elif col >= 17:
+                    item.setTextAlignment(Qt.AlignLeft | Qt.AlignVCenter)
+                else:
+                    item.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
+                if col in [2, 3, 4, 9, 10, 11, 13, 14, 15, 17, 18]:
                     item.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable | Qt.ItemIsEditable)
                 else:
                     item.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable)
@@ -633,10 +746,19 @@ class SimulatorApp(QMainWindow):
         except: start_year = 2023
         year = start_year + row - 2
         
-        col_keys = {2: 'op', 3: 'sal', 4: 'baseSal', 9: 'exp', 10: 'cumExp', 11: 'gf', 13: 'invInc', 14: 'cumInv', 15: 'nw'}
+        col_keys = {2: 'op', 3: 'sal', 4: 'baseSal', 9: 'exp', 10: 'cumExp', 11: 'gf', 13: 'invInc', 14: 'cumInv', 15: 'nw', 17: 'reNote', 18: 'stNote'}
         if col in col_keys:
             key = col_keys[col]
             if year not in self.table_data: self.table_data[year] = {}
+            if col in (17, 18):
+                raw_txt = text.strip()
+                if raw_txt == "":
+                    if key in self.table_data[year]:
+                        del self.table_data[year][key]
+                        if not self.table_data[year]: del self.table_data[year]
+                else:
+                    self.table_data[year][key] = raw_txt
+                return
             text = text.replace(',', '').strip()
             if text in ("", "*****", "🔒 숨김"):
                 if key in self.table_data[year]:
@@ -663,35 +785,36 @@ class SimulatorApp(QMainWindow):
         font.setBold(False)
         font.setItalic(False)
         
-        bg_color, fg_color = QColor("#ffffff"), QColor("#111827")
+        zebra_bg = QColor("#ffffff") if (row % 2 == 0) else QColor("#f8fafc")
+        if is_anchor:
+            zebra_bg = QColor("#fef2f2")
+        bg_color, fg_color = zebra_bg, QColor("#0f172a")
         
-        if is_past and not is_anchor:
-            fg_color, bg_color = QColor("#94a3b8"), QColor("#f1f5f9")
-            font.setItalic(True)
-        else:
-            if col in [0, 1]:
-                bg_color, fg_color = QColor("#ffffff"), QColor("#0f172a")
-                if col == 0: font.setBold(True)
-            elif col in [2, 3, 4]: bg_color, fg_color = QColor("#f8fbff"), QColor("#1d4ed8")
-            elif col == 5: bg_color, fg_color = QColor("#f0f9ff"), QColor("#0369a1")
-            elif col in [6, 7]: bg_color, fg_color = QColor("#eff6ff"), QColor("#1e3a8a")
-            elif col == 8:
-                bg_color, fg_color = QColor("#e0f2fe"), QColor("#0c4a6e")
-                font.setBold(True)
-            elif col in [9, 10]: bg_color, fg_color = QColor("#fff5f5"), QColor("#be123c")
-            elif col == 11: bg_color, fg_color = QColor("#fdf4ff"), QColor("#a21caf")
-            elif col == 12:
-                bg_color, fg_color = QColor("#eef2ff"), QColor("#3730a3")
-                font.setBold(True)
-            elif col in [13, 14]: bg_color, fg_color = QColor("#f0fdf4"), QColor("#047857")
-            elif col == 15: 
-                if is_anchor: bg_color, fg_color = QColor("#fef08a"), QColor("#b45309")
-                else: bg_color, fg_color = QColor("#d1fae5"), QColor("#065f46")
-                font.setBold(True)
-            elif col == 16:
-                bg_color, fg_color = QColor("#ecfdf5"), QColor("#047857")
-                font.setBold(True)
-            elif col in [17, 18]: bg_color, fg_color = QColor("#fffbeb"), QColor("#b45309")
+        if col in [0, 1]:
+            bg_color, fg_color = zebra_bg, QColor("#b91c1c") if is_anchor else QColor("#0f172a")
+            if col == 0 or is_anchor: font.setBold(True)
+        elif col in [2, 3, 4]: bg_color, fg_color = zebra_bg, QColor("#1e40af")
+        elif col == 5: bg_color, fg_color = zebra_bg, QColor("#0369a1")
+        elif col in [6, 7]: bg_color, fg_color = zebra_bg, QColor("#1e293b")
+        elif col == 8:
+            bg_color, fg_color = (QColor("#fef2f2") if is_anchor else QColor("#eff6ff")), QColor("#1e3a8a")
+            font.setBold(True)
+        elif col in [9, 10]: bg_color, fg_color = zebra_bg, QColor("#be123c")
+        elif col == 11: bg_color, fg_color = zebra_bg, QColor("#9333ea")
+        elif col == 12:
+            bg_color, fg_color = (QColor("#fef2f2") if is_anchor else QColor("#fff1f2")), QColor("#9f1239")
+            font.setBold(True)
+        elif col in [13, 14]: bg_color, fg_color = zebra_bg, QColor("#047857")
+        elif col == 15:
+            bg_color, fg_color = (QColor("#fee2e2") if is_anchor else QColor("#d1fae5")), (QColor("#991b1b") if is_anchor else QColor("#065f46"))
+            font.setBold(True)
+        elif col == 16:
+            bg_color, fg_color = zebra_bg, QColor("#047857")
+            font.setBold(True)
+        elif col == 17:
+            bg_color, fg_color = (QColor("#fef2f2") if is_anchor else (QColor("#faf5ff") if (row % 2 == 0) else QColor("#f5f3ff"))), QColor("#5b21b6")
+        elif col == 18:
+            bg_color, fg_color = zebra_bg, QColor("#334155")
                 
         item.setBackground(bg_color)
         item.setForeground(fg_color)
@@ -767,8 +890,10 @@ class SimulatorApp(QMainWindow):
                 
                 op = ov.get('op', 47.2)
                 db_row = next((r for r in self.bonus_db if r['year'] == y), None)
-                if db_row: base_pct_history[y] = db_row['pct']
-                else: base_pct_history[y] = op * self.avg_mult
+                if db_row and (db_row['pct'] > 0 or y <= 2026):
+                    base_pct_history[y] = db_row['pct']
+                else:
+                    base_pct_history[y] = op * self.avg_mult
                 
             for i in range(1, 4):
                 salary_history[start_year - i] = init_salary / ((1 + salary_inc)**i)
@@ -782,13 +907,17 @@ class SimulatorApp(QMainWindow):
             sum_exp, cnt_exp = 0, 0
             
             aff24, aff34 = None, None
+            nw_by_year = {}
             bold_font = QFont(); bold_font.setBold(True)
 
+            self.anchor_delegate.anchor_row = -1
             for r in range(2, self.table.rowCount()):
                 y = start_year + r - 2
                 age = y - int(self.input_birth_year.text() or 1997) + 1
                 ov = self.table_data.get(y, {})
                 is_anchor = (y == anchor_year)
+                if is_anchor:
+                    self.anchor_delegate.anchor_row = r
                 is_past = (anchor_year is not None and y <= anchor_year)
                 
                 op_val = ov.get('op', 47.2)
@@ -823,6 +952,7 @@ class SimulatorApp(QMainWindow):
                 
                 if 'nw' in ov: current_nw = ov['nw']
                 else: current_nw = base_for_roi + inv_inc
+                nw_by_year[y] = current_nw
                 
                 actual_rr = (inv_inc / current_nw * 100) if current_nw > 0 else 0
                 
@@ -835,9 +965,10 @@ class SimulatorApp(QMainWindow):
 
                 for c in [0, 1]:
                     itm = self.table.item(r, c)
-                    bg, fg, it = (QColor("#e5e7eb"), QColor("#9ca3af"), True) if (is_past and not is_anchor) else (QColor("#ffffff"), QColor("#111827"), False)
-                    fnt = itm.font(); fnt.setItalic(it); itm.setFont(fnt)
-                    itm.setBackground(bg); itm.setForeground(fg)
+                    row_bg = QColor("#fef2f2") if is_anchor else (QColor("#ffffff") if (r % 2 == 0) else QColor("#f8fafc"))
+                    row_fg = QColor("#b91c1c") if is_anchor else QColor("#0f172a")
+                    fnt = itm.font(); fnt.setItalic(False); fnt.setBold(c == 0 or is_anchor); itm.setFont(fnt)
+                    itm.setBackground(row_bg); itm.setForeground(row_fg)
 
                 self.update_item_ui(r, 2, op_val, is_past, is_anchor, 'float')
                 self.update_item_ui(r, 3, salary_history[y], is_past, is_anchor)
@@ -859,24 +990,20 @@ class SimulatorApp(QMainWindow):
                 
                 self.update_item_ui(r, 15, current_nw, is_past, is_anchor)
                 self.update_item_ui(r, 16, actual_rr, is_past, is_anchor, 'float')
-                
-                self.update_item_ui(r, 17, re24_val, False, False)
-                if current_nw >= re24_val:
-                    if not aff24: aff24 = f"{y}년 ({age}세)"
-                    itm = self.table.item(r, 17)
-                    itm.setText(f"{int(re24_val):,} ✅")
-                    itm.setForeground(QColor("#166534"))
-                    itm.setFont(bold_font)
-                    
-                self.update_item_ui(r, 18, re34_val, False, False)
-                if current_nw >= re34_val:
-                    if not aff34: aff34 = f"{y}년 ({age}세)"
-                    itm = self.table.item(r, 18)
-                    itm.setText(f"{int(re34_val):,} ✅")
-                    itm.setForeground(QColor("#166534"))
-                    itm.setFont(bold_font)
 
-            self.lbl_affordability.setText(f"🎯 목표 달성 시점 ｜ 원베일리 24평: {aff24 or '계산 범위 밖'} ｜ 34평: {aff34 or '계산 범위 밖'}")
+                # Auto-generated action notes (editable by user via tableData[y]['reNote'/'stNote'])
+                if 'reNote' in ov:
+                    re_note = str(ov['reNote'])
+                else:
+                    re_note = self.get_default_re_note(y, current_nw)
+                if 'stNote' in ov:
+                    st_note = str(ov['stNote'])
+                else:
+                    st_note = self.get_default_stock_note(y, current_nw)
+                self.update_item_ui(r, 17, re_note, is_past, is_anchor, 'text')
+                self.update_item_ui(r, 18, st_note, is_past, is_anchor, 'text')
+
+            self.last_nw_by_year = nw_by_year
 
             parts = []
             if cnt_ret > 0:
@@ -888,9 +1015,502 @@ class SimulatorApp(QMainWindow):
                 self.lbl_stats.setText(" ｜ ".join(parts))
             else:
                 self.lbl_stats.setText("📊 과거 기록 없음 (표에 ✏️값을 덮어쓰면 평균이 계산됩니다)")
+
+            self.render_real_estate_projection()
+            self.update_strategy_live_summary(nw_by_year)
+            self.table.viewport().update()
                 
         except Exception as e: pass
         finally: self.is_calculating = False
+
+    def get_default_re_note(self, year, nw):
+        if year < 2025: return "시드머니 적립기"
+        if year == 2025: return "영통 1주택 매수 완료"
+        if year == 2026: return "영통 보유 · 강남 임장 · 회사지원 전세"
+        if year == 2027: return "영통 2년(4월) · 서초/송파/용산/성동/광진 임장 완료"
+        if year == 2028: return "출산 · 4급지 패스 (복리 집중 · 시세 트래킹)"
+        if year == 2029: return "임장 완료 핵심지(성동·송파·용산) 매물 비교"
+        if year == 2030: return "★ 1차 점프(옥수/헬리오/용산) 적기 (대출 활용)"
+        if year in (2031, 2032, 2033): return "상급지 보유 또는 전세 유지 (원베일리 준비)"
+        if year == 2034: return "★ 원베일리 24평(59㎡) 진입 가능"
+        if year in (2035, 2036): return "원베일리 34평 갈아타기 자금 축적"
+        if year == 2037: return "★ 원베일리 34평(84㎡) 최종 정착"
+        return "핵심지 실거주 유지 · 자산 보전"
+
+    def get_default_stock_note(self, year, nw):
+        if year <= 2025: return "초기 투자 · 시드 구축"
+        if year in (2026, 2027): return "개별 성장주(빅테크·반도체) 집중"
+        if year == 2028: return "15억+ 개별주 비중 점진 축소 시작"
+        if year == 2029: return "VOO 70 / GLD 15 / SGOV 15 전환"
+        if year == 2030: return "매수 1년 전 계약금 SGOV 분리"
+        if year in (2031, 2032, 2033): return "안정형 자산배분 + IRP/연금저축"
+        if year in (2034, 2035, 2036): return "핵심지수·채권·금 방어형 복리"
+        return "배당·채권·금 현금흐름 완성"
+
+    def get_default_real_estate_list(self, re24=4000000000, re34=5000000000, rate=6.0, base_year=2026):
+        adj = 1.06 ** (base_year - 2026)
+        return [
+            {"name": "성동 옥수파크힐스 84㎡", "role": "1차 점프 (2029~31)", "price": int(round(2500000000 * adj / 10000000) * 10000000), "rate": 6.0, "loan": 400000000},
+            {"name": "송파 헬리오시티 59㎡", "role": "1차 점프 (2029~31)", "price": int(round(2450000000 * adj / 10000000) * 10000000), "rate": 6.0, "loan": 400000000},
+            {"name": "개포 래미안포레스트 59㎡", "role": "상급지 대안 (2030~32)", "price": int(round(2670000000 * adj / 10000000) * 10000000), "rate": 6.0, "loan": 200000000},
+            {"name": "반포 원베일리 24평(59㎡)", "role": "최종 목표 1 (2032~35)", "price": int(re24), "rate": float(rate), "loan": 200000000},
+            {"name": "반포 원베일리 34평(84㎡)", "role": "최종 정착 (2034~38)", "price": int(re34), "rate": float(rate), "loan": 200000000},
+        ]
+
+    def setup_real_estate_tab(self):
+        # Top Control Card
+        ctrl_frame = QFrame()
+        ctrl_frame.setStyleSheet("QFrame { background-color: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #d97706; border-radius: 10px; }")
+        ctrl_layout = QHBoxLayout(ctrl_frame)
+        ctrl_layout.setContentsMargins(16, 12, 16, 12)
+        ctrl_layout.setSpacing(14)
+
+        re_title = QLabel("🏠 다중 부동산 목표 시뮬레이터")
+        re_title.setStyleSheet("font-size: 15px; font-weight: 800; color: #b45309; border: none; background: transparent;")
+        ctrl_layout.addWidget(re_title)
+
+        ctrl_layout.addWidget(QLabel("가격 기준 연도(년):", styleSheet="border:none;background:transparent;font-weight:bold;color:#475569;"))
+        self.input_re_base_year.setFixedWidth(85)
+        ctrl_layout.addWidget(self.input_re_base_year)
+
+        ctrl_layout.addWidget(QLabel("기본 상승률(%):", styleSheet="border:none;background:transparent;font-weight:bold;color:#475569;"))
+        self.input_re_rate.setFixedWidth(75)
+        ctrl_layout.addWidget(self.input_re_rate)
+
+        btn_apply_rate = QPushButton("일괄 적용")
+        btn_apply_rate.setStyleSheet("background-color: #fffbeb; color: #b45309; border: 1px solid #fcd34d; padding: 6px 12px;")
+        btn_apply_rate.clicked.connect(self.apply_global_re_rate)
+        ctrl_layout.addWidget(btn_apply_rate)
+
+        ctrl_layout.addStretch()
+
+        btn_add_re = QPushButton("➕ 부동산 단지 추가")
+        btn_add_re.setObjectName("PrimaryBtn")
+        btn_add_re.clicked.connect(self.add_real_estate_row)
+        ctrl_layout.addWidget(btn_add_re)
+
+        self.tab_re_layout.addWidget(ctrl_frame)
+
+        # Legend
+        legend_lbl = QLabel("<div style=\"font-family:'Malgun Gothic'; font-size:12px; color:#334155;\"><b>[표시 안내]</b>  <span style='color:#1d4ed8;'><b>🔑 대출 활용 달성 (권장 기준)</b> = 순자산 + 대출 &gt;= 매매가 + 취득세·복비(3.8%)</span>   ｜   <span style='color:#047857;'><b>✅ 무대출(현금) 기준</b> = 100% 순자산 참고치</span>   ｜   주담대 금리(~4%)가 투자수익률(10~13%)보다 낮으므로 <b>허용 대출 최대 활용</b>이 자산 증식에 유리합니다.</div>")
+        legend_lbl.setTextFormat(Qt.RichText)
+        legend_lbl.setStyleSheet("font-family: 'Malgun Gothic'; color: #334155; font-size: 12px; font-weight: normal; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px;")
+        self.tab_re_layout.addWidget(legend_lbl)
+
+        # Config Table (Editable list of properties)
+        self.re_config_table = QTableWidget()
+        self.re_config_table.setColumnCount(8)
+        self.re_config_table.setHorizontalHeaderLabels([
+            "단지명", "단계 / 역할", "기준가(원)", "상승률(%)", "대출 반영(원)",
+            "🔑 대출 활용 달성(권장)", "✅ 무대출(현금) 기준", "작업"
+        ])
+        self.re_config_table.verticalHeader().setVisible(False)
+        self.re_config_table.setMaximumHeight(235)
+        self.re_config_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.Stretch)
+        self.re_config_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeToContents)
+        for c in range(2, 7):
+            self.re_config_table.horizontalHeader().setSectionResizeMode(c, QHeaderView.ResizeToContents)
+        self.re_config_table.horizontalHeader().setSectionResizeMode(7, QHeaderView.Fixed)
+        self.re_config_table.setColumnWidth(7, 75)
+        self.re_config_table.itemChanged.connect(self.on_re_item_changed)
+        self.tab_re_layout.addWidget(self.re_config_table)
+
+        # Year-by-year Projection Table
+        self.re_proj_table = QTableWidget()
+        self.re_proj_table.verticalHeader().setVisible(False)
+        self.re_proj_table.setShowGrid(True)
+        self.tab_re_layout.addWidget(self.re_proj_table, 1)
+
+        self.render_re_config_table()
+
+    def apply_global_re_rate(self):
+        try: r = float(self.input_re_rate.text() or 6.0)
+        except: r = 6.0
+        for item in self.real_estate_list:
+            item["rate"] = r
+        self.render_re_config_table()
+        self.render_real_estate_projection()
+
+    def add_real_estate_row(self):
+        try: r = float(self.input_re_rate.text() or 6.0)
+        except: r = 6.0
+        self.real_estate_list.append({
+            "name": f"관심 단지 {len(self.real_estate_list) + 1}",
+            "role": "후보 비교",
+            "price": 2000000000,
+            "rate": r,
+            "loan": 400000000
+        })
+        self.render_re_config_table()
+        self.render_real_estate_projection()
+
+    def remove_real_estate_row(self, idx):
+        if len(self.real_estate_list) <= 1:
+            QMessageBox.information(self, "안내", "최소 1개 이상의 부동산 단지는 유지해야 합니다.")
+            return
+        if 0 <= idx < len(self.real_estate_list):
+            self.real_estate_list.pop(idx)
+            self.render_re_config_table()
+            self.render_real_estate_projection()
+
+    def render_re_config_table(self):
+        if not hasattr(self, 're_config_table'): return
+        self.is_re_calculating = True
+        self.re_config_table.blockSignals(True)
+        self.re_config_table.setRowCount(len(self.real_estate_list))
+        for i, prop in enumerate(self.real_estate_list):
+            self.re_config_table.setRowHeight(i, 32)
+            vals = [
+                str(prop.get("name", "")),
+                str(prop.get("role", "")),
+                f"{int(prop.get('price', 0)):,}",
+                f"{float(prop.get('rate', 6.0)):.2f}",
+                f"{int(prop.get('loan', 0)):,}",
+            ]
+            for c, val in enumerate(vals):
+                itm = QTableWidgetItem(val)
+                itm.setTextAlignment(Qt.AlignLeft | Qt.AlignVCenter if c < 2 else Qt.AlignRight | Qt.AlignVCenter)
+                if c == 0:
+                    f = itm.font(); f.setBold(True); itm.setFont(f)
+                self.re_config_table.setItem(i, c, itm)
+
+            for c in [5, 6]:
+                ro = QTableWidgetItem("-")
+                ro.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable)
+                ro.setTextAlignment(Qt.AlignCenter)
+                self.re_config_table.setItem(i, c, ro)
+
+            btn_del = QPushButton("삭제")
+            btn_del.setStyleSheet("background-color: #fff1f2; color: #be123c; border: 1px solid #fecdd3; border-radius: 6px; padding: 3px 8px; font-size: 11px;")
+            btn_del.clicked.connect(lambda checked, idx=i: self.remove_real_estate_row(idx))
+            self.re_config_table.setCellWidget(i, 7, btn_del)
+
+        self.re_config_table.blockSignals(False)
+        self.is_re_calculating = False
+
+    def on_re_item_changed(self, item):
+        if self.is_re_calculating: return
+        r, c = item.row(), item.column()
+        if not (0 <= r < len(self.real_estate_list)): return
+        txt = item.text().replace(',', '').strip()
+        try:
+            if c == 0: self.real_estate_list[r]["name"] = item.text().strip()
+            elif c == 1: self.real_estate_list[r]["role"] = item.text().strip()
+            elif c == 2: self.real_estate_list[r]["price"] = max(0, int(float(txt or 0)))
+            elif c == 3: self.real_estate_list[r]["rate"] = float(txt or 0)
+            elif c == 4: self.real_estate_list[r]["loan"] = max(0, int(float(txt or 0)))
+        except:
+            pass
+        self.render_re_config_table()
+        self.render_real_estate_projection()
+
+    def render_real_estate_projection(self):
+        if not hasattr(self, 're_proj_table') or not self.last_nw_by_year: return
+        try: start_year = int(self.input_start_year.text() or 2023)
+        except: start_year = 2023
+        try: ret_year = int(self.input_retirement.text() or 2050)
+        except: ret_year = 2050
+        try: birth_year = int(self.input_birth_year.text() or 1997)
+        except: birth_year = 1997
+        try: re_base_year = int(self.input_re_base_year.text() or 2026)
+        except: re_base_year = 2026
+
+        props = self.real_estate_list
+        num_props = len(props)
+        years = list(range(start_year, ret_year + 1))
+
+        self.re_proj_table.blockSignals(True)
+        self.re_proj_table.setColumnCount(3 + num_props)
+        self.re_proj_table.setRowCount(len(years))
+
+        headers = ["연도", "나이", "내 누적 순자산"] + [p.get("name", f"단지{i+1}") for i, p in enumerate(props)]
+        self.re_proj_table.setHorizontalHeaderLabels(headers)
+        for c in range(3 + num_props):
+            self.re_proj_table.horizontalHeader().setSectionResizeMode(c, QHeaderView.ResizeToContents)
+
+        cash_hit = [None] * num_props
+        loan_hit = [None] * num_props
+        bold_font = QFont(); bold_font.setBold(True)
+        hide_nw = self.btn_toggle_nw.isChecked()
+
+        for row_idx, y in enumerate(years):
+            self.re_proj_table.setRowHeight(row_idx, 29)
+            age = y - birth_year + 1
+            nw = self.last_nw_by_year.get(y, 0)
+
+            y_itm = QTableWidgetItem(f"{y}년"); y_itm.setTextAlignment(Qt.AlignCenter); y_itm.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable); y_itm.setFont(bold_font)
+            a_itm = QTableWidgetItem(f"{age}세"); a_itm.setTextAlignment(Qt.AlignCenter); a_itm.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable)
+            nw_txt = "🔒 숨김" if hide_nw else f"{int(nw):,}"
+            nw_itm = QTableWidgetItem(nw_txt); nw_itm.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter); nw_itm.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable)
+            nw_itm.setBackground(QColor("#d1fae5")); nw_itm.setForeground(QColor("#065f46")); nw_itm.setFont(bold_font)
+
+            self.re_proj_table.setItem(row_idx, 0, y_itm)
+            self.re_proj_table.setItem(row_idx, 1, a_itm)
+            self.re_proj_table.setItem(row_idx, 2, nw_itm)
+
+            for p_idx, p in enumerate(props):
+                base_p = float(p.get("price", 0))
+                rate_p = float(p.get("rate", 6.0)) / 100.0
+                loan_p = float(p.get("loan", 0))
+                val = base_p * ((1 + rate_p) ** (y - re_base_year))
+
+                can_cash = nw >= val
+                can_loan = (nw + loan_p) >= (val * 1.038)
+
+                if can_cash and cash_hit[p_idx] is None:
+                    cash_hit[p_idx] = f"{y}년 ({age}세)"
+                if can_loan and loan_hit[p_idx] is None:
+                    loan_hit[p_idx] = f"{y}년 ({age}세)"
+
+                suffix = " ✅" if can_cash else (" 🔑" if can_loan else "")
+                cell = QTableWidgetItem(f"{int(val):,}{suffix}")
+                cell.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
+                cell.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable)
+                if can_cash:
+                    cell.setBackground(QColor("#ecfdf5")); cell.setForeground(QColor("#047857")); cell.setFont(bold_font)
+                elif can_loan:
+                    cell.setBackground(QColor("#eff6ff")); cell.setForeground(QColor("#1d4ed8")); cell.setFont(bold_font)
+                else:
+                    cell.setBackground(QColor("#fffbeb")); cell.setForeground(QColor("#92400e"))
+                self.re_proj_table.setItem(row_idx, 3 + p_idx, cell)
+
+        self.re_proj_table.blockSignals(False)
+
+        # Update summary columns in re_config_table & Tab 1 KPI Cards
+        self.is_re_calculating = True
+        self.re_config_table.blockSignals(True)
+        for i, p in enumerate(props):
+            if i < self.re_config_table.rowCount():
+                l_itm = self.re_config_table.item(i, 5)
+                c_itm = self.re_config_table.item(i, 6)
+                if l_itm:
+                    l_itm.setText(loan_hit[i] or "범위 밖")
+                    l_itm.setForeground(QColor("#1d4ed8") if loan_hit[i] else QColor("#94a3b8"))
+                    l_itm.setFont(bold_font)
+                if c_itm:
+                    c_itm.setText(cash_hit[i] or "범위 밖")
+                    c_itm.setForeground(QColor("#047857") if cash_hit[i] else QColor("#94a3b8"))
+                    c_itm.setFont(bold_font)
+        self.re_config_table.blockSignals(False)
+        self.is_re_calculating = False
+
+        # Update 4 modern KPI cards on Tab 1
+        if hasattr(self, 'kpi_nw_val'):
+            nw26 = self.last_nw_by_year.get(2026)
+            nw29 = self.last_nw_by_year.get(2029)
+            nw33 = self.last_nw_by_year.get(2033)
+            f_eok = lambda v: f"{v/1e8:.2f}억" if v is not None else "-"
+            self.kpi_nw_val.setText(f"{f_eok(nw26)} → {f_eok(nw29)}")
+            self.kpi_nw_sub.setText(f"2033년 예상 {f_eok(nw33)}")
+
+            def find_prop(keywords, fallback_idx):
+                for idx, p in enumerate(props):
+                    nm = p.get("name", "")
+                    if any(k in nm for k in keywords):
+                        return idx, p
+                return (fallback_idx, props[fallback_idx]) if fallback_idx < len(props) else (None, None)
+
+            j_idx, j_p = find_prop(["옥수", "헬리오", "개포"], 0)
+            if j_idx is not None:
+                snm = j_p.get("name", "").replace("성동 ", "").replace("송파 ", "")
+                self.kpi_jump_val.setText(loan_hit[j_idx] or "범위 밖")
+                self.kpi_jump_sub.setText(f"{snm} · 대출 {int(j_p.get('loan',0)/1e8)}억 기준")
+
+            o24_idx, _ = find_prop(["원베일리 24", "24평"], 3)
+            if o24_idx is not None:
+                self.kpi_ob24_val.setText(loan_hit[o24_idx] or cash_hit[o24_idx] or "범위 밖")
+                self.kpi_ob24_sub.setText(f"무대출 {cash_hit[o24_idx] or '범위 밖'}")
+
+            o34_idx, _ = find_prop(["원베일리 34", "34평"], 4)
+            if o34_idx is not None:
+                self.kpi_ob34_val.setText(loan_hit[o34_idx] or cash_hit[o34_idx] or "범위 밖")
+                self.kpi_ob34_sub.setText(f"무대출 {cash_hit[o34_idx] or '범위 밖'}")
+
+    def setup_strategy_tab(self):
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setStyleSheet("QScrollArea { border: none; background: transparent; }")
+        container = QWidget()
+        container.setStyleSheet("background: transparent;")
+        layout = QVBoxLayout(container)
+        layout.setContentsMargins(6, 4, 12, 16)
+        layout.setSpacing(14)
+
+        # Live Status Banner (Synced with Tab 1)
+        self.lbl_strategy_live = QLabel("🧭 시뮬레이터 실시간 연동 계산 중...")
+        self.lbl_strategy_live.setWordWrap(True)
+        self.lbl_strategy_live.setStyleSheet(
+            "background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #eff6ff, stop:0.5 #ecfdf5, stop:1 #fffbeb);"
+            "color: #0f172a; border: 1px solid #bfdbfe; border-radius: 12px; padding: 14px 18px; font-size: 13px; font-weight: 700;"
+        )
+        layout.addWidget(self.lbl_strategy_live)
+
+        def make_card(title, accent_hex, title_hex, body_html):
+            card = QFrame()
+            card.setStyleSheet(
+                f"QFrame {{ background-color: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid {accent_hex}; border-radius: 10px; }}"
+            )
+            cl = QVBoxLayout(card)
+            cl.setContentsMargins(18, 15, 18, 15)
+            cl.setSpacing(10)
+            tl = QLabel(title)
+            tl.setStyleSheet(f"font-family: 'Malgun Gothic'; font-size: 15px; font-weight: bold; color: {title_hex}; border: none; background: transparent;")
+            cl.addWidget(tl)
+            bl = QLabel(f"<div style=\"font-family:'Malgun Gothic'; font-size:13px; color:#334155; line-height:160%;\">{body_html}</div>")
+            bl.setWordWrap(True)
+            bl.setTextFormat(Qt.RichText)
+            bl.setStyleSheet("font-family: 'Malgun Gothic'; font-size: 13px; font-weight: normal; color: #334155; border: none; background: transparent;")
+            cl.addWidget(bl)
+            return card
+
+        # Row 1: Core Philosophy & Step-by-Step Upgrade Roadmap to One Bailey
+        row1 = QHBoxLayout()
+        row1.setSpacing(14)
+
+        re_html = """
+        <p style='margin:0 0 8px 0;'><b>[핵심 철학]</b> "빚 내서 서두르지 말고, 복리로 몸집 키워 최소 갈아타기로 원베일리 직행"</p>
+        <ul style='margin:0; padding-left:18px;'>
+          <li style='margin-bottom:6px;'><b>왜 2027~28년 4급지(15억대)를 건너뛰는 게 유리한가?</b>
+            <br>- 어중간한 4급지(철산·신도림 등)를 거치면 <b>취득세·복비·인테리어 약 1억 원 즉시 증발</b> + 연 12~16% 주식 복리 기회비용으로 원베일리 도달이 3~5년 지연.
+            <br>- 영통 1주택 보유 중 + <b>회사 지원 저금리 전세(실질 ~2.5~3.0%)</b> 활용 가능하므로 아이 영유아기(0~4세)엔 전세 거주하며 주식 복리 극대화가 수학적으로 압승.</li>
+          <li style='margin-bottom:4px;'><b>원베일리 최종 정착 3단계 로드맵 (부동산 예측 탭 기본 세팅 완료)</b>
+            <br>- <b>[2027~2028] 복리 집중기:</b> 무리한 매수 생략, 전세 유지 + 영통 1주택 2년 보유(2027.04) 후 적기 매도해 주식 시드 극대화.
+            <br>- <b>[2029~2031] 선택적 1차 점프 (순자산 20~30억):</b> <b>성동 옥수파크힐스 84㎡</b> 또는 <b>송파 헬리오시티 59㎡</b>(개포 59㎡) 진입 (※ 전세 유지로 원베일리 직행 시 부대비용 약 1.2억 추가 절약).
+            <br>- <b>[2033~2038] 최종 정착 (아이 초등 입학 전후):</b> <b>반포 래미안원베일리 24평(59㎡) → 34평(84㎡)</b> 정착 완성.</li>
+        </ul>
+        """
+        row1.addWidget(make_card("🏠 1. 원베일리 최종 정착 로드맵 (최소 갈아타기 전략)", "#d97706", "#b45309", re_html), 1)
+
+        stock_html = """
+        <p style='margin:0 0 8px 0;'><b>[운용 원칙]</b> 연 12~16% 복리 엔진 유지 + 반도체 이중 노출(Double Exposure) 관리</p>
+        <ul style='margin:0; padding-left:18px;'>
+          <li style='margin-bottom:6px;'><b>반도체 이중 노출 주의:</b> 본업 고성과급 + 해외주식 1.73억(NVDA·TSM·ASML 등)이 같은 사이클에 연동. 자산이 15억을 넘어가면 개별주 변동성을 점진적으로 낮춰야 함.</li>
+          <li style='margin-bottom:6px;'><b>2-Bucket 자금 운용:</b>
+            <br>- <b>장기 복리 코어:</b> <b>VOO 70% + GLD 15% + SGOV 15%</b> (또는 VAA Balanced) + 연금저축·IRP 매년 세액공제 한도(600~900만) S&amp;P500 적립.
+            <br>- <b>매수 1년 전 전환:</b> 1차 점프(2029~31) 또는 원베일리 직행 1년 전부터 계약·잔금 자금만 <b>SGOV / 파킹통장</b>으로 단계적 안전 이동.</li>
+          <li style='margin-bottom:4px;'><b>전세대출 5,000만 원 정밀 전략 (회사 지원 4.0% 반영):</b>
+            <br>- 명목 5.5% - 회사 지원 4.0% = <b>기본 실질 1.5%</b> (급여 과세분 포함 <b>세후 실질 약 2.5~3.0%</b>).
+            <br>- <b>평소:</b> 저금리 + 원천징수 소득 증가로 DSR 소득 기준 소폭 플러스 → <b>조기 상환 불필요, 투자 운용이 압도적 이득.</b>
+            <br>- <b>주담대 실행 직전(1~3개월 전):</b> 금리 아닌 <b>DSR 부채 한도 확보 목적</b>으로만 사전심사 후 상환 여부 결정.</li>
+        </ul>
+        """
+        row1.addWidget(make_card("📈 2. 주식 복리 엔진 & 전세대출 실질금리 전략", "#2563eb", "#1e40af", stock_html), 1)
+        layout.addLayout(row1)
+
+        # Row 2: Lego Strategy & Financial Diagnosis
+        row2 = QHBoxLayout()
+        row2.setSpacing(14)
+
+        lego_html = """
+        <p style='margin:0 0 8px 0;'><b>[찜목록 집계]</b> 미보유 모듈러 22개(893만) + 일반 75개(1,319만) = 총 97개(2,212만) / <b>1순위 41개 약 1,141만 원</b> (자산 대비 ~1%)</p>
+        <ul style='margin:0; padding-left:18px;'>
+          <li style='margin-bottom:5px;'><b>결론:</b> 무조건 참지 말고 사도 됩니다. 단, 돈보다 <b>'이사'와 '2028년 아기'</b> 기준으로 시기를 나누세요.</li>
+          <li style='margin-bottom:5px;'><b>연간 예산 캡:</b> <b>연 250~300만 원(월 20~25만 원)</b> 한도 → 원베일리 도달 시점에 영향 0% + 장기 레이스 번아웃 방지.</li>
+          <li style='margin-bottom:5px;'><b>전세·이동 구간:</b> 상시 판매 2~4순위는 보류, <b>단종 임박·꾸삐카페 급매 1순위 모듈러만 미개봉(MISB) 보관</b> (이사 파손 방지 + 단종 프리미엄 방어).</li>
+          <li style='margin-bottom:4px;'><b>정착 집 입주 후:</b> 아기 손이 닿지 않는 <b>상단 잠금 유리 장식장</b> 설치 후 하나씩 개봉·조립.</li>
+        </ul>
+        """
+        row2.addWidget(make_card("🧱 3. 레고 취미 예산 & 이사·육아 실행 룰", "#9333ea", "#6b21a8", lego_html), 1)
+
+        diag_html = """
+        <p style='margin:0 0 8px 0;'><b>[재무 진단]</b> 만 29세 기준 최상위권 복리 궤적</p>
+        <ul style='margin:0; padding-left:18px;'>
+          <li style='margin-bottom:5px;'><b>순자산 궤적:</b> 2023년 0.46억 → 2024년 0.95억 → 2025년 2.19억 → 2026년 5.15억.</li>
+          <li style='margin-bottom:5px;'><b>초고속 저축 체력:</b> 연 지출 1,350~1,420만 원(월 ~115만)으로 저축률 85%+.</li>
+          <li style='margin-bottom:5px;'><b>현재 보유 구조:</b> 영통 1주택(시세 ~6.08억 / 투입 1.25억) + 해외주식 1.73억 + 연금저축 889만 / 전세대출 5,000만(세후 실질 ~2.5~3.0%).</li>
+          <li style='margin-bottom:4px;'><b>핵심 보완점:</b> 채권·금 비중 0% → 자산 10억+ 구간부터 <b>SGOV(초단기채)·GLD(금)</b> 편입으로 하락장 방어막 구축.</li>
+        </ul>
+        """
+        row2.addWidget(make_card("🩺 4. 현재 재무 상태 요약", "#059669", "#065f46", diag_html), 1)
+        layout.addLayout(row2)
+
+        # Row 3: Interactive Long-Term Roadmap Checklist (Persisted in JSON)
+        chk_card = QFrame()
+        chk_card.setStyleSheet("QFrame { background-color: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #0f172a; border-radius: 10px; }")
+        chk_layout = QVBoxLayout(chk_card)
+        chk_layout.setContentsMargins(18, 15, 18, 15)
+        chk_layout.setSpacing(10)
+
+        chk_hdr = QHBoxLayout()
+        chk_title = QLabel("🗓️ 5. 원베일리 정착 통합 실행 체크리스트 (로컬 저장 시 상태 자동 보관)")
+        chk_title.setStyleSheet("font-family: 'Malgun Gothic'; font-size: 15px; font-weight: bold; color: #0f172a; border: none; background: transparent;")
+        chk_hdr.addWidget(chk_title)
+        chk_hdr.addStretch()
+        self.lbl_chk_progress = QLabel("진행률: 0 / 10 (0%)")
+        self.lbl_chk_progress.setStyleSheet("font-family: 'Malgun Gothic'; font-size: 12px; font-weight: bold; color: #1d4ed8; background: #eff6ff; border: 1px solid #bfdbfe; padding: 4px 10px; border-radius: 8px;")
+        chk_hdr.addWidget(self.lbl_chk_progress)
+        chk_layout.addLayout(chk_hdr)
+
+        phases = [
+            ("1단계: 2027~2028 (임장 완료 & 복리 극대화)", "#2563eb", [
+                ("chk_0", "2027년 핵심지 임장 완료 (서초·송파·분당·용산·과천·성동·광진) & 영통 2년 도달(4월)"),
+                ("chk_1", "회사 지원 전세대출(실질 ~2.5~3%) 유지하며 무리한 4급지 갈아타기 생략"),
+                ("chk_2", "자산 10억+ 도달 시 반도체 편중 완화 → VOO 70 / GLD 15 / SGOV 15 점진 전환"),
+                ("chk_3", "레고 1순위 단종 임박 모듈러만 미개봉(MISB) 매수 (연 250~300만 한도)"),
+            ]),
+            ("2단계: 2029~2031 (선택적 1차 점프)", "#d97706", [
+                ("chk_4", "임장 완료 핵심지(성동·송파·용산·개포) 시세 트래킹 후 1차 점프 vs 원베일리 직행 결정"),
+                ("chk_5", "매수 결정 시: 계약 1년 전 잔금용 자금 SGOV·파킹 이동 + 직전 전세대출 DSR 정리"),
+                ("chk_6", "입주 시 아기 손 닿지 않는 상단 잠금 유리 장식장 설치 후 레고 조립 개시"),
+            ]),
+            ("3단계: 2033~2038 (원베일리 최종 정착)", "#059669", [
+                ("chk_7", "연금저축·IRP 매년 세액공제 한도(600~900만) 미국 S&P500 ETF 꾸준 적립"),
+                ("chk_8", "아이 초등 입학 전후: 반포 래미안원베일리 24평(59㎡) 진입 또는 34평(84㎡) 직행"),
+                ("chk_9", "원베일리 정착 이후 잔여 현금흐름으로 주식+채권+금 자동 복리 완성"),
+            ]),
+        ]
+
+        self.strategy_checkboxes = {}
+        cols_layout = QHBoxLayout()
+        cols_layout.setSpacing(14)
+        for p_title, p_color, items in phases:
+            p_box = QFrame()
+            p_box.setStyleSheet("QFrame { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }")
+            pl = QVBoxLayout(p_box)
+            pl.setContentsMargins(14, 12, 14, 12)
+            pl.setSpacing(8)
+            pt = QLabel(p_title)
+            pt.setStyleSheet(f"font-family: 'Malgun Gothic'; font-size: 13px; font-weight: bold; color: {p_color}; border: none; background: transparent;")
+            pl.addWidget(pt)
+            for key, text in items:
+                cb = QCheckBox(text)
+                cb.setStyleSheet("QCheckBox { font-family: 'Malgun Gothic'; font-size: 12px; color: #1e293b; font-weight: normal; spacing: 8px; background: transparent; } QCheckBox::indicator { width: 16px; height: 16px; }")
+                cb.stateChanged.connect(lambda state, k=key: self.on_strategy_check_changed(k, state))
+                self.strategy_checkboxes[key] = cb
+                pl.addWidget(cb)
+            pl.addStretch()
+            cols_layout.addWidget(p_box, 1)
+
+        chk_layout.addLayout(cols_layout)
+        layout.addWidget(chk_card)
+        layout.addStretch()
+
+        scroll.setWidget(container)
+        self.tab3_layout.addWidget(scroll)
+
+    def on_strategy_check_changed(self, key, state):
+        self.strategy_checklist[key] = (state == Qt.Checked)
+        self.update_checklist_progress()
+
+    def update_checklist_progress(self):
+        if not hasattr(self, 'strategy_checkboxes') or not self.strategy_checkboxes:
+            return
+        total = len(self.strategy_checkboxes)
+        done = sum(1 for cb in self.strategy_checkboxes.values() if cb.isChecked())
+        pct = int(done / total * 100) if total else 0
+        self.lbl_chk_progress.setText(f"진행률: {done} / {total} ({pct}%)")
+
+    def update_strategy_live_summary(self, nw_by_year):
+        if not hasattr(self, 'lbl_strategy_live'):
+            return
+        nw26 = nw_by_year.get(2026)
+        nw29 = nw_by_year.get(2029)
+        nw33 = nw_by_year.get(2033)
+        def fmt_eok(v):
+            return f"{v/1e8:.2f}억" if v is not None else "-"
+        self.lbl_strategy_live.setText(
+            f"🧭 메인 시뮬레이터 실시간 연동 ｜ 2026년: {fmt_eok(nw26)}  →  2029년 예상(1차 점프 구간): {fmt_eok(nw29)}  →  2033년 예상(원베일리 구간): {fmt_eok(nw33)}   ｜   세부 단지별 달성 시점은 [🏠 부동산 예측] 탭에서 확인!"
+        )
 
     def get_data_dict(self):
         return {
@@ -914,7 +1534,9 @@ class SimulatorApp(QMainWindow):
             "hideNw": self.btn_toggle_nw.isChecked(),
             "isExpenseMode": self.is_expense_mode,
             "tableData": self.table_data,
-            "bonusDB": self.bonus_db
+            "bonusDB": self.bonus_db,
+            "realEstateList": self.real_estate_list,
+            "strategyChecklist": self.strategy_checklist
         }
 
     def load_data_dict(self, data):
@@ -955,8 +1577,34 @@ class SimulatorApp(QMainWindow):
             {"year": 2023, "op": 0.0, "pct": 820.0},
             {"year": 2024, "op": 0.0, "pct": 0.0},
             {"year": 2025, "op": 23.47, "pct": 2964.0},
-            {"year": 2026, "op": 47.21, "pct": 3704.0}
+            {"year": 2026, "op": 47.21, "pct": 3704.0},
+            {"year": 2027, "op": 0.0, "pct": 0.0}
         ])
+        if not any(r.get("year") == 2027 for r in self.bonus_db):
+            self.bonus_db.append({"year": 2027, "op": 0.0, "pct": 0.0})
+
+        re_list = data.get("realEstateList")
+        if re_list and isinstance(re_list, list):
+            self.real_estate_list = re_list
+        else:
+            try: r24 = float(str(data.get("re24", "4000000000")).replace(',', ''))
+            except: r24 = 4000000000
+            try: r34 = float(str(data.get("re34", "5000000000")).replace(',', ''))
+            except: r34 = 5000000000
+            try: rr = float(str(data.get("reRate", "6")).replace(',', ''))
+            except: rr = 6.0
+            try: rby = int(str(data.get("reBaseYear", "2026")).replace(',', ''))
+            except: rby = 2026
+            self.real_estate_list = self.get_default_real_estate_list(r24, r34, rr, rby)
+        self.render_re_config_table()
+
+        self.strategy_checklist = data.get("strategyChecklist", {})
+        if hasattr(self, 'strategy_checkboxes'):
+            for k, cb in self.strategy_checkboxes.items():
+                cb.blockSignals(True)
+                cb.setChecked(bool(self.strategy_checklist.get(k, False)))
+                cb.blockSignals(False)
+            self.update_checklist_progress()
         
         self.is_calculating = False
         self.render_bonus_db() # implicitly calls sync_table_rows/calculate
