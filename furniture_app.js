@@ -1383,6 +1383,11 @@
 
   // ==================== MODE MANAGEMENT ====================
   function setMode(mode) {
+    const curPlan = activePlan();
+    if (curPlan && curPlan.needsCalibration && mode !== 'calibrate' && mode !== 'pan') {
+      mode = 'calibrate';
+      showToast('📐 새 평면도는 먼저 축척 보정을 완료해야 합니다! (도면 치수선 두 지점 클릭)');
+    }
     view.mode = mode;
     calPoints = [];
     rulerDraft = null;
@@ -1471,6 +1476,12 @@
           saveToLocalStorage();
           renderAll();
           fitToScreen();
+          if (plan.needsCalibration) {
+            setMode('calibrate');
+            showToast('📐 이 평면도는 축척 보정이 필요합니다. 치수선 두 지점을 클릭해 주세요.');
+          } else if (view.mode === 'calibrate') {
+            setMode('select');
+          }
         }
       };
       btn.ondblclick = (e) => {
@@ -3590,6 +3601,11 @@
   function placeCatalogItem(catItem, customCmPos = null) {
     const plan = activePlan();
     if (!plan) return;
+    if (plan.needsCalibration) {
+      setMode('calibrate');
+      showToast('📐 먼저 도면의 축척 보정을 완료한 뒤 가구를 배치해 주세요!');
+      return;
+    }
     pushHistory();
 
     let pos = customCmPos;
@@ -4738,6 +4754,44 @@
 
     const isStorageOpen = document.getElementById('modal-storage').classList.contains('open');
 
+    // Ctrl+A select all items on active floor plan (or all boxes in storage modal)
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') {
+      if (isStorageOpen && storageCtx.item) {
+        e.preventDefault();
+        const boxes = (storageCtx.item.storage && storageCtx.item.storage.boxes) || [];
+        if (!boxes.length) return;
+        storageCtx.selectedKind = 'box';
+        storageCtx.selectedBoxIds = boxes.map(b => b.id);
+        storageCtx.selectedId = boxes[boxes.length - 1].id;
+        renderStorageCanvas();
+        renderStorageInspector();
+        showToast(`수납 물건 전체 ${boxes.length}개 선택됨`);
+        return;
+      }
+      if (!isStorageOpen) {
+        e.preventDefault();
+        const plan = activePlan();
+        if (!plan) return;
+        if (plan.needsCalibration) {
+          setMode('calibrate');
+          showToast('📐 먼저 축척 보정을 완료해 주세요!');
+          return;
+        }
+        const allIds = (plan.items || []).map(x => x.id);
+        if (!allIds.length) {
+          showToast('현재 평면도에 배치된 가구·구조물이 없습니다.');
+          return;
+        }
+        view.selectedType = 'item';
+        view.selectedIds = allIds;
+        view.selectedId = allIds[allIds.length - 1];
+        renderItems();
+        renderInspector();
+        showToast(`전체 ${allIds.length}개 가구·구조물 선택됨 (Ctrl+C 복사 → 다른 평면도에서 Ctrl+V로 동일 위치 붙여넣기)`);
+        return;
+      }
+    }
+
     // Ctrl+C / Ctrl+V copy & paste (supports single AND multi-selection on main floor plan & storage modal!)
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c') {
       if (isStorageOpen && storageCtx.item && storageCtx.selectedKind && storageCtx.selectedId) {
@@ -4814,6 +4868,11 @@
       if (!isStorageOpen && clipboard && clipboard.scope === 'plan') {
         e.preventDefault();
         const plan = activePlan();
+        if (plan.needsCalibration) {
+          setMode('calibrate');
+          showToast('📐 먼저 축척 보정을 완료한 뒤 붙여넣기 해주세요!');
+          return;
+        }
         const srcList = clipboard.items || (clipboard.data ? [clipboard.data] : []);
         if (!srcList.length) return;
         pushHistory();
@@ -4827,7 +4886,7 @@
             copy.locked = false;
             const alreadyInPlan = samePlan || (copy.catalogId && plan.items.some(x => x.catalogId === copy.catalogId));
             if (samePlan) { copy.x += 20; copy.y += 20; }
-            if (alreadyInPlan) {
+            if (alreadyInPlan && copy.category !== 'structure' && copy.category !== 'space') {
               registerNumberedDuplicate(copy, plan);
             }
             plan.items.push(copy);
@@ -4847,7 +4906,11 @@
         clipboard.fromPlanId = plan.id;
         saveToLocalStorage();
         renderAll();
-        showToast(newIds.length > 1 ? `${newIds.length}개 가구 붙여넣기 완료` : `'${newCopies[0].name || newCopies[0].label}' 붙여넣기 완료`);
+        showToast(
+          newIds.length > 1
+            ? (samePlan ? `${newIds.length}개 가구 붙여넣기 완료` : `${newIds.length}개 가구·구조물을 동일한 위치에 붙여넣기 완료!`)
+            : `'${newCopies[0].name || newCopies[0].label}' 붙여넣기 완료`
+        );
         return;
       }
     }
@@ -6518,6 +6581,7 @@
             flipX: false,
             flipY: false,
             opacity: 0.95,
+            needsCalibration: true,
             items: [],
             utilities: [],
             rulers: [],
@@ -6526,10 +6590,14 @@
           state.activePlanId = newPlan.id;
           view.selectedId = null;
           view.selectedType = null;
+          view.selectedIds = [];
           saveToLocalStorage();
           renderAll();
           fitToScreen();
-          showToast('새 평면도가 추가되었습니다! 📐 축척 보정을 권장합니다.');
+          setMode('calibrate');
+          setTimeout(() => {
+            alert('📐 새 평면도가 추가되었습니다!\n\n정확한 가구 크기·배치를 위해 먼저 [축척 보정]을 진행해 주세요.\n(도면 치수선의 시작점과 끝점을 차례로 클릭 후 실제 길이 입력)');
+          }, 80);
         };
         img.src = reader.result;
       };
@@ -6924,7 +6992,14 @@
     document.querySelectorAll('[data-close-modal]').forEach(btn => {
       btn.onclick = () => {
         closeModal(btn.dataset.closeModal);
-        if (btn.dataset.closeModal === 'modal-calibrate') setMode('select');
+        if (btn.dataset.closeModal === 'modal-calibrate') {
+          if (activePlan()?.needsCalibration) {
+            setMode('calibrate');
+            showToast('📐 축척 보정을 완료해야 가구를 배치할 수 있습니다. 두 지점을 다시 클릭해 주세요.');
+          } else {
+            setMode('select');
+          }
+        }
       };
     });
 
@@ -6967,14 +7042,17 @@
       const realCm = Number(document.getElementById('cal-real-cm').value);
       if (!realCm || realCm <= 0 || calPoints.length < 2) return;
       const pxDist = Math.hypot(calPoints[1].x - calPoints[0].x, calPoints[1].y - calPoints[0].y);
+      const plan = activePlan();
       pushHistory();
-      rescalePlanPxPerCm(activePlan(), pxDist / realCm);
+      rescalePlanPxPerCm(plan, pxDist / realCm);
+      plan.needsCalibration = false;
+      if (plan.subtitle && plan.subtitle.includes('축척 보정')) plan.subtitle = '축척 보정 완료';
       saveToLocalStorage();
       closeModal('modal-calibrate');
       setMode('select');
       renderCanvas();
       renderPlanSettings();
-      showToast(`축척 보정 완료! 가구 위치 유지됨 (1cm = ${activePlan().pxPerCm.toFixed(3)}px)`);
+      showToast(`✅ 축척 보정 완료! 이제 가구를 배치할 수 있습니다 (1cm = ${plan.pxPerCm.toFixed(3)}px)`);
     };
   }
 
