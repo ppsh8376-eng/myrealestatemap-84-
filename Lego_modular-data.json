@@ -1,7 +1,7 @@
 {
-  "lastCheckedAt": "2026-12-30T15:56:00+09:00",
-  "lastCheckedDate": "2026-12-30",
-  "highestArticleId": 164755,
+  "lastCheckedAt": "2026-12-31T00:45:00+09:00",
+  "lastCheckedDate": "2026-12-31",
+  "highestArticleId": 164842,
   "sources": {
     "namuWiki": "https://namu.wiki/w/%EB%A0%88%EA%B3%A0%20%EB%AA%A8%EB%93%88%EB%9F%AC%20%EC%8B%9C%EB%A6%AC%EC%A6%88",
     "namuWikiLastModified": "2026-12-08 10:18:20",
@@ -9,7 +9,7 @@
     "naverCafeArticlePrefix": "https://cafe.naver.com/f-e/cafes/31211569/articles/"
   },
   "updateInstructions": {
-    "incrementalRule": "다음 업데이트 시: (1) lastCheckedDate(2026-12-24) 및 highestArticleId(163764) 이후 등록된 신규 모듈러 매물만 추가 검색하고, (2) 아래 listings에 기록된 기존 판매중/예약중 게시글의 현재 상태(판매중/예약중/완료)만 재확인하여 갱신합니다."
+    "incrementalRule": "다음 업데이트 시: (1) lastCheckedDate(2026-12-31) 및 highestArticleId(164842) 이후 등록된 신규 모듈러 매물만 추가 검색하고, (2) 아래 listings에 기록된 기존 판매중/예약중 게시글의 현재 상태(판매중/예약중/완료)만 재확인하여 갱신합니다."
   },
   "images": {
     "10182": "https://i.namu.wiki/i/sy97zzSV3eoS2h2yBtEcLkEiRSObRgsAmYn9MhF1J_u9yubcKMM5OZroLOvw_eXPtvKOIRcrrs_VsWVfdR-NA89AP2Q_3XAKkdq7-fCjHnOjmUfXFtH2jkVYx88NYhpNxQz0L6Ynutr7lef-0RHULg.webp",
@@ -106,11 +106,9 @@
       "msrp": 200000,
       "msrpUsd": 149.99,
       "namuAnchor": "#s-3.4",
-      "stock": 1,
-      "soldCount": 14,
-      "listings": [
-        { "articleId": "154297", "price": 620000, "condition": "미개봉(조립용)", "used": false, "status": "판매중" }
-      ]
+      "stock": 0,
+      "soldCount": 15,
+      "listings": []
     },
     {
       "id": "10211",
@@ -123,12 +121,11 @@
       "msrp": 210000,
       "msrpUsd": 149.99,
       "namuAnchor": "#s-3.5",
-      "stock": 6,
-      "soldCount": 18,
+      "stock": 5,
+      "soldCount": 19,
       "listings": [
         { "articleId": "161460", "price": 218000, "condition": "중고(지퍼백 분류)", "used": true, "status": "판매중" },
         { "articleId": "162578", "price": 405000, "condition": "미개봉 칼박", "used": false, "status": "판매중" },
-        { "articleId": "154067", "price": 405000, "condition": "미개봉 조립용", "used": false, "status": "판매중" },
         { "articleId": "163627", "price": 410000, "condition": "미개봉", "used": false, "status": "판매중" },
         { "articleId": "109311", "price": 455000, "condition": "미개봉", "used": false, "status": "판매중" },
         { "articleId": "104902", "price": 460000, "condition": "미개봉", "used": false, "status": "판매중" }
@@ -145,15 +142,13 @@
       "msrp": 209900,
       "msrpUsd": 149.99,
       "namuAnchor": "#s-3.6",
-      "stock": 7,
-      "soldCount": 46,
+      "stock": 5,
+      "soldCount": 48,
       "listings": [
         { "articleId": "161284", "price": 210000, "condition": "미사용(박스 자국)", "used": false, "status": "판매중" },
         { "articleId": "159584", "price": 210000, "condition": "미사용(조립용)", "used": false, "status": "판매중" },
         { "articleId": "160409", "price": 220000, "condition": "미사용", "used": false, "status": "판매중" },
-        { "articleId": "163610", "price": 230000, "condition": "미사용", "used": false, "status": "판매중" },
         { "articleId": "72727", "price": 236400, "condition": "미개봉", "used": false, "status": "판매중" },
-        { "articleId": "161432", "price": 240000, "condition": "미사용", "used": false, "status": "판매중" },
         { "articleId": "111785", "price": 240000, "condition": "미개봉", "used": false, "status": "판매중" }
       ]
     },
@@ -187,15 +182,13 @@
       "msrp": 209900,
       "msrpUsd": 149.99,
       "namuAnchor": "#s-3.8",
-      "stock": 6,
-      "soldCount": 40,
+      "stock": 4,
+      "soldCount": 42,
       "listings": [
         { "articleId": "110922", "price": 285000, "condition": "미개봉(조립용)", "used": false, "status": "판매중" },
         { "articleId": "159880", "price": 290000, "condition": "미개봉(직거래)", "used": false, "status": "판매중" },
-        { "articleId": "163609", "price": 300000, "condition": "미사용", "used": false, "status": "판매중" },
         { "articleId": "141903", "price": 300000, "condition": "미개봉", "used": false, "status": "판매중" },
-        { "articleId": "154104", "price": 310000, "condition": "미개봉", "used": false, "status": "판매중" },
-        { "articleId": "161428", "price": 320000, "condition": "미개봉", "used": false, "status": "판매중" }
+        { "articleId": "154104", "price": 310000, "condition": "미개봉", "used": false, "status": "판매중" }
       ]
     },
     {
@@ -306,12 +299,11 @@
       "msrp": 279900,
       "msrpUsd": 199.99,
       "namuAnchor": "#s-3.14",
-      "stock": 3,
-      "soldCount": 16,
+      "stock": 2,
+      "soldCount": 17,
       "listings": [
         { "articleId": "157755", "price": 310000, "condition": "미사용", "used": false, "status": "판매중" },
-        { "articleId": "154456", "price": 310000, "condition": "미사용", "used": false, "status": "판매중" },
-        { "articleId": "163608", "price": 315000, "condition": "미사용(OPP)", "used": false, "status": "판매중" }
+        { "articleId": "154456", "price": 310000, "condition": "미사용", "used": false, "status": "판매중" }
       ]
     },
     {
@@ -364,14 +356,13 @@
       "msrpAdjusted": 299900,
       "msrpUsd": 199.99,
       "namuAnchor": "#s-3.17",
-      "stock": 6,
+      "stock": 5,
       "reservedCount": 1,
-      "soldCount": 69,
+      "soldCount": 70,
       "listings": [
         { "articleId": "160407", "price": 260000, "condition": "미사용", "used": false, "status": "판매중" },
         { "articleId": "159872", "price": 260000, "condition": "미개봉", "used": false, "status": "판매중" },
         { "articleId": "155691", "price": 260000, "condition": "미사용", "used": false, "status": "판매중" },
-        { "articleId": "160924", "price": 269000, "condition": "미사용", "used": false, "status": "판매중" },
         { "articleId": "106151", "price": 270000, "condition": "미개봉", "used": false, "status": "판매중" },
         { "articleId": "159123", "price": 275000, "condition": "미개봉", "used": false, "status": "판매중" },
         { "articleId": "72838", "price": 280000, "condition": "미사용(직거래)", "used": false, "status": "예약중" }
@@ -405,12 +396,9 @@
       "msrp": 399900,
       "msrpUsd": 299.99,
       "namuAnchor": "#s-3.19",
-      "stock": 2,
-      "soldCount": 30,
-      "listings": [
-        { "articleId": "162243", "price": 310000, "condition": "미개봉", "used": false, "status": "판매중" },
-        { "articleId": "162211", "price": 315000, "condition": "미사용", "used": false, "status": "판매중" }
-      ]
+      "stock": 0,
+      "soldCount": 32,
+      "listings": []
     },
     {
       "id": "10350",
@@ -423,13 +411,11 @@
       "msrp": 309900,
       "msrpUsd": 229.99,
       "namuAnchor": "#s-3.20",
-      "stock": 4,
-      "soldCount": 26,
+      "stock": 2,
+      "soldCount": 28,
       "listings": [
-        { "articleId": "163861", "price": 259000, "condition": "미사용(칼박)", "used": false, "status": "판매중" },
         { "articleId": "162275", "price": 260000, "condition": "미개봉", "used": false, "status": "판매중" },
-        { "articleId": "160561", "price": 264000, "condition": "미사용", "used": false, "status": "판매중" },
-        { "articleId": "156941", "price": 286000, "condition": "미사용(칼박)", "used": false, "status": "판매중" }
+        { "articleId": "160561", "price": 264000, "condition": "미사용", "used": false, "status": "판매중" }
       ]
     },
     {
@@ -554,9 +540,8 @@
       "name": "과학대학교 (University of Science)",
       "year": null,
       "pieces": null,
-      "stock": 3,
+      "stock": 2,
       "listings": [
-        { "articleId": "163764", "price": 600000, "condition": "미사용", "status": "판매중" },
         { "articleId": "159168", "price": 700000, "condition": "미개봉", "status": "판매중" },
         { "articleId": "158386", "price": 700000, "condition": "미사용", "status": "판매중" }
       ]

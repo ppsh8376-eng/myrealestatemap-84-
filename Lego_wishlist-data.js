@@ -1,6 +1,6 @@
-// Auto-generated wishlist & Naver Cafe snapshot (2026-12-24)
+// Auto-generated wishlist & Naver Cafe snapshot (2026-12-31)
 window.WISHLIST_META = {
-  lastCheckedDate: "2026-12-30",
+  lastCheckedDate: "2026-12-31",
   naverUrl: "https://shopping.naver.com/my/keep-products",
   legoUrl: "https://www.lego.com/ko-kr/member/wishlist",
   legoWishlist1Url: "https://www.lego.com/ko-kr/member/wishlist/48c20813-d352-4ee1-b078-1e41c94f9e6e",
@@ -69,16 +69,14 @@ window.WISHLIST_ITEMS = [
     img: "https://www.lego.com/cdn/cs/set/assets/bltab84dc271e0b2c89/10360_Prod.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
     naver: { price: 294400, status: "구매불가", store: "레고 공식스토어", note: "최대할인가 279,680 (-5%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=12172022786&tr=promo_myz" },
     lego: { price: 309900, salePrice: null, status: "구매 가능", badge: "독점제품", url: "https://www.lego.com/ko-kr/product/shuttle-carrier-aircraft-10360" },
-    cafe: { stock: 1, listings: [
-      { art: "159401", price: 200000, cond: "미사용 새 상품(박스 깔끔)", used: false, reserved: false }
-    ]}
+    cafe: { stock: 0, listings: [] }
   },
   {
     id: "10365", name: "캡틴 잭 스패로우의 해적선", sources: ["lego1"],
     img: "https://www.lego.com/cdn/cs/set/assets/bltcf20096d15e25f4c/10365_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
     naver: null,
-    lego: { price: 499900, salePrice: null, status: "구매 가능", badge: "재입고", url: "https://www.lego.com/ko-kr/product/captain-jack-sparrows-pirate-ship-10365" },
-    cafe: { stock: 10, listings: [
+    lego: { price: 499900, salePrice: null, status: "구매 가능", badge: "독점제품", url: "https://www.lego.com/ko-kr/product/captain-jack-sparrows-pirate-ship-10365" },
+    cafe: { stock: 8, listings: [
       { art: "159096", price: 390000, cond: "미개봉(이중카톤)", used: false, reserved: false },
       { art: "161055", price: 395000, cond: "새제품", used: false, reserved: false },
       { art: "156691", price: 420000, cond: "미개봉", used: false, reserved: false },
@@ -87,8 +85,6 @@ window.WISHLIST_ITEMS = [
       { art: "112671", price: 440000, cond: "미개봉", used: false, reserved: false },
       { art: "108398", price: 445000, cond: "미개봉", used: false, reserved: false },
       { art: "71443", price: 460000, cond: "미사용", used: false, reserved: false },
-      { art: "163863", price: 480000, cond: "미개봉(+플모 나침반)", used: false, reserved: false },
-      { art: "154964", price: 488200, cond: "미개봉(+플모 나침반)", used: false, reserved: false },
       { art: "113221", price: 520000, cond: "미개봉(+나침반)", used: false, reserved: true }
     ]}
   },
@@ -96,7 +92,7 @@ window.WISHLIST_ITEMS = [
     id: "11371", name: "쇼핑 스트리트 (모듈러)", sources: ["lego2"], isModular: true,
     img: "https://www.lego.com/cdn/cs/set/assets/blt0fab61b6fb67d00c/11371_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
     naver: null,
-    lego: { price: 369900, salePrice: null, status: "구매 가능", badge: "독점제품", url: "https://www.lego.com/ko-kr/product/shopping-street-11371" },
+    lego: { price: 369900, salePrice: null, status: "구매 가능", badge: "독점제품·포인트2배", url: "https://www.lego.com/ko-kr/product/shopping-street-11371" },
     cafe: { stock: 1, listings: [
       { art: "156501", price: 290000, cond: "미개봉(MISB)", used: false, reserved: false }
     ]}
@@ -105,17 +101,16 @@ window.WISHLIST_ITEMS = [
     id: "11374", name: "아케이드 핀볼 머신", sources: ["lego1"],
     img: "https://www.lego.com/cdn/cs/set/assets/blt0634150317c9de3f/blte7ecfac1aa09d7c5-11374_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
     naver: null,
-    lego: { price: 319900, salePrice: null, status: "구매 가능", badge: "독점제품", url: "https://www.lego.com/ko-kr/product/arcade-pinball-machine-11374" },
+    lego: { price: 319900, salePrice: null, status: "구매 가능", badge: "독점제품·포인트2배", url: "https://www.lego.com/ko-kr/product/arcade-pinball-machine-11374" },
     cafe: { stock: 0, listings: [] }
   },
   {
     id: "11377", name: "반지의 제왕: 미나스 티리스™", sources: ["lego1"],
     img: "https://www.lego.com/cdn/cs/set/assets/blt5e6d5f93a1811e3b/bltfbf117028d65c7c2-11377_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
     naver: null,
-    lego: { price: 989900, salePrice: null, status: "구매 가능", badge: "독점제품", url: "https://www.lego.com/ko-kr/product/The-Lord-of-the-Rings-Minas-Tirith-11377" },
-    cafe: { stock: 6, listings: [
+    lego: { price: 989900, salePrice: null, status: "구매 가능", badge: "독점제품·포인트2배", url: "https://www.lego.com/ko-kr/product/The-Lord-of-the-Rings-Minas-Tirith-11377" },
+    cafe: { stock: 5, listings: [
       { art: "113674", price: 790000, cond: "미개봉(+프로모션)", used: false, reserved: false },
-      { art: "162306", price: 910000, cond: "미개봉", used: false, reserved: false },
       { art: "130968", price: 560000, cond: "부분(곤도르4기 제외 벌크)", used: false, reserved: false, partial: true },
       { art: "105432", price: 580000, cond: "부분(곤도르4기 제외)", used: false, reserved: false, partial: true },
       { art: "159351", price: 320000, cond: "부품(곤도르 병사 4기만)", used: false, reserved: false, partial: true },
@@ -154,7 +149,7 @@ window.WISHLIST_ITEMS = [
     id: "11386", name: "레고 아이콘 네모바지 스폰지밥: 비키니시티", sources: ["naver", "lego1"],
     img: "https://www.lego.com/cdn/cs/set/assets/blt4b982e955618efb3/blt5a0bc0d19682a2a8-11386_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
     naver: { price: 319900, status: "구매불가", store: "레고 공식스토어", note: "", url: "https://smartstore.naver.com/inflow/outlink/product?p=13719811294&tr=promo_myz" },
-    lego: { price: 319900, salePrice: null, status: "구매 가능", badge: "독점제품", url: "https://www.lego.com/ko-kr/product/spongebob-squarepants-bikini-bottom-11386" },
+    lego: { price: 319900, salePrice: null, status: "구매 가능", badge: "독점제품·포인트2배", url: "https://www.lego.com/ko-kr/product/spongebob-squarepants-bikini-bottom-11386" },
     cafe: { stock: 0, listings: [] }
   },
   {
@@ -169,8 +164,7 @@ window.WISHLIST_ITEMS = [
     img: "https://shop-phinf.pstatic.net/20260227_271/1772171542448Ol57d_JPEG/50384792717966015_132640033.jpg",
     naver: { price: 143900, status: "구매불가", store: "레고 공식스토어", note: "정가 159,900 (-10%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=13063681857&tr=promo_myz" },
     lego: null,
-    cafe: { stock: 3, listings: [
-      { art: "161528", price: 130000, cond: "미개봉(MISB)", used: false, reserved: false },
+    cafe: { stock: 2, listings: [
       { art: "160355", price: 135000, cond: "미사용(박스 깔끔)", used: false, reserved: false },
       { art: "109937", price: 165000, cond: "미개봉", used: false, reserved: false }
     ]}
@@ -186,7 +180,7 @@ window.WISHLIST_ITEMS = [
     id: "21065", name: "레고 아키텍쳐 사그라다 파밀리아", sources: ["naver", "lego2"],
     img: "https://www.lego.com/cdn/cs/set/assets/blt07f2bb3c9389f695/blt7fc2e495b14acd1c-21065_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
     naver: { price: 1099900, status: "품절·예약", store: "레고스토어 온라인 샵", note: "1/5 순차출고+5%", url: "https://smartstore.naver.com/inflow/outlink/product?p=13878035179&tr=promo_myz" },
-    lego: { price: 1099900, salePrice: null, status: "구매 가능", badge: "신제품", url: "https://www.lego.com/ko-kr/product/sagrada-familia-21065" },
+    lego: { price: 1099900, salePrice: null, status: "구매 가능", badge: "신제품·포인트2배", url: "https://www.lego.com/ko-kr/product/sagrada-familia-21065" },
     cafe: { stock: 0, listings: [] }
   },
   {
@@ -220,7 +214,7 @@ window.WISHLIST_ITEMS = [
   {
     id: "21357", name: "레고 아이디어 Disney Pixar Luxo Jr.", sources: ["naver", "lego1"],
     img: "https://www.lego.com/cdn/cs/set/assets/blt9ed8450ea64591dc/21357_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
-    naver: { price: 94900, status: "판매중", store: "레고 공식스토어", note: "정가 99,900 (-5%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=11758569892&tr=promo_myz" },
+    naver: { price: 94900, status: "품절", store: "레고 공식스토어", note: "정가 99,900 (-5%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=11758569892&tr=promo_myz" },
     lego: { price: 99900, salePrice: null, status: "구매 가능", badge: "", url: "https://www.lego.com/ko-kr/product/disney-pixar-luxo-jr-21357" },
     cafe: { stock: 0, listings: [] }
   },
@@ -248,20 +242,6 @@ window.WISHLIST_ITEMS = [
     naver: { price: 59900, status: "구매불가", store: "레고 공식스토어", note: "", url: "https://smartstore.naver.com/inflow/outlink/product?p=13719813982&tr=promo_myz" },
     lego: null,
     cafe: { stock: 0, listings: [] }
-  },
-  {
-    id: "40820", name: "레고 스페셜 대형 산타 미니피겨", sources: ["naver"],
-    img: "https://shop-phinf.pstatic.net/20260826_266/1787709482463BGyat_JPEG/8418610063592340_1058487212.jpg",
-    naver: { price: 76800, status: "구매불가", store: "레고 공식스토어", note: "정가 80,900 (-5%) · 1회 구매", url: "https://smartstore.naver.com/inflow/outlink/product?p=13719813769&tr=promo_myz" },
-    lego: null,
-    cafe: { stock: 4, listings: [
-      { art: "154958", price: 50000, cond: "중고/역순분해(박스·인스O)", used: true, reserved: false },
-      { art: "160889", price: 60500, cond: "중고/역순분해", used: true, reserved: false },
-      { art: "159122", price: 145000, cond: "미개봉 일괄(40820+40875)", used: false, reserved: false, bundle: true },
-      { art: "156702", price: 260000, cond: "미사용 일괄(4종)", used: false, reserved: false, bundle: true },
-      { art: "143456", price: 66000, cond: "미개봉", used: false, reserved: true },
-      { art: "143712", price: 130000, cond: "미개봉 일괄(40820+40819)", used: false, reserved: true, bundle: true }
-    ]}
   },
   {
     id: "40955", name: "레고 아이코닉 Maersk 이중연료 추진 컨테이너선", sources: ["naver"],
@@ -304,9 +284,7 @@ window.WISHLIST_ITEMS = [
     img: "https://www.lego.com/cdn/cs/set/assets/bltbb52bac713429615/42213_Prod.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
     naver: null,
     lego: { price: 89900, salePrice: null, status: "백오더", badge: "", url: "https://www.lego.com/ko-kr/product/ford-bronco-suv-42213" },
-    cafe: { stock: 1, listings: [
-      { art: "162582", price: 63000, cond: "미개봉 새상품", used: false, reserved: false }
-    ]}
+    cafe: { stock: 0, listings: [] }
   },
   {
     id: "42214", name: "Lamborghini Revuelto 슈퍼 스포츠카", sources: ["lego1"],
@@ -377,7 +355,7 @@ window.WISHLIST_ITEMS = [
   {
     id: "60316", name: "레고 시티 경찰서", sources: ["naver"],
     img: "https://shop-phinf.pstatic.net/20211230_117/1640846320259bWI9u_JPEG/41982218966263061_144565878.jpg",
-    naver: { price: 76400, status: "판매중", store: "레고 공식스토어", note: "정가 89,900 (-15%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=6138388157&tr=promo_myz" },
+    naver: { price: 76400, status: "구매불가", store: "레고 공식스토어", note: "정가 89,900 (-15%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=6138388157&tr=promo_myz" },
     lego: null,
     cafe: { stock: 0, listings: [] }
   },
@@ -430,9 +408,7 @@ window.WISHLIST_ITEMS = [
     img: "https://www.lego.com/cdn/cs/set/assets/bltfa6a2e2bbc870765/60469_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
     naver: { price: 139900, status: "구매불가", store: "레고 공식스토어", note: "", url: "https://smartstore.naver.com/inflow/outlink/product?p=11847509449&tr=promo_myz" },
     lego: { price: 139900, salePrice: null, status: "구매 가능", badge: "단종 예정", url: "https://www.lego.com/ko-kr/product/central-train-station-60469" },
-    cafe: { stock: 1, listings: [
-      { art: "158931", price: 80000, cond: "미개봉(MISB)", used: false, reserved: false }
-    ]}
+    cafe: { stock: 0, listings: [] }
   },
   {
     id: "60470", name: "레고 시티 북극탐사 무선조종 특급 열차", sources: ["naver", "lego2"],
@@ -453,7 +429,7 @@ window.WISHLIST_ITEMS = [
   {
     id: "60499", name: "레고 시티 공항 소방 트럭", sources: ["naver"],
     img: "https://shop-phinf.pstatic.net/20251222_222/1766379018715YNBLt_JPEG/100511819857445085_387346258.jpg",
-    naver: { price: 89900, status: "판매중", store: "레고 공식스토어", note: "정가 99,900 (-10%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=12862608188&tr=promo_myz" },
+    naver: { price: 89900, status: "구매불가", store: "레고 공식스토어", note: "정가 99,900 (-10%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=12862608188&tr=promo_myz" },
     lego: null,
     cafe: { stock: 0, listings: [] }
   },
@@ -483,12 +459,11 @@ window.WISHLIST_ITEMS = [
     img: "https://shop-phinf.pstatic.net/20230426_206/1682483864736Ol8S2_JPEG/787171677131839_1209190457.jpg",
     naver: { price: 89900, status: "구매불가", store: "레고 공식스토어", note: "정가 99,900 (-10%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=8450870220&tr=promo_myz" },
     lego: null,
-    cafe: { stock: 5, listings: [
+    cafe: { stock: 4, listings: [
       { art: "160041", price: 45000, cond: "중고(역순분해, 박스X)", used: true, reserved: false },
       { art: "162841", price: 75000, cond: "미개봉(MISB)", used: false, reserved: false },
       { art: "112675", price: 80000, cond: "미개봉(MISB)", used: false, reserved: false },
-      { art: "162291", price: 135000, cond: "중고 일괄(75356+75377)", used: true, reserved: false, bundle: true },
-      { art: "164211", price: 620000, cond: "중고 일괄(스타워즈 14종)", used: true, reserved: false, bundle: true }
+      { art: "162291", price: 135000, cond: "중고 일괄(75356+75377)", used: true, reserved: false, bundle: true }
     ]}
   },
   {
@@ -496,7 +471,7 @@ window.WISHLIST_ITEMS = [
     img: "https://shop-phinf.pstatic.net/20241011_182/1728607800332shdCH_JPEG/110231279298979406_488434529.jpg",
     naver: { price: 107900, status: "판매중", store: "레고 공식스토어", note: "정가 119,900 (-10%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=10003577788&tr=promo_myz" },
     lego: null,
-    cafe: { stock: 9, listings: [
+    cafe: { stock: 8, listings: [
       { art: "106793", price: 35000, cond: "중고(조립전시, 박스X)", used: true, reserved: false },
       { art: "77021", price: 50000, cond: "중고(박스·인스O)", used: true, reserved: false },
       { art: "158345", price: 57000, cond: "중고(분해포장, 풀구성)", used: true, reserved: false },
@@ -504,8 +479,7 @@ window.WISHLIST_ITEMS = [
       { art: "159981", price: 82000, cond: "미개봉", used: false, reserved: false },
       { art: "163315", price: 84000, cond: "미개봉(OPP)", used: false, reserved: false },
       { art: "76892", price: 90000, cond: "미개봉(택포)", used: false, reserved: false },
-      { art: "161799", price: 105000, cond: "중고 일괄(75375+75404)", used: true, reserved: false, bundle: true },
-      { art: "164211", price: 620000, cond: "중고 일괄(스타워즈 14종)", used: true, reserved: false, bundle: true }
+      { art: "161799", price: 105000, cond: "중고 일괄(75375+75404)", used: true, reserved: false, bundle: true }
     ]}
   },
   {
@@ -513,19 +487,16 @@ window.WISHLIST_ITEMS = [
     img: "https://www.lego.com/cdn/cs/set/assets/blt26f813f1a1f499c6/75440_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
     naver: null,
     lego: { price: 89900, salePrice: null, status: "구매 가능", badge: "", url: "https://www.lego.com/ko-kr/product/at-at-75440" },
-    cafe: { stock: 1, listings: [
-      { art: "164211", price: 620000, cond: "중고 일괄(스타워즈 14종)", used: true, reserved: false, bundle: true }
-    ]}
+    cafe: { stock: 0, listings: [] }
   },
   {
     id: "75441", name: "베나터급 공격 순양함™", sources: ["lego1"],
     img: "https://www.lego.com/cdn/cs/set/assets/bltc42756bf25d0dfb6/75441_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
     naver: null,
     lego: { price: 109900, salePrice: null, status: "구매 가능", badge: "", url: "https://www.lego.com/ko-kr/product/venator-class-attack-cruiser-75441" },
-    cafe: { stock: 3, listings: [
+    cafe: { stock: 2, listings: [
       { art: "158340", price: 60000, cond: "중고 풀구성(역순분해)", used: true, reserved: false },
-      { art: "160037", price: 90000, cond: "중고 일괄(75404 포함)", used: true, reserved: false, bundle: true },
-      { art: "164211", price: 620000, cond: "중고 일괄(스타워즈 14종)", used: true, reserved: false, bundle: true }
+      { art: "160037", price: 90000, cond: "중고 일괄(75404 포함)", used: true, reserved: false, bundle: true }
     ]}
   },
   {
@@ -544,8 +515,7 @@ window.WISHLIST_ITEMS = [
     img: "https://www.lego.com/cdn/cs/set/assets/blta1716ca226f20cab/76269.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
     naver: { price: 649900, status: "판매중", store: "레고 공식스토어", note: "최대할인가 617,400원", url: "https://smartstore.naver.com/inflow/outlink/product?p=10244144504&tr=promo_myz" },
     lego: { price: 649900, salePrice: null, status: "백오더", badge: "독점제품", url: "https://www.lego.com/ko-kr/product/avengers-tower-76269" },
-    cafe: { stock: 2, listings: [
-      { art: "155975", price: 540000, cond: "미개봉(카톤)", used: false, reserved: false },
+    cafe: { stock: 1, listings: [
       { art: "154176", price: 600000, cond: "미개봉(카톤)", used: false, reserved: false },
       { art: "144319", price: 550000, cond: "미개봉", used: false, reserved: true }
     ]}
@@ -558,13 +528,6 @@ window.WISHLIST_ITEMS = [
     cafe: { stock: 1, listings: [
       { art: "161306", price: 160000, cond: "미개봉", used: false, reserved: false }
     ]}
-  },
-  {
-    id: "76331", name: "레고 슈퍼히어로 배트맨 대 슈퍼맨™ 배트모빌™", sources: ["naver"],
-    img: "https://shop-phinf.pstatic.net/20260204_115/1770185135703DjmdA_JPEG/104318060839492023_701517014.jpg",
-    naver: { price: 44900, status: "판매중", store: "레고 공식스토어", note: "", url: "https://smartstore.naver.com/inflow/outlink/product?p=13063679098&tr=promo_myz" },
-    lego: null,
-    cafe: { stock: 0, listings: [] }
   },
   {
     id: "76342", name: "스파이더맨 대 미스테리오: 데일리 뷰글", sources: ["lego1"],
@@ -747,7 +710,7 @@ window.WISHLIST_ITEMS = [
     id: "77984", name: "Jurassic Park Jeep® Wrangler", sources: ["lego1"],
     img: "https://www.lego.com/cdn/cs/set/assets/blt31bfdc5e1390b67b/blta3f06da64c7b7d72-77984_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
     naver: null,
-    lego: { price: 299900, salePrice: 239920, status: "구매 가능", badge: "독점제품", url: "https://www.lego.com/ko-kr/product/jurassic-park-jeep-wrangler-77984" },
+    lego: { price: 299900, salePrice: 239920, status: "구매 가능", badge: "독점제품·포인트2배", url: "https://www.lego.com/ko-kr/product/jurassic-park-jeep-wrangler-77984" },
     cafe: { stock: 1, listings: [
       { art: "162270", price: 230000, cond: "미개봉", used: false, reserved: false }
     ]}

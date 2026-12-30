@@ -1,119 +1,119 @@
 // Date-stamped MISB (미개봉) lowest price history & Coupang/Daangn market snapshot
-// Updated automatically on each "레고 업뎃" run (latest: 2026-12-30)
+// Updated automatically on each "레고 업뎃" run (latest: 2026-12-31)
 window.LEGO_PRICE_HISTORY = {
-  dates: ["2026-12-24", "2026-12-25", "2026-12-29", "2026-12-30"],
-  modularInStockTotal: [8347000, 8346000, 8346000, 7417000],
-  modularInStockCount: [19, 19, 19, 17],
+  dates: ["2026-12-24", "2026-12-25", "2026-12-29", "2026-12-30", "2026-12-31"],
+  modularInStockTotal: [8347000, 8346000, 8346000, 7417000, 7417000],
+  modularInStockCount: [19, 19, 19, 17, 17],
   // Apples-to-apples 17 sets that stayed in stock across all dates (excludes 10197 & 10326 which sold out on 12/30)
-  modularCommon17Total: [7417000, 7416000, 7416000, 7417000],
+  modularCommon17Total: [7417000, 7416000, 7416000, 7417000, 7417000],
   sets: {
-    "10185": [1700000, 1700000, 1700000, 1700000],
-    "10197": [620000, 620000, 620000, null],
-    "10211": [405000, 405000, 405000, 405000],
-    "10218": [210000, 210000, 210000, 210000],
-    "10224": [860000, 860000, 860000, 860000],
-    "10232": [285000, 285000, 285000, 285000],
-    "10243": [330000, 330000, 330000, 330000],
-    "10246": [355000, 355000, 355000, 355000],
-    "10251": [560000, 560000, 560000, 560000],
-    "10255": [390000, 390000, 390000, 390000],
-    "10260": [395000, 395000, 395000, 395000],
-    "10264": [310000, 310000, 310000, 310000],
-    "10270": [212000, 212000, 212000, 212000],
-    "10278": [320000, 320000, 320000, 320000],
-    "10297": [260000, 260000, 260000, 260000],
-    "10312": [275000, 275000, 275000, 275000],
-    "10326": [310000, 310000, 310000, null],
-    "10350": [260000, 259000, 259000, 260000],
-    "11371": [290000, 290000, 290000, 290000],
-    "10294": [780000, 780000, 780000, 780000],
-    "10307": [740000, 740000, 740000, 740000],
-    "10341": [null, null, 275000, 275000],
-    "10360": [200000, 200000, 200000, 200000],
-    "10365": [390000, 390000, 390000, 390000],
-    "11377": [790000, 790000, 790000, 790000],
-    "11389": [130000, 130000, 130000, 130000],
-    "21330": [285900, 285900, 285900, 285900],
-    "21354": [200000, 200000, 200000, 200000],
-    "21366": [95000, 95000, 95000, 95000],
-    "21371": [null, null, 170000, 170000],
-    "40955": [150000, 150000, 150000, 150000],
-    "41843": [345000, 345000, 345000, 345000],
-    "42179": [90000, 90000, 90000, 90000],
-    "42213": [63000, 63000, 63000, 63000],
-    "42214": [185000, 185000, 185000, 185000],
-    "42223": [75000, 75000, 75000, 75000],
-    "42226": [65000, 65000, 65000, 65000],
-    "42232": [null, null, 515000, 515000],
-    "60367": [95000, 95000, 95000, 95000],
-    "60445": [88000, 88000, 88000, 88000],
-    "60457": [64000, 64000, 64000, 64000],
-    "60469": [80000, 80000, 80000, 80000],
-    "60470": [200000, 200000, 200000, 200000],
-    "75356": [75000, 75000, 75000, 75000],
-    "75375": [82000, 82000, 82000, 82000],
-    "75461": [120000, 120000, 120000, 120000],
-    "76269": [540000, 540000, 540000, 540000],
-    "76314": [160000, 160000, 160000, 160000],
-    "76342": [115000, 115000, 115000, 115000],
-    "76968": [305000, 305000, 305000, 305000],
-    "77238": [45000, 45000, 45000, 45000],
-    "77243": [null, null, 22500, 22500],
-    "77259": [31000, 31000, 31000, 31000],
-    "77984": [230000, 230000, 230000, 230000],
-    "77985": [140000, 140000, 140000, 140000],
-    "21350": [null, null, null, null],
-    "75810": [null, null, null, null]
+    "10185": [1700000, 1700000, 1700000, 1700000, 1700000],
+    "10197": [620000, 620000, 620000, null, null],
+    "10211": [405000, 405000, 405000, 405000, 405000],
+    "10218": [210000, 210000, 210000, 210000, 210000],
+    "10224": [860000, 860000, 860000, 860000, 860000],
+    "10232": [285000, 285000, 285000, 285000, 285000],
+    "10243": [330000, 330000, 330000, 330000, 330000],
+    "10246": [355000, 355000, 355000, 355000, 355000],
+    "10251": [560000, 560000, 560000, 560000, 560000],
+    "10255": [390000, 390000, 390000, 390000, 390000],
+    "10260": [395000, 395000, 395000, 395000, 395000],
+    "10264": [310000, 310000, 310000, 310000, 310000],
+    "10270": [212000, 212000, 212000, 212000, 212000],
+    "10278": [320000, 320000, 320000, 320000, 320000],
+    "10297": [260000, 260000, 260000, 260000, 260000],
+    "10312": [275000, 275000, 275000, 275000, 275000],
+    "10326": [310000, 310000, 310000, null, null],
+    "10350": [260000, 259000, 259000, 260000, 260000],
+    "11371": [290000, 290000, 290000, 290000, 290000],
+    "10294": [780000, 780000, 780000, 780000, 780000],
+    "10307": [740000, 740000, 740000, 740000, 740000],
+    "10341": [null, null, 275000, 275000, 275000],
+    "10360": [200000, 200000, 200000, 200000, null],
+    "10365": [390000, 390000, 390000, 390000, 390000],
+    "11377": [790000, 790000, 790000, 790000, 790000],
+    "11389": [130000, 130000, 130000, 130000, 135000],
+    "21330": [285900, 285900, 285900, 285900, 285900],
+    "21354": [200000, 200000, 200000, 200000, 200000],
+    "21366": [95000, 95000, 95000, 95000, 95000],
+    "21371": [null, null, 170000, 170000, 170000],
+    "40955": [150000, 150000, 150000, 150000, 150000],
+    "41843": [345000, 345000, 345000, 345000, 345000],
+    "42179": [90000, 90000, 90000, 90000, 90000],
+    "42213": [63000, 63000, 63000, 63000, null],
+    "42214": [185000, 185000, 185000, 185000, 185000],
+    "42223": [75000, 75000, 75000, 75000, 75000],
+    "42226": [65000, 65000, 65000, 65000, 65000],
+    "42232": [null, null, 515000, 515000, 515000],
+    "60367": [95000, 95000, 95000, 95000, 95000],
+    "60445": [88000, 88000, 88000, 88000, 88000],
+    "60457": [64000, 64000, 64000, 64000, 64000],
+    "60469": [80000, 80000, 80000, 80000, null],
+    "60470": [200000, 200000, 200000, 200000, 200000],
+    "75356": [75000, 75000, 75000, 75000, 75000],
+    "75375": [82000, 82000, 82000, 82000, 82000],
+    "75461": [120000, 120000, 120000, 120000, 120000],
+    "76269": [540000, 540000, 540000, 540000, 600000],
+    "76314": [160000, 160000, 160000, 160000, 160000],
+    "76342": [115000, 115000, 115000, 115000, 115000],
+    "76968": [305000, 305000, 305000, 305000, 305000],
+    "77238": [45000, 45000, 45000, 45000, 45000],
+    "77243": [null, null, 22500, 22500, 22500],
+    "77259": [31000, 31000, 31000, 31000, 31000],
+    "77984": [230000, 230000, 230000, 230000, 230000],
+    "77985": [140000, 140000, 140000, 140000, 140000],
+    "21350": [null, null, null, null, null],
+    "75810": [null, null, null, null, null]
   }
 };
 
 window.LEGO_EXTRA_MARKETS = {
   "10185": {
-    daangn: { price: null, usedPrice: 320000, area: "구미동(분당)", note: "직거래 중고 복원 32만", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10185-%EA%B7%B8%EB%A6%B0-%EA%B7%B8%EB%A1%9C%EC%84%9C-%EB%B3%B5%EC%9B%90-9m68cvyyjp91/" }
+    daangn: { price: null, usedPrice: 300000, area: "구미동(분당)", temp: 64.3, note: "직거래 중고 복원 30만 (2만원↓)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10185-%EA%B7%B8%EB%A6%B0-%EA%B7%B8%EB%A1%9C%EC%84%9C-%EB%B3%B5%EC%9B%90-9m68cvyyjp91/" }
   },
   "10197": {
-    daangn: { price: null, usedPrice: 210000, area: "구미동(분당)", note: "직거래 중고 21만 (카페품절)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10197-%EC%86%8C%EB%B0%A9%EB%8C%80-%EB%AA%A8%EB%93%88%EB%9F%AC-dhwudsrspnb3/" }
+    daangn: { price: null, usedPrice: 210000, area: "구미동(분당)", temp: 64.3, note: "직거래 중고 21만 (상현2동 겉박스개봉 65만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10197-%EC%86%8C%EB%B0%A9%EB%8C%80-%EB%AA%A8%EB%93%88%EB%9F%AC-dhwudsrspnb3/" }
   },
   "10211": {
-    daangn: { price: 400000, area: "원천동(영통)", temp: 48.2, note: "직거래 미개봉 40만", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EB%AF%B8%EA%B0%9C%EB%B4%89-10211-%EB%A0%88%EA%B3%A0%EB%8C%80%ED%98%95-%EB%B0%B1%ED%99%94%EC%A0%90-7phmx6f7jqwk/" }
+    daangn: { price: 370000, area: "창곡동(성남)", temp: 39.3, note: "직거래 미개봉 37만 (박스 데미지 · 원천동 40만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10211-%EB%B0%B1%ED%99%94%EC%A0%90-uf7yp9tkuee6/" }
   },
   "10218": {
     daangn: { price: 200000, area: "구미1동(분당)", temp: 42.7, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10218-%ED%8E%AB%EC%83%B5-%EB%AA%A8%EB%93%88%EB%9F%AC-xvf9mc9wbm9e/" }
   },
   "10224": {
-    daangn: { price: 910000, area: "상현2동(수지)", temp: null, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10224-%ED%83%80%EC%9A%B4%ED%99%80-3t3sbgdme2ws/" }
+    daangn: { price: 830000, area: "창곡동(성남)", temp: 39.3, note: "직거래 미개봉 83만 (박스 데미지 · 카페比 3만↓)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10224-%ED%83%80%EC%9A%B4%ED%99%80-i85uwvef61cb/" }
   },
   "10232": {
-    daangn: { price: 290000, area: "영통1동(수원)", temp: null, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%AF%B8%EA%B0%9C%EB%B4%89-%EB%A0%88%EA%B3%A0-%ED%8C%B0%EB%A6%AC%EC%8A%A4-%EC%8B%9C%EB%84%A4%EB%A7%88-10232-yh6gacgc4tsv/" }
+    daangn: { price: 290000, area: "영통1동(수원)", temp: 38.0, note: "직거래 미개봉 (망포역 인근)", url: "https://www.daangn.com/kr/buy-sell/%EB%AF%B8%EA%B0%9C%EB%B4%89-%EB%A0%88%EA%B3%A0-%ED%8C%B0%EB%A6%AC%EC%8A%A4-%EC%8B%9C%EB%84%A4%EB%A7%88-10232-yh6gacgc4tsv/" }
   },
   "10243": {
-    daangn: { price: null }
+    daangn: { price: 330000, area: "매탄3동/동탄1동", temp: 45.7, note: "직거래 미개봉 33만 (동탄1동 53.1°C 33만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%ED%81%AC%EB%A6%AC%EC%97%90%EC%9D%B4%ED%84%B0-10243-%ED%8C%8C%EB%A6%AC-%EB%A0%88%EC%8A%A4%ED%86%A0%EB%9E%91-yknbmizj5jxy/" }
   },
   "10246": {
-    daangn: { price: 360000, area: "영천동(동탄)", temp: null, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%ED%81%AC%EB%A6%AC%EC%97%90%EC%9D%B4%ED%84%B0-%EC%97%91%EC%8A%A4%ED%8D%BC%ED%8A%B8-10246-%ED%83%90%EC%A0%95-%EC%82%AC%EB%AC%B4%EC%86%8C-%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88%EC%A0%9C%ED%92%88-%ED%8C%90%EB%A7%A4-owdxqs827ann/" }
+    daangn: { price: 349000, area: "동탄4동(화성)", temp: 44.0, note: "직거래 미개봉 34.9만 (반송동 35만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%ED%81%AC%EB%A6%AC%EC%97%90%EC%9D%B4%ED%84%B0-10246-%ED%83%90%EC%A0%95%EC%82%AC%EB%AC%B4%EC%86%8C-%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88-%EC%A0%9C%ED%92%88-jdw5yxo6h9it/" }
   },
   "10251": {
-    daangn: { price: 610000, area: "백현동(분당)", temp: null, note: "직거래 미개봉 (카톤)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10251-%EB%B8%8C%EB%A6%AD-%EB%B1%85%ED%81%AC-%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88%EC%83%81%ED%92%88-%ED%8C%9D%EB%8B%88%EB%8B%A4-ixxk8231vizn/" }
+    daangn: { price: 500000, area: "반송동(동탄)", temp: 42.8, note: "직거래 미개봉 50만 (권선동 54만 · 백현동 61만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%ED%81%AC%EB%A6%AC%EC%97%90%EC%9D%B4%ED%84%B0-10251-%EB%B8%8C%EB%A6%AD-%EB%B1%85%ED%81%AC-k3fohggewza7/" }
   },
   "10255": {
-    daangn: { price: 380000, area: "구미1동(분당)", temp: null, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10255-%EC%96%B4%EC%85%88%EB%B8%94%EB%A6%AC-%EC%8A%A4%ED%80%98%EC%96%B4-71n95tinysuw/" }
+    daangn: { price: 370000, area: "공세동(기흥)", temp: 46.0, note: "직거래 미개봉 37만 (집 인근 · 구미1동 38만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10255-%EC%96%B4%EC%85%88%EB%B8%94%EB%A6%AC%EC%8A%A4%ED%80%98%EC%96%B4-%EB%AF%B8%EA%B0%9C%EB%B4%89-c2u92ri6h8fm/" }
   },
   "10260": {
-    daangn: { price: 390000, area: "판교동(분당)", temp: null, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%ED%81%AC%EB%A6%AC%EC%97%90%EC%9D%B4%ED%84%B0-10260-%EB%8B%A4%EC%9A%B4%ED%83%80%EC%9A%B4-%EB%8B%A4%EC%9D%B4%EB%84%88-%EB%AF%B8%EA%B0%9C%EB%B4%89-umtdzxyi8au8/" }
+    daangn: { price: 390000, area: "판교동(분당)", temp: 67.6, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%ED%81%AC%EB%A6%AC%EC%97%90%EC%9D%B4%ED%84%B0-10260-%EB%8B%A4%EC%9A%B4%ED%83%80%EC%9A%B4-%EB%8B%A4%EC%9D%B4%EB%84%88-%EB%AF%B8%EA%B0%9C%EB%B4%89-umtdzxyi8au8/" }
   },
   "10270": {
-    daangn: { price: 240000, area: "고림동(용인)", temp: 45.0, note: "직거래 미개봉 (상대원 26만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EB%AA%A8%EB%93%88%EB%9F%AC-%ED%8C%90%EB%A7%A4%ED%95%A9%EB%8B%88%EB%8B%A4-uc7mfyc8wanw/" }
+    daangn: { price: 240000, area: "고림동(용인)", temp: 45.0, note: "직거래 미개봉 (동탄3동 25만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EB%AA%A8%EB%93%88%EB%9F%AC-%ED%8C%90%EB%A7%A4%ED%95%A9%EB%8B%88%EB%8B%A4-uc7mfyc8wanw/" }
   },
   "10278": {
-    daangn: { price: 320000, area: "죽전동/정자동", temp: 47.1, note: "죽전 미개봉 32만 / 정자 35만", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10278-%EA%B2%BD%EC%B0%B0%EC%84%9C-%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88%EC%A0%9C%ED%92%88-%ED%8C%9D%EB%8B%88%EB%8B%A4-zryimoxb1dds/" }
+    daangn: { price: 320000, area: "죽전동(수지)", temp: 47.1, note: "죽전 미개봉 32만 (박스 B급)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10278-%EA%B2%BD%EC%B0%B0%EC%84%9C-%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88%EC%A0%9C%ED%92%88-%ED%8C%9D%EB%8B%88%EB%8B%A4-zryimoxb1dds/" }
   },
   "10297": {
     coupang: { price: null },
-    daangn: { price: 250000, area: "고림동(용인)", temp: 45.0, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EB%AA%A8%EB%93%88%EB%9F%AC-%ED%8C%90%EB%A7%A4%ED%95%A9%EB%8B%88%EB%8B%A4-uc7mfyc8wanw/" }
+    daangn: { price: 250000, area: "고림동(용인)", temp: 45.0, note: "직거래 미개봉 (반송동 27만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EB%AA%A8%EB%93%88%EB%9F%AC-%ED%8C%90%EB%A7%A4%ED%95%A9%EB%8B%88%EB%8B%A4-uc7mfyc8wanw/" }
   },
   "10312": {
     coupang: { price: null },
-    daangn: { price: 330000, area: "보정동(기흥)", temp: null, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10312-%EC%A7%B8%EC%A6%88-%ED%81%B4%EB%9F%BD-misb-nt5dyyrbsav2/" }
+    daangn: { price: 330000, area: "보정동(기흥)", temp: 54.1, note: "직거래 미개봉 (박스 양호)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10312-%EC%A7%B8%EC%A6%88-%ED%81%B4%EB%9F%BD-misb-nt5dyyrbsav2/" }
   },
   "10326": {
     coupang: { price: 419890, note: "일반배송 (품절임박)", url: "https://www.coupang.com/vp/products/7856827186" },
@@ -121,11 +121,11 @@ window.LEGO_EXTRA_MARKETS = {
   },
   "10350": {
     coupang: { price: null, note: "정품 없음 (호환만)" },
-    daangn: { price: 260000, area: "풍덕천동(수지)", temp: 48.6, note: "직거래 미개봉 26만 (신갈·정자 중간)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%95%84%EC%9D%B4%EC%BD%98%EC%8A%A4-10350-%ED%8A%9C%EB%8D%94-%EC%BD%94%EB%84%88-55hzeutt3dxz/" }
+    daangn: { price: 250000, area: "풍덕천동(수지)", temp: 48.6, note: "직거래 미개봉 25만 (26만→1만원 인하)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%95%84%EC%9D%B4%EC%BD%98%EC%8A%A4-10350-%ED%8A%9C%EB%8D%94-%EC%BD%94%EB%84%88-55hzeutt3dxz/" }
   },
   "11371": {
     coupang: { price: null, note: "정품 없음 (호환만)" },
-    daangn: { price: 270000, area: "원천동/풍덕천동", temp: 54.0, note: "직거래 미개봉 27만 (풍덕천 48.6°C 27.5만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%95%84%EC%9D%B4%EC%BD%98-%EC%87%BC%ED%95%91-%EC%8A%A4%ED%8A%B8%EB%A6%AC%ED%8A%B8-11371-%EB%AF%B8%EA%B0%9C%EB%B4%89-gytmsmp7u1fc/" }
+    daangn: { price: 270000, area: "원천동/풍덕천동", temp: 54.0, note: "직거래 미개봉 27만 (풍덕천 48.6°C 27만 동률)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%95%84%EC%9D%B4%EC%BD%98-%EC%87%BC%ED%95%91-%EC%8A%A4%ED%8A%B8%EB%A6%AC%ED%8A%B8-11371-%EB%AF%B8%EA%B0%9C%EB%B4%89-gytmsmp7u1fc/" }
   },
   "77243": {
     coupang: { price: 28900, note: "로켓배송 (34% 할인)", url: "https://www.coupang.com/vp/products/8591582398" },
@@ -149,6 +149,9 @@ window.LEGO_EXTRA_MARKETS = {
   },
   "11379": {
     daangn: { price: 165000, area: "이매동(분당)", temp: 63.3, note: "직거래 미개봉 (이매역)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%95%84%EC%9D%B4%EC%BD%98-11379-%EC%84%9C%EC%A0%90-%EB%B6%81%EB%88%84%ED%81%AC-%EB%AF%B8%EA%B0%9C%EB%B4%89-7zur7znhg4vb/" }
+  },
+  "11389": {
+    daangn: { price: 140000, area: "상현동(수지)", temp: 82.8, note: "직거래 미개봉 새상품 (집 인근)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%95%84%EC%9D%B4%EC%BD%98-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%ED%97%A4%EC%9D%BC%EB%A9%94%EB%A6%AC-11389-%EB%AF%B8%EA%B0%9C%EB%B4%89%EC%83%88%EC%83%81%ED%92%88-vgsisqgfrkkq/" }
   },
   "21330": {
     daangn: { price: 290000, area: "상적동(성남)", temp: 42.3, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EB%82%98%ED%99%80%EB%A1%9C%EC%A7%91%EC%97%90-21330-uc4mpq9pdg28/" }
@@ -184,14 +187,14 @@ window.LEGO_EXTRA_MARKETS = {
     daangn: { price: 78000, area: "서현동(분당)", temp: 39.2, note: "직거래 미개봉 (이매동 8.4만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8A%A4%ED%83%80%EC%9B%8C%EC%A6%88-%EB%B0%80%EB%A0%88%EB%8B%88%EC%97%84-%ED%8C%94%EC%BD%98-75375-%EB%AF%B8%EA%B0%9C%EB%B4%89-gzgz179z7y8b/" }
   },
   "75461": {
-    daangn: { price: 120000, area: "호매실동(수원)", temp: 50.1, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%AF%B8%EA%B0%9C%EB%B4%89-%EB%A0%88%EA%B3%A0-75461-%EC%8A%A4%ED%83%80%EC%9B%8C%EC%A6%88-%EB%8B%A4%EC%8A%A4%EB%B2%A0%EC%9D%B4%EB%8D%94-%EB%8C%80%ED%98%95-%EB%AF%B8%EB%8B%88-%ED%94%BC%EA%B2%A8-sfib97y9qiym/" }
+    daangn: { price: 120000, area: "호매실동(수원)", temp: 50.1, note: "직거래 미개봉 (안양 비산동 38.1°C 11만)", url: "https://www.daangn.com/kr/buy-sell/%EB%AF%B8%EA%B0%9C%EB%B4%89-%EB%A0%88%EA%B3%A0-75461-%EC%8A%A4%ED%83%80%EC%9B%8C%EC%A6%88-%EB%8B%A4%EC%8A%A4%EB%B2%A0%EC%9D%B4%EB%8D%94-%EB%8C%80%ED%98%95-%EB%AF%B8%EB%8B%88-%ED%94%BC%EA%B2%A8-sfib97y9qiym/" }
   },
   // ===== Wishlist Daangn Local MISB Direct-Trade (Batch 2) =====
   "60316": {
-    daangn: { price: 65000, area: "화서2동(수원)", temp: 68.4, note: "직거래 미개봉 (다량 판매글)", url: "https://www.daangn.com/kr/buy-sell/11-28-%EA%B0%80%EA%B2%A9-%EC%B6%94%EA%B0%80%ED%95%A0%EC%9D%B8-%EB%8B%A4%EB%9F%89%EC%9D%98-%EB%A0%88%EA%B3%A0-misb-%EC%8B%B8%EA%B2%8C-%ED%8C%94%EC%95%84%EC%9A%94-%EB%84%A4%EA%B3%A0%EB%AC%B8%EC%9D%98x-%EC%99%84%EB%B2%BD%ED%8F%AC%EC%9E%A5-nr91mrfp3127/" }
+    daangn: { price: null }
   },
   "60367": {
-    daangn: { price: 95000, area: "화서2동/보정동", temp: 68.4, note: "화서 9.5만 / 보정(기흥) 단품 10만", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8B%9C%ED%8B%B0-60367-%EC%97%AC%EA%B0%9D%EA%B8%B0-%EC%84%B8%ED%8A%B8-%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88%EC%A0%9C%ED%92%88-oqehzfd8hoxb/" }
+    daangn: { price: 100000, area: "보정동(기흥)", temp: 39.7, note: "직거래 미개봉 (화서2동 종료)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8B%9C%ED%8B%B0-60367-%EC%97%AC%EA%B0%9D%EA%B8%B0-%EC%84%B8%ED%8A%B8-%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88%EC%A0%9C%ED%92%88-oqehzfd8hoxb/" }
   },
   "60414": {
     daangn: { price: 95000, area: "이매동(분당)", temp: 63.3, note: "직거래 미개봉 (이매역)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8B%9C%ED%8B%B0-60414-%EC%86%8C%EB%B0%A9%EC%84%9C%EC%99%80-%EC%86%8C%EB%B0%A9%ED%8A%B8%EB%9F%AD-%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88%EC%83%81%ED%92%88-7o2rjvgntp3x/" }
@@ -200,10 +203,10 @@ window.LEGO_EXTRA_MARKETS = {
     daangn: { price: 85000, area: "영천동(동탄)", temp: 66.5, note: "직거래 미개봉 (봉담 9만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8B%9C%ED%8B%B0-60423-%EB%8F%84%EC%8B%9C%EC%9D%98-%EC%A0%84%EC%B0%A8%EC%99%80-%EC%A0%95%EA%B1%B0%EC%9E%A5-%EB%AF%B8%EA%B0%9C%EB%B4%89-mfcp3shzj6an/" }
   },
   "60445": {
-    daangn: { price: 90000, area: "화서2동(수원)", temp: 68.4, note: "직거래 미개봉 (다량 판매글)", url: "https://www.daangn.com/kr/buy-sell/11-28-%EA%B0%80%EA%B2%A9-%EC%B6%94%EA%B0%80%ED%95%A0%EC%9D%B8-%EB%8B%A4%EB%9F%89%EC%9D%98-%EB%A0%88%EA%B3%A0-misb-%EC%8B%B8%EA%B2%8C-%ED%8C%94%EC%95%84%EC%9A%94-%EB%84%A4%EA%B3%A0%EB%AC%B8%EC%9D%98x-%EC%99%84%EB%B2%BD%ED%8F%AC%EC%9E%A5-nr91mrfp3127/" }
+    daangn: { price: null }
   },
   "60469": {
-    daangn: { price: 95000, area: "동탄3동(화성)", temp: 51.4, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88%EC%83%81%ED%92%88-%EB%A0%88%EA%B3%A0-%EC%8B%9C%ED%8B%B0-%EC%A4%91%EC%95%99%EC%97%AD-60469-7mqbhhhtp929/" }
+    daangn: { price: 95000, area: "동탄3동(화성)", temp: 51.4, note: "직거래 미개봉 (카페 품절)", url: "https://www.daangn.com/kr/buy-sell/%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88%EC%83%81%ED%92%88-%EB%A0%88%EA%B3%A0-%EC%8B%9C%ED%8B%B0-%EC%A4%91%EC%95%99%EC%97%AD-60469-7mqbhhhtp929/" }
   },
   "60470": {
     daangn: { price: 249900, area: "광교1동(수원)", temp: 50.9, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8B%9C%ED%8B%B0-60470-%EB%B6%81%EA%B7%B9-%ED%83%90%EC%82%AC-%EC%97%B4%EC%B0%A8-wtz1hbfwn2pi/" }
@@ -218,25 +221,25 @@ window.LEGO_EXTRA_MARKETS = {
     daangn: { price: 30000, area: "구미1동(분당)", temp: 40.9, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-77253-37pgw2xnomna/" }
   },
   "77259": {
-    daangn: { price: 29000, area: "화서2동/구미1동", temp: 68.4, note: "화서 2.9만 / 구미1동 단품 3만", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-77259-u4s4fx7gzfwm/" }
+    daangn: { price: 30000, area: "구미1동(분당)", temp: 40.9, note: "직거래 미개봉 (화서2동 종료 · 카페 3.1만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-77259-u4s4fx7gzfwm/" }
   },
   "77263": {
     daangn: { price: 30000, area: "서둔동(수원)", temp: 71.4, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%AF%B8%EA%B0%9C%EB%B4%89-lego-%EB%A0%88%EA%B3%A0-%EC%8A%A4%ED%94%BC%EB%93%9C-%EC%B1%94%ED%94%BC%EC%96%B8-bmw-m3-e30-77263-99i9ukhnnnou/" }
   },
   "76269": {
-    daangn: { price: 550000, area: "세류2동/망포동", temp: 72.1, note: "직거래 미개봉 (망포동 카톤 55만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EB%A7%88%EB%B8%94-%EC%8A%88%ED%8D%BC-%ED%9E%88%EC%96%B4%EB%A1%9C-76269-%EC%96%B4%EB%B2%A4%EC%A0%B8%EC%8A%A4-%ED%83%80%EC%9B%8C-%EC%83%88%EC%A0%9C%ED%92%88-ggqu4smi7zuy/" }
+    daangn: { price: 550000, area: "세류2동(수원)", temp: 72.1, note: "직거래 미개봉 55만 (호계동 54.5만 · 카페 60만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EB%A7%88%EB%B8%94-%EC%8A%88%ED%8D%BC-%ED%9E%88%EC%96%B4%EB%A1%9C-76269-%EC%96%B4%EB%B2%A4%EC%A0%B8%EC%8A%A4-%ED%83%80%EC%9B%8C-%EC%83%88%EC%A0%9C%ED%92%88-ggqu4smi7zuy/" }
   },
   "76344": {
     daangn: { price: 170000, area: "망포1동(수원)", temp: 45.3, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EC%83%88%EC%83%81%ED%92%88-%EB%AF%B8%EA%B0%9C%EB%B4%89-%EB%A0%88%EA%B3%A0-%EB%A7%88%EB%B8%94-%EC%95%84%EC%9D%B4%EC%96%B8%EB%A7%A8-%EB%A7%88%ED%81%AC3-76344-zb35js87x1n9/" }
   },
   "76968": {
-    daangn: { price: 290000, area: "화서2동(수원)", temp: 68.4, note: "직거래 미개봉 (다량 판매글)", url: "https://www.daangn.com/kr/buy-sell/11-28-%EA%B0%80%EA%B2%A9-%EC%B6%94%EA%B0%80%ED%95%A0%EC%9D%B8-%EB%8B%A4%EB%9F%89%EC%9D%98-%EB%A0%88%EA%B3%A0-misb-%EC%8B%B8%EA%B2%8C-%ED%8C%94%EC%95%84%EC%9A%94-%EB%84%A4%EA%B3%A0%EB%AC%B8%EC%9D%98x-%EC%99%84%EB%B2%BD%ED%8F%AC%EC%9E%A5-nr91mrfp3127/" }
+    daangn: { price: null }
   },
   "76446": {
-    daangn: { price: 53000, area: "화서2동/서둔동", temp: 68.4, note: "화서 5.3만 / 서둔동 단품 6만", url: "https://www.daangn.com/kr/buy-sell/%EB%AF%B8%EA%B0%9C%EB%B4%89-lego-%EB%A0%88%EA%B3%A0-%ED%95%B4%EB%A6%AC%ED%8F%AC%ED%84%B0-76446-%EB%82%98%EC%9D%B4%ED%8A%B8-%EB%B2%84%EC%8A%A4-%EC%96%B4%EB%93%9C%EB%B2%A4%EC%B2%98-x39qnpt3ru5g/" }
+    daangn: { price: 60000, area: "서둔동(수원)", temp: 71.4, note: "직거래 미개봉 (화서2동 종료 · 봉담 6만)", url: "https://www.daangn.com/kr/buy-sell/%EB%AF%B8%EA%B0%9C%EB%B4%89-lego-%EB%A0%88%EA%B3%A0-%ED%95%B4%EB%A6%AC%ED%8F%AC%ED%84%B0-76446-%EB%82%98%EC%9D%B4%ED%8A%B8-%EB%B2%84%EC%8A%A4-%EC%96%B4%EB%93%9C%EB%B2%A4%EC%B2%98-x39qnpt3ru5g/" }
   },
   "43019": {
-    daangn: { price: 110000, area: "화서2동(수원)", temp: 68.4, note: "직거래 미개봉 (다량 판매글)", url: "https://www.daangn.com/kr/buy-sell/11-28-%EA%B0%80%EA%B2%A9-%EC%B6%94%EA%B0%80%ED%95%A0%EC%9D%B8-%EB%8B%A4%EB%9F%89%EC%9D%98-%EB%A0%88%EA%B3%A0-misb-%EC%8B%B8%EA%B2%8C-%ED%8C%94%EC%95%84%EC%9A%94-%EB%84%A4%EA%B3%A0%EB%AC%B8%EC%9D%98x-%EC%99%84%EB%B2%BD%ED%8F%AC%EC%9E%A5-nr91mrfp3127/" }
+    daangn: { price: null }
   },
   "21350": {
     daangn: { price: 220000, area: "영통1동(수원)", temp: 52.5, note: "직거래 미개봉 (집 인근 · 정가 수준)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4-%EC%A3%A0%EC%8A%A4-21350-8pjjjevs5ea2/" }
@@ -245,6 +248,104 @@ window.LEGO_EXTRA_MARKETS = {
 
 // New lowest-price / hot-deal alerts logged on each update (newest first)
 window.LEGO_DEAL_ALERTS = [
+  {
+    date: "2026-12-31",
+    id: "10251",
+    name: "브릭 뱅크 (모듈러)",
+    channel: "당근(직거래)",
+    area: "반송동(동탄)",
+    temp: 42.8,
+    prevPrice: 560000,
+    prevSource: "꾸삐카페 최저",
+    newPrice: 500000,
+    msrp: 229900,
+    note: "미개봉 직거래 · 카페(56만) 대비 6만원↓ (권선동 54만)",
+    url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%ED%81%AC%EB%A6%AC%EC%97%90%EC%9D%B4%ED%84%B0-10251-%EB%B8%8C%EB%A6%AD-%EB%B1%85%ED%81%AC-k3fohggewza7/"
+  },
+  {
+    date: "2026-12-31",
+    id: "76269",
+    name: "마블 어벤져스 타워",
+    channel: "당근(직거래)",
+    area: "세류2동(수원)",
+    temp: 72.1,
+    prevPrice: 600000,
+    prevSource: "꾸삐카페 최저 (54만 삭제)",
+    newPrice: 550000,
+    msrp: 649900,
+    note: "미개봉 직거래 · 카페(60만) 대비 5만원↓ (안양 호계동 54.5만)",
+    url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EB%A7%88%EB%B8%94-%EC%8A%88%ED%8D%BC-%ED%9E%88%EC%96%B4%EB%A1%9C-76269-%EC%96%B4%EB%B2%A4%EC%A0%B8%EC%8A%A4-%ED%83%80%EC%9B%8C-%EC%83%88%EC%A0%9C%ED%92%88-ggqu4smi7zuy/"
+  },
+  {
+    date: "2026-12-31",
+    id: "10211",
+    name: "대형 백화점 (모듈러)",
+    channel: "당근(직거래)",
+    area: "창곡동(성남)",
+    temp: 39.3,
+    prevPrice: 400000,
+    prevSource: "기존 당근 최저 (원천동)",
+    newPrice: 370000,
+    msrp: 210000,
+    note: "미개봉 직거래(박스 데미지) · 기존 최저 대비 3만원↓",
+    url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10211-%EB%B0%B1%ED%99%94%EC%A0%90-uf7yp9tkuee6/"
+  },
+  {
+    date: "2026-12-31",
+    id: "10224",
+    name: "타운홀 (모듈러)",
+    channel: "당근(직거래)",
+    area: "창곡동(성남)",
+    temp: 39.3,
+    prevPrice: 860000,
+    prevSource: "꾸삐카페 최저",
+    newPrice: 830000,
+    msrp: 249900,
+    note: "미개봉 직거래(박스 데미지) · 카페(86만) 대비 3만원↓",
+    url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10224-%ED%83%80%EC%9A%B4%ED%99%80-i85uwvef61cb/"
+  },
+  {
+    date: "2026-12-31",
+    id: "10255",
+    name: "어셈블리 스퀘어 (모듈러)",
+    channel: "당근(직거래)",
+    area: "공세동(기흥)",
+    temp: 46.0,
+    prevPrice: 380000,
+    prevSource: "기존 당근 최저 (구미1동)",
+    newPrice: 370000,
+    msrp: 369000,
+    note: "집 인근 미개봉 직거래 · 기존 최저 대비 1만원↓ (카페 39만)",
+    url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10255-%EC%96%B4%EC%85%88%EB%B8%94%EB%A6%AC%EC%8A%A4%ED%80%98%EC%96%B4-%EB%AF%B8%EA%B0%9C%EB%B4%89-c2u92ri6h8fm/"
+  },
+  {
+    date: "2026-12-31",
+    id: "10350",
+    name: "튜더 코너 (모듈러)",
+    channel: "당근(직거래)",
+    area: "풍덕천동(수지)",
+    temp: 48.6,
+    prevPrice: 260000,
+    prevSource: "꾸삐카페/당근 최저",
+    newPrice: 250000,
+    msrp: 309900,
+    note: "미개봉 직거래 · 26만→25만원 가격 인하 (-19%)",
+    url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%95%84%EC%9D%B4%EC%BD%98%EC%8A%A4-10350-%ED%8A%9C%EB%8D%94-%EC%BD%94%EB%84%88-55hzeutt3dxz/"
+  },
+  {
+    date: "2026-12-31",
+    id: "10246",
+    name: "탐정 사무소 (모듈러)",
+    channel: "당근(직거래)",
+    area: "동탄4동(화성)",
+    temp: 44.0,
+    prevPrice: 355000,
+    prevSource: "꾸삐카페 최저",
+    newPrice: 349000,
+    msrp: 229900,
+    note: "미개봉 직거래 · 카페(35.5만) 대비 6천원↓ (반송동 35만)",
+    url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%ED%81%AC%EB%A6%AC%EC%97%90%EC%9D%B4%ED%84%B0-10246-%ED%83%90%EC%A0%95%EC%82%AC%EB%AC%B4%EC%86%8C-%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88-%EC%A0%9C%ED%92%88-jdw5yxo6h9it/"
+  },
   {
     date: "2026-12-30",
     id: "21350",
