@@ -71,7 +71,7 @@ def calc_after_tax(gross_income):
 class SimulatorApp(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("자산 성장 시뮬레이터 Rev 1.36")
+        self.setWindowTitle("자산 성장 시뮬레이터 Rev 1.37")
         self.resize(1720, 960)
         
         QApplication.instance().installEventFilter(self)
@@ -212,7 +212,7 @@ class SimulatorApp(QMainWindow):
         title_lbl.setStyleSheet("font-size: 22px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px;")
         top_bar.addWidget(title_lbl)
 
-        ver_badge = QLabel("Rev 1.36")
+        ver_badge = QLabel("Rev 1.37")
         ver_badge.setStyleSheet("font-size: 11px; font-weight: bold; color: #1d4ed8; background-color: #dbeafe; padding: 4px 10px; border-radius: 10px;")
         top_bar.addWidget(ver_badge)
         
@@ -813,9 +813,18 @@ class SimulatorApp(QMainWindow):
             bg_color, fg_color = zebra_bg, QColor("#047857")
             font.setBold(True)
         elif col == 17:
-            bg_color, fg_color = (QColor("#fef2f2") if is_anchor else (QColor("#faf5ff") if (row % 2 == 0) else QColor("#f5f3ff"))), QColor("#5b21b6")
+            is_star = "★" in disp
+            if is_anchor:
+                bg_color, fg_color = QColor("#fef2f2"), QColor("#5b21b6")
+            elif is_star:
+                bg_color, fg_color = QColor("#ede9fe"), QColor("#4c1d95")
+                font.setBold(True)
+            else:
+                bg_color, fg_color = (QColor("#faf5ff") if (row % 2 == 0) else QColor("#f5f3ff")), QColor("#5b21b6")
         elif col == 18:
-            bg_color, fg_color = zebra_bg, QColor("#334155")
+            is_star = "★" in disp
+            bg_color, fg_color = zebra_bg, (QColor("#0f172a") if is_star else QColor("#334155"))
+            if is_star: font.setBold(True)
                 
         item.setBackground(bg_color)
         item.setForeground(fg_color)
@@ -1030,22 +1039,20 @@ class SimulatorApp(QMainWindow):
         if year == 2026: return "영통 1주택 보유 · 전세 유지"
         if year == 2027: return "영통 2년 도달(4월) · 매도 검토"
         if year == 2028: return "출산 · 기흥/처인/영통 59~84㎡ 전세"
-        if year == 2029: return "영통 만기 매도 · 판교/분당 압축"
-        if year == 2030: return "★ 1차 점프 (대출 활용)"
-        if year in (2031, 2032, 2033): return "1차 점프 보유 또는 전세 유지"
+        if year == 2029: return "★ 1차 점프 (티에르원 66㎡ · 대출 활용)"
+        if year in (2030, 2031, 2032, 2033): return "1차 점프 보유 또는 전세 유지"
         if year == 2034: return "★ 원베일리 24평 진입 가능"
-        if year in (2035, 2036): return "원베일리 34평 자금 축적"
-        if year == 2037: return "★ 원베일리 34평 최종 정착"
+        if year in (2035, 2036, 2037): return "원베일리 34평 자금 축적"
+        if year == 2038: return "★ 원베일리 34평 최종 정착"
         return "핵심지 실거주 유지 · 자산 보전"
 
     def get_default_stock_note(self, year, nw):
         if year <= 2025: return "초기 투자 · 시드 구축"
         if year in (2026, 2027): return "개별 성장주(빅테크·반도체) 집중"
-        if year == 2028: return "15억+ 개별주 비중 점진 축소 시작"
+        if year == 2028: return "15억+ 개별주 축소 · 계약금 SGOV 분리"
         if year == 2029: return "VOO 70 / GLD 15 / SGOV 15 전환"
-        if year == 2030: return "매수 1년 전 계약금 SGOV 분리"
-        if year in (2031, 2032, 2033): return "안정형 자산배분 + IRP/연금저축"
-        if year in (2034, 2035, 2036): return "핵심지수·채권·금 방어형 복리"
+        if year in (2030, 2031, 2032, 2033): return "안정형 자산배분 + IRP/연금저축"
+        if year in (2034, 2035, 2036, 2037): return "핵심지수·채권·금 방어형 복리"
         return "배당·채권·금 현금흐름 완성"
 
     def get_default_real_estate_list(self, re24=4000000000, re34=5000000000, rate=6.0, base_year=2026):

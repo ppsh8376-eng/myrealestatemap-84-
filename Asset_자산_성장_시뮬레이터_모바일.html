@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>자산 성장 시뮬레이터 (Rev 1.36)</title>
+    <title>자산 성장 시뮬레이터 (Rev 1.37)</title>
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -71,7 +71,7 @@
                 <div>
                     <h1 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
                         자산 성장 시뮬레이터
-                        <span class="text-[11px] font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full">Rev 1.36</span>
+                        <span class="text-[11px] font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full">Rev 1.37</span>
                     </h1>
                     <p class="text-xs text-slate-500 font-medium">Web & Mobile Wealth Dashboard</p>
                 </div>
@@ -715,23 +715,21 @@
             if (year === 2026) return "영통 1주택 보유 · 전세 유지";
             if (year === 2027) return "영통 2년 도달(4월) · 매도 검토";
             if (year === 2028) return "출산 · 기흥/처인/영통 59~84㎡ 전세";
-            if (year === 2029) return "영통 만기 매도 · 판교/분당 압축";
-            if (year === 2030) return "★ 1차 점프 (대출 활용)";
+            if (year === 2029) return "★ 1차 점프 (티에르원 66㎡ · 대출 활용)";
             if (year <= 2033) return "1차 점프 보유 또는 전세 유지";
             if (year === 2034) return "★ 원베일리 24평 진입 가능";
-            if (year <= 2036) return "원베일리 34평 자금 축적";
-            if (year === 2037) return "★ 원베일리 34평 최종 정착";
+            if (year <= 2037) return "원베일리 34평 자금 축적";
+            if (year === 2038) return "★ 원베일리 34평 최종 정착";
             return "핵심지 실거주 유지 · 자산 보전";
         }
 
         function getDefaultStockNote(year) {
             if (year <= 2025) return "초기 투자 · 시드 구축";
             if (year <= 2027) return "개별 성장주(빅테크·반도체) 집중";
-            if (year === 2028) return "15억+ 개별주 비중 점진 축소 시작";
+            if (year === 2028) return "15억+ 개별주 축소 · 계약금 SGOV 분리";
             if (year === 2029) return "VOO 70 / GLD 15 / SGOV 15 전환";
-            if (year === 2030) return "매수 1년 전 계약금 SGOV 분리";
             if (year <= 2033) return "안정형 자산배분 + IRP/연금저축";
-            if (year <= 2036) return "핵심지수·채권·금 방어형 복리";
+            if (year <= 2037) return "핵심지수·채권·금 방어형 복리";
             return "배당·채권·금 현금흐름 완성";
         }
 
@@ -1020,8 +1018,8 @@
                     ${td(cumInv, 'cumInv', zebra + ' text-emerald-700')}
                     ${td(currentNw, 'nw', 'bg-emerald-100 text-emerald-900 font-bold')}
                     <td class="p-2 border border-r-2 border-slate-300 ${zebra} text-emerald-700 font-bold whitespace-nowrap text-right">${actualReturnRate.toFixed(2)}%</td>
-                    <td class="p-2 border text-left whitespace-nowrap cursor-pointer bg-violet-50/50 text-violet-900 hover:bg-violet-100/70" onclick="editNoteCell(${year}, 'reNote', '${reNote.replace(/'/g, "\'")}')">${reNote}</td>
-                    <td class="p-2 border text-left whitespace-nowrap cursor-pointer ${zebra} text-slate-700 hover:bg-slate-100" onclick="editNoteCell(${year}, 'stNote', '${stNote.replace(/'/g, "\'")}')">${stNote}</td>
+                    <td class="p-2 border text-left whitespace-nowrap cursor-pointer ${reNote.includes('★') ? 'bg-violet-100/90 text-violet-950 font-extrabold' : 'bg-violet-50/50 text-violet-900'} hover:bg-violet-100" onclick="editNoteCell(${year}, 'reNote', '${reNote.replace(/'/g, "\'")}')">${reNote}</td>
+                    <td class="p-2 border text-left whitespace-nowrap cursor-pointer ${zebra} ${stNote.includes('★') ? 'font-extrabold text-slate-900' : 'text-slate-700'} hover:bg-slate-100" onclick="editNoteCell(${year}, 'stNote', '${stNote.replace(/'/g, "\'")}')">${stNote}</td>
                 `;
                 
                 tr.innerHTML = rowHtml;
