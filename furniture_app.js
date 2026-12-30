@@ -555,25 +555,6 @@
             if (!parsed.settings) parsed.settings = {};
             parsed.settings.restoredWarehouseItemsV1 = true;
           }
-          // Sync any storage boxes already marked as 'item' (물건) into catalog's '물건' group
-          if (Array.isArray(parsed.catalog)) {
-            parsed.plans.forEach(pl => {
-              (pl.items || []).forEach(container => {
-                (container.storage?.boxes || []).forEach(b => {
-                  const bCat = b.category || b.sourceItem?.category;
-                  if (bCat === 'item') {
-                    const baseN = (b.name || '').replace(/\([^)]*\)/g, '').trim();
-                    const ce = parsed.catalog.find(c => (b.catalogId && c.id === b.catalogId) || c.name === baseN);
-                    if (ce) {
-                      ce.category = 'item';
-                      ce.group = '물건';
-                      if (!b.catalogId) b.catalogId = ce.id;
-                    }
-                  }
-                });
-              });
-            });
-          }
           // Backfill missing item.h (0) from storage height or catalog height WITHOUT touching storage contents
           const knownHeights = {
             'f-wardrobe': 200, 'f-drawer-r': 76.5, 'f-showcase': 183,
@@ -1077,6 +1058,385 @@
             });
             if (!parsed.settings) parsed.settings = {};
             parsed.settings.enableBathStructOverlapV1 = true;
+          }
+          // One-time non-destructive migration: restore 빨래 바구니 1/2 and 무드등 into catalog if missing
+          if (!parsed.settings?.restoreLaundryAndMoodLampV1) {
+            if (!Array.isArray(parsed.catalog)) parsed.catalog = [];
+            const toRestore = [
+              { id: 'f-laundry1', name: '빨래 바구니 1', w: 42, d: 32, h: 55, owner: '공용', category: 'owned', shape: 'rect',   group: '취미/기타', note: '세탁물 바구니' },
+              { id: 'f-laundry2', name: '빨래 바구니 2', w: 42, d: 32, h: 55, owner: '공용', category: 'owned', shape: 'rect',   group: '취미/기타', note: '세탁물 바구니' },
+              { id: 'f-moodlamp', name: '무드등',        w: 40, d: 20, h: 40, owner: '공용', category: 'owned', shape: 'rect',   group: '취미/기타', note: '사각 무드등 조명' },
+            ];
+            toRestore.forEach(item => {
+              const exists = parsed.catalog.some(c => c.id === item.id || (c.name || '').trim() === item.name);
+              if (!exists) parsed.catalog.push(item);
+            });
+            if (!parsed.settings) parsed.settings = {};
+            parsed.settings.restoreLaundryAndMoodLampV1 = true;
+          }
+          // One-time fix: set 무드등 shape to 'rect' (40x20x40 default if still 18x18)
+          if (!parsed.settings?.fixMoodLampRectV1) {
+            (parsed.catalog || []).forEach(c => {
+              if (c.id === 'f-moodlamp' || (c.name || '').trim() === '무드등') {
+                c.shape = 'rect';
+                if (c.w === 18 && c.d === 18) { c.w = 40; c.d = 20; c.h = 40; }
+                c.note = '사각 무드등 조명';
+              }
+            });
+            (parsed.plans || []).forEach(p => {
+              (p.items || []).forEach(it => {
+                if (it.catalogId === 'f-moodlamp' || (it.name || '').trim() === '무드등') {
+                  it.shape = 'rect';
+                }
+              });
+            });
+            if (!parsed.settings) parsed.settings = {};
+            parsed.settings.fixMoodLampRectV1 = true;
+          }
+          // One-time fix: set 빨래 바구니 1 shape to 'circle'
+          if (!parsed.settings?.fixLaundry1CircleV1) {
+            (parsed.catalog || []).forEach(c => {
+              if (c.id === 'f-laundry1' || (c.name || '').replace(/\s+/g, '') === '빨래바구니1') {
+                c.shape = 'circle';
+                if (c.w === 42 && c.d === 32) { c.w = 38; c.d = 38; }
+                c.note = '원형 세탁물 바구니';
+              }
+            });
+            (parsed.plans || []).forEach(p => {
+              (p.items || []).forEach(it => {
+                if (it.catalogId === 'f-laundry1' || (it.name || '').replace(/\s+/g, '') === '빨래바구니1') {
+                  it.shape = 'circle';
+                }
+              });
+            });
+            if (!parsed.settings) parsed.settings = {};
+            parsed.settings.fixLaundry1CircleV1 = true;
+          }
+          // One-time non-destructive migration: cleanly reorganize catalog groups & remove '버려도 될 것' group
+          if (!parsed.settings?.reorganizeCatalogGroupsV1) {
+            const assignCleanGroup = (c) => {
+              if (c.category === 'structure' || c.group === '구조물') return '구조물';
+              if (c.category === 'space' || c.group === '공간') return '공간';
+              const n = (c.name || '').trim();
+              if (/침대|매트리스|옷장|화장대|협탁/.test(n)) return '대형 가구';
+              if (/소파|리클라이너|거실장|TV장|식탁|아일랜드|코타츠|원목\s*탁자|원목\s*탁상/.test(n)) return '거실/식탁';
+              if (/건조기|세탁기|냉장고|에어컨|공기청정기|제습기|로봇|티비|모니터|전자레인지|에어프라이기|프린터|라디에이터/.test(n)) return '가전';
+              if (/책상|의자/.test(n)) return '책상/의자';
+              if (/서랍장|선반|책장|장식장|신발장|주방\s*수납|창고|리빙박스|수납함|옷\s*수납/.test(n)) return '수납';
+              if (/캐리어|비데\s*박스|선풍기\s*박스|버너|다림판|안마\s*매트|물건|짐\s*\/\s*박스/.test(n)) return '물건';
+              if (/피아노|기타|앰프|철봉|프로젝터|전신거울|스탠드|무드등|발매트|분리수거|빨래|바구니/.test(n)) return '취미/기타';
+              return (c.group && c.group !== '버려도 될 것') ? c.group : '취미/기타';
+            };
+            (parsed.catalog || []).forEach(c => {
+              c.group = assignCleanGroup(c);
+            });
+            if (!parsed.settings) parsed.settings = {};
+            parsed.settings.reorganizeCatalogGroupsV1 = true;
+          }
+          // One-time non-destructive migration: register any placed floorplan items (or named storage boxes like 에어프라이기/전자레인지)
+          // that have no catalogId into parsed.catalog so they always appear & are searchable in '가구 목록'!
+          if (!parsed.settings?.registerOrphanItemsToCatalogV1) {
+            if (!Array.isArray(parsed.catalog)) parsed.catalog = [];
+            const guessGroup = (obj) => {
+              if (obj.category === 'structure' || obj.group === '구조물') return '구조물';
+              if (obj.category === 'space' || obj.group === '공간') return '공간';
+              const n = (obj.name || '').trim();
+              if (/침대|매트리스|옷장|화장대|협탁/.test(n)) return '대형 가구';
+              if (/소파|리클라이너|거실장|TV장|식탁|아일랜드|코타츠|원목\s*탁자|원목\s*탁상/.test(n)) return '거실/식탁';
+              if (/건조기|세탁기|냉장고|에어컨|공기청정기|제습기|로봇|티비|모니터|전자레인지|에어프라이|프린터|라디에이터/.test(n)) return '가전';
+              if (/책상|의자/.test(n)) return '책상/의자';
+              if (/서랍장|선반|책장|장식장|신발장|주방\s*수납|창고|리빙박스|수납함|옷\s*수납/.test(n)) return '수납';
+              if (/캐리어|비데\s*박스|선풍기\s*박스|버너|다림판|안마\s*매트|물건|짐\s*\/\s*박스/.test(n)) return '물건';
+              if (/피아노|기타|앰프|철봉|프로젝터|전신거울|스탠드|무드등|발매트|분리수거|빨래|바구니/.test(n)) return '취미/기타';
+              return (obj.group && obj.group !== '버려도 될 것') ? obj.group : '물건';
+            };
+            const ensureCatalogFor = (obj, isBox) => {
+              const nm = (obj.name || '').trim();
+              if (!nm || /^(새\s*물건|수납박스|여유\s*공간|새\s*수납)/.test(nm)) return;
+              const curCid = (isBox ? (obj.sourceItem?.catalogId || obj.catalogId) : obj.catalogId) || '';
+              if (curCid && parsed.catalog.some(c => c.id === curCid)) return;
+              // Match by exact name first
+              let match = parsed.catalog.find(c => (c.name || '').trim() === nm);
+              if (!match) {
+                match = {
+                  id: uid('f'),
+                  name: nm,
+                  w: obj.w || 35,
+                  d: isBox ? (obj.depth || obj.sourceItem?.d || 30) : (obj.d || 30),
+                  h: obj.h || obj.sourceItem?.h || 0,
+                  owner: obj.owner || obj.sourceItem?.owner || '공용',
+                  category: obj.category || obj.sourceItem?.category || 'owned',
+                  shape: obj.shape || obj.sourceItem?.shape || 'rect',
+                  group: guessGroup(obj),
+                  note: obj.note || obj.sourceItem?.note || '',
+                };
+                parsed.catalog.push(match);
+              }
+              if (isBox) {
+                obj.catalogId = match.id;
+                if (obj.sourceItem) obj.sourceItem.catalogId = match.id;
+              } else {
+                obj.catalogId = match.id;
+              }
+            };
+            (parsed.plans || []).forEach(p => {
+              (p.items || []).forEach(it => {
+                if (it.category !== 'structure' && it.category !== 'space') {
+                  ensureCatalogFor(it, false);
+                }
+                if (it.storage && Array.isArray(it.storage.boxes)) {
+                  it.storage.boxes.forEach(b => ensureCatalogFor(b, true));
+                }
+              });
+            });
+            if (!parsed.settings) parsed.settings = {};
+            parsed.settings.registerOrphanItemsToCatalogV1 = true;
+          }
+          // One-time non-destructive migration: split named 'f-obj-free' items (휴지, 소형 버너, 철봉 박스, 청소기, 건조대, 블라인드)
+          // into individual catalog entries AND add '주방' category for kitchen items in '물건'
+          if (!parsed.settings?.splitFreeAndKitchenGroupV1) {
+            if (!Array.isArray(parsed.catalog)) parsed.catalog = [];
+            const isKitchenItem = (n) => /가스레인지|가스버너|소형\s*버너|버너|냄비|후라이팬|프라이팬|식기|그릇|접시|컵|텀블러|조리|밥솥|포트|믹서|토스터|수저|도마|양념|조미료|밀폐|식재료|보리차|물병|에어프라이|전자레인지|주방용품|행주|수세미|키친/.test(n);
+            const classifyItem = (nm, curGroup) => {
+              if (isKitchenItem(nm)) return '주방';
+              if (/침대|매트리스|옷장|화장대|협탁/.test(nm)) return '대형 가구';
+              if (/소파|리클라이너|거실장|TV장|식탁|아일랜드|코타츠|원목\s*탁/.test(nm)) return '거실/식탁';
+              if (/건조기|세탁기|냉장고|에어컨|공기청정기|제습기|로봇|청소기|티비|모니터|프린터|라디에이터/.test(nm)) return '가전';
+              if (/책상|의자/.test(nm)) return '책상/의자';
+              if (/서랍장|선반|책장|장식장|신발장|주방\s*수납|창고|리빙박스|수납함|옷\s*수납/.test(nm)) return '수납';
+              if (/피아노|기타|앰프|철봉(?!\s*박스)|프로젝터|전신거울|스탠드|무드등|발매트|분리수거|빨래|바구니/.test(nm)) return '취미/기타';
+              return (curGroup && curGroup !== '버려도 될 것') ? curGroup : '물건';
+            };
+            // 1) Split named items sharing f-obj-free into their own individual catalog entries (preserving all placed positions)
+            const splitMap = new Map();
+            (parsed.plans || []).forEach(p => {
+              (p.items || []).forEach(it => {
+                if (it.catalogId !== 'f-obj-free') return;
+                const nm = (it.name || '').trim();
+                if (!nm || nm === '물건 (자유크기)') return;
+                let entry = splitMap.get(nm) || parsed.catalog.find(c => c.id !== 'f-obj-free' && (c.name || '').trim() === nm);
+                if (!entry) {
+                  entry = {
+                    id: uid('f'),
+                    name: nm,
+                    w: it.w || 40,
+                    d: it.d || 20,
+                    h: it.h || 50,
+                    owner: it.owner || '공용',
+                    category: it.category || 'item',
+                    shape: it.shape || 'rect',
+                    group: classifyItem(nm, '물건'),
+                    note: it.note || '',
+                  };
+                  parsed.catalog.push(entry);
+                }
+                splitMap.set(nm, entry);
+                it.catalogId = entry.id;
+                it.group = entry.group;
+              });
+            });
+            // 2) Move kitchen items out of '물건' into '주방', and fix misplaced 라디에이터/매트리스/청소기 in '물건'
+            parsed.catalog.forEach(c => {
+              if (c.category === 'structure' || c.category === 'space' || c.group === '구조물' || c.group === '공간') return;
+              const nm = (c.name || '').trim();
+              if (c.group === '물건') {
+                if (isKitchenItem(nm)) c.group = '주방';
+                else if (/라디에이터|청소기|모니터/.test(nm)) c.group = '가전';
+                else if (/매트리스/.test(nm)) c.group = '대형 가구';
+              } else if (isKitchenItem(nm) && !/주방\s*수납/.test(nm) && c.group !== '가전') {
+                c.group = '주방';
+              }
+            });
+            if (!parsed.settings) parsed.settings = {};
+            parsed.settings.splitFreeAndKitchenGroupV1 = true;
+          }
+          // One-time non-destructive migration: reorganize catalog into room-based categories
+          // (거실 / 침실 / 주방 / 서재/작업 / 빨래 / 화장실 / 취미/기타 / 구조물)
+          if (!parsed.settings?.reorganizeRoomGroupsV1) {
+            const assignRoomGroup = (c) => {
+              if (c.category === 'structure' || c.group === '구조물') return '구조물';
+              if (c.category === 'space' || c.group === '공간') return '공간';
+              const n = (c.name || '').trim();
+              if (/세탁기|건조기|빨래|건조대|다림판/.test(n)) return '빨래';
+              if (/발매트|휴지|비데|욕실|수건/.test(n)) return '화장실';
+              if (/냉장고|식탁|아일랜드|주방|전자레인지|에어프라이|가스레인지|가스버너|버너|분리수거|냄비|후라이팬|프라이팬|식기|그릇|접시|컵|텀블러|조리|밥솥|포트|믹서|토스터|수저|도마|양념|조미료|밀폐|식재료|보리차|물병|행주|수세미|키친/.test(n)) return '주방';
+              if (/책상|의자|모니터|프린터|책장/.test(n)) return '서재/작업';
+              if (/침대|매트리스|옷장|화장대|협탁|서랍장|전신거울|옷\s*박스|옷\s*수납|속옷|양말|화장품|리빙박스|미니\s*수납함|제습기/.test(n)) return '침실';
+              if (/소파|리클라이너|거실장|TV장|티비|코타츠|원목\s*탁|에어컨|공기청정기|로봇|청소기|장식장|프로젝터|무드등|스탠드|안마\s*매트|피아노|기타|앰프|굿즈|선반/.test(n)) return '거실';
+              return '취미/기타';
+            };
+            (parsed.catalog || []).forEach(c => {
+              c.group = assignRoomGroup(c);
+            });
+            (parsed.plans || []).forEach(p => {
+              (p.items || []).forEach(it => {
+                if (it.category === 'structure' || it.category === 'space') return;
+                const ce = (parsed.catalog || []).find(c => (it.catalogId && c.id === it.catalogId) || (c.name || '').trim() === (it.name || '').trim());
+                if (ce && ce.group) it.group = ce.group;
+              });
+            });
+            if (!parsed.settings) parsed.settings = {};
+            parsed.settings.reorganizeRoomGroupsV1 = true;
+          }
+          // One-time non-destructive migration: add '의류' category & clean up leftover '물건' group so '구조물' is always last
+          if (!parsed.settings?.addClothingGroupV1) {
+            const isClothing = (n) => /옷장|옷\s*박스|옷\s*수납|속옷|양말|신발|행거|의류|가방|모자|패딩|코트|서랍장|전신거울|드레스룸/.test(n);
+            (parsed.catalog || []).forEach(c => {
+              if (c.category === 'structure' || c.category === 'space' || c.group === '구조물' || c.group === '공간') return;
+              const nm = (c.name || '').trim();
+              if (isClothing(nm)) {
+                c.group = '의류';
+              } else if (c.group === '물건') {
+                if (/세탁기|건조기|빨래|건조대|다림판/.test(nm)) c.group = '빨래';
+                else if (/발매트|휴지|비데|욕실|수건/.test(nm)) c.group = '화장실';
+                else if (/냉장고|식탁|아일랜드|주방|전자레인지|에어프라이|가스레인지|가스버너|버너|분리수거|냄비|그릇|조리|보리차|식기|수저|도마|양념|컵|텀블러/.test(nm)) c.group = '주방';
+                else if (/책상|의자|모니터|프린터|책장/.test(nm)) c.group = '서재/작업';
+                else if (/침대|매트리스|화장대|협탁|화장품|제습기/.test(nm)) c.group = '침실';
+                else if (/소파|리클라이너|거실장|TV장|티비|코타츠|원목\s*탁|에어컨|공기청정기|로봇|청소기|장식장|프로젝터|무드등|스탠드|안마|피아노|기타|앰프|굿즈|선반/.test(nm)) c.group = '거실';
+                else c.group = '취미/기타';
+              }
+            });
+            (parsed.plans || []).forEach(p => {
+              (p.items || []).forEach(it => {
+                if (it.category === 'structure' || it.category === 'space') return;
+                const ce = (parsed.catalog || []).find(c => (it.catalogId && c.id === it.catalogId) || (c.name || '').trim() === (it.name || '').trim());
+                if (ce && ce.group) it.group = ce.group;
+              });
+            });
+            if (!parsed.settings) parsed.settings = {};
+            parsed.settings.addClothingGroupV1 = true;
+          }
+          // One-time non-destructive migration: add '인테리어' category (무드등, 스탠드 조명, 블라인드 등)
+          if (!parsed.settings?.addInteriorGroupV1) {
+            (parsed.catalog || []).forEach(c => {
+              if (c.category === 'structure' || c.category === 'space' || c.group === '구조물' || c.group === '공간') return;
+              const nm = (c.name || '').trim();
+              if (/무드등|스탠드\s*조명|블라인드|조명|액자|커튼|화분|러그/.test(nm)) {
+                c.group = '인테리어';
+              }
+            });
+            (parsed.plans || []).forEach(p => {
+              (p.items || []).forEach(it => {
+                if (it.category === 'structure' || it.category === 'space') return;
+                const nm = (it.name || '').trim();
+                if (/무드등|스탠드\s*조명|블라인드|조명|액자|커튼|화분|러그/.test(nm)) {
+                  it.group = '인테리어';
+                }
+              });
+            });
+            if (!parsed.settings) parsed.settings = {};
+            parsed.settings.addInteriorGroupV1 = true;
+          }
+          // One-time cleanup: remove redundant 'H=200cm', 'H=76.5cm' etc. from notes since W×D×H is always displayed
+          if (!parsed.settings?.cleanHeightNotesV1) {
+            const stripHeightNote = (s) => (s || '')
+              .replace(/\bH\s*=\s*\d+(?:\.\d+)?\s*(?:cm)?\b/gi, '')
+              .replace(/\s*·\s*$/g, '')
+              .replace(/^\s*·\s*/g, '')
+              .replace(/\s{2,}/g, ' ')
+              .trim();
+            (parsed.catalog || []).forEach(c => {
+              if (c.note) c.note = stripHeightNote(c.note);
+            });
+            (parsed.plans || []).forEach(p => {
+              (p.items || []).forEach(it => {
+                if (it.note) it.note = stripHeightNote(it.note);
+              });
+            });
+            if (!parsed.settings) parsed.settings = {};
+            parsed.settings.cleanHeightNotesV1 = true;
+          }
+          // One-time bulk size sync: run '지금 동기화' once for every size-syncable item across all plans & catalog
+          if (!parsed.settings?.runBulkSizeSyncOnceV1) {
+            const isSyncable = (obj) => {
+              if (!obj) return false;
+              if (typeof obj.syncSize === 'boolean') return obj.syncSize;
+              if (obj.category === 'structure' || obj.category === 'space') return false;
+              const cid = obj.catalogId || obj.id || '';
+              if (cid === 'f-obj-free' || cid === 'f-obj-box') return false;
+              const nm = (obj.name || '').trim();
+              if (/붙박이|주방|신발장|창고/.test(nm)) return false;
+              return true;
+            };
+            const orderedPlans = [];
+            const actP = (parsed.plans || []).find(p => p.id === parsed.activePlanId);
+            if (actP) orderedPlans.push(actP);
+            (parsed.plans || []).forEach(p => { if (p !== actP) orderedPlans.push(p); });
+            const syncedKeys = new Set();
+            orderedPlans.forEach(srcPlan => {
+              (srcPlan.items || []).forEach(srcIt => {
+                if (!isSyncable(srcIt)) return;
+                const cid = srcIt.catalogId || '';
+                const nm = (srcIt.name || '').trim();
+                const key = cid || nm;
+                if (!key || syncedKeys.has(key)) return;
+                syncedKeys.add(key);
+                const tw = srcIt.folded && srcIt.origW ? srcIt.origW : srcIt.w;
+                const td = srcIt.folded && srcIt.origD ? srcIt.origD : srcIt.d;
+                const th = srcIt.h || 0;
+                const ce = (parsed.catalog || []).find(c => (cid && c.id === cid) || (nm && (c.name || '').trim() === nm));
+                if (ce) {
+                  ce.w = tw; ce.d = td; if (th > 0) ce.h = th;
+                  ce.shape = srcIt.shape || ce.shape;
+                  ce.owner = srcIt.owner || ce.owner;
+                  ce.category = srcIt.category || ce.category;
+                  if (srcIt.note !== undefined) ce.note = srcIt.note;
+                }
+                (parsed.plans || []).forEach(p => {
+                  (p.items || []).forEach(it => {
+                    if (it === srcIt || it.sizeLocked || !isSyncable(it)) return;
+                    const match = cid ? (it.catalogId === cid) : ((it.name || '').trim() === nm);
+                    if (!match) return;
+                    if (it.folded) { it.origW = tw; it.origD = td; } else { it.w = tw; it.d = td; }
+                    if (th > 0) it.h = th;
+                    it.shape = srcIt.shape || it.shape;
+                    it.owner = srcIt.owner || it.owner;
+                    it.category = srcIt.category || it.category;
+                    if (srcIt.note !== undefined) it.note = srcIt.note;
+                  });
+                });
+              });
+            });
+            if (!parsed.settings) parsed.settings = {};
+            parsed.settings.runBulkSizeSyncOnceV1 = true;
+          }
+          // One-time recovery after removing the legacy loop that reset storage 'item' boxes back to group='물건' on every reload
+          if (!parsed.settings?.fixLegacyItemGroupResetV1) {
+            (parsed.catalog || []).forEach(c => {
+              if (c.group !== '물건') return;
+              const nm = (c.name || '').trim();
+              if (/무드등|스탠드\s*조명|블라인드|조명|액자|커튼|화분|러그/.test(nm)) c.group = '인테리어';
+              else if (/옷장|옷\s*박스|옷\s*수납|속옷|양말|신발|행거|의류|가방|모자|패딩|코트|서랍장|전신거울|드레스룸/.test(nm)) c.group = '의류';
+              else if (/세탁기|건조기|빨래|건조대|다림판/.test(nm)) c.group = '빨래';
+              else if (/발매트|휴지|비데|욕실|수건/.test(nm)) c.group = '화장실';
+              else if (/냉장고|식탁|아일랜드|주방|전자레인지|에어프라이|가스레인지|가스버너|버너|분리수거|냄비|후라이팬|프라이팬|식기|그릇|접시|컵|텀블러|조리|밥솥|포트|믹서|토스터|수저|도마|양념|조미료|밀폐|식재료|보리차|물병|행주|수세미|키친/.test(nm)) c.group = '주방';
+              else if (/책상|의자|모니터|프린터|책장/.test(nm)) c.group = '서재/작업';
+              else if (/침대|매트리스|화장대|협탁|화장품|제습기/.test(nm)) c.group = '침실';
+              else if (/소파|리클라이너|거실장|TV장|티비|코타츠|원목\s*탁|에어컨|공기청정기|로봇|청소기|장식장|프로젝터|안마|피아노|기타|앰프|굿즈|선반/.test(nm)) c.group = '거실';
+            });
+            if (!parsed.settings) parsed.settings = {};
+            parsed.settings.fixLegacyItemGroupResetV1 = true;
+          }
+          // One-time cleanup: remove redundant '창고 보관' text from catalog/item notes (already shown by 📦 보관 badge)
+          if (!parsed.settings?.cleanWarehouseNoteV1) {
+            const stripWhNote = (s) => (s || '')
+              .replace(/창고\s*보관/g, '')
+              .replace(/\s*·\s*$/g, '')
+              .replace(/^\s*·\s*/g, '')
+              .replace(/\s{2,}/g, ' ')
+              .trim();
+            (parsed.catalog || []).forEach(c => { if (c.note) c.note = stripWhNote(c.note); });
+            (parsed.plans || []).forEach(p => {
+              (p.items || []).forEach(it => {
+                if (it.note) it.note = stripWhNote(it.note);
+                (it.storage?.boxes || []).forEach(b => {
+                  if (b.note) b.note = stripWhNote(b.note);
+                  if (b.sourceItem && b.sourceItem.note) b.sourceItem.note = stripWhNote(b.sourceItem.note);
+                });
+              });
+            });
+            if (!parsed.settings) parsed.settings = {};
+            parsed.settings.cleanWarehouseNoteV1 = true;
           }
           // On web hosting (e.g. GitHub Pages), auto-apply newly uploaded furniture_floorplans.js when exportedAt changes!
           if (
@@ -1728,6 +2088,15 @@
       wrap.appendChild(svgEl('rect', { x: cx0, y: -ch / 2, width: cw, height: ch, rx: 2, fill: '#1E293B' }));
       wrap.appendChild(svgEl('circle', { cx: cx0 + cw * 0.32, cy: -ch * 0.2, r: Math.min(cw, ch) * 0.18, fill: 'none', stroke: '#94A3B8', 'stroke-width': 0.9 }));
       wrap.appendChild(svgEl('circle', { cx: cx0 + cw * 0.68, cy:  ch * 0.2, r: Math.min(cw, ch) * 0.16, fill: 'none', stroke: '#94A3B8', 'stroke-width': 0.9 }));
+    } else if (n.includes('아일랜드')) {
+      // Modern Kitchen Island Dining Table top view: bright quartz stone slab + waterfall edge + subtle overhang line
+      wrap.appendChild(svgEl('rect', { x: -wPx / 2, y: -hPx / 2, width: wPx, height: hPx, rx: 2, fill: '#F8FAFC', stroke: '#94A3B8', 'stroke-width': Math.max(1.2, strokeW) }));
+      wrap.appendChild(svgEl('rect', { x: -wPx / 2 + 2.5, y: -hPx / 2 + 2.5, width: Math.max(2, wPx - 5), height: Math.max(2, hPx - 5), rx: 1.5, fill: '#FFFFFF', stroke: '#E2E8F0', 'stroke-width': 0.9 }));
+      if (wPx >= hPx) {
+        wrap.appendChild(svgEl('line', { x1: -wPx / 2 + 4, y1: hPx * 0.2, x2: wPx / 2 - 4, y2: hPx * 0.2, stroke: '#CBD5E1', 'stroke-width': 0.9, 'stroke-dasharray': '4 3' }));
+      } else {
+        wrap.appendChild(svgEl('line', { x1: wPx * 0.2, y1: -hPx / 2 + 4, x2: wPx * 0.2, y2: hPx / 2 - 4, stroke: '#CBD5E1', 'stroke-width': 0.9, 'stroke-dasharray': '4 3' }));
+      }
     } else if (n.includes('책상') || n.includes('식탁') || n.includes('코타츠') || n.includes('탁자') || n.includes('탁상') || n.includes('화장대')) {
       if (item.shape === 'circle') {
         wrap.appendChild(svgEl('ellipse', { cx: 0, cy: 0, rx: wPx / 2, ry: hPx / 2, fill: 'url(#pat-wood)', stroke: '#8B6540', 'stroke-width': strokeW }));
@@ -1867,6 +2236,34 @@
         lidCols.forEach((col, i) => {
           wrap.appendChild(svgEl('rect', { x: -wPx / 2 + 2, y: -hPx / 2 + 2 + i * (bh + 2), width: wPx - 4, height: bh, rx: 2, fill: col, stroke: '#94A3B8', 'stroke-width': 0.7 }));
         });
+      }
+    } else if (n.includes('빨래') || n.includes('바구니')) {
+      // Woven laundry hamper top view (supports both circular & rectangular!)
+      if (item.shape === 'circle') {
+        const rx = wPx / 2, ry = hPx / 2;
+        wrap.appendChild(svgEl('ellipse', { cx: 0, cy: 0, rx, ry, fill: '#F5F3EE', stroke: '#94A3B8', 'stroke-width': Math.max(1.2, strokeW) }));
+        wrap.appendChild(svgEl('ellipse', { cx: 0, cy: 0, rx: rx * 0.8, ry: ry * 0.8, fill: '#E2E8F0', stroke: '#CBD5E1', 'stroke-width': 0.8 }));
+        wrap.appendChild(svgEl('ellipse', { cx: -rx * 0.16, cy: -ry * 0.1, rx: rx * 0.36, ry: ry * 0.36, fill: '#BFDBFE', opacity: 0.9 }));
+        wrap.appendChild(svgEl('ellipse', { cx: rx * 0.18, cy: ry * 0.14, rx: rx * 0.32, ry: ry * 0.3, fill: '#FED7AA', opacity: 0.85 }));
+      } else {
+        wrap.appendChild(svgEl('rect', { x: -wPx / 2, y: -hPx / 2, width: wPx, height: hPx, rx: Math.min(wPx, hPx) * 0.22, fill: '#F5F3EE', stroke: '#94A3B8', 'stroke-width': Math.max(1.2, strokeW) }));
+        wrap.appendChild(svgEl('rect', { x: -wPx * 0.4, y: -hPx * 0.38, width: wPx * 0.8, height: hPx * 0.76, rx: Math.min(wPx, hPx) * 0.16, fill: '#E2E8F0', stroke: '#CBD5E1', 'stroke-width': 0.8 }));
+        wrap.appendChild(svgEl('ellipse', { cx: -wPx * 0.12, cy: -hPx * 0.05, rx: wPx * 0.2, ry: hPx * 0.22, fill: '#BFDBFE', opacity: 0.9 }));
+        wrap.appendChild(svgEl('ellipse', { cx: wPx * 0.14, cy: hPx * 0.08, rx: wPx * 0.18, ry: hPx * 0.18, fill: '#FED7AA', opacity: 0.85 }));
+        wrap.appendChild(svgEl('line', { x1: -wPx / 2 + 1.5, y1: -hPx * 0.18, x2: -wPx / 2 + 1.5, y2: hPx * 0.18, stroke: '#64748B', 'stroke-width': 2.2, 'stroke-linecap': 'round' }));
+        wrap.appendChild(svgEl('line', { x1: wPx / 2 - 1.5, y1: -hPx * 0.18, x2: wPx / 2 - 1.5, y2: hPx * 0.18, stroke: '#64748B', 'stroke-width': 2.2, 'stroke-linecap': 'round' }));
+      }
+    } else if (n.includes('무드등')) {
+      // Warm glowing mood lamp top view (supports both rectangular box & circular!)
+      if (item.shape === 'circle') {
+        const r = Math.min(wPx, hPx) / 2;
+        wrap.appendChild(svgEl('circle', { cx: 0, cy: 0, r: r * 1.12, fill: '#FEF08A', opacity: 0.38 }));
+        wrap.appendChild(svgEl('circle', { cx: 0, cy: 0, r, fill: '#FEF9C3', stroke: '#D97706', 'stroke-width': Math.max(1.2, strokeW) }));
+        wrap.appendChild(svgEl('circle', { cx: 0, cy: 0, r: r * 0.55, fill: '#FFFBEB', stroke: '#F59E0B', 'stroke-width': 0.8 }));
+      } else {
+        wrap.appendChild(svgEl('rect', { x: -wPx / 2 - 2.5, y: -hPx / 2 - 2.5, width: wPx + 5, height: hPx + 5, rx: 5, fill: '#FEF08A', opacity: 0.38 }));
+        wrap.appendChild(svgEl('rect', { x: -wPx / 2, y: -hPx / 2, width: wPx, height: hPx, rx: 3, fill: '#FEF9C3', stroke: '#B88B58', 'stroke-width': Math.max(1.4, strokeW) }));
+        wrap.appendChild(svgEl('rect', { x: -wPx * 0.38, y: -hPx * 0.34, width: wPx * 0.76, height: hPx * 0.68, rx: 2, fill: '#FFFBEB', stroke: '#F59E0B', 'stroke-width': 0.8 }));
       }
     } else if (n.includes('로봇')) {
       wrap.appendChild(svgEl('ellipse', { cx: 0, cy: 0, rx: wPx / 2, ry: hPx / 2, fill: '#F8FAFC', stroke: '#475569', 'stroke-width': 1.3 }));
@@ -2056,8 +2453,8 @@
           });
           shapeG.appendChild(rotHandle);
 
-          // Drag-to-resize handles for any unlocked, unfolded item
-          if (!isFolded) {
+          // Drag-to-resize handles for any unlocked, unfolded, size-unlocked item
+          if (!isFolded && !item.sizeLocked) {
             const handles = [
               { dir: 'nw', x: -wPx / 2, y: -hPx / 2, cur: 'nwse-resize' },
               { dir: 'ne', x:  wPx / 2, y: -hPx / 2, cur: 'nesw-resize' },
@@ -2478,11 +2875,14 @@
       return true;
     });
 
-    // Group by c.group in a consistent canonical order matching the '+ 새 가구 등록' dropdown
-    const GROUP_ORDER = ['대형 가구', '거실/식탁', '가전', '책상/의자', '수납', '물건', '취미/기타', '버려도 될 것', '구조물'];
+    // Group by c.group in a consistent canonical order ('구조물' ALWAYS at the very bottom!)
+    const GROUP_ORDER = ['거실', '침실', '의류', '주방', '서재/작업', '빨래', '화장실', '환경', '인테리어', '취미/기타', '물건', '구조물'];
     const rawGroups = new Map();
+    if (!q && view.catFilter === 'all' && view.placedFilter === 'all') {
+      rawGroups.set('환경', []);
+    }
     filtered.forEach(c => {
-      const g = c.category === 'discard' ? '버려도 될 것' : (c.group || '취미/기타');
+      const g = (c.group && c.group !== '버려도 될 것') ? c.group : '취미/기타';
       if (!rawGroups.has(g)) rawGroups.set(g, []);
       rawGroups.get(g).push(c);
     });
@@ -2498,12 +2898,18 @@
         return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
       });
     }
+    // Sort items inside every non-structure category in natural Korean alphabetical + numeric order
+    rawGroups.forEach((arr, gName) => {
+      if (gName === '구조물') return;
+      arr.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ko', { numeric: true, sensitivity: 'base' }));
+    });
+    const getGroupRank = (g) => {
+      if (g === '구조물') return 9999;
+      const idx = GROUP_ORDER.indexOf(g);
+      return idx === -1 ? 500 : idx;
+    };
     const groups = new Map(
-      Array.from(rawGroups.entries()).sort((a, b) => {
-        const ia = GROUP_ORDER.indexOf(a[0]);
-        const ib = GROUP_ORDER.indexOf(b[0]);
-        return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
-      })
+      Array.from(rawGroups.entries()).sort((a, b) => getGroupRank(a[0]) - getGroupRank(b[0]))
     );
 
     catalogListEl.innerHTML = '';
@@ -2552,11 +2958,12 @@
               ? `<span class="catalog-status is-placed" style="background:#e0f2fe;color:#0369a1;">📦 ${storedIn} 보관</span>`
               : `<span class="catalog-status unplaced">+ 배치</span>`);
 
+        const hDisp = (c.h && c.h > 0) ? c.h : getEstimatedHeightCm(c);
         card.innerHTML = `
           <div class="catalog-color-bar" style="background:${cat.color}"></div>
           <div class="catalog-info">
             <div class="catalog-name">${c.name} ${ownerHtml}</div>
-            <div class="catalog-dims">${c.w} × ${c.d} cm${c.h ? ` · H ${c.h}` : ''}${c.note ? ` · ${c.note}` : ''}</div>
+            <div class="catalog-dims">${c.w} × ${c.d} × ${hDisp} cm${c.note ? ` · ${c.note}` : ''}</div>
           </div>
           ${statusHtml}
           <button class="catalog-del-btn" title="목록에서 삭제">×</button>
@@ -2587,7 +2994,27 @@
             }
           } else if (storedIn) {
             const container = plan.items.find(it => it.name === storedIn);
-            if (container) openStorageModal(container);
+            if (container) {
+              view.selectedType = 'item';
+              view.selectedId = container.id;
+              view.selectedIds = [container.id];
+              renderCanvas();
+              renderInspector();
+              openStorageModal(container);
+              const boxes = (container.storage && container.storage.boxes) || [];
+              const targetBox = boxes.find(b =>
+                (b.sourceItem?.catalogId === c.id) ||
+                (b.catalogId === c.id) ||
+                ((b.name || '').trim() === (c.name || '').trim())
+              );
+              if (targetBox) {
+                storageCtx.selectedKind = 'box';
+                storageCtx.selectedId = targetBox.id;
+                storageCtx.selectedBoxIds = [targetBox.id];
+                renderStorageCanvas();
+                renderStorageInspector();
+              }
+            }
           } else {
             placeCatalogItem(c);
           }
@@ -2771,6 +3198,10 @@
             <span>위치 잠금 (일괄)</span>
             <input type="checkbox" id="bins-locked" ${allLocked ? 'checked' : ''} />
           </label>
+          <label class="checkbox-row">
+            <span>📏 크기 잠금 (일괄)</span>
+            <input type="checkbox" id="bins-size-locked" ${selItems.every(it => it.sizeLocked) ? 'checked' : ''} />
+          </label>
           <div class="field">
             <label>맞춤 정렬 (PPT 스타일)</label>
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;">
@@ -2855,6 +3286,12 @@
           pushHistory();
           selItems.forEach(it => { it.locked = e.target.checked; });
           saveToLocalStorage(); renderItems();
+        };
+        document.getElementById('bins-size-locked').onchange = e => {
+          pushHistory();
+          selItems.forEach(it => { it.sizeLocked = e.target.checked; });
+          saveToLocalStorage(); renderItems();
+          showToast(e.target.checked ? `📏 ${selItems.length}개 가구 크기 잠금됨` : `📏 ${selItems.length}개 가구 크기 잠금 해제됨`);
         };
         inspectorBodyEl.querySelectorAll('[data-align]').forEach(btn => {
           btn.onclick = () => {
@@ -2955,19 +3392,37 @@
               </select>
             </div>
           </div>
+          ${(() => {
+            const linkedCat = (state.catalog || []).find(c => (item.catalogId && c.id === item.catalogId) || (c.name || '').trim() === (item.name || '').trim());
+            const curGroup = (linkedCat && linkedCat.group) || item.group || (item.category === 'structure' ? '구조물' : '취미/기타');
+            const groupOpts = ['거실', '침실', '의류', '주방', '서재/작업', '빨래', '화장실', '환경', '인테리어', '취미/기타', '물건', '구조물'];
+            return `<div class="field">
+              <label>카테고리 (목록 그룹)</label>
+              <select id="ins-group">
+                ${groupOpts.map(g => `<option value="${g}" ${curGroup === g ? 'selected' : ''}>${g}</option>`).join('')}
+              </select>
+            </div>`;
+          })()}
           <div class="field-row-3">
             <div class="field">
               <label>가로 W (cm)</label>
-              <input type="number" step="0.5" min="5" id="ins-w" value="${item.w}" />
+              <input type="number" step="0.5" min="5" id="ins-w" value="${item.w}" ${item.sizeLocked ? 'disabled' : ''} />
             </div>
             <div class="field">
               <label>세로 D (cm)</label>
-              <input type="number" step="0.5" min="5" id="ins-d" value="${item.d}" />
+              <input type="number" step="0.5" min="5" id="ins-d" value="${item.d}" ${item.sizeLocked ? 'disabled' : ''} />
             </div>
             <div class="field">
               <label>높이 H (cm)</label>
-              <input type="number" step="0.5" min="0" id="ins-h" value="${item.h || 0}" />
+              <input type="number" step="0.5" min="0" id="ins-h" value="${(item.h && item.h > 0) ? item.h : getEstimatedHeightCm(item)}" ${item.sizeLocked ? 'disabled' : ''} />
             </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin:-4px 0 8px;padding:6px 8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
+            <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:#334155;cursor:pointer;margin:0;" title="체크 시 가로·세로·높이·모양·메모 변경이 목록 및 모든 평면도에 자동 동기화됩니다 (붙박이·주방·신발장·창고·구조물은 기본 해제)">
+              <input type="checkbox" id="ins-sync-size" ${isItemSizeSyncEnabled(item) ? 'checked' : ''} />
+              <span>🔗 크기 동기화</span>
+            </label>
+            <button class="btn btn-sm" id="ins-sync-now" style="padding:3px 8px;font-size:11px;" title="현재 가구의 크기·모양·메모를 목록 및 다른 평면도에 즉시 일괄 적용">🔄 지금 동기화</button>
           </div>
           <div class="field">
             <label>회전 각도 (${Math.round(item.rot || 0)}°)</label>
@@ -3026,6 +3481,10 @@
           <label class="checkbox-row">
             <span>위치 잠금</span>
             <input type="checkbox" id="ins-locked" ${item.locked ? 'checked' : ''} />
+          </label>
+          <label class="checkbox-row">
+            <span>📏 크기 잠금 (크기 조절 방지)</span>
+            <input type="checkbox" id="ins-size-locked" ${item.sizeLocked ? 'checked' : ''} />
           </label>
           <div class="action-row">
             <button class="btn btn-sm" id="ins-front" style="flex:1">맨 앞으로</button>
@@ -3250,12 +3709,16 @@
           <div class="setting-title" style="color:#b45309;">🟠 미배치 보유 가구 (${myUnplacedList.length}개)</div>
           ${myUnplacedList.length === 0
             ? '<div class="setting-desc">모든 보유 가구가 배치되었습니다!</div>'
-            : myUnplacedList.map(c => `
-              <button class="btn btn-sm" data-place-cid="${c.id}" style="justify-content:space-between;width:100%;font-weight:500;">
-                <span><strong>${escapeAttr(c.name)}</strong> <span style="color:var(--text-muted);font-size:10.5px;">${c.w}×${c.d}</span></span>
-                <span style="color:var(--primary);font-weight:700;">+ 배치</span>
+            : myUnplacedList.map(c => {
+              const isBuy = c.category === 'buy';
+              const hDisp = (c.h && c.h > 0) ? c.h : getEstimatedHeightCm(c);
+              return `
+              <button class="btn btn-sm" data-place-cid="${c.id}" style="justify-content:space-between;width:100%;font-weight:500;${isBuy ? 'border-color:#86efac;background:#f0fdf4;' : ''}">
+                <span><strong style="${isBuy ? 'color:#15803d;' : ''}">${escapeAttr(c.name)}</strong> <span style="color:${isBuy ? '#16a34a' : 'var(--text-muted)'};font-size:10.5px;">${c.w}×${c.d}×${hDisp}</span></span>
+                <span style="color:${isBuy ? '#15803d' : 'var(--primary)'};font-weight:700;">+ 배치</span>
               </button>
-            `).join('')}
+            `;
+            }).join('')}
         `;
         drawer.querySelectorAll('[data-place-cid]').forEach(b => {
           b.onclick = () => {
@@ -3388,17 +3851,139 @@
       item.category = e.target.value;
       syncBoxCategoryToCatalog(item, e.target.value);
       updateAndSave(true);
+      renderCatalog();
       renderInspector();
     };
-    document.getElementById('ins-owner').onchange = e => { item.owner = e.target.value; updateAndSave(true); };
-    document.getElementById('ins-w').oninput = e => { const v = Number(e.target.value); if (v >= 5) { item.w = v; syncStorageFromItem(item); saveToLocalStorage(); renderItems(); } };
-    document.getElementById('ins-d').oninput = e => { const v = Number(e.target.value); if (v >= 5) { item.d = v; syncStorageFromItem(item); saveToLocalStorage(); renderItems(); } };
-    document.getElementById('ins-h').oninput = e => { const v = Number(e.target.value); if (v >= 0) { item.h = v; syncStorageFromItem(item); saveToLocalStorage(); } };
-    document.getElementById('ins-w').onchange = e => { item.w = Math.max(5, Number(e.target.value) || item.w); syncStorageFromItem(item); updateAndSave(true); };
-    document.getElementById('ins-d').onchange = e => { item.d = Math.max(5, Number(e.target.value) || item.d); syncStorageFromItem(item); updateAndSave(true); };
-    document.getElementById('ins-h').onchange = e => { item.h = Math.max(0, Number(e.target.value) || 0); syncStorageFromItem(item); updateAndSave(true); };
-    document.getElementById('ins-shape').onchange = e => { item.shape = e.target.value; updateAndSave(true); };
-    document.getElementById('ins-note').oninput = e => { item.note = e.target.value; updateAndSave(false); };
+    document.getElementById('ins-owner').onchange = e => {
+      item.owner = e.target.value;
+      const cid = item.catalogId || '';
+      const nm = (item.name || '').trim();
+      const ce = (state.catalog || []).find(c => (cid && c.id === cid) || (nm && (c.name || '').trim() === nm));
+      if (ce) ce.owner = item.owner;
+      if (isItemSizeSyncEnabled(item)) syncItemPropsAcrossPlans(item, false);
+      updateAndSave(true);
+      renderCatalog();
+    };
+    const insGroupEl = document.getElementById('ins-group');
+    if (insGroupEl) {
+      insGroupEl.onchange = e => {
+        const newGroup = e.target.value;
+        item.group = newGroup;
+        const cid = item.catalogId || '';
+        const nm = (item.name || '').trim();
+        const catEntry = (state.catalog || []).find(c => (cid && c.id === cid) || (nm && (c.name || '').trim() === nm));
+        if (catEntry) {
+          catEntry.group = newGroup;
+        }
+        (state.plans || []).forEach(p => {
+          (p.items || []).forEach(it => {
+            if (cid ? (it.catalogId === cid) : (nm && (it.name || '').trim() === nm)) {
+              it.group = newGroup;
+            }
+          });
+        });
+        updateAndSave(true);
+        renderCatalog();
+        showToast(`📂 '${item.name}' 카테고리가 [${newGroup}](으)로 변경되었습니다.`);
+      };
+    }
+    document.getElementById('ins-w').oninput = e => {
+      if (item.sizeLocked) return;
+      const v = Number(e.target.value);
+      if (v >= 5) {
+        item.w = v;
+        syncStorageFromItem(item);
+        if (isItemSizeSyncEnabled(item)) syncItemPropsAcrossPlans(item, false);
+        saveToLocalStorage();
+        renderItems();
+        renderCatalog();
+      }
+    };
+    document.getElementById('ins-d').oninput = e => {
+      if (item.sizeLocked) return;
+      const v = Number(e.target.value);
+      if (v >= 5) {
+        item.d = v;
+        syncStorageFromItem(item);
+        if (isItemSizeSyncEnabled(item)) syncItemPropsAcrossPlans(item, false);
+        saveToLocalStorage();
+        renderItems();
+        renderCatalog();
+      }
+    };
+    document.getElementById('ins-h').oninput = e => {
+      if (item.sizeLocked) return;
+      const v = Number(e.target.value);
+      if (v >= 0) {
+        item.h = v;
+        syncStorageFromItem(item);
+        if (isItemSizeSyncEnabled(item)) syncItemPropsAcrossPlans(item, false);
+        saveToLocalStorage();
+        renderCatalog();
+      }
+    };
+    document.getElementById('ins-w').onchange = e => {
+      if (item.sizeLocked) return;
+      item.w = Math.max(5, Number(e.target.value) || item.w);
+      syncStorageFromItem(item);
+      if (isItemSizeSyncEnabled(item)) syncItemPropsAcrossPlans(item, false);
+      updateAndSave(true);
+      renderCatalog();
+    };
+    document.getElementById('ins-d').onchange = e => {
+      if (item.sizeLocked) return;
+      item.d = Math.max(5, Number(e.target.value) || item.d);
+      syncStorageFromItem(item);
+      if (isItemSizeSyncEnabled(item)) syncItemPropsAcrossPlans(item, false);
+      updateAndSave(true);
+      renderCatalog();
+    };
+    document.getElementById('ins-h').onchange = e => {
+      if (item.sizeLocked) return;
+      item.h = Math.max(0, Number(e.target.value) || 0);
+      syncStorageFromItem(item);
+      if (isItemSizeSyncEnabled(item)) syncItemPropsAcrossPlans(item, false);
+      updateAndSave(true);
+      renderCatalog();
+    };
+    const syncSizeChk = document.getElementById('ins-sync-size');
+    if (syncSizeChk) {
+      syncSizeChk.onchange = e => {
+        item.syncSize = e.target.checked;
+        saveToLocalStorage();
+        showToast(e.target.checked ? `🔗 '${item.name}' 크기 동기화 ON` : `🔗 '${item.name}' 크기 동기화 OFF (이 평면도만 개별 크기)`);
+      };
+    }
+    const syncNowBtn = document.getElementById('ins-sync-now');
+    if (syncNowBtn) {
+      syncNowBtn.onclick = () => {
+        pushHistory();
+        const cnt = syncItemPropsAcrossPlans(item, true);
+        saveToLocalStorage();
+        renderAll();
+        showToast(`🔄 '${item.name}' (${item.w}×${item.d}${item.h ? '×H' + item.h : ''}cm) 목록 및 다른 평면도 ${cnt}곳 동기화 완료!`);
+      };
+    }
+    document.getElementById('ins-shape').onchange = e => {
+      item.shape = e.target.value;
+      const cid = item.catalogId || '';
+      const nm = (item.name || '').trim();
+      const ce = (state.catalog || []).find(c => (cid && c.id === cid) || (nm && (c.name || '').trim() === nm));
+      if (ce) ce.shape = item.shape;
+      if (isItemSizeSyncEnabled(item)) syncItemPropsAcrossPlans(item, false);
+      updateAndSave(true);
+      renderCatalog();
+    };
+    document.getElementById('ins-note').oninput = e => {
+      item.note = e.target.value;
+      const cid = item.catalogId || '';
+      const nm = (item.name || '').trim();
+      const ce = (state.catalog || []).find(c => (cid && c.id === cid) || (nm && (c.name || '').trim() === nm));
+      if (ce) ce.note = item.note;
+      if (isItemSizeSyncEnabled(item)) syncItemPropsAcrossPlans(item, false);
+      updateAndSave(false);
+      renderCatalog();
+    };
     document.getElementById('ins-folded').onchange = e => { toggleFoldItem(item, e.target.checked); };
     const foldDepthEl = document.getElementById('ins-fold-depth');
     if (foldDepthEl) {
@@ -3414,6 +3999,15 @@
     }
     document.getElementById('ins-overlap').onchange = e => { item.allowOverlap = e.target.checked; updateAndSave(true); };
     document.getElementById('ins-locked').onchange = e => { item.locked = e.target.checked; updateAndSave(true); renderInspector(); };
+    const sizeLockedEl = document.getElementById('ins-size-locked');
+    if (sizeLockedEl) {
+      sizeLockedEl.onchange = e => {
+        item.sizeLocked = e.target.checked;
+        updateAndSave(true);
+        renderInspector();
+        showToast(e.target.checked ? `📏 '${item.name}' 크기 잠금됨 (이동·회전은 가능)` : `📏 '${item.name}' 크기 잠금 해제됨`);
+      };
+    }
 
     const rotRange = document.getElementById('ins-rot-range');
     rotRange.oninput = e => {
@@ -3748,6 +4342,73 @@
     showToast(`주요 가구 ${toPlace.length}개를 도면 오른쪽에 꺼내놓았습니다.`);
   }
 
+  function isDefaultSizeSyncable(item) {
+    if (!item) return false;
+    if (item.category === 'structure' || item.category === 'space') return false;
+    const cid = item.catalogId || item.id || '';
+    if (cid === 'f-obj-free' || cid === 'f-obj-box') return false;
+    const nm = (item.name || '').trim();
+    if (/붙박이|주방|신발장|창고/.test(nm)) return false;
+    return true;
+  }
+
+  function isItemSizeSyncEnabled(item) {
+    if (!item) return false;
+    if (typeof item.syncSize === 'boolean') return item.syncSize;
+    return isDefaultSizeSyncable(item);
+  }
+
+  function syncItemPropsAcrossPlans(srcItem, forceSync = false) {
+    if (!srcItem) return 0;
+    if (!forceSync && !isItemSizeSyncEnabled(srcItem)) return 0;
+    const cid = srcItem.catalogId || '';
+    const nm = (srcItem.name || '').trim();
+    const targetW = srcItem.folded && srcItem.origW ? srcItem.origW : srcItem.w;
+    const targetD = srcItem.folded && srcItem.origD ? srcItem.origD : srcItem.d;
+    const targetH = srcItem.h || 0;
+
+    // 1) Update master catalog entry
+    if (cid) {
+      const catEntry = (state.catalog || []).find(c => c.id === cid);
+      if (catEntry) {
+        catEntry.w = targetW;
+        catEntry.d = targetD;
+        catEntry.h = targetH;
+        catEntry.shape = srcItem.shape;
+        catEntry.owner = srcItem.owner;
+        catEntry.category = srcItem.category;
+        catEntry.note = srcItem.note || '';
+      }
+    }
+
+    // 2) Update matching items across all floor plans
+    let syncedCount = 0;
+    (state.plans || []).forEach(p => {
+      (p.items || []).forEach(it => {
+        if (it === srcItem) return;
+        const match = cid ? (it.catalogId === cid) : ((it.name || '').trim() === nm);
+        if (!match) return;
+        if (it.sizeLocked) return;
+        if (!forceSync && !isItemSizeSyncEnabled(it)) return;
+        if (it.folded) {
+          it.origW = targetW;
+          it.origD = targetD;
+        } else {
+          it.w = targetW;
+          it.d = targetD;
+        }
+        it.h = targetH;
+        it.shape = srcItem.shape;
+        it.owner = srcItem.owner;
+        it.category = srcItem.category;
+        it.note = srcItem.note || '';
+        syncStorageFromItem(it);
+        syncedCount++;
+      });
+    });
+    return syncedCount;
+  }
+
   // Auto-fit selected item along its long screen axis against neighboring walls/items:
   // - If overlapping a neighbor, TRIM back so it fits flush without overlap.
   // - If within maxAddCm (50cm) of a neighbor, EXPAND flush to meet it without overlap.
@@ -3756,8 +4417,8 @@
     if (!plan || view.selectedType !== 'item' || !view.selectedId) return;
     const item = plan.items.find(x => x.id === view.selectedId);
     if (!item) return;
-    if (item.locked) {
-      showToast('잠금 상태인 항목은 크기를 조절할 수 없습니다.');
+    if (item.locked || item.sizeLocked) {
+      showToast('위치 잠금 또는 크기 잠금 상태인 항목은 크기를 조절할 수 없습니다.');
       return;
     }
 
@@ -4204,10 +4865,10 @@
       return;
     }
 
-    // Resize handle (for '물건' category)
+    // Resize handle (for unlocked & size-unlocked items)
     if (e.target.dataset && e.target.dataset.handle === 'resize') {
       const item = plan.items.find(it => it.id === e.target.dataset.id);
-      if (item && !item.locked) {
+      if (item && !item.locked && !item.sizeLocked) {
         pushHistory();
         drag = {
           kind: 'resize',
@@ -4524,6 +5185,10 @@
       updateHistoryButtons();
       saveToLocalStorage();
     } else if (drag.kind === 'rotate' || drag.kind === 'resize') {
+      if (drag.kind === 'resize' && drag.item && isItemSizeSyncEnabled(drag.item)) {
+        syncItemPropsAcrossPlans(drag.item, false);
+        renderCatalog();
+      }
       saveToLocalStorage();
       renderInspector();
     } else if (drag.kind === 'ruler' && rulerDraft) {
@@ -4588,9 +5253,10 @@
         if (it.folded) tags.push('[세움]');
         if (hasStorageCapability(it)) tags.push('📦 수납');
         const origStr = it.folded && it.origW ? ` · 원래 ${it.origW}×${it.origD}cm` : '';
+        const hDisp = (it.h && it.h > 0) ? it.h : getEstimatedHeightCm(it);
         html = `
           <div class="tt-title">${tags.join(' ')} ${escapeAttr(it.name)}${ownerStr}</div>
-          <div class="tt-sub">${it.w} × ${it.d} cm${origStr}${it.note ? ' · ' + escapeAttr(it.note) : ''}</div>
+          <div class="tt-sub">${it.w} × ${it.d} × ${hDisp} cm${origStr}${it.note ? ' · ' + escapeAttr(it.note) : ''}</div>
           ${wireLines.length ? `<div class="tt-wire">${wireLines.join('<br/>')}</div>` : ''}
         `;
       }
@@ -5329,7 +5995,7 @@
       : {
           id: uid('it'),
           catalogId: obj.catalogId || null,
-          name: (obj.name || '물건').replace(/\([^)]*\)$/, '').trim() || '물건',
+          name: (obj.name || '물건').trim() || '물건',
           w: obj.w || 35,
           d: obj.depth || 30,
           h: obj.h || 25,
@@ -5343,6 +6009,34 @@
           locked: false,
         };
     restored.id = uid('it');
+    // Ensure taken-out item is registered in master catalog so it shows up in '가구 목록' search
+    if (!restored.catalogId || !(state.catalog || []).some(c => c.id === restored.catalogId)) {
+      const rnm = (restored.name || '').trim();
+      let existing = (state.catalog || []).find(c => (c.name || '').trim() === rnm);
+      if (!existing && rnm) {
+        const g = /세탁기|건조기|빨래|건조대|다림판/.test(rnm) ? '빨래'
+          : /발매트|휴지|비데|욕실|수건/.test(rnm) ? '화장실'
+          : /냉장고|식탁|아일랜드|주방|전자레인지|에어프라이|가스레인지|가스버너|버너|분리수거|냄비|그릇|조리|보리차|식기/.test(rnm) ? '주방'
+          : /책상|의자|모니터|프린터|책장/.test(rnm) ? '서재/작업'
+          : /침대|매트리스|옷장|화장대|협탁|서랍장|전신거울|옷\s*박스|옷\s*수납|속옷|양말|화장품|리빙박스|미니\s*수납함|제습기/.test(rnm) ? '침실'
+          : /소파|리클라이너|거실장|TV장|티비|코타츠|원목\s*탁|에어컨|공기청정기|로봇|청소기|장식장|프로젝터|무드등|스탠드|안마\s*매트|피아노|기타|앰프|굿즈|선반/.test(rnm) ? '거실'
+          : '취미/기타';
+        existing = {
+          id: uid('f'),
+          name: rnm,
+          w: restored.w || 35,
+          d: restored.d || 30,
+          h: restored.h || 0,
+          owner: restored.owner || '공용',
+          category: restored.category || 'owned',
+          shape: restored.shape || 'rect',
+          group: g,
+          note: restored.note || '',
+        };
+        state.catalog.push(existing);
+      }
+      if (existing) restored.catalogId = existing.id;
+    }
     restored.x = Math.round(containerItem.x + containerItem.w / 2 + restored.w / 2 + 15);
     restored.y = Math.round(containerItem.y);
     plan.items.push(restored);
@@ -5522,7 +6216,7 @@
     if (storageCtx.selectedKind && storageCtx.selectedId && (!storageCtx.selectedBoxIds || storageCtx.selectedBoxIds.length <= 1)) {
       const selList = storageCtx.selectedKind === 'comp' ? st.compartments : st.boxes;
       const selObj = (selList || []).find(x => x.id === storageCtx.selectedId);
-      if (selObj) {
+      if (selObj && !selObj.locked && !selObj.sizeLocked) {
         const rx = ox + selObj.x * scale;
         const ry = oy + selObj.y * scale;
         const rw = selObj.w * scale;
@@ -5572,24 +6266,66 @@
     // Keep inside cabinet bounds
     obj.x = Math.max(0, Math.min(Math.max(0, st.widthCm - obj.w), obj.x));
     obj.y = Math.max(0, Math.min(Math.max(0, st.heightCm - obj.h), obj.y));
-    saveToLocalStorage();
+    saveStorageAndSync(storageCtx.item);
     renderStorageCanvas();
     renderStorageInspector();
   }
 
   function syncBoxCategoryToCatalog(obj, newCat) {
-    const baseN = (obj.name || '').replace(/\([^)]*\)/g, '').trim();
-    const ce = state.catalog.find(c =>
+    const exactN = (obj.name || '').trim();
+    const baseN = exactN.replace(/\([^)]*\)/g, '').trim();
+    let ce = state.catalog.find(c =>
       (obj.catalogId && c.id === obj.catalogId) ||
       (obj.sourceItem?.catalogId && c.id === obj.sourceItem.catalogId) ||
-      c.name === baseN
+      (exactN && (c.name || '').trim() === exactN) ||
+      (baseN && (c.name || '').trim() === baseN)
     );
+    if (!ce && exactN && !/^(새\s*물건|수납박스|여유\s*공간|새\s*수납)/.test(exactN)) {
+      ce = {
+        id: uid('f'),
+        name: exactN,
+        w: obj.w || 35,
+        d: obj.depth || obj.d || 30,
+        h: obj.h || 20,
+        owner: obj.owner || '공용',
+        category: newCat,
+        shape: 'rect',
+        group: obj.group || (newCat === 'item' ? '물건' : '취미/기타'),
+        note: obj.note || '',
+      };
+      state.catalog.push(ce);
+    }
     if (ce) {
       ce.category = newCat;
-      if (newCat === 'item') ce.group = '물건';
-      else if (newCat === 'discard') ce.group = '버려도 될 것';
       if (!obj.catalogId) obj.catalogId = ce.id;
       if (obj.sourceItem && !obj.sourceItem.catalogId) obj.sourceItem.catalogId = ce.id;
+    }
+    // Also propagate category (color/type) to all matching placed items AND stored boxes across all floor plans!
+    const matchCid = obj.catalogId || obj.sourceItem?.catalogId || ce?.id || '';
+    const matchName = (obj.name || '').trim();
+    const catDefSync = window.CATEGORIES[newCat] || window.CATEGORIES.item;
+    if (matchCid || matchName) {
+      (state.plans || []).forEach(p => {
+        (p.items || []).forEach(it => {
+          if (it !== obj) {
+            const isMatch = matchCid ? (it.catalogId === matchCid) : ((it.name || '').trim() === matchName);
+            if (isMatch) it.category = newCat;
+          }
+          if (it.storage && Array.isArray(it.storage.boxes)) {
+            it.storage.boxes.forEach(b => {
+              if (b === obj) return;
+              const bcid = b.sourceItem?.catalogId || b.catalogId || '';
+              const isBMatch = matchCid ? (bcid === matchCid) : ((b.name || '').trim() === matchName);
+              if (isBMatch) {
+                b.category = newCat;
+                b.color = catDefSync.bg;
+                b.strokeColor = catDefSync.color;
+                if (b.sourceItem) b.sourceItem.category = newCat;
+              }
+            });
+          }
+        });
+      });
     }
   }
 
@@ -5645,7 +6381,7 @@
             if (obj.sourceItem) obj.sourceItem.category = newCat;
             syncBoxCategoryToCatalog(obj, newCat);
           });
-          saveToLocalStorage();
+          saveStorageAndSync(item);
           renderStorageCanvas();
           renderCatalog();
           showToast(`${selBoxes.length}개 물건의 속성을 일괄 변경했습니다.`);
@@ -5654,7 +6390,7 @@
           const col = e.target.value;
           if (!col) return;
           selBoxes.forEach(obj => { obj.color = col; });
-          saveToLocalStorage();
+          saveStorageAndSync(item);
           renderStorageCanvas();
           showToast(`${selBoxes.length}개 물건의 박스 색상을 일괄 변경했습니다.`);
         };
@@ -5674,36 +6410,23 @@
       const obj = list.find(x => x.id === storageCtx.selectedId);
       if (obj) {
         const isBox = storageCtx.selectedKind === 'box';
+        const boxShape = obj.shape || obj.sourceItem?.shape || 'rect';
         msInspector.innerHTML = `
           <div class="setting-title">${isBox ? '📦 선택한 물건 / 수납박스' : '🗄 선택한 수납 칸(서랍)'}</div>
           <div class="field">
-            <label>이름</label>
+            <label>가구 이름</label>
             <input type="text" id="msi-name" value="${escapeAttr(obj.name)}" />
-          </div>
-          <div class="field-row-3">
-            <div class="field">
-              <label>가로 W</label>
-              <input type="number" step="1" min="5" id="msi-w" value="${obj.w}" />
-            </div>
-            <div class="field">
-              <label>높이 H</label>
-              <input type="number" step="1" min="5" id="msi-h" value="${obj.h}" />
-            </div>
-            <div class="field">
-              <label>깊이 D</label>
-              <input type="number" step="1" min="5" id="msi-d" value="${obj.depth || 30}" />
-            </div>
           </div>
           ${isBox ? `
           <div class="field-row-2">
             <div class="field">
-              <label>분류 (속성)</label>
+              <label>분류 (색상)</label>
               <select id="msi-cat">
-                <option value="owned" ${(obj.category || obj.sourceItem?.category) === 'owned' ? 'selected' : ''}>기소유 가구/가전</option>
-                <option value="item" ${(obj.category || obj.sourceItem?.category || 'item') === 'item' ? 'selected' : ''}>물건</option>
-                <option value="storage" ${(obj.category || obj.sourceItem?.category) === 'storage' ? 'selected' : ''}>수납</option>
-                <option value="buy" ${(obj.category || obj.sourceItem?.category) === 'buy' ? 'selected' : ''}>추가조달</option>
-                <option value="discard" ${(obj.category || obj.sourceItem?.category) === 'discard' ? 'selected' : ''}>보류</option>
+                <option value="owned" ${(obj.category || obj.sourceItem?.category) === 'owned' ? 'selected' : ''}>기소유 (테라코타)</option>
+                <option value="storage" ${(obj.category || obj.sourceItem?.category) === 'storage' ? 'selected' : ''}>수납 (스틸블루)</option>
+                <option value="item" ${(obj.category || obj.sourceItem?.category || 'item') === 'item' ? 'selected' : ''}>물건 (크기조절)</option>
+                <option value="buy" ${(obj.category || obj.sourceItem?.category) === 'buy' ? 'selected' : ''}>추가조달 (세이지그린)</option>
+                <option value="discard" ${(obj.category || obj.sourceItem?.category) === 'discard' ? 'selected' : ''}>보류 (라벤더)</option>
               </select>
             </div>
             <div class="field">
@@ -5715,9 +6438,40 @@
               </select>
             </div>
           </div>
-          <div class="field">
-            <label>메모 / 모델명</label>
-            <input type="text" id="msi-note" value="${escapeAttr(obj.note || obj.sourceItem?.note || '')}" placeholder="모델명, 비고 등" />
+          ${(() => {
+            const cid = obj.sourceItem?.catalogId || obj.catalogId || '';
+            const nm = (obj.name || '').trim();
+            const linkedCat = (state.catalog || []).find(c => (cid && c.id === cid) || (nm && (c.name || '').trim() === nm));
+            const curGroup = (linkedCat && linkedCat.group) || obj.group || '물건';
+            const groupOpts = ['거실', '침실', '의류', '주방', '서재/작업', '빨래', '화장실', '환경', '인테리어', '취미/기타', '물건', '구조물'];
+            return `<div class="field">
+              <label>카테고리 (목록 그룹)</label>
+              <select id="msi-group">
+                ${groupOpts.map(g => `<option value="${g}" ${curGroup === g ? 'selected' : ''}>${g}</option>`).join('')}
+              </select>
+            </div>`;
+          })()}` : ''}
+          <div class="field-row-3">
+            <div class="field">
+              <label>가로 W (cm)</label>
+              <input type="number" step="0.5" min="3" id="msi-w" value="${obj.w}" ${obj.sizeLocked ? 'disabled' : ''} />
+            </div>
+            <div class="field">
+              <label>깊이 D (cm)</label>
+              <input type="number" step="0.5" min="3" id="msi-d" value="${obj.depth || 30}" ${obj.sizeLocked ? 'disabled' : ''} />
+            </div>
+            <div class="field">
+              <label>높이 H (cm)</label>
+              <input type="number" step="0.5" min="3" id="msi-h" value="${obj.h}" ${obj.sizeLocked ? 'disabled' : ''} />
+            </div>
+          </div>
+          ${isBox ? `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin:-2px 0 6px;padding:6px 8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
+            <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:#334155;cursor:pointer;margin:0;">
+              <input type="checkbox" id="msi-sync-size" ${isItemSizeSyncEnabled(obj) ? 'checked' : ''} />
+              <span>🔗 크기 동기화</span>
+            </label>
+            <button class="btn btn-sm" id="msi-sync-now" style="padding:3px 8px;font-size:11px;" title="이 수납 물건의 크기·속성을 목록 및 모든 평면도·수납함에 즉시 동기화">🔄 지금 동기화</button>
           </div>
           <div class="field">
             <label>회전 / 눕히기 (3D 방향 전환)</label>
@@ -5733,6 +6487,19 @@
           <div class="setting-desc" style="background:#fef2f2;color:#dc2626;padding:6px 8px;border-radius:6px;border:1px solid #fecaca;font-weight:600;">
             ⚠️ 물건 깊이(${obj.depth}cm)가 수납장 깊이(${st.depthCm}cm)를 초과합니다!
           </div>` : ''}
+          <div class="field-row-2">
+            <div class="field">
+              <label>모양</label>
+              <select id="msi-shape">
+                <option value="rect" ${boxShape !== 'circle' ? 'selected' : ''}>사각형</option>
+                <option value="circle" ${boxShape === 'circle' ? 'selected' : ''}>원형</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>투명도 (${Math.round((obj.opacity !== undefined ? obj.opacity : 0.78) * 100)}%)</label>
+              <input type="range" min="10" max="100" step="5" id="msi-opacity" value="${Math.round((obj.opacity !== undefined ? obj.opacity : 0.78) * 100)}" />
+            </div>
+          </div>
           <div class="field">
             <label>박스 색상</label>
             <select id="msi-color">
@@ -5745,31 +6512,158 @@
             </select>
           </div>
           <div class="field">
-            <label>박스 투명도 (${Math.round((obj.opacity !== undefined ? obj.opacity : 0.78) * 100)}%)</label>
-            <input type="range" min="10" max="100" step="5" id="msi-opacity" value="${Math.round((obj.opacity !== undefined ? obj.opacity : 0.78) * 100)}" />
-          </div>` : ''}
-          ${isBox && obj.sourceItem ? `
-          <div class="setting-desc" style="background:#eef6fa;padding:6px 8px;border-radius:6px;border:1px solid #bae6fd;">
-            가구 속성 유지됨 (${obj.sourceItem.w}×${obj.sourceItem.d}cm · ${obj.sourceItem.owner || '공용'})
+            <label>메모 / 모델명</label>
+            <input type="text" id="msi-note" value="${escapeAttr((() => {
+              if (obj.note !== undefined && obj.note !== '') return obj.note;
+              if (obj.sourceItem && obj.sourceItem.note) return obj.sourceItem.note;
+              const cid = obj.sourceItem?.catalogId || obj.catalogId || '';
+              const nm = (obj.name || '').trim();
+              const lc = (state.catalog || []).find(c => (cid && c.id === cid) || (nm && (c.name || '').trim() === nm));
+              return (lc && lc.note) || '';
+            })())}" placeholder="모델명, 비고 등" />
           </div>
+          <label class="checkbox-row" style="${obj.folded ? 'background:#eff6ff;border-color:#93c5fd;' : ''}">
+            <span>${obj.folded ? '📐 세움 상태 (체크 해제 시 펼침)' : '📐 접어서 세워두기 (세움)'}</span>
+            <input type="checkbox" id="msi-folded" ${obj.folded ? 'checked' : ''} />
+          </label>
+          <label class="checkbox-row">
+            <span>위치 잠금</span>
+            <input type="checkbox" id="msi-locked" ${obj.locked ? 'checked' : ''} />
+          </label>
+          <label class="checkbox-row">
+            <span>📏 크기 잠금 (크기 조절 방지)</span>
+            <input type="checkbox" id="msi-size-locked" ${obj.sizeLocked ? 'checked' : ''} />
+          </label>
           <button class="btn btn-primary btn-sm btn-block" id="msi-takeout">📤 도면으로 다시 꺼내기</button>
           ` : ''}
           <div class="action-row">
             <button class="btn btn-sm" id="msi-front" style="flex:1">맨 앞으로</button>
             <button class="btn btn-sm" id="msi-back" style="flex:1">맨 뒤로</button>
           </div>
-          <button class="btn btn-danger btn-sm btn-block" id="msi-del">✕ 삭제하기</button>
+          <div class="action-row">
+            ${isBox ? '<button class="btn btn-sm" id="msi-dup" style="flex:1">⧉ 복제</button>' : ''}
+            <button class="btn btn-danger btn-sm" id="msi-del" style="flex:1">✕ 삭제하기</button>
+          </div>
         `;
-        document.getElementById('msi-name').oninput = e => { obj.name = e.target.value; saveToLocalStorage(); renderStorageCanvas(); };
+        const findBoxCatalogEntry = (fallbackName, createIfMissing = true) => {
+          const cid = obj.sourceItem?.catalogId || obj.catalogId || '';
+          const nm = (fallbackName || obj.name || '').trim();
+          const baseNm = nm.replace(/\([^)]*\)/g, '').trim();
+          let ce = (state.catalog || []).find(c =>
+            (cid && c.id === cid) ||
+            (nm && (c.name || '').trim() === nm) ||
+            (baseNm && (c.name || '').trim() === baseNm)
+          );
+          if (!ce && createIfMissing && nm && !/^(새\s*물건|수납박스|여유\s*공간|새\s*수납)/.test(nm)) {
+            ce = {
+              id: uid('f'),
+              name: nm,
+              w: obj.w || 35,
+              d: obj.depth || 30,
+              h: obj.h || 20,
+              owner: obj.owner || '공용',
+              category: obj.category || 'item',
+              shape: 'rect',
+              group: obj.group || '물건',
+              note: obj.note || '',
+            };
+            state.catalog.push(ce);
+          }
+          if (ce && ce.id !== 'f-obj-free' && ce.id !== 'f-obj-box') {
+            if (!obj.catalogId) obj.catalogId = ce.id;
+            if (obj.sourceItem && !obj.sourceItem.catalogId) obj.sourceItem.catalogId = ce.id;
+            return ce;
+          }
+          return null;
+        };
+        const syncBoxFieldAcrossAll = (ce, oldName, applyFn) => {
+          const matchCid = ce ? ce.id : (obj.sourceItem?.catalogId || obj.catalogId || '');
+          const matchName = (oldName || obj.name || '').trim();
+          if (!matchCid && !matchName) return;
+          (state.plans || []).forEach(p => {
+            (p.items || []).forEach(it => {
+              if (matchCid ? (it.catalogId === matchCid) : (matchName && (it.name || '').trim() === matchName)) {
+                applyFn(it, false);
+              }
+              if (it.storage && Array.isArray(it.storage.boxes)) {
+                it.storage.boxes.forEach(b => {
+                  if (b === obj) return;
+                  const bcid = b.sourceItem?.catalogId || b.catalogId || '';
+                  if (matchCid ? (bcid === matchCid) : (matchName && (b.name || '').trim() === matchName)) {
+                    applyFn(b, true);
+                  }
+                });
+              }
+            });
+          });
+        };
+        const applyBoxName = (e) => {
+          const oldName = (obj.name || '').trim();
+          const newName = e.target.value;
+          obj.name = newName;
+          if (isBox) {
+            if (obj.sourceItem) obj.sourceItem.name = newName;
+            const trimmedNew = newName.trim();
+            if (trimmedNew) {
+              const ce = findBoxCatalogEntry(oldName);
+              if (ce) {
+                ce.name = trimmedNew;
+                syncBoxFieldAcrossAll(ce, oldName, (target, isB) => {
+                  target.name = trimmedNew;
+                  if (isB && target.sourceItem) target.sourceItem.name = trimmedNew;
+                });
+              }
+            }
+          }
+          saveStorageAndSync(item);
+          renderStorageCanvas();
+          if (isBox) { renderCatalog(); renderItems(); }
+        };
+        const msiNameEl = document.getElementById('msi-name');
+        msiNameEl.oninput = applyBoxName;
+        msiNameEl.onchange = applyBoxName;
+        msiNameEl.addEventListener('compositionend', applyBoxName);
         const applyBoxDims = () => {
+          if (obj.sizeLocked) return;
           const wv = Number(document.getElementById('msi-w').value);
           const hv = Number(document.getElementById('msi-h').value);
           const dv = Number(document.getElementById('msi-d').value);
           if (wv >= 3) obj.w = wv;
           if (hv >= 3) obj.h = hv;
           if (dv >= 3) obj.depth = dv;
-          saveToLocalStorage();
+          if (isBox && isItemSizeSyncEnabled(obj)) {
+            if (obj.sourceItem) {
+              if (wv >= 3) obj.sourceItem.w = wv;
+              if (dv >= 3) obj.sourceItem.d = dv;
+              if (hv >= 3) obj.sourceItem.h = hv;
+            }
+            const ce = findBoxCatalogEntry();
+            if (ce) {
+              if (wv >= 3) ce.w = wv;
+              if (dv >= 3) ce.d = dv;
+              if (hv >= 3) ce.h = hv;
+              syncBoxFieldAcrossAll(ce, obj.name, (target, isB) => {
+                if (target.sizeLocked) return;
+                if (isB) {
+                  if (wv >= 3) target.w = wv;
+                  if (dv >= 3) target.depth = dv;
+                  if (hv >= 3) target.h = hv;
+                  if (target.sourceItem) {
+                    if (wv >= 3) target.sourceItem.w = wv;
+                    if (dv >= 3) target.sourceItem.d = dv;
+                    if (hv >= 3) target.sourceItem.h = hv;
+                  }
+                } else if (isItemSizeSyncEnabled(target)) {
+                  if (wv >= 3) target.w = wv;
+                  if (dv >= 3) target.d = dv;
+                  if (hv >= 3) target.h = hv;
+                }
+              });
+            }
+          }
+          saveStorageAndSync(item);
           renderStorageCanvas();
+          if (isBox) { renderCatalog(); renderItems(); }
         };
         document.getElementById('msi-w').oninput = applyBoxDims;
         document.getElementById('msi-h').oninput = applyBoxDims;
@@ -5778,6 +6672,145 @@
         document.getElementById('msi-h').onchange = applyBoxDims;
         document.getElementById('msi-d').onchange = applyBoxDims;
         if (isBox) {
+          const msiSyncChk = document.getElementById('msi-sync-size');
+          if (msiSyncChk) {
+            msiSyncChk.onchange = e => {
+              obj.syncSize = e.target.checked;
+              saveStorageAndSync(item);
+              showToast(e.target.checked ? `🔗 '${obj.name}' 크기 동기화 ON` : `🔗 '${obj.name}' 크기 동기화 OFF`);
+            };
+          }
+          const msiSyncNow = document.getElementById('msi-sync-now');
+          if (msiSyncNow) {
+            msiSyncNow.onclick = () => {
+              const ce = findBoxCatalogEntry();
+              let cnt = 0;
+              if (ce) {
+                ce.name = (obj.name || '').trim() || ce.name;
+                ce.w = obj.w;
+                ce.d = obj.depth || 30;
+                ce.h = obj.h || 0;
+                if (obj.category) ce.category = obj.category;
+                if (obj.owner) ce.owner = obj.owner;
+                if (obj.note !== undefined) ce.note = obj.note;
+                if (obj.group) ce.group = obj.group;
+                syncBoxFieldAcrossAll(ce, obj.name, (target, isB) => {
+                  if (target.sizeLocked) return;
+                  if (isB) {
+                    target.w = obj.w;
+                    target.depth = obj.depth || 30;
+                    target.h = obj.h || 0;
+                    if (obj.category) {
+                      const cd = window.CATEGORIES[obj.category] || window.CATEGORIES.item;
+                      target.category = obj.category;
+                      target.color = cd.bg;
+                      target.strokeColor = cd.color;
+                    }
+                    if (obj.owner) target.owner = obj.owner;
+                    if (obj.note !== undefined) target.note = obj.note;
+                    if (obj.group) target.group = obj.group;
+                    if (target.sourceItem) {
+                      target.sourceItem.w = obj.w;
+                      target.sourceItem.d = obj.depth || 30;
+                      target.sourceItem.h = obj.h || 0;
+                      if (obj.category) target.sourceItem.category = obj.category;
+                      if (obj.owner) target.sourceItem.owner = obj.owner;
+                      if (obj.note !== undefined) target.sourceItem.note = obj.note;
+                    }
+                  } else {
+                    target.w = obj.w;
+                    target.d = obj.depth || 30;
+                    target.h = obj.h || 0;
+                    if (obj.category) target.category = obj.category;
+                    if (obj.owner) target.owner = obj.owner;
+                    if (obj.note !== undefined) target.note = obj.note;
+                    if (obj.group) target.group = obj.group;
+                  }
+                  cnt++;
+                });
+              }
+              saveStorageAndSync(item);
+              renderCatalog();
+              renderItems();
+              showToast(`🔄 '${obj.name}' (${obj.w}×${obj.depth || 30}×${obj.h || 0}cm) 목록 및 다른 위치 ${cnt}곳 동기화 완료!`);
+            };
+          }
+          const msiSizeLockedEl = document.getElementById('msi-size-locked');
+          if (msiSizeLockedEl) {
+            msiSizeLockedEl.onchange = e => {
+              obj.sizeLocked = e.target.checked;
+              saveStorageAndSync(item);
+              renderStorageCanvas();
+              renderStorageInspector();
+              showToast(e.target.checked ? `📏 '${obj.name}' 크기 잠금됨` : `📏 '${obj.name}' 크기 잠금 해제됨`);
+            };
+          }
+          const msiLockedEl = document.getElementById('msi-locked');
+          if (msiLockedEl) {
+            msiLockedEl.onchange = e => {
+              obj.locked = e.target.checked;
+              saveStorageAndSync(item);
+              renderStorageCanvas();
+              renderStorageInspector();
+              showToast(e.target.checked ? `🔒 '${obj.name}' 위치 잠금됨` : `🔓 '${obj.name}' 위치 잠금 해제됨`);
+            };
+          }
+          const msiShapeEl = document.getElementById('msi-shape');
+          if (msiShapeEl) {
+            msiShapeEl.onchange = e => {
+              obj.shape = e.target.value;
+              if (obj.sourceItem) obj.sourceItem.shape = e.target.value;
+              const ce = findBoxCatalogEntry();
+              if (ce) {
+                ce.shape = e.target.value;
+                syncBoxFieldAcrossAll(ce, obj.name, (target, isB) => {
+                  target.shape = e.target.value;
+                  if (isB && target.sourceItem) target.sourceItem.shape = e.target.value;
+                });
+              }
+              saveStorageAndSync(item);
+              renderStorageCanvas();
+              renderCatalog();
+            };
+          }
+          const msiFoldedEl = document.getElementById('msi-folded');
+          if (msiFoldedEl) {
+            msiFoldedEl.onchange = e => {
+              if (obj.locked) return;
+              if (e.target.checked && !obj.folded) {
+                obj.origW = obj.w; obj.origH = obj.h; obj.origD = obj.depth || 30;
+                obj.folded = true;
+                obj.w = Math.min(obj.origW, obj.origH, obj.origD);
+                obj.h = Math.max(obj.origW, obj.origH);
+              } else if (!e.target.checked && obj.folded) {
+                obj.w = obj.origW || obj.w;
+                obj.h = obj.origH || obj.h;
+                obj.depth = obj.origD || obj.depth;
+                obj.folded = false;
+              }
+              saveStorageAndSync(item);
+              renderStorageCanvas();
+              renderStorageInspector();
+            };
+          }
+          const msiDupBtn = document.getElementById('msi-dup');
+          if (msiDupBtn) {
+            msiDupBtn.onclick = () => {
+              const copy = deepClone(obj);
+              copy.id = uid('box');
+              copy.locked = false;
+              copy.x = Math.min(Math.max(0, st.widthCm - copy.w), Math.round((copy.x + 8) * 10) / 10);
+              copy.y = Math.min(Math.max(0, st.heightCm - copy.h), Math.round((copy.y + 8) * 10) / 10);
+              st.boxes.push(copy);
+              storageCtx.selectedKind = 'box';
+              storageCtx.selectedId = copy.id;
+              storageCtx.selectedBoxIds = [copy.id];
+              saveStorageAndSync(item);
+              renderStorageCanvas();
+              renderStorageInspector();
+              showToast(`'${copy.name}' 복제 완료`);
+            };
+          }
           document.getElementById('msi-cat').onchange = e => {
             const newCat = e.target.value;
             const catDef = window.CATEGORIES[newCat] || window.CATEGORIES.item;
@@ -5786,26 +6819,65 @@
             obj.strokeColor = catDef.color;
             if (obj.sourceItem) obj.sourceItem.category = newCat;
             syncBoxCategoryToCatalog(obj, newCat);
-            saveToLocalStorage();
+            saveStorageAndSync(item);
             renderStorageCanvas();
             renderStorageInspector();
             renderCatalog();
+            renderItems();
           };
           document.getElementById('msi-owner').onchange = e => {
             obj.owner = e.target.value;
             if (obj.sourceItem) obj.sourceItem.owner = e.target.value;
-            saveToLocalStorage();
+            const ce = findBoxCatalogEntry();
+            if (ce) {
+              ce.owner = e.target.value;
+              syncBoxFieldAcrossAll(ce, obj.name, (target, isB) => {
+                target.owner = e.target.value;
+                if (isB && target.sourceItem) target.sourceItem.owner = e.target.value;
+              });
+            }
+            saveStorageAndSync(item);
             renderStorageCanvas();
+            renderCatalog();
+            renderItems();
           };
           document.getElementById('msi-note').oninput = e => {
             obj.note = e.target.value;
             if (obj.sourceItem) obj.sourceItem.note = e.target.value;
-            saveToLocalStorage();
+            const ce = findBoxCatalogEntry();
+            if (ce) {
+              ce.note = e.target.value;
+              syncBoxFieldAcrossAll(ce, obj.name, (target, isB) => {
+                target.note = e.target.value;
+                if (isB && target.sourceItem) target.sourceItem.note = e.target.value;
+              });
+            }
+            saveStorageAndSync(item);
+            renderCatalog();
           };
+          const msiGroupEl = document.getElementById('msi-group');
+          if (msiGroupEl) {
+            msiGroupEl.onchange = e => {
+              const newGroup = e.target.value;
+              obj.group = newGroup;
+              if (obj.sourceItem) obj.sourceItem.group = newGroup;
+              const ce = findBoxCatalogEntry();
+              if (ce) {
+                ce.group = newGroup;
+                syncBoxFieldAcrossAll(ce, obj.name, (target, isB) => {
+                  target.group = newGroup;
+                  if (isB && target.sourceItem) target.sourceItem.group = newGroup;
+                });
+              }
+              saveStorageAndSync(item);
+              renderCatalog();
+              showToast(`📂 '${obj.name}' 카테고리가 [${newGroup}](으)로 변경되었습니다.`);
+            };
+          }
           document.getElementById('msi-color').onchange = e => {
             obj.color = e.target.value;
             if (obj.color === 'transparent') obj.opacity = 0.22;
-            saveToLocalStorage();
+            saveStorageAndSync(item);
             renderStorageCanvas();
             renderStorageInspector();
           };
@@ -5813,7 +6885,7 @@
           msiOp.oninput = e => {
             obj.opacity = Number(e.target.value) / 100;
             msiOp.previousElementSibling.textContent = `박스 투명도 (${e.target.value}%)`;
-            saveToLocalStorage();
+            saveStorageAndSync(item);
             renderStorageCanvas();
           };
           document.getElementById('msi-turn-wd').onclick = () => orientStorageBox(st, obj, 'turn');
@@ -5974,7 +7046,7 @@
     if (e.target.dataset && e.target.dataset.shandle === 'resize') {
       const list = storageCtx.selectedKind === 'comp' ? item.storage.compartments : item.storage.boxes;
       const obj = (list || []).find(x => x.id === storageCtx.selectedId);
-      if (obj) {
+      if (obj && !obj.locked && !obj.sizeLocked) {
         storageCtx.drag = {
           mode: 'resize',
           dir: e.target.dataset.sdir,
@@ -6047,7 +7119,7 @@
       return;
     }
     lastStorageClick = { id, time: now };
-
+    if (obj.locked) return;
     storageCtx.drag = { mode: 'move', obj, offX: cmX - obj.x, offY: cmY - obj.y };
   });
 
@@ -6631,7 +7703,7 @@
     document.getElementById('btn-open-import-plan').onclick = openImportPlanModal;
     document.getElementById('btn-collapse-all').onclick = () => {
       state.catalog.forEach(c => {
-        const g = c.category === 'discard' ? '버려도 될 것' : (c.group || '기타');
+        const g = (c.group && c.group !== '버려도 될 것') ? c.group : '취미/기타';
         view.collapsedGroups[g] = true;
       });
       state.settings.collapsedGroups = { ...view.collapsedGroups };
@@ -6644,6 +7716,32 @@
       saveToLocalStorage();
       renderCatalog();
     };
+    const btnSortCatalog = document.getElementById('btn-sort-catalog');
+    if (btnSortCatalog) {
+      btnSortCatalog.onclick = () => {
+        const GROUP_ORDER = ['거실', '침실', '의류', '주방', '서재/작업', '빨래', '화장실', '환경', '인테리어', '취미/기타', '물건', '구조물', '공간'];
+        const STRUCT_ORDER = [
+          'f-ext-wall', 'f-inner-wall', 'f-window', 'f-window-full',
+          'f-door-front', 'f-door-panel', 'f-door-sliding', 'f-door-arc',
+          'f-bath-tub', 'f-bath-sink', 'f-bath-toilet'
+        ];
+        pushHistory();
+        state.catalog.sort((a, b) => {
+          const ga = (a.group && a.group !== '버려도 될 것') ? a.group : '취미/기타';
+          const gb = (b.group && b.group !== '버려도 될 것') ? b.group : '취미/기타';
+          const iga = GROUP_ORDER.indexOf(ga), igb = GROUP_ORDER.indexOf(gb);
+          if (iga !== igb) return (iga === -1 ? 999 : iga) - (igb === -1 ? 999 : igb);
+          if (ga === '구조물') {
+            const ia = STRUCT_ORDER.indexOf(a.id), ib = STRUCT_ORDER.indexOf(b.id);
+            return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+          }
+          return (a.name || '').localeCompare(b.name || '', 'ko', { numeric: true, sensitivity: 'base' });
+        });
+        saveToLocalStorage();
+        renderCatalog();
+        showToast('🔤 모든 카테고리가 가나다·숫자순으로 정렬되었습니다.');
+      };
+    }
     document.getElementById('btn-add-space').onclick = () => {
       const inp = document.getElementById('new-space-name');
       const name = (inp.value || '').trim();
@@ -7608,11 +8706,13 @@
     if (n.includes('티비') || n.includes('모니터')) return 95;
     if (n.includes('공기청정기') || n.includes('제습기')) return 62;
     if (n.includes('세탁기') || n.includes('건조기') || n.includes('서랍장') || n.includes('피아노') || n.includes('의자')) return 82;
+    if (n.includes('아일랜드')) return 85;
     if (n.includes('책상') || n.includes('식탁') || n.includes('화장대')) return 75;
     if (n.includes('소파')) return 78;
     if (n.includes('침대')) return 52;
-    if (n.includes('협탁') || n.includes('거실장') || n.includes('탁자') || n.includes('분리수거')) return 50;
+    if (n.includes('협탁') || n.includes('거실장') || n.includes('탁자') || n.includes('분리수거') || n.includes('빨래') || n.includes('바구니')) return 55;
     if (n.includes('코타츠') || n.includes('탁상') || n.includes('박스') || n.includes('캐리어') || n.includes('앰프')) return 36;
+    if (n.includes('무드등')) return 40;
     if (n.includes('프린터')) return 24;
     if (n.includes('매트리스') || n.includes('전자레인지')) return 24;
     if (n.includes('발매트')) return 2;
@@ -7976,7 +9076,7 @@
     const canSupportTop = (it) => {
       const n = it.name || '';
       if (it.category === 'structure') return false;
-      if (/철봉|의자|스탠드|기타|에어컨|전신거울|로봇|티비|모니터|분리수거/.test(n)) return false;
+      if (/철봉|의자|스탠드|기타|에어컨|전신거울|로봇|티비|모니터|분리수거|빨래|바구니|무드등/.test(n)) return false;
       return true;
     };
     const isHeavyFloorOnly = (it) => it.category === 'structure' || /침대|소파|리클라이너|옷장|창고|냉장고|주방\s*수납|철봉|피아노|에어컨|전신거울/.test(it.name || '');
@@ -8831,6 +9931,45 @@
         drawFaceRect(it, fSide, -1.2, 1.2, zB + 4, zB + hCm - 4, '#334155');
         drawFaceRect(it, fSide, -fSpan * 0.48, fSpan * 0.48, zB + hCm * 0.45, zB + hCm * 0.47, '#475569');
         labelZ = zB + hCm + 4;
+      } else if (n.includes('아일랜드')) {
+        // Modern Waterfall Kitchen Island Dining Table (white/ivory matte cabinet + waterfall end panels + thick quartz countertop!)
+        const topH = Math.max(76, Math.min(95, hCm || 85));
+        const slabThick = 5;
+        const longX = w >= d;
+        const panelT = 5;
+        const parts = [];
+        if (longX) {
+          const endX = w / 2 - panelT / 2;
+          parts.push({ kind: 'end', cx: -endX, cy: 0, pw: panelT, pd: d, depth: projLocal(it, -endX, 0, topH * 0.4).depth });
+          parts.push({ kind: 'end', cx:  endX, cy: 0, pw: panelT, pd: d, depth: projLocal(it,  endX, 0, topH * 0.4).depth });
+          parts.push({ kind: 'cab', cx: 0, cy: 0, pw: Math.max(10, w - panelT * 2), pd: d * 0.56, depth: projLocal(it, 0, 0, topH * 0.4).depth });
+        } else {
+          const endY = d / 2 - panelT / 2;
+          parts.push({ kind: 'end', cx: 0, cy: -endY, pw: w, pd: panelT, depth: projLocal(it, 0, -endY, topH * 0.4).depth });
+          parts.push({ kind: 'end', cx: 0, cy:  endY, pw: w, pd: panelT, depth: projLocal(it, 0,  endY, topH * 0.4).depth });
+          parts.push({ kind: 'cab', cx: 0, cy: 0, pw: w * 0.56, pd: Math.max(10, d - panelT * 2), depth: projLocal(it, 0, 0, topH * 0.4).depth });
+        }
+        parts.sort((a, b) => a.depth - b.depth).forEach(pt => {
+          if (pt.kind === 'end') {
+            drawSubBox(it, pt.cx, pt.cy, zB, zB + topH - slabThick, pt.pw, pt.pd, '#F5F4EF', {
+              shadow: true,
+              stroke: 'rgba(148, 163, 184, 0.45)',
+            });
+          } else {
+            drawSubBox(it, pt.cx, pt.cy, zB, zB + 7, pt.pw * 0.96, pt.pd * 0.9, '#CBD5E1');
+            drawSubBox(it, pt.cx, pt.cy, zB + 7, zB + topH - slabThick, pt.pw, pt.pd, '#F0EEE8', {
+              shadow: true,
+              stroke: 'rgba(148, 163, 184, 0.35)',
+            });
+          }
+        });
+        // Glossy light-quartz countertop slab on top
+        drawSubBox(it, 0, 0, zB + topH - slabThick, zB + topH, w, d, '#FAFBFD', {
+          shadow: false,
+          stroke: 'rgba(148, 163, 184, 0.55)',
+          topStroke: 'rgba(148, 163, 184, 0.65)',
+        });
+        labelZ = zB + topH + 4;
       } else if (n.includes('책상') || n.includes('식탁') || n.includes('코타츠') || n.includes('탁자') || n.includes('탁상') || n.includes('화장대')) {
         // Table / Desk / Kotatsu: depth-sorted 4 legs + tabletop (+ monitor on computer desk!)
         const topH = hCm;
@@ -9209,6 +10348,55 @@
           drawSubBox(it, bp.bx, bp.by, zB + binH - 4, zB + binH, bp.bw + 1, bp.bd + 1, bp.lCol, { stroke: 'rgba(71,85,105,0.35)' });
         });
         labelZ = zB + binH + 4;
+      } else if (n.includes('빨래') || n.includes('바구니')) {
+        // 3D Woven Laundry Hamper (supports circular & rectangular!)
+        const bh = Math.max(38, Math.min(72, hCm || 55));
+        if (it.shape === 'circle') {
+          const rx = w / 2, ry = d / 2;
+          drawCylinder(it, 0, 0, zB, zB + bh - 4, rx * 0.94, ry * 0.94, '#F5F3EE', 16);
+          [0.26, 0.52, 0.76].forEach(frac => {
+            const rz = zB + bh * frac;
+            drawCylinder(it, 0, 0, rz, rz + 2.2, rx * 0.97, ry * 0.97, '#E2DDD3', 16);
+          });
+          drawCylinder(it, 0, 0, zB + bh - 4, zB + bh, rx, ry, '#D6D3CD', 16);
+          drawCylinder(it, -rx * 0.22, -ry * 0.12, zB + bh - 2, zB + bh + 4, rx * 0.44, ry * 0.44, '#BFDBFE', 12);
+          drawCylinder(it,  rx * 0.22,  ry * 0.14, zB + bh - 2, zB + bh + 3, rx * 0.38, ry * 0.38, '#FED7AA', 12);
+        } else {
+          drawSubBox(it, 0, 0, zB, zB + bh - 4, w * 0.94, d * 0.94, '#F5F3EE', { shadow: true, stroke: 'rgba(148,163,184,0.45)' });
+          [0.24, 0.48, 0.72].forEach(frac => {
+            const rz = zB + bh * frac;
+            drawSubBox(it, 0, 0, rz, rz + 2.2, w * 0.96, d * 0.96, '#E2DDD3', { stroke: 'rgba(148,163,184,0.35)' });
+          });
+          drawSubBox(it, 0, 0, zB + bh - 4, zB + bh, w, d, '#D6D3CD', { stroke: 'rgba(100,116,139,0.5)' });
+          drawSubBox(it, -w * 0.14, -d * 0.08, zB + bh - 2, zB + bh + 4, w * 0.46, d * 0.52, '#BFDBFE', { stroke: 'rgba(96,165,250,0.4)' });
+          drawSubBox(it,  w * 0.15,  d * 0.08, zB + bh - 2, zB + bh + 3, w * 0.42, d * 0.46, '#FED7AA', { stroke: 'rgba(251,146,60,0.4)' });
+        }
+        labelZ = zB + bh + 7;
+      } else if (n.includes('무드등')) {
+        // 3D Warm Glowing Mood Lamp (rectangular box lantern by default, or circular if shape === 'circle')
+        const lh = Math.max(18, Math.min(60, hCm || 40));
+        if (it.shape === 'circle') {
+          const rx = Math.max(6, w / 2), ry = Math.max(6, d / 2);
+          drawCylinder(it, 0, 0, zB + 0.3, zB + 1.0, rx * 1.35, ry * 1.35, '#FEF08A', 16);
+          drawCylinder(it, 0, 0, zB, zB + lh * 0.24, rx * 0.85, ry * 0.85, '#C89D6C', 14);
+          drawCylinder(it, 0, 0, zB + lh * 0.24, zB + lh * 0.86, rx, ry, '#FEF3C7', 16);
+          drawCylinder(it, 0, 0, zB + lh * 0.86, zB + lh, rx * 0.72, ry * 0.72, '#FFFBEB', 14);
+        } else {
+          // Soft warm ambient halo on surface
+          drawSubBox(it, 0, 0, zB + 0.2, zB + 0.9, w + 8, d + 8, '#FEF08A', { stroke: 'rgba(245,158,11,0.18)' });
+          // Warm wood rectangular base frame
+          drawSubBox(it, 0, 0, zB, zB + Math.max(3, lh * 0.13), w, d, '#B88B58', { shadow: true, stroke: 'rgba(120,83,42,0.45)' });
+          // Glowing frosted acrylic rectangular light box
+          drawSubBox(it, 0, 0, zB + Math.max(3, lh * 0.13), zB + lh - Math.max(2.5, lh * 0.08), w * 0.96, d * 0.96, '#FEF3C7', {
+            shadow: false,
+            stroke: 'rgba(217,119,6,0.38)',
+            topStroke: 'rgba(245,158,11,0.45)',
+          });
+          // Slim warm wood top rim + glowing cream top panel
+          drawSubBox(it, 0, 0, zB + lh - Math.max(2.5, lh * 0.08), zB + lh, w, d, '#D4A373', { stroke: 'rgba(120,83,42,0.4)' });
+          drawSubBox(it, 0, 0, zB + lh - 0.5, zB + lh + 0.3, w * 0.84, d * 0.8, '#FFFBEB', { stroke: 'rgba(245,158,11,0.3)' });
+        }
+        labelZ = zB + lh + 5;
       } else if (n.includes('로봇') || it.shape === 'circle') {
         drawCylinder(it, 0, 0, zB, zB + hCm, w / 2, d / 2, n.includes('로봇') ? '#334155' : cat.color, 16);
       } else {
