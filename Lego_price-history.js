@@ -61,7 +61,9 @@ window.LEGO_PRICE_HISTORY = {
     "77243": [null, null, 22500, 22500],
     "77259": [31000, 31000, 31000, 31000],
     "77984": [230000, 230000, 230000, 230000],
-    "77985": [140000, 140000, 140000, 140000]
+    "77985": [140000, 140000, 140000, 140000],
+    "21350": [null, null, null, null],
+    "75810": [null, null, null, null]
   }
 };
 
@@ -235,11 +237,28 @@ window.LEGO_EXTRA_MARKETS = {
   },
   "43019": {
     daangn: { price: 110000, area: "화서2동(수원)", temp: 68.4, note: "직거래 미개봉 (다량 판매글)", url: "https://www.daangn.com/kr/buy-sell/11-28-%EA%B0%80%EA%B2%A9-%EC%B6%94%EA%B0%80%ED%95%A0%EC%9D%B8-%EB%8B%A4%EB%9F%89%EC%9D%98-%EB%A0%88%EA%B3%A0-misb-%EC%8B%B8%EA%B2%8C-%ED%8C%94%EC%95%84%EC%9A%94-%EB%84%A4%EA%B3%A0%EB%AC%B8%EC%9D%98x-%EC%99%84%EB%B2%BD%ED%8F%AC%EC%9E%A5-nr91mrfp3127/" }
+  },
+  "21350": {
+    daangn: { price: 220000, area: "영통1동(수원)", temp: 52.5, note: "직거래 미개봉 (집 인근 · 정가 수준)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4-%EC%A3%A0%EC%8A%A4-21350-8pjjjevs5ea2/" }
   }
 };
 
 // New lowest-price / hot-deal alerts logged on each update (newest first)
 window.LEGO_DEAL_ALERTS = [
+  {
+    date: "2026-12-30",
+    id: "21350",
+    name: "죠스 (Jaws)",
+    channel: "당근(직거래)",
+    area: "영통1동(수원)",
+    temp: 52.5,
+    prevPrice: 219900,
+    prevSource: "공홈 정가 (단종·카페 품절)",
+    newPrice: 220000,
+    msrp: 219900,
+    note: "단종품 정가 수준 미개봉 직거래 (집 인근)",
+    url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4-%EC%A3%A0%EC%8A%A4-21350-8pjjjevs5ea2/"
+  },
   {
     date: "2026-12-30",
     id: "11371",

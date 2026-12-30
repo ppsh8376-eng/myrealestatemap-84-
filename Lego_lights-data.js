@@ -189,6 +189,14 @@ window.LEGO_LIGHT_KITS = {
     "60470": {
       lelightgo: null,
       lmb: null
+    },
+    "21350": {
+      lelightgo: { usd: 46.19, note: "Classic (RC $60.19)", url: "https://lelightgo.com/products/light-kit-for-jaws-21350" },
+      lmb: { usd: 59.99, version: "LMB 2.0", url: "https://www.lightmybricks.com/products/light-kit-for-lego-jaws-21350" }
+    },
+    "75810": {
+      lelightgo: { usd: 55.99, note: "Classic (RC $104.99+)", url: "https://lelightgo.com/products/light-kit-for-the-upside-down-75810" },
+      lmb: null
     }
   }
 };

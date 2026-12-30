@@ -760,5 +760,22 @@ window.WISHLIST_ITEMS = [
     cafe: { stock: 1, listings: [
       { art: "162254", price: 140000, cond: "미개봉", used: false, reserved: false }
     ]}
+  },
+  {
+    id: "21350", name: "죠스 (Jaws)", sources: ["lego1"],
+    img: "https://www.lego.com/cdn/cs/catalog/assets/bltc52b4c7fa4147bd4/1/21350_Box1_v29.png",
+    naver: null,
+    lego: { price: 219900, salePrice: null, status: "단종 제품", badge: "단종", url: "https://www.lego.com/ko-kr/service/building-instructions/21350" },
+    cafe: { stock: 0, listings: [] }
+  },
+  {
+    id: "75810", name: "기묘한 이야기의 뒤집힌 세계 (The Upside Down)", sources: ["lego1"],
+    img: "https://www.lego.com/cdn/cs/catalog/assets/bltd467c24685229597/1/LEGO_75810_Box1_v29_1488.png",
+    naver: null,
+    lego: { price: 279900, salePrice: null, status: "단종 제품", badge: "단종 · 크림 85만", url: "https://www.lego.com/ko-kr/service/building-instructions/75810" },
+    cafe: { stock: 2, listings: [
+      { art: "109955", price: 600000, cond: "중고 조립품(박스·인스O)", used: true, reserved: false },
+      { art: "158318", price: 900000, cond: "75810중고+11370+40891 일괄", used: true, bundle: true, reserved: false }
+    ]}
   }
 ];

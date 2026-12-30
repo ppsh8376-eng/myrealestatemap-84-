@@ -3328,6 +3328,14 @@
       priorities._modDefaultInit = true;
       savePriorities();
     }
+    // One-time Priority 1 addition for 21350 & 75810
+    if (!localStorage.getItem("lego_tracker_p1_add_v1")) {
+      ["21350", "75810"].forEach(id => {
+        if (priorities.wishlist[id] === undefined) priorities.wishlist[id] = 1;
+      });
+      savePriorities();
+      try { localStorage.setItem("lego_tracker_p1_add_v1", "1"); } catch (e) {}
+    }
 
     // State (restored from localStorage if available)
     let priceMode = savedUiState.priceMode || "new_min"; // new_min | all_min | new_max | msrp
@@ -3802,7 +3810,8 @@
       "77267": "스피드 챔피언", "77268": "스피드 챔피언",
       "42179": "테크닉", "42210": "테크닉", "42213": "테크닉", "42214": "테크닉",
       "42223": "테크닉", "42226": "테크닉", "42228": "테크닉", "42232": "테크닉", "42239": "테크닉",
-      "21330": "아이디어", "21354": "아이디어", "21357": "아이디어", "21366": "아이디어", "21371": "아이디어",
+      "21330": "아이디어", "21350": "아이디어", "21354": "아이디어", "21357": "아이디어", "21366": "아이디어", "21371": "아이디어",
+      "75810": "아이콘",
       "75356": "스타워즈", "75375": "스타워즈", "75440": "스타워즈", "75441": "스타워즈", "75461": "스타워즈",
       "76269": "슈퍼히어로", "76314": "슈퍼히어로", "76331": "슈퍼히어로", "76342": "슈퍼히어로", "76344": "슈퍼히어로", "76352": "슈퍼히어로",
       "21065": "아키텍쳐", "21067": "아키텍쳐",
