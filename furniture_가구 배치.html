@@ -594,8 +594,13 @@
   <div class="toast" id="toast"></div>
   <div class="canvas-tooltip" id="canvas-tooltip"></div>
 
-  <script src="furniture_floorplans.js?v=20261228_3"></script>
-  <script src="furniture_catalog.js?v=20261228_3"></script>
-  <script src="furniture_app.js?v=20261228_3"></script>
+  <script>
+    (function () {
+      const q = (window.location.protocol === 'file:') ? '' : ('?t=' + Date.now());
+      document.write('<script src="furniture_floorplans.js' + q + '"><\/script>');
+      document.write('<script src="furniture_catalog.js' + q + '"><\/script>');
+      document.write('<script src="furniture_app.js' + q + '"><\/script>');
+    })();
+  </script>
 </body>
 </html>
