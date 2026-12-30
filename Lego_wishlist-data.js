@@ -1,6 +1,6 @@
 // Auto-generated wishlist & Naver Cafe snapshot (2026-12-24)
 window.WISHLIST_META = {
-  lastCheckedDate: "2026-12-29",
+  lastCheckedDate: "2026-12-30",
   naverUrl: "https://shopping.naver.com/my/keep-products",
   legoUrl: "https://www.lego.com/ko-kr/member/wishlist",
   legoWishlist1Url: "https://www.lego.com/ko-kr/member/wishlist/48c20813-d352-4ee1-b078-1e41c94f9e6e",
@@ -42,10 +42,7 @@ window.WISHLIST_ITEMS = [
     img: "https://www.lego.com/cdn/cs/set/assets/blt08ba1f2bb5e8f2fb/10326.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
     naver: null,
     lego: { price: 399900, salePrice: null, status: "일시품절", badge: "독점제품", url: "https://www.lego.com/ko-kr/product/natural-history-museum-10326" },
-    cafe: { stock: 2, listings: [
-      { art: "162243", price: 310000, cond: "미개봉(MISB)", used: false, reserved: false },
-      { art: "162211", price: 315000, cond: "미사용 새 상품", used: false, reserved: false }
-    ]}
+    cafe: { stock: 0, listings: [] }
   },
   {
     id: "10341", name: "NASA 아르테미스 우주 발사 시스템", sources: ["lego2"],
@@ -62,11 +59,9 @@ window.WISHLIST_ITEMS = [
     img: "https://www.lego.com/cdn/cs/set/assets/bltc38b5911d77d1733/10350_Prod.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
     naver: null,
     lego: { price: 309900, salePrice: null, status: "백오더", badge: "독점제품", url: "https://www.lego.com/ko-kr/product/tudor-corner-10350" },
-    cafe: { stock: 4, listings: [
-      { art: "163861", price: 259000, cond: "미사용(칼박)", used: false, reserved: false },
+    cafe: { stock: 2, listings: [
       { art: "162275", price: 260000, cond: "미개봉(MISB)", used: false, reserved: false },
-      { art: "160561", price: 264000, cond: "미사용 새 상품", used: false, reserved: false },
-      { art: "156941", price: 286000, cond: "미사용(칼박)", used: false, reserved: false }
+      { art: "160561", price: 264000, cond: "미사용 새 상품", used: false, reserved: false }
     ]}
   },
   {
@@ -202,9 +197,9 @@ window.WISHLIST_ITEMS = [
     cafe: { stock: 0, listings: [] }
   },
   {
-    id: "21330", name: "레고 아이디어 나홀로 집에", sources: ["lego2"],
+    id: "21330", name: "레고 아이디어 나홀로 집에", sources: ["naver", "lego2"],
     img: "https://www.lego.com/cdn/cs/set/assets/blt0ba2da641d7f0426/21330_prod.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
-    naver: null,
+    naver: { price: 379900, status: "판매중", store: "레고 공식스토어", note: "최대할인가 360,900 (-5%)", url: "https://brand.naver.com/legokorea/search?q=21330" },
     lego: { price: 399900, salePrice: null, status: "백오더", badge: "독점제품", url: "https://www.lego.com/ko-kr/product/lego-ideas-home-alone-21330" },
     cafe: { stock: 3, listings: [
       { art: "47473", price: 285900, cond: "미개봉 칼박", used: false, reserved: false },
@@ -225,7 +220,7 @@ window.WISHLIST_ITEMS = [
   {
     id: "21357", name: "레고 아이디어 Disney Pixar Luxo Jr.", sources: ["naver", "lego1"],
     img: "https://www.lego.com/cdn/cs/set/assets/blt9ed8450ea64591dc/21357_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
-    naver: { price: 94900, status: "구매불가", store: "레고 공식스토어", note: "정가 99,900 (-5%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=11758569892&tr=promo_myz" },
+    naver: { price: 94900, status: "판매중", store: "레고 공식스토어", note: "정가 99,900 (-5%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=11758569892&tr=promo_myz" },
     lego: { price: 99900, salePrice: null, status: "구매 가능", badge: "", url: "https://www.lego.com/ko-kr/product/disney-pixar-luxo-jr-21357" },
     cafe: { stock: 0, listings: [] }
   },
@@ -324,9 +319,9 @@ window.WISHLIST_ITEMS = [
     ]}
   },
   {
-    id: "42223", name: "1966 포드 GT40 MKII 레이스카", sources: ["lego2"],
+    id: "42223", name: "1966 포드 GT40 MKII 레이스카", sources: ["naver", "lego2"],
     img: "https://www.lego.com/cdn/cs/set/assets/bltfedfb750ecdecbc5/42223_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
-    naver: null,
+    naver: { price: 109900, status: "구매불가", store: "레고 공식스토어", note: "", url: "https://brand.naver.com/legokorea/search?q=42223" },
     lego: { price: 109900, salePrice: null, status: "구매 가능", badge: "", url: "https://www.lego.com/ko-kr/product/1966-ford-gt40-mkii-race-car-42223" },
     cafe: { stock: 1, listings: [
       { art: "161041", price: 75000, cond: "미개봉 새상품", used: false, reserved: false }
@@ -382,7 +377,7 @@ window.WISHLIST_ITEMS = [
   {
     id: "60316", name: "레고 시티 경찰서", sources: ["naver"],
     img: "https://shop-phinf.pstatic.net/20211230_117/1640846320259bWI9u_JPEG/41982218966263061_144565878.jpg",
-    naver: { price: 76400, status: "구매불가", store: "레고 공식스토어", note: "정가 89,900 (-15%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=6138388157&tr=promo_myz" },
+    naver: { price: 76400, status: "판매중", store: "레고 공식스토어", note: "정가 89,900 (-15%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=6138388157&tr=promo_myz" },
     lego: null,
     cafe: { stock: 0, listings: [] }
   },
@@ -412,7 +407,7 @@ window.WISHLIST_ITEMS = [
   {
     id: "60445", name: "레고 시티 F1® 트럭과 RB20 & AMR24 F1® 레이스 카", sources: ["naver", "lego1"],
     img: "https://www.lego.com/cdn/cs/set/assets/blt552b70def7e93527/60445_Prod.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
-    naver: { price: 127400, status: "구매불가", store: "레고 공식스토어", note: "정가 149,900 (-15%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=11287687882&tr=promo_myz" },
+    naver: { price: 127400, status: "판매중", store: "레고 공식스토어", note: "정가 149,900 (-15%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=11287687882&tr=promo_myz" },
     lego: { price: 149900, salePrice: 119920, status: "구매 가능", badge: "단종 예정", url: "https://www.lego.com/ko-kr/product/f1-truck-with-rb20-amr24-f1-cars-60445" },
     cafe: { stock: 4, listings: [
       { art: "162904", price: 88000, cond: "미개봉(새상품)", used: false, reserved: false },
@@ -472,7 +467,7 @@ window.WISHLIST_ITEMS = [
   {
     id: "60502", name: "레고 시티 비행기와 공항", sources: ["naver", "lego2"],
     img: "https://www.lego.com/cdn/cs/set/assets/blt3f1c4a3556c2dfc3/60502_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
-    naver: { price: 125900, status: "판매중", store: "레고 공식스토어", note: "정가 139,900 (-10%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=12862607140&tr=promo_myz" },
+    naver: { price: 125900, status: "구매불가", store: "레고 공식스토어", note: "정가 139,900 (-10%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=12862607140&tr=promo_myz" },
     lego: { price: 139900, salePrice: null, status: "구매 가능", badge: "", url: "https://www.lego.com/ko-kr/product/airport-with-airplane-60502" },
     cafe: { stock: 0, listings: [] }
   },
@@ -581,9 +576,9 @@ window.WISHLIST_ITEMS = [
     ]}
   },
   {
-    id: "76344", name: "아이언맨 마크 3 콜렉터 에디션", sources: ["lego2"],
+    id: "76344", name: "아이언맨 마크 3 콜렉터 에디션", sources: ["naver", "lego2"],
     img: "https://www.lego.com/cdn/cs/set/assets/bltce8022e1d28c430d/76344_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
-    naver: null,
+    naver: { price: 179900, status: "판매중", store: "레고 공식스토어", note: "정가 199,900 (-10%)", url: "https://brand.naver.com/legokorea/search?q=76344" },
     lego: { price: 199900, salePrice: null, status: "백오더", badge: "", url: "https://www.lego.com/ko-kr/product/iron-man-mark-3-collectors-edition-76344" },
     cafe: { stock: 0, listings: [] }
   },
@@ -647,9 +642,9 @@ window.WISHLIST_ITEMS = [
     ]}
   },
   {
-    id: "77243", name: "Oracle Red Bull Racing RB20 F1® 레이스 카", sources: ["lego2"],
+    id: "77243", name: "Oracle Red Bull Racing RB20 F1® 레이스 카", sources: ["naver", "lego2"],
     img: "https://www.lego.com/cdn/cs/set/assets/blt8dac22afe99a2c70/77243_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
-    naver: null,
+    naver: { price: 43900, status: "구매불가", store: "레고 공식스토어", note: "", url: "https://brand.naver.com/legokorea/search?q=77243" },
     lego: { price: 43900, salePrice: 30730, status: "구매 가능", badge: "단종 예정", url: "https://www.lego.com/ko-kr/product/oracle-red-bull-racing-rb20-f1-race-car-77243" },
     cafe: { stock: 11, listings: [
       { art: "155419", price: 22500, cond: "미개봉 새상품", used: false, reserved: false },
@@ -677,9 +672,9 @@ window.WISHLIST_ITEMS = [
     ]}
   },
   {
-    id: "77253", name: "Bugatti Vision GT 하이퍼 스포츠카", sources: ["lego1"],
+    id: "77253", name: "Bugatti Vision GT 하이퍼 스포츠카", sources: ["naver", "lego1"],
     img: "https://www.lego.com/cdn/cs/set/assets/blt095f6391142bd86e/77253_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
-    naver: null,
+    naver: { price: 37300, status: "판매중", store: "레고 공식스토어", note: "정가 43,900 (-15%)", url: "https://brand.naver.com/legokorea/search?q=77253" },
     lego: { price: 43900, salePrice: null, status: "구매 가능", badge: "", url: "https://www.lego.com/ko-kr/product/bugatti-vision-gt-hyper-sports-car-77253" },
     cafe: { stock: 2, listings: [
       { art: "158617", price: 230000, cond: "일괄 중고(19종)", used: true, reserved: false, bundle: true },
@@ -697,9 +692,9 @@ window.WISHLIST_ITEMS = [
     ]}
   },
   {
-    id: "77260", name: "분노의 질주 Toyota Supra MK4", sources: ["lego2"],
+    id: "77260", name: "분노의 질주 Toyota Supra MK4", sources: ["naver", "lego2"],
     img: "https://www.lego.com/cdn/cs/set/assets/blt770931e91e58912e/bltab8874e11ad4b2db-77260_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
-    naver: null,
+    naver: { price: 37300, status: "판매중", store: "레고 공식스토어", note: "정가 43,900 (-15%)", url: "https://brand.naver.com/legokorea/search?q=77260" },
     lego: { price: 43900, salePrice: null, status: "구매 가능", badge: "", url: "https://www.lego.com/ko-kr/product/the-fast-and-the-furious-toyota-supra-mk4-77260" },
     cafe: { stock: 3, listings: [
       { art: "159980", price: 58000, cond: "미사용 일괄", used: false, reserved: false, bundle: true },

@@ -46,9 +46,9 @@
     }
 
     .container {
-      max-width: 1440px;
+      max-width: 1480px;
       margin: 0 auto;
-      padding: 24px 20px 64px;
+      padding: 18px 14px 56px;
     }
 
     /* Header */
@@ -343,25 +343,39 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1080px;
+      table-layout: fixed;
+      min-width: 1260px;
     }
 
     thead th {
       background: #f8fafc;
       border-bottom: 2px solid var(--border);
-      padding: 12px 12px;
-      text-align: left;
-      font-size: 0.8rem;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 0.72rem;
       font-weight: 700;
       color: #475569;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    thead th.th-name {
+      text-align: left;
+      padding-left: 8px;
     }
 
     tbody td {
-      padding: 12px 12px;
+      padding: 7px 4px;
       border-bottom: 1px solid var(--border);
-      font-size: 0.87rem;
+      font-size: 0.74rem;
+      line-height: 1.35;
       vertical-align: middle;
+      text-align: center;
+      overflow-wrap: break-word;
+    }
+    tbody td.td-name {
+      text-align: left;
+      padding-left: 8px;
     }
 
     tbody tr:hover {
@@ -394,11 +408,12 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       color: var(--text-muted);
       cursor: pointer;
       user-select: none;
+      white-space: nowrap;
     }
     .owned-label.is-owned {
       color: var(--lego-green);
@@ -423,14 +438,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       flex-wrap: nowrap;
     }
     .loc-select {
-      padding: 4px 5px;
+      padding: 3px 3px;
       border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 0.76rem;
+      border-radius: 5px;
+      font-size: 0.7rem;
       font-weight: 700;
       color: #334155;
       background: #fff;
@@ -449,10 +464,10 @@
     /* Theme Category Badges */
     .theme-badge {
       display: inline-block;
-      font-size: 0.73rem;
+      font-size: 0.67rem;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
+      padding: 2px 6px;
+      border-radius: 5px;
       white-space: nowrap;
       background: #f1f5f9;
       color: #334155;
@@ -559,14 +574,14 @@
     .best-badge {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       background: #ef4444;
       color: #fff;
-      font-size: 0.68rem;
+      font-size: 0.62rem;
       font-weight: 800;
-      padding: 2px 6px;
+      padding: 1px 5px;
       border-radius: 999px;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
       letter-spacing: -0.01em;
     }
 
@@ -713,7 +728,7 @@
     }
 
     .num {
-      text-align: right;
+      text-align: center;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
@@ -726,31 +741,34 @@
       display: inline-block;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-weight: 700;
-      font-size: 0.84rem;
-      padding: 2px 7px;
-      border-radius: 6px;
+      font-size: 0.72rem;
+      padding: 1px 5px;
+      border-radius: 5px;
       background: #eef2ff;
       color: #1e40af;
-      margin-right: 6px;
+      margin-right: 4px;
     }
 
     .set-name {
       font-weight: 700;
+      font-size: 0.78rem;
       color: var(--text);
+      word-break: keep-all;
     }
 
     .set-meta {
-      font-size: 0.76rem;
+      font-size: 0.68rem;
       color: var(--text-muted);
       margin-top: 2px;
+      word-break: keep-all;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 3px 8px;
+      padding: 2px 6px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.68rem;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -758,15 +776,45 @@
     .badge-out { background: var(--lego-red-bg); color: var(--lego-red); }
     .badge-res { background: var(--lego-amber-bg); color: var(--lego-amber); }
     .badge-type { background: #f1f5f9; color: #475569; font-weight: 600; }
+    .badge-retired {
+      display: inline-block;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-top: 2px;
+      letter-spacing: -0.01em;
+      box-shadow: 0 1px 2px rgba(220, 38, 38, 0.25);
+    }
+    .badge-retiring {
+      display: inline-block;
+      background: #f59e0b;
+      color: #ffffff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-top: 2px;
+      letter-spacing: -0.01em;
+      box-shadow: 0 1px 2px rgba(245, 158, 11, 0.28);
+    }
 
     .price-main {
       font-weight: 700;
+      font-size: 0.74rem;
       color: var(--text);
+      white-space: normal;
+      line-height: 1.3;
     }
     .price-sub {
-      font-size: 0.76rem;
+      font-size: 0.63rem;
       color: var(--text-muted);
       margin-top: 2px;
+      line-height: 1.25;
+      white-space: normal;
+      word-break: keep-all;
     }
     .price-used {
       color: #0369a1;
@@ -775,19 +823,18 @@
 
     .diff-badge {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.62rem;
       font-weight: 700;
-      padding: 1px 5px;
+      padding: 1px 4px;
       border-radius: 4px;
-      margin-left: 4px;
+      margin-left: 3px;
     }
     .diff-up { background: #fee2e2; color: #b91c1c; }
     .diff-down { background: #dcfce7; color: #15803d; }
 
     /* Listing links cell & Notion-style toggle */
     .listings-cell {
-      min-width: 220px;
-      max-width: 320px;
+      min-width: 0;
     }
 
     details.listing-toggle {
@@ -799,16 +846,29 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 7px;
-      font-size: 0.81rem;
+      gap: 5px;
+      padding: 4px 7px;
+      border-radius: 6px;
+      font-size: 0.7rem;
       font-weight: 700;
       color: #334155;
       background: #f1f5f9;
       border: 1px solid #e2e8f0;
       user-select: none;
       transition: background 0.12s ease, border-color 0.12s ease;
+      max-width: 100%;
+    }
+    .ls-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.2;
+      text-align: left;
+    }
+    .ls-sub {
+      font-size: 0.61rem;
+      font-weight: 500;
+      color: #64748b;
     }
 
     details.listing-toggle > summary::-webkit-details-marker {
@@ -857,16 +917,28 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 5px 9px;
-      border-radius: 6px;
-      font-size: 0.78rem;
+      gap: 5px;
+      padding: 3px 6px;
+      border-radius: 5px;
+      font-size: 0.7rem;
       font-weight: 600;
       background: #f0fdf4;
       border: 1px solid #bbf7d0;
       color: #166534;
       text-decoration: none;
       transition: all 0.12s ease;
+    }
+    .owned-links-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .owned-links-wrap .listing-chip {
+      display: inline-flex;
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 3px 6px;
+      font-size: 0.68rem;
     }
     .listing-chip:hover {
       background: #dcfce7;
@@ -894,15 +966,16 @@
 
     /* Product thumbnail & Lightbox */
     .thumb-wrap {
-      width: 72px;
-      height: 58px;
-      border-radius: 8px;
+      width: 54px;
+      height: 44px;
+      border-radius: 6px;
       overflow: hidden;
       background: #f1f5f9;
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
+      margin: 0 auto;
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
@@ -917,15 +990,16 @@
       display: block;
     }
     .thumb-empty {
-      width: 72px;
-      height: 58px;
-      border-radius: 8px;
+      width: 54px;
+      height: 44px;
+      border-radius: 6px;
       background: #f8fafc;
       border: 1px dashed #cbd5e1;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.7rem;
+      margin: 0 auto;
+      font-size: 0.64rem;
       color: #94a3b8;
     }
 
@@ -1037,12 +1111,12 @@
 
     /* Priority Input & Sort */
     .priority-input {
-      width: 58px;
-      padding: 5px 6px;
+      width: 42px;
+      padding: 3px 3px;
       border: 1px solid #cbd5e1;
-      border-radius: 7px;
+      border-radius: 6px;
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: #1e293b;
       background: #fff;
@@ -1089,6 +1163,7 @@
     .store-price-row:last-child { margin-bottom: 0; }
     .store-link {
       font-weight: 700;
+      font-size: 0.74rem;
       color: var(--text);
     }
     .store-link:hover { color: var(--lego-blue); }
@@ -1104,8 +1179,369 @@
 
     .btn-naver-shop { background: #00b843; color: #fff; }
     .btn-lego-shop { background: #d01012; color: #fff; }
+    .btn-coupang { background: #e31937; color: #fff; }
+    .btn-daangn { background: #ff6f0f; color: #fff; }
     .btn-sync-save { background: #f59e0b; color: #fff; border: none; cursor: pointer; }
     .btn-sync-load { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); cursor: pointer; }
+
+    /* Daangn / Coupang / Light Columns (strict overflow containment & uniform price size) */
+    thead th.col-daangn-th {
+      background: #fff7ed;
+      color: #9a3412;
+      border-bottom: 2px solid #fdba74;
+    }
+    tbody td.col-daangn {
+      background: #fffaf5;
+      border-left: 1px solid #ffedd5;
+      overflow: hidden;
+    }
+    thead th.col-coupang-th {
+      background: #fef2f2;
+      color: #991b1b;
+      border-bottom: 2px solid #fca5a5;
+    }
+    tbody td.col-coupang {
+      background: #fffafa;
+      border-left: 1px solid #fee2e2;
+      overflow: hidden;
+    }
+    .mkt-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      margin-bottom: 3px;
+      font-size: 0.74rem;
+      flex-wrap: wrap;
+    }
+    .mkt-row:last-child { margin-bottom: 0; }
+    .mkt-tag {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 4px;
+      text-decoration: none;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .mkt-cp { background: #fee2e2; color: #b91c1c; }
+    .mkt-dg { background: #ffedd5; color: #c2410c; }
+    .mkt-link {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.74rem;
+    }
+    .mkt-link:hover { color: var(--lego-blue); text-decoration: underline; }
+    .mkt-search-link {
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 4px;
+      text-decoration: none;
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .mkt-search-link:hover { opacity: 0.85; text-decoration: none; }
+
+    /* LED Light Kit Column */
+    thead th.col-light-th {
+      background: #faf5ff;
+      color: #6b21a8;
+      border-bottom: 2px solid #d8b4fe;
+    }
+    tbody td.col-light {
+      background: #fdfaff;
+      border-left: 1px solid #f3e8ff;
+      border-right: 1px solid #f3e8ff;
+      overflow: hidden;
+    }
+    .light-status {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      margin-bottom: 3px;
+    }
+    .light-yes {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1.5px solid #ef4444;
+    }
+    tbody td.col-light.has-light {
+      box-shadow: inset 0 0 0 1.5px #ef4444;
+    }
+    .light-no { background: #f1f5f9; color: #64748b; }
+    .light-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      margin-bottom: 2px;
+      font-size: 0.74rem;
+      flex-wrap: wrap;
+      line-height: 1.25;
+    }
+    .light-row:last-child { margin-bottom: 0; }
+    .lt-tag {
+      font-size: 0.58rem;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 4px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .lt-yb { background: #fef3c7; color: #92400e; }
+    .lt-llg { background: #e0f2fe; color: #0369a1; }
+    .lt-lmb { background: #ede9fe; color: #6d28d9; }
+    .lt-krw { font-size: 0.61rem; color: #64748b; font-weight: 500; }
+
+    /* Inline Row Drawer (Chart + Horizontal Cafe Listings Side-by-Side) */
+    tr.inline-trend-row td {
+      background: #f8fafc !important;
+      padding: 10px 14px !important;
+      border-bottom: 2px solid #cbd5e1 !important;
+    }
+    .inline-trend-box {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px 18px;
+      width: 100%;
+      text-align: left;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    .inline-drawer-grid {
+      display: grid;
+      grid-template-columns: minmax(420px, 1.05fr) minmax(360px, 1.15fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    .inline-drawer-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+    @media (max-width: 900px) {
+      .inline-drawer-grid { grid-template-columns: 1fr; }
+    }
+    .inline-listings-panel {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+    }
+    .inline-listings-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+    .inline-listings-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .inline-listings-wrap .listing-chip {
+      display: inline-flex;
+      white-space: nowrap;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      gap: 8px;
+    }
+    .listing-open-btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      width: 122px;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #334155;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      user-select: none;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .listing-open-btn:hover {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+    }
+    .listing-open-btn.is-open {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+      color: #0369a1;
+    }
+    .listing-open-btn.reserved-only {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #b45309;
+    }
+    .inline-trend-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #1e293b;
+    }
+    .inline-trend-close {
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #334155;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .inline-trend-close:hover { background: #e2e8f0; }
+    .trend-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 4px;
+      padding: 0 4px;
+      font-size: 0.66rem;
+      cursor: pointer;
+      margin-left: 3px;
+      vertical-align: middle;
+    }
+    .trend-jump-btn:hover { background: #e0f2fe; border-color: #38bdf8; }
+
+    /* Compact Collapsible Price Trend Toggle Box */
+    details.trend-toggle-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    details.trend-toggle-box > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 16px;
+      background: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #1e293b;
+      user-select: none;
+    }
+    details.trend-toggle-box > summary::-webkit-details-marker { display: none; }
+    details.trend-toggle-box > summary:hover { background: #f1f5f9; }
+    details.trend-toggle-box[open] > summary {
+      border-bottom: 1px solid var(--border);
+      background: #eff6ff;
+      color: #1e3a8a;
+    }
+    .trend-summary-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .trend-summary-arrow {
+      display: inline-block;
+      font-size: 0.7rem;
+      transition: transform 0.15s ease;
+    }
+    details.trend-toggle-box[open] .trend-summary-arrow {
+      transform: rotate(90deg);
+    }
+    .trend-summary-right {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #475569;
+    }
+    .trend-toggle-body {
+      padding: 12px 14px;
+    }
+    .trend-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .trend-grid { grid-template-columns: 1fr; }
+    }
+    .chart-card {
+      background: #fcfcfd;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .chart-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+    .chart-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+    .chart-svg-wrap {
+      width: 100%;
+    }
+    .chart-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .trend-kpi-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.72rem;
+    }
+    .trend-pill {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .trend-pill strong { color: var(--lego-blue); }
+    .trend-changes-bar {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+    }
     .sync-bar {
       display: flex;
       flex-wrap: wrap;
@@ -1371,21 +1807,30 @@
     <header class="hero">
       <div class="hero-top">
         <div>
-          <h1>레고 모듈러 시리즈 총정리 &amp; 카페 시세·재고표</h1>
-          <p>나무위키 공식 출시 정보 + 네이버 카페(꾸삐바보 레고 Lego 판매 게시판) 실시간 매물 조사 기준 (2026-12-29 업데이트)</p>
+          <h1>레고 모듈러 시리즈 총정리 &amp; 카페·쿠팡·당근 시세·재고표</h1>
+          <p>나무위키 공식 출시 정보 + 꾸삐카페·네이버·레고공홈·쿠팡·당근 실시간 매물 조사 기준 (2026-12-30 업데이트 · 글번호 #164755)</p>
         </div>
         <div class="source-links">
           <a class="btn-source btn-namu" href="https://namu.wiki/w/%EB%A0%88%EA%B3%A0%20%EB%AA%A8%EB%93%88%EB%9F%AC%20%EC%8B%9C%EB%A6%AC%EC%A6%88" target="_blank" rel="noopener noreferrer">
             나무위키 ↗
           </a>
           <a class="btn-source btn-cafe" href="https://cafe.naver.com/f-e/cafes/31211569/menus/65?viewType=L" target="_blank" rel="noopener noreferrer">
-            꾸삐카페 판매게시판 ↗
+            꾸삐카페 ↗
           </a>
           <a class="btn-source btn-naver-shop" href="https://shopping.naver.com/my/keep-products" target="_blank" rel="noopener noreferrer">
-            네이버 찜 목록 ↗
+            네이버 찜 ↗
           </a>
           <a class="btn-source btn-lego-shop" href="https://www.lego.com/ko-kr/member/wishlist" target="_blank" rel="noopener noreferrer">
-            레고 공홈 위시리스트 ↗
+            레고 공홈 ↗
+          </a>
+          <a class="btn-source btn-coupang" href="https://www.coupang.com/np/search?q=%EB%A0%88%EA%B3%A0+%EB%AA%A8%EB%93%88%EB%9F%AC" target="_blank" rel="noopener noreferrer">
+            쿠팡 ↗
+          </a>
+          <a class="btn-source btn-daangn" href="https://www.daangn.com/kr/search/buy-sell/?only_on_sale=true&q=%EB%A0%88%EA%B3%A0+%EB%AA%A8%EB%93%88%EB%9F%AC&in=%EC%8B%A0%EA%B0%88%EB%8F%99-1677" target="_blank" rel="noopener noreferrer" title="용인 기흥구 신갈동(집) 직거래">
+            당근 신갈(집) ↗
+          </a>
+          <a class="btn-source btn-daangn" href="https://www.daangn.com/kr/search/buy-sell/?only_on_sale=true&q=%EB%A0%88%EA%B3%A0+%EB%AA%A8%EB%93%88%EB%9F%AC&in=%EC%A0%95%EC%9E%90%EB%8F%99-1339" target="_blank" rel="noopener noreferrer" title="성남 분당구 정자동(회사) 직거래">
+            당근 정자(회사) ↗
           </a>
         </div>
       </div>
@@ -1406,6 +1851,56 @@
       </div>
     </header>
 
+    <!-- Compact Collapsible MISB Price Trends Box -->
+    <details id="trends-toggle-box" class="trend-toggle-box">
+      <summary>
+        <span class="trend-summary-left">
+          <span class="trend-summary-arrow">▶</span>
+          <span>📈 미개봉 최저가 시세 추이 그래프</span>
+          <span class="tab-count" id="trends-tab-count">4일 누적</span>
+        </span>
+        <span class="trend-summary-right" id="trends-summary-preview">클릭하여 펼치기 / 접기 · 모듈러 총합 &amp; 개별 시세 가로 비교</span>
+      </summary>
+      <div class="trend-toggle-body">
+        <div class="trend-grid">
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">🏛️ 모듈러 미개봉 최저가 총합 추이</h3>
+                <div class="chart-sub" id="total-trend-sub">꾸삐카페 미개봉 단품 최저가 누적 기준</div>
+              </div>
+              <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                <button class="pill-btn active" style="padding:3px 7px; font-size:0.7rem;" id="trend-mode-common" onclick="setTotalTrendMode('common')">공통 17종</button>
+                <button class="pill-btn" style="padding:3px 7px; font-size:0.7rem;" id="trend-mode-all" onclick="setTotalTrendMode('all')">전체 재고</button>
+              </div>
+            </div>
+            <div class="chart-svg-wrap" id="total-trend-svg"></div>
+            <div class="trend-kpi-row" id="total-trend-kpis"></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">📊 개별 제품 미개봉 최저가 추이</h3>
+                <div class="chart-sub">정가 기준선(노랑) · 당근 직거래 최저가(주황)</div>
+              </div>
+              <div style="display:flex; gap:4px; flex-wrap:wrap; align-items:center;">
+                <button class="pill-btn active" style="padding:3px 7px; font-size:0.7rem;" id="trend-filter-mod" onclick="setTrendSelectScope('modular')">모듈러</button>
+                <button class="pill-btn" style="padding:3px 7px; font-size:0.7rem;" id="trend-filter-all" onclick="setTrendSelectScope('all')">전체</button>
+                <select class="cat-select" id="trend-set-select" onchange="renderSetTrendChart()" style="padding:3px 6px; font-size:0.72rem; max-width:165px;"></select>
+              </div>
+            </div>
+            <div class="chart-svg-wrap" id="set-trend-svg"></div>
+            <div class="trend-kpi-row" id="set-trend-kpis"></div>
+          </div>
+        </div>
+        <div class="trend-changes-bar">
+          <strong style="color:#334155;">🔔 직전 대비 변동:</strong>
+          <div id="trend-changes-list" style="display:flex; flex-wrap:wrap; gap:5px;"></div>
+        </div>
+      </div>
+    </details>
+
     <!-- Main Tab Navigation -->
     <nav class="tab-nav">
       <button class="tab-btn active" id="tab-btn-modular" onclick="switchTab('modular')">
@@ -1415,7 +1910,10 @@
         🛒 구매 예정 (미소장) <span class="tab-count" id="wishlist-tab-count">91종</span>
       </button>
       <button class="tab-btn" id="tab-btn-owned" onclick="switchTab('owned')">
-        📦 소장 목록 <span class="tab-count" id="owned-tab-count">27종</span>
+        📦 소장 목록 <span class="tab-count" id="owned-tab-count">31종</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-deals" onclick="switchTab('deals')">
+        🔥 최저가 알림 <span class="tab-count" id="deals-tab-count">6건</span>
       </button>
     </nav>
 
@@ -1426,18 +1924,18 @@
     <section class="summary-grid">
       <div class="card">
         <div class="card-label">
-          <span>카페 미개봉 최저가 총합 (19종)</span>
+          <span>카페 미개봉 최저가 총합 (17종)</span>
           <span class="badge badge-in">단독 구매 가능</span>
         </div>
-        <div class="card-value highlight-red">8,346,000원</div>
-        <div class="card-sub">10185~11371 현재 판매중 19종 미개봉 최저가 합산<br>안전거래 수수료(2.2%) 포함 시 약 8,529,612원</div>
+        <div class="card-value highlight-red">7,417,000원</div>
+        <div class="card-sub">10185~11371 현재 판매중 17종 미개봉 최저가 합산<br>안전거래 수수료(2.2%) 포함 시 약 7,580,174원</div>
       </div>
       <div class="card">
         <div class="card-label">
-          <span>카페 중고 포함 최저가 총합 (19종)</span>
+          <span>카페 중고 포함 최저가 총합 (17종)</span>
           <span class="badge badge-type">최소 예산</span>
         </div>
-        <div class="card-value highlight-blue">7,608,000원</div>
+        <div class="card-value highlight-blue">6,679,000원</div>
         <div class="card-sub">중고 매물 4종(10211·10243·10255·10260) 포함 시<br>미개봉 대비 738,000원 절약</div>
       </div>
       <div class="card">
@@ -1451,20 +1949,20 @@
       <div class="card">
         <div class="card-label">
           <span>현재 카페 판매중 재고 현황</span>
-          <span class="badge badge-in">62개 판매중</span>
+          <span class="badge badge-in">50개 판매중</span>
         </div>
-        <div class="card-value highlight-green">19 / 21종 보유</div>
-        <div class="card-sub">단독 품절: 10182 카페 코너, 10190 마켓 스트리트<br>(※ 20종 일괄 예약중 1건에 정품브릭 복원작 포함)</div>
+        <div class="card-value highlight-green">17 / 21종 보유</div>
+        <div class="card-sub">단독 품절: 10182·10190·10197·10326<br>(※ 10326은 당근 31만·쿠팡 419,890원 재고 있음)</div>
       </div>
     </section>
 
     <!-- Notice -->
     <div class="notice-box">
-      <strong>다 사려면 총 얼마를 써야 할까? (참고 사항)</strong>
+      <strong>다 사려면 총 얼마를 써야 할까? (2026-12-30 재고 업데이트 기준)</strong>
       <ul>
-        <li><strong>현재 카페 단독 매물로 구매 가능한 19종(10185~11371)</strong>을 모두 사면 <strong>미개봉 최저가 기준 8,347,000원</strong>(최고가 기준 8,756,000원), <strong>중고 포함 최저가 기준 7,609,000원</strong>입니다.</li>
-        <li><strong>10182 카페 코너</strong>와 <strong>10190 마켓 스트리트</strong>는 현재 단독 매물이 없어 위 합계에서 제외되었습니다. (단, 10182~10350 20종 조립/복원 일괄 매물이 <strong>4,000,000원</strong>에 예약중이며, 여기에 11371 미개봉 290,000원을 더하면 <strong>4,290,000원</strong> 선입니다.)</li>
-        <li><strong>11391 시계탑</strong>은 나무위키 목록에 등재되어 있으나 피스수·출시가·출시연도가 미기재이며 카페 매물도 없습니다.</li>
+        <li><strong>현재 카페 단독 매물로 구매 가능한 17종</strong>을 모두 사면 <strong>미개봉 최저가 기준 7,417,000원</strong>, <strong>중고 포함 최저가 기준 6,679,000원</strong>입니다. (12/30 기준 <strong>10197 소방대</strong>·<strong>10326 자연사 박물관</strong> 단독 매물이 판매완료·삭제되었습니다.)</li>
+        <li><strong>당근마켓</strong>에서는 10326(31만원~), 11371(27만원~), 10312(25만원~), 10297(24.5만원~) 등 카페보다 저렴하거나 품절된 매물도 확인됩니다.</li>
+        <li><strong>11391 시계탑</strong>은 공홈 출시 예정(359,900원)이며 카페 매물은 아직 없습니다.</li>
         <li>네이버 플리마켓 안전거래 결제 시 표시 판매가 외 <strong>구매자 보호 수수료(약 2.2%) 및 배송비</strong>가 별도 부과됩니다.</li>
       </ul>
     </div>
@@ -1490,7 +1988,7 @@
         </div>
       </div>
       <div class="calc-actions">
-        <button class="btn-mini" onclick="selectInStock()">재고 있는 19종만 선택</button>
+        <button class="btn-mini" onclick="selectInStock()">재고 있는 17종만 선택</button>
         <button class="btn-mini" onclick="selectAll(true)">전체 선택</button>
         <button class="btn-mini" onclick="selectAll(false)">선택 해제</button>
       </div>
@@ -1521,8 +2019,8 @@
       <div class="control-group">
         <span class="control-label">필터</span>
         <button class="pill-btn active" data-filter="all" onclick="setFilter('all', this)">전체 (22)</button>
-        <button class="pill-btn" data-filter="in_stock" onclick="setFilter('in_stock', this)">재고 있음 (19)</button>
-        <button class="pill-btn" data-filter="sold_out" onclick="setFilter('sold_out', this)">품절/미출시 (3)</button>
+        <button class="pill-btn" data-filter="in_stock" onclick="setFilter('in_stock', this)">재고 있음 (17)</button>
+        <button class="pill-btn" data-filter="sold_out" onclick="setFilter('sold_out', this)">품절/미출시 (5)</button>
         <button class="pill-btn" data-filter="used" onclick="setFilter('used', this)">중고 매물 있음 (4)</button>
         <button class="pill-btn" data-filter="prioritized" onclick="setFilter('prioritized', this)">우선순위 지정됨</button>
         <button class="pill-btn" data-filter="unowned" onclick="setFilter('unowned', this)">미소장만</button>
@@ -1551,18 +2049,21 @@
       <table>
         <thead>
           <tr>
-            <th class="center" style="width:42px;">선택</th>
+            <th class="center" style="width:44px;">선택</th>
             <th class="center" style="width:54px;">소장</th>
-            <th class="center" style="width:72px;">우선순위</th>
-            <th class="center" style="width:68px;">출시연도</th>
-            <th class="center" style="width:86px;">사진</th>
-            <th style="width:230px;">품번 / 제품명 (나무위키 링크)</th>
-            <th class="center" style="width:76px;">형태</th>
-            <th class="num" style="width:105px;">피스수</th>
-            <th class="num" style="width:145px;">출시가 (정가)</th>
-            <th class="num" style="width:175px;">카페 기준 판매가</th>
-            <th class="center" style="width:110px;">재고 여부(개수)</th>
-            <th>카페 개별 매물 바로가기</th>
+            <th class="center" style="width:60px;">우선순위</th>
+            <th class="center" style="width:46px;">연도</th>
+            <th class="center" style="width:62px;">사진</th>
+            <th class="th-name">품번 / 제품명</th>
+            <th class="center" style="width:56px;">형태</th>
+            <th class="num" style="width:62px;">피스수</th>
+            <th class="num" style="width:114px;">출시가 (정가)</th>
+            <th class="num" style="width:114px;">카페 판매가</th>
+            <th class="num col-daangn-th" style="width:114px;">당근(직거래)</th>
+            <th class="num col-coupang-th" style="width:114px;">쿠팡</th>
+            <th class="num col-light-th" style="width:114px;">💡 조명</th>
+            <th class="center" style="width:82px;">출시가 대비</th>
+            <th style="width:142px;">카페 개별 매물</th>
           </tr>
         </thead>
         <tbody id="modular-tbody"></tbody>
@@ -1640,11 +2141,11 @@
       </section>
 
       <div class="notice-box">
-        <strong>찜 목록 안내 (2026-12-24 기준)</strong>
+        <strong>찜 목록 안내 (2026-12-30 기준)</strong>
         <ul>
-          <li>네이버 쇼핑 찜 목록(레고 44종, 비레고 생필품 6종 제외)과 레고 공홈 관심목록 2개(29종 + 16종)를 품번 기준으로 중복 통합한 <strong>총 74종</strong>입니다.</li>
-          <li><strong>우선순위</strong> 칸에 숫자(예: <code>1</code>, <code>2</code>, <code>3</code>...)를 입력하면 브라우저에 자동 저장되며, <strong>우선순위순 ↑</strong> 버튼으로 바로 정렬할 수 있습니다.</li>
-          <li>스피드 챔피언 등 일부 품목은 꾸삐카페에 <strong>일괄 매물</strong>이나 <strong>부품/미니피겨 단독 매물</strong>만 올라와 있으므로, 최저가 계산 시 <strong>단품 본품 매물</strong>을 우선 기준으로 산정합니다.</li>
+          <li>네이버 쇼핑 찜 목록, 레고 공홈 관심목록, 모듈러 시리즈를 품번 기준으로 중복 통합했으며, <strong>쿠팡·당근</strong> 시세 및 바로검색 링크가 함께 제공됩니다.</li>
+          <li><strong>우선순위</strong> 칸에 숫자(예: <code>1</code>, <code>2</code>, <code>3</code>...)를 입력하면 브라우저에 자동 저장되며, <strong>우선순위순 ↑</strong> 버튼으로 그룹 접기/펼치기가 가능합니다.</li>
+          <li>품번 옆 <strong>📈</strong> 버튼을 누르면 해당 제품의 <strong>미개봉 최저가 추이 그래프</strong>로 바로 이동합니다.</li>
         </ul>
       </div>
 
@@ -1745,17 +2246,20 @@
         <table>
           <thead>
             <tr>
-              <th class="center" style="width:42px;">선택</th>
+              <th class="center" style="width:44px;">선택</th>
               <th class="center" style="width:54px;">소장</th>
-              <th class="center" style="width:72px;">우선순위</th>
-              <th class="center" style="width:96px;">분류</th>
-              <th class="center" style="width:86px;">사진</th>
-              <th style="width:230px;">품번 / 제품명</th>
-              <th class="num col-naver-th" style="width:145px;">네이버 쇼핑</th>
-              <th class="num col-lego-th" style="width:145px;">레고 공홈</th>
-              <th class="num col-cafe-th" style="width:165px;">꾸삐카페 판매가</th>
-              <th class="center" style="width:105px;">카페 재고</th>
-              <th>꾸삐카페 매물 바로가기</th>
+              <th class="center" style="width:60px;">우선순위</th>
+              <th class="center" style="width:68px;">분류</th>
+              <th class="center" style="width:62px;">사진</th>
+              <th class="th-name">품번 / 제품명</th>
+              <th class="num col-lego-th" style="width:114px;">레고 공홈</th>
+              <th class="num col-naver-th" style="width:114px;">네이버 쇼핑</th>
+              <th class="num col-cafe-th" style="width:114px;">꾸삐카페</th>
+              <th class="num col-daangn-th" style="width:114px;">당근(직거래)</th>
+              <th class="num col-coupang-th" style="width:114px;">쿠팡</th>
+              <th class="num col-light-th" style="width:114px;">💡 조명</th>
+              <th class="center" style="width:82px;">출시가 대비</th>
+              <th style="width:142px;">꾸삐카페 매물</th>
             </tr>
           </thead>
           <tbody id="wishlist-tbody"></tbody>
@@ -1888,16 +2392,17 @@
         <table>
           <thead>
             <tr>
-              <th class="center" style="width:64px;">소장</th>
-              <th class="center" style="width:96px;">분류</th>
-              <th class="center" style="width:86px;">사진</th>
-              <th style="width:240px;">품번 / 제품명</th>
-              <th class="center" style="width:80px;">조립 여부</th>
-              <th class="center" style="width:155px;">장식장 / 칸</th>
-              <th class="num col-naver-th" style="width:125px;">네이버 쇼핑</th>
-              <th class="num col-lego-th" style="width:130px;">레고 공홈</th>
-              <th class="num col-cafe-th" style="width:150px;">꾸삐카페 시세</th>
-              <th>링크</th>
+              <th class="center" style="width:48px;">소장</th>
+              <th class="center" style="width:74px;">분류</th>
+              <th class="center" style="width:66px;">사진</th>
+              <th class="th-name">품번 / 제품명</th>
+              <th class="center" style="width:62px;">조립</th>
+              <th class="center" style="width:124px;">장식장 / 칸</th>
+              <th class="num col-lego-th" style="width:120px;">레고 공홈</th>
+              <th class="num col-naver-th" style="width:120px;">네이버 쇼핑</th>
+              <th class="num col-cafe-th" style="width:120px;">꾸삐카페 시세</th>
+              <th class="num col-light-th" style="width:120px;">💡 조명</th>
+              <th style="width:190px;">링크</th>
             </tr>
           </thead>
           <tbody id="owned-tbody"></tbody>
@@ -1905,8 +2410,83 @@
       </div>
     </div> <!-- /#tab-owned -->
 
+    <!-- ==================== TAB 4: LOWEST PRICE / HOT DEAL ALERTS ==================== -->
+    <div id="tab-deals" class="tab-panel">
+      <section class="summary-grid">
+        <div class="card">
+          <div class="card-label">
+            <span>누적 최저가 알림 건수</span>
+            <span class="badge badge-in">자동 기록</span>
+          </div>
+          <div class="card-value highlight-red" id="deals-kpi-count">0건</div>
+          <div class="card-sub">매일 22:00 업데이트 시 기존 최저가보다 싼 매물 자동 기록</div>
+        </div>
+        <div class="card">
+          <div class="card-label">
+            <span>최근 업데이트 일자</span>
+            <span class="badge badge-type">최신</span>
+          </div>
+          <div class="card-value highlight-blue" id="deals-kpi-latest">-</div>
+          <div class="card-sub" id="deals-kpi-latest-sub">당일 신규 포착 핫딜 건수</div>
+        </div>
+        <div class="card">
+          <div class="card-label">
+            <span>기존 최저가 대비 총 절약액</span>
+            <span class="badge badge-in">합산</span>
+          </div>
+          <div class="card-value highlight-green" id="deals-kpi-savings">0원</div>
+          <div class="card-sub">기록된 핫딜 매물 기준 기준가 대비 절약 합계</div>
+        </div>
+        <div class="card">
+          <div class="card-label">
+            <span>자동 업데이트 일정</span>
+            <span class="badge badge-type">매일 22:00</span>
+          </div>
+          <div class="card-value" style="font-size:1.05rem;">매일 오후 10시</div>
+          <div class="card-sub">쿠팡·조명은 매달 첫째주 토요일 함께 갱신</div>
+        </div>
+      </section>
+
+      <div class="controls-bar">
+        <div class="control-group">
+          <span class="control-label">날짜 필터</span>
+          <select class="cat-select" id="deals-date-select" onchange="renderDealsTable()">
+            <option value="all">전체 날짜</option>
+          </select>
+          <select class="cat-select" id="deals-ch-select" onchange="renderDealsTable()">
+            <option value="all">채널: 전체</option>
+            <option value="당근(직거래)">당근(직거래)</option>
+            <option value="꾸삐카페">꾸삐카페</option>
+            <option value="쿠팡(로켓)">쿠팡(로켓)</option>
+            <option value="네이버 쇼핑">네이버 쇼핑</option>
+          </select>
+          <input type="text" class="search-input" id="deals-search-input" placeholder="품번 또는 제품명 검색..." oninput="renderDealsTable()" />
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="center" style="width:88px;">포착 일자</th>
+              <th class="center" style="width:62px;">사진</th>
+              <th class="th-name">품번 / 제품명</th>
+              <th class="center" style="width:110px;">채널 / 위치</th>
+              <th class="num" style="width:114px;">기존 기준가</th>
+              <th class="num" style="width:114px;">신규 최저가</th>
+              <th class="center" style="width:92px;">절약폭</th>
+              <th class="center" style="width:84px;">출시가 대비</th>
+              <th style="width:220px;">비고</th>
+              <th class="center" style="width:84px;">바로가기</th>
+            </tr>
+          </thead>
+          <tbody id="deals-tbody"></tbody>
+        </table>
+      </div>
+    </div> <!-- /#tab-deals -->
+
     <footer>
-      데이터 출처: <a href="https://namu.wiki/w/%EB%A0%88%EA%B3%A0%20%EB%AA%A8%EB%93%88%EB%9F%AC%20%EC%8B%9C%EB%A6%AC%EC%A6%88" target="_blank" rel="noopener noreferrer">나무위키 레고 모듈러 시리즈</a> (2026-12-08 기준) &amp; <a href="https://cafe.naver.com/f-e/cafes/31211569/menus/65?viewType=L" target="_blank" rel="noopener noreferrer">네이버 카페 꾸삐바보 레고 Lego 판매 게시판</a> (2026-12-29 업데이트 · 글번호 #164622 기준).<br>
+      데이터 출처: <a href="https://namu.wiki/w/%EB%A0%88%EA%B3%A0%20%EB%AA%A8%EB%93%88%EB%9F%AC%20%EC%8B%9C%EB%A6%AC%EC%A6%88" target="_blank" rel="noopener noreferrer">나무위키 레고 모듈러 시리즈</a> (2026-12-08 기준) &amp; <a href="https://cafe.naver.com/f-e/cafes/31211569/menus/65?viewType=L" target="_blank" rel="noopener noreferrer">네이버 카페 꾸삐바보 레고 Lego 판매 게시판</a> · 쿠팡 · 당근마켓 (2026-12-30 업데이트 · 글번호 #164755 기준).<br>
       개인 간 중고·미개봉 거래 특성상 재고 및 판매가는 실시간으로 변동될 수 있습니다.
     </footer>
   </div>
@@ -1921,6 +2501,8 @@
   </div>
 
   <script src="./Lego_wishlist-data.js"></script>
+  <script src="./Lego_price-history.js"></script>
+  <script src="./Lego_lights-data.js"></script>
   <script>
     const NAMU_BASE = "https://namu.wiki/w/%EB%A0%88%EA%B3%A0%20%EB%AA%A8%EB%93%88%EB%9F%AC%20%EC%8B%9C%EB%A6%AC%EC%A6%88";
     const CAFE_ART = "https://cafe.naver.com/f-e/cafes/31211569/articles/";
@@ -2123,7 +2705,8 @@
             modular: Array.from(collapsedPG.modular),
             wishlist: Array.from(collapsedPG.wishlist),
             owned: Array.from(collapsedPG.owned)
-          } : { modular: [], wishlist: [], owned: [] }
+          } : { modular: [], wishlist: [], owned: [] },
+          trendsOpen: !!document.getElementById("trends-toggle-box")?.open
         };
         localStorage.setItem(UI_STATE_KEY, JSON.stringify(state));
       } catch (e) {}
@@ -2307,9 +2890,160 @@
     function switchTab(tabName) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-      document.getElementById("tab-btn-" + tabName).classList.add("active");
-      document.getElementById("tab-" + tabName).classList.add("active");
+      const btn = document.getElementById("tab-btn-" + tabName);
+      const panel = document.getElementById("tab-" + tabName);
+      if (btn) btn.classList.add("active");
+      if (panel) panel.classList.add("active");
+      if (tabName === "trends" && typeof renderTotalTrendChart === "function") {
+        renderTotalTrendChart();
+        renderSetTrendChart();
+      }
       saveUiState();
+    }
+
+    function getExtraMarketData(id) {
+      return (window.LEGO_EXTRA_MARKETS && window.LEGO_EXTRA_MARKETS[id]) || null;
+    }
+
+    function getDaangnPrice(id, allowUsed) {
+      const m = getExtraMarketData(id);
+      if (!m || !m.daangn) return null;
+      // Exclude sellers whose manner temperature is unverified or below 37.5°C from lowest-price badge
+      if (m.daangn.temp == null || m.daangn.temp < 37.5) return null;
+      if (allowUsed) {
+        const vals = [m.daangn.price, m.daangn.usedPrice].filter(v => v != null);
+        return vals.length ? Math.min(...vals) : null;
+      }
+      return m.daangn.price || null;
+    }
+
+    function buildMsrpDiffHtml(msrp, bestPrice) {
+      if (!msrp || bestPrice == null) return `<span style="color:var(--text-muted);">-</span>`;
+      const diff = bestPrice - msrp;
+      const pct = Math.round((diff / msrp) * 100);
+      const sign = pct > 0 ? "+" : "";
+      const diffMan = (Math.abs(diff) / 10000).toFixed(Math.abs(diff) % 10000 === 0 ? 0 : 1);
+      const subText = diff === 0 ? "정가 동일" : `${diff > 0 ? "+" : "-"}${diffMan}만`;
+      const badgeCls = pct < 0 ? "badge-in" : (pct > 0 ? "badge-out" : "badge-type");
+      return `<span class="badge ${badgeCls}" style="font-size:0.72rem;">${sign}${pct}%</span><div class="price-sub">${subText}</div>`;
+    }
+
+    function isPurchasableStatus(statusText) {
+      if (!statusText) return true;
+      return !(statusText.includes("불가") || statusText.includes("품절") || statusText.includes("단종") || statusText.includes("출시 예정"));
+    }
+
+    function getCoupangPrice(id) {
+      const m = getExtraMarketData(id);
+      return (m && m.coupang && m.coupang.price) ? m.coupang.price : null;
+    }
+
+    function buildDaangnHtml(id, isBest) {
+      const m = getExtraMarketData(id);
+      const q = encodeURIComponent("레고 " + id);
+      const dgSingal = `https://www.daangn.com/kr/search/buy-sell/?only_on_sale=true&q=${q}&in=%EC%8B%A0%EA%B0%88%EB%8F%99-1677`;
+      const dgJeongja = `https://www.daangn.com/kr/search/buy-sell/?only_on_sale=true&q=${q}&in=%EC%A0%95%EC%9E%90%EB%8F%99-1339`;
+
+      let html = isBest ? `<div><span class="best-badge">🏆 최저가</span></div>` : "";
+      if (m && m.daangn && m.daangn.price) {
+        const tempBadge = m.daangn.temp != null
+          ? `<span class="mkt-tag" style="background:#dcfce7; color:#15803d;">${m.daangn.temp}°C</span>`
+          : "";
+        html += `<div class="mkt-row"><span class="mkt-tag mkt-dg">${m.daangn.area || "직거래"}</span>${tempBadge}</div>`;
+        html += `<div class="mkt-row"><a class="mkt-link" href="${m.daangn.url || dgSingal}" target="_blank" rel="noopener noreferrer">${fmtKRW(m.daangn.price)}~ ↗</a></div>`;
+        if (m.daangn.note) html += `<div class="price-sub" style="margin-bottom:3px;">${m.daangn.note}</div>`;
+      }
+      html += `<div class="mkt-row" style="gap:3px;">
+        <a class="mkt-search-link mkt-dg" href="${dgSingal}" target="_blank" rel="noopener noreferrer" title="용인 신갈동(집) 직거래 검색">신갈 ↗</a>
+        <a class="mkt-search-link mkt-dg" href="${dgJeongja}" target="_blank" rel="noopener noreferrer" title="분당 정자동(회사) 직거래 검색">정자 ↗</a>
+      </div>`;
+      return html;
+    }
+
+    function buildCoupangHtml(id, isBest) {
+      const m = getExtraMarketData(id);
+      const q = encodeURIComponent("레고 " + id);
+      const cpSearch = `https://www.coupang.com/np/search?q=${q}`;
+
+      let html = isBest ? `<div><span class="best-badge">🏆 최저가</span></div>` : "";
+      if (m && m.coupang && m.coupang.price) {
+        html += `<div class="mkt-row"><a class="mkt-link" href="${m.coupang.url || cpSearch}" target="_blank" rel="noopener noreferrer">${fmtKRW(m.coupang.price)} ↗</a></div>`;
+        if (m.coupang.note) html += `<div class="price-sub">${m.coupang.note}</div>`;
+      } else {
+        html += `<div class="mkt-row"><a class="mkt-search-link mkt-cp" href="${cpSearch}" target="_blank" rel="noopener noreferrer">로켓/정품 검색 ↗</a></div>`;
+      }
+      return html;
+    }
+
+    function fmtUsdWithKrw(usd) {
+      const rate = (window.LEGO_LIGHT_KITS && window.LEGO_LIGHT_KITS.usdToKrw) || 1450;
+      const krwMan = ((usd * rate) / 10000).toFixed(1);
+      return `$${usd.toFixed(0)}<span class="lt-krw">(${krwMan}만)</span>`;
+    }
+
+    function getRetireBadgeHtml(textA, textB, isRetiredMod) {
+      const combined = `${textA || ""} ${textB || ""}`;
+      if (combined.includes("곧 단종") || combined.includes("단종 예정") || combined.includes("단종예정")) {
+        return `<div><span class="badge-retiring">⚠️ 단종예정</span></div>`;
+      }
+      if (isRetiredMod || combined.includes("단종")) {
+        return `<div><span class="badge-retired">⛔ 단종</span></div>`;
+      }
+      return "";
+    }
+
+    function hasLightKit(id) {
+      const db = window.LEGO_LIGHT_KITS && window.LEGO_LIGHT_KITS.sets ? window.LEGO_LIGHT_KITS.sets : {};
+      const entry = db[id];
+      if (!entry) return false;
+      return !!(
+        (entry.yeabricks && (entry.yeabricks.krw || entry.yeabricks.usd)) ||
+        (entry.lelightgo && entry.lelightgo.usd) ||
+        (entry.lmb && entry.lmb.usd)
+      );
+    }
+
+    function buildLightKitHtml(id) {
+      const db = window.LEGO_LIGHT_KITS && window.LEGO_LIGHT_KITS.sets ? window.LEGO_LIGHT_KITS.sets : {};
+      const entry = db[id];
+      const ybSearch = `https://www.amazon.com/s?k=${encodeURIComponent("YEABRICKS " + id)}`;
+      const llgSearch = `https://lelightgo.com/search?q=${encodeURIComponent(id)}`;
+      const lmbSearch = `https://www.lightmybricks.com/search?q=${encodeURIComponent(id)}`;
+
+      if (!entry) {
+        return `<div class="light-row" style="gap:3px;">
+          <a class="lt-tag lt-yb" href="${ybSearch}" target="_blank" rel="noopener noreferrer" title="YEABricks 아마존 검색">YB ↗</a>
+          <a class="lt-tag lt-llg" href="${llgSearch}" target="_blank" rel="noopener noreferrer" title="LeLightGo 검색">LLG ↗</a>
+          <a class="lt-tag lt-lmb" href="${lmbSearch}" target="_blank" rel="noopener noreferrer" title="LightMyBricks 검색">LMB ↗</a>
+        </div>`;
+      }
+
+      const hasYb = !!(entry.yeabricks && (entry.yeabricks.krw || entry.yeabricks.usd));
+      const hasLlg = !!(entry.lelightgo && entry.lelightgo.usd);
+      const hasLmb = !!(entry.lmb && entry.lmb.usd);
+      const hasAny = hasYb || hasLlg || hasLmb;
+
+      let html = `<div><span class="light-status ${hasAny ? "light-yes" : "light-no"}">${hasAny ? "💡 조명 있음" : (entry.lmb && entry.lmb.version ? "⏳ " + entry.lmb.version : "조명 없음")}</span></div>`;
+
+      if (hasYb) {
+        const ybText = entry.yeabricks.krw ? fmtKRW(entry.yeabricks.krw) : fmtUsdWithKrw(entry.yeabricks.usd);
+        html += `<div class="light-row"><span class="lt-tag lt-yb">YB</span><a class="mkt-link" href="${entry.yeabricks.url || ybSearch}" target="_blank" rel="noopener noreferrer">${ybText} ↗</a></div>`;
+      }
+      if (hasLlg) {
+        html += `<div class="light-row"><span class="lt-tag lt-llg">LLG</span><a class="mkt-link" href="${entry.lelightgo.url}" target="_blank" rel="noopener noreferrer">${fmtUsdWithKrw(entry.lelightgo.usd)} ↗</a></div>`;
+      }
+      if (hasLmb) {
+        html += `<div class="light-row"><span class="lt-tag lt-lmb">LMB2</span><a class="mkt-link" href="${entry.lmb.url}" target="_blank" rel="noopener noreferrer">${fmtUsdWithKrw(entry.lmb.usd)} ↗</a></div>`;
+      }
+      if (!hasYb) {
+        html += `<div class="light-row"><a class="lt-tag lt-yb" href="${ybSearch}" target="_blank" rel="noopener noreferrer" title="YEABricks 아마존 검색">YB 검색 ↗</a></div>`;
+      }
+      return html;
+    }
+
+    function buildTrendJumpBtn(id, scope) {
+      if (!window.LEGO_PRICE_HISTORY || !window.LEGO_PRICE_HISTORY.sets || !window.LEGO_PRICE_HISTORY.sets[id]) return "";
+      return `<button class="trend-jump-btn" onclick="toggleInlineTrend(this, '${id}', '${scope || "modular"}')" title="시세 추이 그래프 & 매물 펼치기/닫기">📈</button>`;
     }
 
     const modularSets = [
@@ -2338,19 +3072,17 @@
       {
         id: "10197", name: "소방대", eng: "Fire Brigade", year: "2009", type: "직선형",
         pieces: 2231, minifigs: "4개", msrp: 200000, msrpNote: "$149.99",
-        namu: NAMU_BASE + "#s-3.4", stock: 1, soldCount: 14,
-        listings: [
-          { art: "154297", price: 620000, cond: "미개봉(조립용)", used: false }
-        ]
+        namu: NAMU_BASE + "#s-3.4", stock: 0, soldCount: 15,
+        listings: [],
+        note: "단독 품절 (12/30 판매완료)"
       },
       {
         id: "10211", name: "대형 백화점", eng: "Grand Emporium", year: "2010", type: "코너형",
         pieces: 2182, minifigs: "7개", msrp: 210000, msrpNote: "$149.99",
-        namu: NAMU_BASE + "#s-3.5", stock: 6, soldCount: 18,
+        namu: NAMU_BASE + "#s-3.5", stock: 5, soldCount: 19,
         listings: [
           { art: "161460", price: 218000, cond: "중고(지퍼백 분류)", used: true },
           { art: "162578", price: 405000, cond: "미개봉 칼박", used: false },
-          { art: "154067", price: 405000, cond: "미개봉 조립용", used: false },
           { art: "163627", price: 410000, cond: "미개봉", used: false },
           { art: "109311", price: 455000, cond: "미개봉", used: false },
           { art: "104902", price: 460000, cond: "미개봉", used: false }
@@ -2359,14 +3091,12 @@
       {
         id: "10218", name: "애완동물샵 (펫샵)", eng: "Pet Shop", year: "2011", type: "분리형",
         pieces: 2032, minifigs: "4개", msrp: 209900, msrpNote: "$149.99",
-        namu: NAMU_BASE + "#s-3.6", stock: 7, soldCount: 46,
+        namu: NAMU_BASE + "#s-3.6", stock: 5, soldCount: 48,
         listings: [
           { art: "161284", price: 210000, cond: "미사용(박스 자국)", used: false },
           { art: "159584", price: 210000, cond: "미사용(조립용)", used: false },
           { art: "160409", price: 220000, cond: "미사용", used: false },
-          { art: "163610", price: 230000, cond: "미사용", used: false },
           { art: "72727", price: 236400, cond: "미개봉", used: false },
-          { art: "161432", price: 240000, cond: "미사용", used: false },
           { art: "111785", price: 240000, cond: "미개봉", used: false }
         ]
       },
@@ -2383,14 +3113,12 @@
       {
         id: "10232", name: "팰리스 시네마", eng: "Palace Cinema", year: "2013", type: "코너형",
         pieces: 2196, minifigs: "6개", msrp: 209900, msrpNote: "$149.99",
-        namu: NAMU_BASE + "#s-3.8", stock: 6, soldCount: 40,
+        namu: NAMU_BASE + "#s-3.8", stock: 4, soldCount: 42,
         listings: [
           { art: "110922", price: 285000, cond: "미개봉(조립용)", used: false },
           { art: "159880", price: 290000, cond: "미개봉(직거래)", used: false },
-          { art: "163609", price: 300000, cond: "미사용", used: false },
           { art: "141903", price: 300000, cond: "미개봉", used: false },
-          { art: "154104", price: 310000, cond: "미개봉", used: false },
-          { art: "161428", price: 320000, cond: "미개봉", used: false }
+          { art: "154104", price: 310000, cond: "미개봉", used: false }
         ]
       },
       {
@@ -2447,11 +3175,10 @@
       {
         id: "10264", name: "코너 정비소", eng: "Corner Garage", year: "2019", type: "코너형",
         pieces: 2569, minifigs: "6개", msrp: 279900, msrpNote: "$199.99",
-        namu: NAMU_BASE + "#s-3.14", stock: 3, soldCount: 16,
+        namu: NAMU_BASE + "#s-3.14", stock: 2, soldCount: 17,
         listings: [
           { art: "157755", price: 310000, cond: "미사용", used: false },
-          { art: "154456", price: 310000, cond: "미사용", used: false },
-          { art: "163608", price: 315000, cond: "미사용(OPP)", used: false }
+          { art: "154456", price: 310000, cond: "미사용", used: false }
         ]
       },
       {
@@ -2476,12 +3203,11 @@
       {
         id: "10297", name: "부티크 호텔", eng: "Boutique Hotel", year: "2022", type: "코너형",
         pieces: 3066, minifigs: "7개", msrp: 259900, msrpNote: "인상 299,900원 / $199.99",
-        namu: NAMU_BASE + "#s-3.17", stock: 6, reservedCount: 1, soldCount: 69,
+        namu: NAMU_BASE + "#s-3.17", stock: 5, reservedCount: 1, soldCount: 70,
         listings: [
           { art: "160407", price: 260000, cond: "미사용", used: false },
           { art: "159872", price: 260000, cond: "미개봉", used: false },
           { art: "155691", price: 260000, cond: "미사용", used: false },
-          { art: "160924", price: 269000, cond: "미사용", used: false },
           { art: "106151", price: 270000, cond: "미개봉", used: false },
           { art: "159123", price: 275000, cond: "미개봉", used: false },
           { art: "72838", price: 280000, cond: "예약중(직거래)", used: false, reserved: true }
@@ -2498,21 +3224,17 @@
       {
         id: "10326", name: "자연사 박물관", eng: "Natural History Museum", year: "2024", type: "직선형(48x32)",
         pieces: 4014, minifigs: "7개(+동상2)", msrp: 399900, msrpNote: "$299.99 (23.12 선출시)",
-        namu: NAMU_BASE + "#s-3.19", stock: 2, soldCount: 30,
-        listings: [
-          { art: "162243", price: 310000, cond: "미개봉", used: false },
-          { art: "162211", price: 315000, cond: "미사용", used: false }
-        ]
+        namu: NAMU_BASE + "#s-3.19", stock: 0, soldCount: 32,
+        listings: [],
+        note: "카페 품절 (12/30) · 당근 31만 / 쿠팡 419,890원"
       },
       {
         id: "10350", name: "튜더 코너", eng: "Tudor Corner", year: "2025", type: "코너형",
         pieces: 3266, minifigs: "8개", msrp: 309900, msrpNote: "$229.99",
-        namu: NAMU_BASE + "#s-3.20", stock: 4, soldCount: 26,
+        namu: NAMU_BASE + "#s-3.20", stock: 2, soldCount: 28,
         listings: [
-          { art: "163861", price: 259000, cond: "미사용(칼박)", used: false },
           { art: "162275", price: 260000, cond: "미개봉", used: false },
-          { art: "160561", price: 264000, cond: "미사용", used: false },
-          { art: "156941", price: 286000, cond: "미사용(칼박)", used: false }
+          { art: "160561", price: 264000, cond: "미사용", used: false }
         ]
       },
       {
@@ -2830,12 +3552,18 @@
     }
 
     function toggleAllListings(containerId, btnId) {
-      const scope = containerId ? document.getElementById(containerId) : document;
-      const detailsList = scope.querySelectorAll("details.listing-toggle");
+      const scopeEl = containerId ? document.getElementById(containerId) : document;
       const btn = document.getElementById(btnId || "toggle-all-btn");
-      const anyClosed = Array.from(detailsList).some(d => !d.open);
-      detailsList.forEach(d => { d.open = anyClosed; });
-      btn.textContent = anyClosed ? "매물 전체 접기" : "매물 전체 펼치기";
+      const openDrawers = scopeEl.querySelectorAll("tr.inline-trend-row");
+      const openBtns = scopeEl.querySelectorAll("button.listing-open-btn");
+      if (openDrawers.length > 0) {
+        openDrawers.forEach(r => r.remove());
+        openBtns.forEach(b => b.classList.remove("is-open"));
+        btn.textContent = "매물 전체 펼치기";
+      } else {
+        openBtns.forEach(b => b.click());
+        btn.textContent = "매물 전체 접기";
+      }
     }
 
     function renderTable() {
@@ -2906,7 +3634,7 @@
           const gTr = document.createElement("tr");
           gTr.className = "priority-group-row" + (gKey === "1" ? " p-group-1" : "");
           gTr.onclick = () => togglePriorityGroup("modular", gKey);
-          gTr.innerHTML = `<td colspan="12"><div class="pg-header-flex">
+          gTr.innerHTML = `<td colspan="15"><div class="pg-header-flex">
             <div class="pg-left">
               <span class="pg-arrow">${isCollapsed ? "▶" : "▼"}</span>
               <span>${gLabel}</span>
@@ -2928,6 +3656,17 @@
         if (!isChecked) tr.classList.add("unchecked-row");
         if (isOwned) tr.classList.add("owned-row");
 
+        // Compare active purchasable channels in Modular tab (Cafe vs verified Daangn vs Coupang)
+        const modAllowUsed = (priceMode === "all_min");
+        const modCafeP = modAllowUsed ? st.allMin : st.newMin;
+        const modDaangnP = getDaangnPrice(s.id, modAllowUsed);
+        const modCoupangP = getCoupangPrice(s.id);
+        const modChPrices = [modCafeP, modDaangnP, modCoupangP].filter(v => v != null);
+        const modMinP = modChPrices.length >= 1 ? Math.min(...modChPrices) : null;
+        const modCafeBest = modMinP != null && modCafeP === modMinP;
+        const modDaangnBest = modMinP != null && modDaangnP === modMinP;
+        const modCoupangBest = modMinP != null && modCoupangP === modMinP;
+
         // Price cell HTML
         let priceHtml = `<span style="color:var(--text-muted)">단독 매물 없음</span>`;
         if (s.stock > 0) {
@@ -2939,7 +3678,8 @@
             const sign = pct > 0 ? "+" : "";
             diffHtml = `<span class="diff-badge ${cls}">${sign}${pct}%</span>`;
           }
-          priceHtml = `<div class="price-main">${newRange}${diffHtml}</div>`;
+          priceHtml = (modCafeBest ? `<div><span class="best-badge">🏆 최저가</span></div>` : "")
+            + `<div class="price-main">${newRange}${diffHtml}</div>`;
           if (st.usedMin) {
             priceHtml += `<div class="price-sub price-used">중고 최저 ${fmtKRW(st.usedMin)}</div>`;
           } else {
@@ -2949,39 +3689,27 @@
           priceHtml = `<div class="price-sub">${s.note}</div>`;
         }
 
-        // Stock badge HTML
-        let stockHtml = "";
-        if (s.stock > 0) {
-          stockHtml = `<span class="badge badge-in">재고 ${s.stock}개</span>`;
-          if (s.reservedCount) {
-            stockHtml += `<div class="price-sub">+ 예약중 ${s.reservedCount}개</div>`;
-          }
-        } else if (s.id === "11391") {
-          stockHtml = `<span class="badge badge-type">미출시</span>`;
-        } else {
-          stockHtml = `<span class="badge badge-out">단독 품절 (0)</span>`;
-          stockHtml += `<div class="price-sub">일괄 예약중 포함</div>`;
-        }
+        // MSRP vs lowest active price (%) HTML
+        const msrpDiffHtml = buildMsrpDiffHtml(s.msrp, modMinP);
 
-        // Listings toggle HTML
+        // Listings button (opens wide inline drawer next to chart)
         let chipsHtml = "";
         if (s.listings.length > 0) {
-          const minLabel = st.allMin ? `최저 ${(st.allMin / 10000).toFixed(st.allMin % 10000 === 0 ? 0 : 1)}만~` : "";
-          const summaryText = `매물 ${s.listings.length}건` + (minLabel ? ` (${minLabel})` : "");
-          const itemsHtml = s.listings.map(l => {
-            const cls = l.reserved ? "listing-chip reserved" : (l.used ? "listing-chip used" : "listing-chip");
-            const tag = l.reserved ? "예약" : (l.used ? "중고" : "미개봉");
-            return `<a class="${cls}" href="${CAFE_ART + l.art}" target="_blank" rel="noopener noreferrer">
-              <span>${tag} ${fmtKRW(l.price)}</span>
-              <span class="listing-cond">${l.cond} ↗</span>
-            </a>`;
-          }).join("");
-          chipsHtml = `<details class="listing-toggle"><summary>${summaryText}</summary><div class="listing-chips">${itemsHtml}</div></details>`;
+          const minLabel = st.allMin ? `(최저 ${(st.allMin / 10000).toFixed(st.allMin % 10000 === 0 ? 0 : 1)}만~)` : "";
+          chipsHtml = `<button class="listing-open-btn" onclick="toggleInlineTrend(this, '${s.id}', 'modular')"><span>▶</span><span class="ls-wrap"><span>매물 ${s.listings.length}건</span>${minLabel ? `<span class="ls-sub">${minLabel}</span>` : ""}</span></button>`;
         } else if (s.id === "10182" || s.id === "10190") {
-          chipsHtml = `<details class="listing-toggle reserved-only"><summary>일괄 매물 1건 (예약중)</summary><div class="listing-chips"><a class="listing-chip reserved" href="${CAFE_ART}110572" target="_blank" rel="noopener noreferrer"><span>20종 일괄 4,000,000원</span><span class="listing-cond">예약중 ↗</span></a></div></details>`;
+          chipsHtml = `<button class="listing-open-btn reserved-only" onclick="toggleInlineTrend(this, '${s.id}', 'modular')"><span>▶</span><span class="ls-wrap"><span>일괄 1건</span><span class="ls-sub">(예약중)</span></span></button>`;
+        } else if (s.id === "11391") {
+          chipsHtml = `<span class="badge badge-type">미출시</span>`;
         } else {
-          chipsHtml = `<span style="color:var(--text-muted); font-size:0.8rem;">-</span>`;
+          chipsHtml = `<span class="badge badge-out">품절</span>`;
         }
+
+        const isRetiredMod = Number(s.year) <= 2023;
+        const isRetiringMod = s.id === "10326";
+        const modRetireHtml = isRetiringMod
+          ? `<div><span class="badge-retiring">⚠️ 단종예정</span></div>`
+          : (isRetiredMod ? `<div><span class="badge-retired">⛔ 단종</span></div>` : "");
 
         tr.innerHTML = `
           <td class="center">
@@ -2998,21 +3726,26 @@
           </td>
           <td class="center"><strong>${s.year}</strong></td>
           <td class="center">${buildThumbHtml(s.id, s.name)}</td>
-          <td>
+          <td class="td-name">
             <div>
               <span class="set-id">${s.id}</span>
               <a class="set-name" href="${s.namu}" target="_blank" rel="noopener noreferrer">${s.name} ↗</a>
+              ${buildTrendJumpBtn(s.id, "modular")}
             </div>
             <div class="set-meta">${s.eng}${s.minifigs ? " · 미니피겨 " + s.minifigs : ""}</div>
           </td>
-          <td class="center"><span class="badge badge-type">${s.type}</span></td>
+          <td class="center"><span class="badge badge-type" style="white-space:normal; line-height:1.15; flex-direction:column;">${s.type.replace("(", "<br><span style='font-size:0.6rem; opacity:0.85;'>(").replace(")", ")</span>")}</span></td>
           <td class="num">${s.pieces ? fmtNum(s.pieces) + "개" : "-"}</td>
           <td class="num">
             <div class="price-main">${fmtKRW(s.msrp)}</div>
             <div class="price-sub">${s.msrpNote || ""}</div>
+            ${modRetireHtml}
           </td>
-          <td class="num">${priceHtml}</td>
-          <td class="center">${stockHtml}</td>
+          <td class="num col-cafe ${modCafeBest ? "cheapest-cell" : ""}">${priceHtml}</td>
+          <td class="num col-daangn ${modDaangnBest ? "cheapest-cell" : ""}">${buildDaangnHtml(s.id, modDaangnBest)}</td>
+          <td class="num col-coupang ${modCoupangBest ? "cheapest-cell" : ""}">${buildCoupangHtml(s.id, modCoupangBest)}</td>
+          <td class="num col-light ${hasLightKit(s.id) ? "has-light" : ""}">${buildLightKitHtml(s.id)}</td>
+          <td class="center">${msrpDiffHtml}</td>
           <td class="listings-cell">${chipsHtml}</td>
         `;
         tbody.appendChild(tr);
@@ -3197,11 +3930,12 @@
       if (wlPriceMode === "retail") return { price: retail, isCafe: false };
       if (wlPriceMode === "cafe_new") return { price: st.newMin, isCafe: true };
       if (wlPriceMode === "cafe_all") return { price: st.allMin, isCafe: true };
-      // best: min of retail and cafe single allMin
-      if (st.allMin != null && retail != null) {
-        return st.allMin < retail ? { price: st.allMin, isCafe: true } : { price: retail, isCafe: false };
+      // best: min of retail and cafe single newMin (MISB only by default)
+      const cafeRef = st.newMin;
+      if (cafeRef != null && retail != null) {
+        return cafeRef < retail ? { price: cafeRef, isCafe: true } : { price: retail, isCafe: false };
       }
-      if (st.allMin != null) return { price: st.allMin, isCafe: true };
+      if (cafeRef != null) return { price: cafeRef, isCafe: true };
       return { price: retail, isCafe: false };
     }
 
@@ -3399,7 +4133,7 @@
           const gTr = document.createElement("tr");
           gTr.className = "priority-group-row" + (gKey === "1" ? " p-group-1" : "");
           gTr.onclick = () => togglePriorityGroup("wishlist", gKey);
-          gTr.innerHTML = `<td colspan="11"><div class="pg-header-flex">
+          gTr.innerHTML = `<td colspan="14"><div class="pg-header-flex">
             <div class="pg-left">
               <span class="pg-arrow">${isCollapsed ? "▶" : "▼"}</span>
               <span>${gLabel}</span>
@@ -3424,15 +4158,20 @@
         if (!isChecked) tr.classList.add("unchecked-row");
         if (isOwned) tr.classList.add("owned-row");
 
-        // Determine cheapest among the 3 channels (Naver, LEGO.com, Cafe single min)
-        const naverP = item.naver ? item.naver.price : null;
-        const legoP = item.lego ? (item.lego.salePrice || item.lego.price) : null;
-        const cafeP = (wlPriceMode === "cafe_new") ? st.newMin : st.allMin;
-        const channelPrices = [naverP, legoP, cafeP].filter(v => v != null);
-        const minChannelP = channelPrices.length >= 2 ? Math.min(...channelPrices) : null;
+        // Determine cheapest among all 5 active purchasable channels (MISB only by default; used included only in 'cafe_all' mode)
+        const wlAllowUsed = (wlPriceMode === "cafe_all");
+        const naverP = (item.naver && isPurchasableStatus(item.naver.status)) ? item.naver.price : null;
+        const legoP = (item.lego && isPurchasableStatus(item.lego.status)) ? (item.lego.salePrice || item.lego.price) : null;
+        const cafeP = wlAllowUsed ? st.allMin : st.newMin;
+        const daangnP = getDaangnPrice(item.id, wlAllowUsed);
+        const coupangP = getCoupangPrice(item.id);
+        const channelPrices = [naverP, legoP, cafeP, daangnP, coupangP].filter(v => v != null);
+        const minChannelP = channelPrices.length >= 1 ? Math.min(...channelPrices) : null;
         const naverBest = minChannelP != null && naverP === minChannelP;
         const legoBest = minChannelP != null && legoP === minChannelP;
         const cafeBest = minChannelP != null && cafeP === minChannelP;
+        const daangnBest = minChannelP != null && daangnP === minChannelP;
+        const coupangBest = minChannelP != null && coupangP === minChannelP;
 
         // Source badges
         const srcHtml = `<div class="src-badges">`
@@ -3456,12 +4195,16 @@
         if (item.lego) {
           const lp = item.lego.salePrice || item.lego.price;
           const saleNote = item.lego.salePrice ? `<div class="price-sub" style="text-decoration:line-through;">${fmtKRW(item.lego.price)}</div>` : "";
+          const retireBadge = getRetireBadgeHtml(item.lego.status, item.lego.badge, false);
+          const showNormalStatus = !retireBadge && item.lego.status;
+          const showNormalBadge = item.lego.badge && !item.lego.badge.includes("단종");
           legoHtml = (legoBest ? `<div><span class="best-badge">🏆 최저가</span></div>` : "")
-            + `${saleNote}<div><a class="store-link" href="${item.lego.url}" target="_blank" rel="noopener noreferrer">${fmtKRW(lp)} ↗</a></div>
-            <div style="margin-top:3px;"><span class="status-tag ${statusClass(item.lego.status)}">${item.lego.status}</span></div>`
-            + (item.lego.badge ? `<div class="price-sub">${item.lego.badge}</div>` : "");
+            + `${saleNote}<div><a class="store-link" href="${item.lego.url}" target="_blank" rel="noopener noreferrer">${fmtKRW(lp)} ↗</a></div>`
+            + retireBadge
+            + (showNormalStatus ? `<div style="margin-top:3px;"><span class="status-tag ${statusClass(item.lego.status)}">${item.lego.status}</span></div>` : "")
+            + (showNormalBadge ? `<div class="price-sub">${item.lego.badge}</div>` : "");
         } else if (item.isModular && item.msrp) {
-          legoHtml = `<div class="price-sub">출시가 ${fmtKRW(item.msrp)}</div><div class="price-sub">단종</div>`;
+          legoHtml = `<div class="price-main">${fmtKRW(item.msrp)}</div><div class="price-sub">출시가</div>${getRetireBadgeHtml("", "", true)}`;
         }
 
         // Cafe price cell
@@ -3494,34 +4237,21 @@
           cafePriceHtml = `<div class="price-sub" style="color:#b45309; font-weight:600;">일괄/부품 매물만 존재</div>`;
         }
 
-        // Cafe stock badge
-        let stockHtml = "";
-        if (st.singleCount > 0) {
-          stockHtml = `<span class="badge badge-in">단품 ${st.singleCount}개</span>`;
-          if (st.totalActive > st.singleCount) {
-            stockHtml += `<div class="price-sub">+일괄/부품 ${st.totalActive - st.singleCount}건</div>`;
-          }
-        } else if (st.onlyBundleOrPartial) {
-          stockHtml = `<span class="badge badge-res">일괄/부품 ${st.totalActive}건</span>`;
-        } else {
-          stockHtml = `<span class="badge badge-out">품절 (0)</span>`;
-        }
+        // MSRP vs overall lowest active price (%)
+        const refMsrp = (item.lego && item.lego.price) ? item.lego.price : (item.msrp || (item.naver ? item.naver.price : null));
+        const wlMsrpDiffHtml = buildMsrpDiffHtml(refMsrp, minChannelP);
 
-        // Cafe listings toggle
+        // Cafe listings button (opens wide inline drawer next to chart)
         const allListings = (item.cafe && item.cafe.listings) ? item.cafe.listings : [];
-        let toggleHtml = `<span style="color:var(--text-muted); font-size:0.8rem;">-</span>`;
+        let toggleHtml = `<span class="badge badge-out">품절</span>`;
         if (allListings.length > 0) {
           const minPrice = st.allMin;
-          const summaryText = `매물 ${allListings.length}건` + (minPrice ? ` (단품 최저 ${(minPrice / 10000).toFixed(minPrice % 10000 === 0 ? 0 : 1)}만~)` : " (일괄/부품)");
-          const itemsHtml = allListings.map(l => {
-            const cls = l.reserved ? "listing-chip reserved" : (l.used ? "listing-chip used" : "listing-chip");
-            const tag = l.reserved ? "예약" : (l.partial ? "부품" : (l.bundle ? "일괄" : (l.used ? "중고" : "미개봉")));
-            return `<a class="${cls}" href="${CAFE_ART + l.art}" target="_blank" rel="noopener noreferrer">
-              <span>${tag} ${fmtKRW(l.price)}</span>
-              <span class="listing-cond">${l.cond} ↗</span>
-            </a>`;
-          }).join("");
-          toggleHtml = `<details class="listing-toggle"><summary>${summaryText}</summary><div class="listing-chips">${itemsHtml}</div></details>`;
+          const subTxt = minPrice ? `(단품 최저 ${(minPrice / 10000).toFixed(minPrice % 10000 === 0 ? 0 : 1)}만~)` : "(일괄/부품)";
+          toggleHtml = `<button class="listing-open-btn" onclick="toggleInlineTrend(this, '${item.id}', 'wishlist')"><span>▶</span><span class="ls-wrap"><span>매물 ${allListings.length}건</span><span class="ls-sub">${subTxt}</span></span></button>`;
+        } else if (item.id === "10182" || item.id === "10190") {
+          toggleHtml = `<button class="listing-open-btn reserved-only" onclick="toggleInlineTrend(this, '${item.id}', 'wishlist')"><span>▶</span><span class="ls-wrap"><span>일괄 1건</span><span class="ls-sub">(예약중)</span></span></button>`;
+        } else if (item.id === "11391") {
+          toggleHtml = `<span class="badge badge-type">미출시</span>`;
         }
 
         const nameTitleHtml = item.namu
@@ -3543,17 +4273,21 @@
           </td>
           <td class="center"><span class="theme-badge ${themeCls}">${theme}</span></td>
           <td class="center">${buildThumbHtml(item.id, item.name, item.img)}</td>
-          <td>
+          <td class="td-name">
             <div>
               <span class="set-id">${item.id}</span>
               ${nameTitleHtml}
+              ${buildTrendJumpBtn(item.id, "wishlist")}
             </div>
             ${srcHtml}
           </td>
-          <td class="num col-naver ${naverBest ? "cheapest-cell" : ""}">${naverHtml}</td>
           <td class="num col-lego ${legoBest ? "cheapest-cell" : ""}">${legoHtml}</td>
+          <td class="num col-naver ${naverBest ? "cheapest-cell" : ""}">${naverHtml}</td>
           <td class="num col-cafe ${cafeBest ? "cheapest-cell" : ""}">${cafePriceHtml}</td>
-          <td class="center">${stockHtml}</td>
+          <td class="num col-daangn ${daangnBest ? "cheapest-cell" : ""}">${buildDaangnHtml(item.id, daangnBest)}</td>
+          <td class="num col-coupang ${coupangBest ? "cheapest-cell" : ""}">${buildCoupangHtml(item.id, coupangBest)}</td>
+          <td class="num col-light ${hasLightKit(item.id) ? "has-light" : ""}">${buildLightKitHtml(item.id)}</td>
+          <td class="center">${wlMsrpDiffHtml}</td>
           <td class="listings-cell">${toggleHtml}</td>
         `;
         tbody.appendChild(tr);
@@ -3771,7 +4505,7 @@
       }
 
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="10" class="center" style="padding:28px; color:var(--text-muted);">조건에 맞는 소장품이 없습니다.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="11" class="center" style="padding:28px; color:var(--text-muted);">조건에 맞는 소장품이 없습니다.</td></tr>`;
         return;
       }
 
@@ -3798,7 +4532,7 @@
           const gTr = document.createElement("tr");
           gTr.className = "priority-group-row" + (gKey === "unbuilt" ? " p-group-1" : "");
           gTr.onclick = () => togglePriorityGroup("owned", gKey);
-          gTr.innerHTML = `<td colspan="10"><div class="pg-header-flex">
+          gTr.innerHTML = `<td colspan="11"><div class="pg-header-flex">
             <div class="pg-left">
               <span class="pg-arrow">${isCollapsed ? "▶" : "▼"}</span>
               <span>${gLabel}</span>
@@ -3815,11 +4549,14 @@
         const naverHtml = r.naver
           ? `<a class="store-link" href="${r.naver.url}" target="_blank" rel="noopener noreferrer">${fmtKRW(r.naver.price)} ↗</a>`
           : `<span style="color:var(--text-muted);">-</span>`;
+        const ownedRetireHtml = r.lego
+          ? getRetireBadgeHtml(r.lego.status, r.lego.badge, false)
+          : (!r.legoPrice ? `<div><span class="badge-retired">⛔ 단종</span></div>` : "");
         const legoHtml = r.legoPrice
           ? (r.legoUrl
-              ? `<a class="store-link" href="${r.legoUrl}" target="_blank" rel="noopener noreferrer">${fmtKRW(r.legoPrice)} ↗</a>`
-              : `<strong>${fmtKRW(r.legoPrice)}</strong>`)
-          : `<span style="color:var(--text-muted);">-</span>`;
+              ? `<a class="store-link" href="${r.legoUrl}" target="_blank" rel="noopener noreferrer">${fmtKRW(r.legoPrice)} ↗</a>${ownedRetireHtml}`
+              : `<div class="price-main">${fmtKRW(r.legoPrice)}</div>${ownedRetireHtml}`)
+          : ownedRetireHtml;
         const cafeHtml = r.marketPrice
           ? (r.marketArt
               ? `<a class="store-link" href="${CAFE_ART + r.marketArt}" target="_blank" rel="noopener noreferrer">${fmtKRW(r.marketPrice)} ↗</a><div class="price-sub">${r.marketNote || ""}</div>`
@@ -3828,13 +4565,16 @@
 
         const links = [];
         if (r.legoUrl) {
-          links.push(`<a class="listing-chip" style="display:inline-flex;" href="${r.legoUrl}" target="_blank" rel="noopener noreferrer">공홈 ↗</a>`);
+          links.push(`<a class="listing-chip" href="${r.legoUrl}" target="_blank" rel="noopener noreferrer">공홈 ↗</a>`);
         } else {
-          links.push(`<a class="listing-chip" style="display:inline-flex;" href="https://www.lego.com/ko-kr/service/building-instructions/${r.id}" target="_blank" rel="noopener noreferrer">공홈 ↗</a>`);
+          links.push(`<a class="listing-chip" href="https://www.lego.com/ko-kr/service/building-instructions/${r.id}" target="_blank" rel="noopener noreferrer">공홈 ↗</a>`);
         }
-        links.push(`<a class="listing-chip used" style="display:inline-flex;" href="https://brickset.com/sets/${r.id}-1" target="_blank" rel="noopener noreferrer">브릭셋 ↗</a>`);
+        links.push(`<a class="listing-chip used" href="https://brickset.com/sets/${r.id}-1" target="_blank" rel="noopener noreferrer">브릭셋 ↗</a>`);
+        links.push(`<a class="listing-chip" style="background:#fff7ed; border-color:#fdba74; color:#c2410c;" href="https://www.daangn.com/kr/search/buy-sell/?only_on_sale=true&q=${encodeURIComponent('레고 ' + r.id)}&in=%EC%8B%A0%EA%B0%88%EB%8F%99-1677" target="_blank" rel="noopener noreferrer">신갈 ↗</a>`);
+        links.push(`<a class="listing-chip" style="background:#fff7ed; border-color:#fdba74; color:#c2410c;" href="https://www.daangn.com/kr/search/buy-sell/?only_on_sale=true&q=${encodeURIComponent('레고 ' + r.id)}&in=%EC%A0%95%EC%9E%90%EB%8F%99-1339" target="_blank" rel="noopener noreferrer">정자 ↗</a>`);
+        links.push(`<a class="listing-chip" style="background:#fef2f2; border-color:#fecaca; color:#b91c1c;" href="https://www.coupang.com/np/search?q=${encodeURIComponent('레고 ' + r.id)}" target="_blank" rel="noopener noreferrer">쿠팡 ↗</a>`);
         if (r.namu) {
-          links.push(`<a class="listing-chip reserved" style="display:inline-flex;" href="${r.namu}" target="_blank" rel="noopener noreferrer">나무위키 ↗</a>`);
+          links.push(`<a class="listing-chip reserved" href="${r.namu}" target="_blank" rel="noopener noreferrer">나무위키 ↗</a>`);
         }
 
         const isBuilt = builtSet.has(r.id);
@@ -3856,7 +4596,7 @@
           </td>
           <td class="center"><span class="theme-badge ${themeCls}">${r.theme}</span></td>
           <td class="center">${buildThumbHtml(r.id, r.name, r.img)}</td>
-          <td>
+          <td class="td-name">
             <div>
               <span class="set-id">${r.id}</span>
               <span class="set-name">${r.name}</span>
@@ -3875,10 +4615,11 @@
               <select class="loc-select ${loc.shelf ? "has-val" : ""}" onchange="setItemLocation('${r.id}', 'shelf', this.value); this.classList.toggle('has-val', !!this.value);">${shelfOpts}</select>
             </div>
           </td>
-          <td class="num col-naver">${naverHtml}</td>
           <td class="num col-lego">${legoHtml}</td>
+          <td class="num col-naver">${naverHtml}</td>
           <td class="num col-cafe">${cafeHtml}</td>
-          <td><div style="display:flex; flex-wrap:wrap; gap:5px;">${links.join("")}</div></td>
+          <td class="num col-light ${hasLightKit(r.id) ? "has-light" : ""}">${buildLightKitHtml(r.id)}</td>
+          <td><div class="owned-links-wrap">${links.join("")}</div></td>
         `;
         tbody.appendChild(tr);
       });
@@ -4080,6 +4821,455 @@
       if (currentZoomSetting === "auto") applyPageZoom();
     });
 
+    // ==================== TAB 4: MISB PRICE TRENDS (SVG CHARTS) ====================
+    let totalTrendMode = "common"; // common | all
+    let trendSelectScope = "modular"; // modular | all
+
+    function getSetMetaForTrend(id) {
+      const m = modularSets.find(x => x.id === id);
+      if (m) return { id, name: m.name, msrp: m.msrp, isModular: true };
+      const w = wishlistItems.find(x => x.id === id);
+      if (w) return { id, name: w.name, msrp: (w.lego ? (w.lego.salePrice || w.lego.price) : (w.msrp || (w.naver ? w.naver.price : null))), isModular: !!w.isModular };
+      return { id, name: id, msrp: null, isModular: false };
+    }
+
+    function setTotalTrendMode(mode) {
+      totalTrendMode = mode;
+      document.getElementById("trend-mode-common")?.classList.toggle("active", mode === "common");
+      document.getElementById("trend-mode-all")?.classList.toggle("active", mode === "all");
+      renderTotalTrendChart();
+    }
+
+    function setTrendSelectScope(scope) {
+      trendSelectScope = scope;
+      document.getElementById("trend-filter-mod")?.classList.toggle("active", scope === "modular");
+      document.getElementById("trend-filter-all")?.classList.toggle("active", scope === "all");
+      populateTrendSelect();
+      renderSetTrendChart();
+    }
+
+    function populateTrendSelect(forceId) {
+      const sel = document.getElementById("trend-set-select");
+      if (!sel || !window.LEGO_PRICE_HISTORY) return;
+      const prev = forceId || sel.value;
+      const ids = Object.keys(window.LEGO_PRICE_HISTORY.sets).filter(id => {
+        if (trendSelectScope === "modular") return modularSets.some(m => m.id === id);
+        return true;
+      });
+      sel.innerHTML = ids.map(id => {
+        const meta = getSetMetaForTrend(id);
+        return `<option value="${id}">${id} · ${meta.name}</option>`;
+      }).join("");
+      if (prev && ids.includes(prev)) sel.value = prev;
+      else if (ids.includes("10350")) sel.value = "10350";
+      else if (ids.length) sel.value = ids[0];
+    }
+
+    function getListingsForDrawer(id, scope) {
+      if (id === "10182" || id === "10190") {
+        return [{ art: "110572", price: 4000000, cond: "20종 일괄 (예약중)", reserved: true, bundle: true }];
+      }
+      if (scope === "modular") {
+        const m = modularSets.find(x => x.id === id);
+        if (m && m.listings) return m.listings;
+      }
+      const w = wishlistItems.find(x => x.id === id);
+      if (w && w.cafe && w.cafe.listings) return w.cafe.listings;
+      const m2 = modularSets.find(x => x.id === id);
+      return (m2 && m2.listings) ? m2.listings : [];
+    }
+
+    function toggleInlineTrend(btn, id, scope) {
+      const tr = btn.closest("tr");
+      if (!tr) return;
+      const openBtn = tr.querySelector(".listing-open-btn");
+      const next = tr.nextElementSibling;
+      if (next && next.classList.contains("inline-trend-row") && next.dataset.trendId === id) {
+        next.remove();
+        if (openBtn) openBtn.classList.remove("is-open");
+        return;
+      }
+      if (next && next.classList.contains("inline-trend-row")) next.remove();
+      if (openBtn) openBtn.classList.add("is-open");
+
+      const hist = window.LEGO_PRICE_HISTORY;
+      const hasChart = !!(hist && hist.sets && hist.sets[id]);
+      const meta = getSetMetaForTrend(id);
+      const listings = getListingsForDrawer(id, scope);
+
+      let chartColHtml = "";
+      if (hasChart) {
+        const vals = hist.sets[id] || [];
+        const mkt = getExtraMarketData(id);
+        const dgPrice = (mkt && mkt.daangn && mkt.daangn.price) ? mkt.daangn.price : null;
+        const svgHtml = buildLineChartSvg(hist.dates, vals, {
+          color: "#0055bf",
+          refLine: meta.msrp || null,
+          daangnLine: dgPrice,
+          height: 205
+        });
+        const valid = vals.filter(v => v != null);
+        const first = valid.length ? valid[0] : null;
+        const latest = vals[vals.length - 1];
+        let pills = `<div class="trend-pill">정가: <strong>${meta.msrp ? fmtKRW(meta.msrp) : "-"}</strong></div>`;
+        pills += `<div class="trend-pill">최신 카페: <strong style="color:${latest == null ? '#dc2626' : 'var(--lego-blue)'};">${latest != null ? fmtKRW(latest) : "품절"}</strong></div>`;
+        if (first != null && latest != null) {
+          const d = latest - first;
+          pills += `<div class="trend-pill">변동: <strong style="color:${d > 0 ? '#dc2626' : (d < 0 ? '#15803d' : '#334155')};">${d >= 0 ? "+" : ""}${fmtKRW(d)}</strong></div>`;
+        }
+        if (dgPrice) {
+          pills += `<div class="trend-pill">당근 직거래: <strong style="color:#c2410c;">${fmtKRW(dgPrice)}</strong></div>`;
+        }
+        chartColHtml = `<div>
+          <div class="chart-svg-wrap">${svgHtml}</div>
+          <div class="trend-kpi-row">${pills}</div>
+        </div>`;
+      }
+
+      let listingsColHtml = "";
+      if (listings.length > 0) {
+        const itemsHtml = listings.map(l => {
+          const cls = l.reserved ? "listing-chip reserved" : (l.used ? "listing-chip used" : "listing-chip");
+          const tag = l.reserved ? "예약" : (l.partial ? "부품" : (l.bundle ? "일괄" : (l.used ? "중고" : "미개봉")));
+          return `<a class="${cls}" href="${CAFE_ART + l.art}" target="_blank" rel="noopener noreferrer">
+            <span><strong>${tag} ${fmtKRW(l.price)}</strong></span>
+            <span class="listing-cond">${l.cond} ↗</span>
+          </a>`;
+        }).join("");
+        listingsColHtml = `<div class="inline-listings-panel">
+          <div class="inline-listings-title">🛒 꾸삐카페 개별 매물 (${listings.length}건 · 클릭 시 게시글 이동)</div>
+          <div class="inline-listings-wrap">${itemsHtml}</div>
+        </div>`;
+      } else {
+        listingsColHtml = `<div class="inline-listings-panel">
+          <div class="inline-listings-title">🛒 꾸삐카페 개별 매물</div>
+          <div style="font-size:0.76rem; color:var(--text-muted);">현재 판매 중인 단독 매물이 없습니다.</div>
+        </div>`;
+      }
+
+      const gridCls = (hasChart && listingsColHtml) ? "inline-drawer-grid" : "inline-drawer-grid single-col";
+      const colCount = tr.children.length || 14;
+      const newTr = document.createElement("tr");
+      newTr.className = "inline-trend-row";
+      newTr.dataset.trendId = id;
+      newTr.innerHTML = `<td colspan="${colCount}">
+        <div class="inline-trend-box">
+          <div class="inline-trend-head">
+            <span>📈 ${id} ${meta.name} — 시세 추이 &amp; 카페 개별 매물</span>
+            <button class="inline-trend-close" onclick="const p=this.closest('tr').previousElementSibling; if(p){const b=p.querySelector('.listing-open-btn'); if(b) b.classList.remove('is-open');} this.closest('tr').remove()">닫기 ✕</button>
+          </div>
+          <div class="${gridCls}">
+            ${chartColHtml}
+            ${listingsColHtml}
+          </div>
+        </div>
+      </td>`;
+      tr.insertAdjacentElement("afterend", newTr);
+    }
+
+    function openSetTrend(id) {
+      if (!window.LEGO_PRICE_HISTORY || !window.LEGO_PRICE_HISTORY.sets[id]) return;
+      const isMod = modularSets.some(m => m.id === id);
+      trendSelectScope = isMod ? "modular" : "all";
+      document.getElementById("trend-filter-mod")?.classList.toggle("active", trendSelectScope === "modular");
+      document.getElementById("trend-filter-all")?.classList.toggle("active", trendSelectScope === "all");
+      populateTrendSelect(id);
+      const box = document.getElementById("trends-toggle-box");
+      if (box) {
+        box.open = true;
+        saveUiState();
+        renderTotalTrendChart();
+        renderSetTrendChart();
+        box.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function buildLineChartSvg(dates, values, opts) {
+      const W = 560, H = (opts && opts.height) || 175, padL = 56, padR = 26, padT = 24, padB = 28;
+      const xInset = 20;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const validVals = values.filter(v => v != null);
+      if (opts.refLine != null) validVals.push(opts.refLine);
+      if (opts.daangnLine != null) validVals.push(opts.daangnLine);
+      if (validVals.length === 0) {
+        return `<div style="padding:24px; text-align:center; font-size:0.78rem; color:var(--text-muted);">표시할 시세 데이터가 없습니다.</div>`;
+      }
+      let minV = Math.min(...validVals);
+      let maxV = Math.max(...validVals);
+      if (minV === maxV) {
+        const pad = Math.max(Math.round(minV * 0.08), 10000);
+        minV = Math.max(0, minV - pad);
+        maxV = maxV + pad;
+      } else {
+        const span = maxV - minV;
+        minV = Math.max(0, minV - Math.round(span * 0.2));
+        maxV = maxV + Math.round(span * 0.22);
+      }
+      const xAt = (i) => dates.length === 1
+        ? padL + plotW / 2
+        : padL + xInset + (i / (dates.length - 1)) * (plotW - xInset * 2);
+      const yAt = (v) => padT + plotH - ((v - minV) / (maxV - minV)) * plotH;
+
+      const fmtShort = (v) => {
+        if (v >= 10000) return (v / 10000).toLocaleString("ko-KR", { maximumFractionDigits: 1 }) + "만";
+        return v.toLocaleString("ko-KR");
+      };
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="font-family:inherit;">`;
+      // Grid lines (4 steps)
+      for (let g = 0; g <= 4; g++) {
+        const gv = minV + ((maxV - minV) * g) / 4;
+        const gy = yAt(gv);
+        svg += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W - padR}" y2="${gy.toFixed(1)}" stroke="#e2e8f0" stroke-width="1" />`;
+        svg += `<text x="${padL - 7}" y="${(gy + 3).toFixed(1)}" text-anchor="end" font-size="8.5" fill="#64748b">${fmtShort(Math.round(gv))}</text>`;
+      }
+
+      // Reference line (MSRP)
+      if (opts.refLine != null) {
+        const ry = yAt(opts.refLine);
+        const rLabelY = (ry < padT + 14) ? (ry + 10) : (ry - 4);
+        svg += `<line x1="${padL}" y1="${ry.toFixed(1)}" x2="${W - padR}" y2="${ry.toFixed(1)}" stroke="#eab308" stroke-width="1.6" stroke-dasharray="5,3" />`;
+        svg += `<text x="${W - padR - 2}" y="${rLabelY.toFixed(1)}" text-anchor="end" font-size="8.2" font-weight="700" fill="#a16207">정가 ${fmtShort(opts.refLine)}</text>`;
+      }
+
+      // Daangn marker line (label placed BELOW the line so it never collides with data point labels above dots)
+      if (opts.daangnLine != null) {
+        const dy = yAt(opts.daangnLine);
+        const dLabelY = (dy > padT + plotH - 12) ? (dy - 4) : (dy + 10.5);
+        svg += `<line x1="${padL}" y1="${dy.toFixed(1)}" x2="${W - padR}" y2="${dy.toFixed(1)}" stroke="#ff6f0f" stroke-width="1.5" stroke-dasharray="3,3" />`;
+        svg += `<text x="${W - padR - 2}" y="${dLabelY.toFixed(1)}" text-anchor="end" font-size="8.2" font-weight="700" fill="#c2410c">당근 ${fmtShort(opts.daangnLine)}</text>`;
+      }
+
+      // Line segments (skip nulls cleanly)
+      let seg = [];
+      const segments = [];
+      values.forEach((v, i) => {
+        if (v != null) seg.push([xAt(i), yAt(v)]);
+        else if (seg.length) { segments.push(seg); seg = []; }
+      });
+      if (seg.length) segments.push(seg);
+
+      const lineColor = opts.color || "#0055bf";
+      segments.forEach(pts => {
+        if (pts.length >= 2) {
+          const d = pts.map((p, idx) => `${idx === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+          svg += `<path d="${d}" fill="none" stroke="${lineColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />`;
+        }
+      });
+
+      // Points & labels
+      dates.forEach((dt, i) => {
+        const cx = xAt(i);
+        svg += `<text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="8.8" font-weight="700" fill="#475569">${dt.slice(5)}</text>`;
+        const v = values[i];
+        if (v != null) {
+          const cy = yAt(v);
+          svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4" fill="#ffffff" stroke="${lineColor}" stroke-width="2.4" />`;
+          svg += `<text x="${cx.toFixed(1)}" y="${(cy - 8).toFixed(1)}" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f172a">${fmtShort(v)}</text>`;
+        } else {
+          const cy = padT + plotH - 8;
+          svg += `<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">품절</text>`;
+        }
+      });
+
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function renderTotalTrendChart() {
+      const hist = window.LEGO_PRICE_HISTORY;
+      const wrap = document.getElementById("total-trend-svg");
+      const kpis = document.getElementById("total-trend-kpis");
+      if (!hist || !wrap) return;
+
+      const vals = totalTrendMode === "common" ? hist.modularCommon17Total : hist.modularInStockTotal;
+      const sub = document.getElementById("total-trend-sub");
+      if (sub) {
+        sub.textContent = totalTrendMode === "common"
+          ? "전 기간 재고 유지 17종 동일 비교 (12/30 품절된 10197·10326 제외)"
+          : "당일 단독 판매중인 전체 모듈러 미개봉 최저가 합계 (재고 수: " + hist.modularInStockCount.join(" → ") + "종)";
+      }
+      wrap.innerHTML = buildLineChartSvg(hist.dates, vals, { color: totalTrendMode === "common" ? "#0055bf" : "#e3000b" });
+
+      const first = vals[0], latest = vals[vals.length - 1], delta = latest - first;
+      const deltaStr = (delta > 0 ? "+" : "") + fmtKRW(delta);
+      kpis.innerHTML = `
+        <div class="trend-pill">최초 (${hist.dates[0]}): <strong>${fmtKRW(first)}</strong></div>
+        <div class="trend-pill">최신 (${hist.dates[hist.dates.length - 1]}): <strong>${fmtKRW(latest)}</strong></div>
+        <div class="trend-pill">누적 변동: <strong style="color:${delta > 0 ? '#dc2626' : (delta < 0 ? '#15803d' : '#334155')};">${deltaStr}</strong></div>
+        <div class="trend-pill">누적 스냅샷: <strong>${hist.dates.length}일</strong></div>
+      `;
+    }
+
+    function renderSetTrendChart() {
+      const hist = window.LEGO_PRICE_HISTORY;
+      const sel = document.getElementById("trend-set-select");
+      const wrap = document.getElementById("set-trend-svg");
+      const kpis = document.getElementById("set-trend-kpis");
+      if (!hist || !sel || !wrap) return;
+
+      const id = sel.value;
+      const vals = hist.sets[id] || [];
+      const meta = getSetMetaForTrend(id);
+      const mkt = getExtraMarketData(id);
+      const dgPrice = (mkt && mkt.daangn && mkt.daangn.price) ? mkt.daangn.price : null;
+
+      wrap.innerHTML = buildLineChartSvg(hist.dates, vals, {
+        color: "#0055bf",
+        refLine: meta.msrp || null,
+        daangnLine: dgPrice
+      });
+
+      const valid = vals.filter(v => v != null);
+      const first = valid.length ? valid[0] : null;
+      const latest = vals[vals.length - 1];
+      let pills = `<div class="trend-pill">정가/출시가: <strong>${meta.msrp ? fmtKRW(meta.msrp) : "-"}</strong></div>`;
+      pills += `<div class="trend-pill">최신 카페 미개봉: <strong style="color:${latest == null ? '#dc2626' : 'var(--lego-blue)'};">${latest != null ? fmtKRW(latest) : "품절"}</strong></div>`;
+      if (first != null && latest != null) {
+        const d = latest - first;
+        pills += `<div class="trend-pill">최초 대비: <strong style="color:${d > 0 ? '#dc2626' : (d < 0 ? '#15803d' : '#334155')};">${d >= 0 ? "+" : ""}${fmtKRW(d)}</strong></div>`;
+      }
+      if (meta.msrp && latest != null) {
+        const pct = Math.round(((latest - meta.msrp) / meta.msrp) * 100);
+        pills += `<div class="trend-pill">정가 대비: <strong style="color:${pct > 0 ? '#dc2626' : '#15803d'};">${pct > 0 ? "+" : ""}${pct}%</strong></div>`;
+      }
+      if (dgPrice) {
+        pills += `<div class="trend-pill">당근 최저가: <strong style="color:#c2410c;">${fmtKRW(dgPrice)}</strong></div>`;
+      }
+      kpis.innerHTML = pills;
+    }
+
+    function renderTrendChanges() {
+      const hist = window.LEGO_PRICE_HISTORY;
+      const box = document.getElementById("trend-changes-list");
+      if (!hist || !box || hist.dates.length < 2) return;
+
+      const idxNow = hist.dates.length - 1;
+      const idxPrev = idxNow - 1;
+      const changes = [];
+      Object.entries(hist.sets).forEach(([id, arr]) => {
+        const prev = arr[idxPrev], now = arr[idxNow];
+        if (prev !== now) {
+          const meta = getSetMetaForTrend(id);
+          if (prev != null && now == null) {
+            changes.push(`<button class="pill-btn" style="border-color:#fca5a5; background:#fef2f2; color:#b91c1c;" onclick="openSetTrend('${id}')">🔴 ${id} ${meta.name}: 품절 (${fmtKRW(prev)} → 품절)</button>`);
+          } else if (prev == null && now != null) {
+            changes.push(`<button class="pill-btn" style="border-color:#86efac; background:#f0fdf4; color:#15803d;" onclick="openSetTrend('${id}')">🟢 ${id} ${meta.name}: 재입고 (${fmtKRW(now)})</button>`);
+          } else if (prev != null && now != null) {
+            const diff = now - prev;
+            const up = diff > 0;
+            changes.push(`<button class="pill-btn" style="border-color:${up ? '#fde68a' : '#86efac'}; background:${up ? '#fffbeb' : '#f0fdf4'}; color:${up ? '#b45309' : '#15803d'};" onclick="openSetTrend('${id}')">${up ? "🔺" : "🔻"} ${id} ${meta.name}: ${fmtKRW(prev)} → ${fmtKRW(now)} (${diff > 0 ? "+" : ""}${fmtKRW(diff)})</button>`);
+          }
+        }
+      });
+      box.innerHTML = changes.length
+        ? changes.join("")
+        : `<span style="font-size:0.84rem; color:var(--text-muted);">직전 업데이트(${hist.dates[idxPrev]}) 대비 가격·재고 변동이 없습니다.</span>`;
+    }
+
+    function initTrendsTab() {
+      const hist = window.LEGO_PRICE_HISTORY;
+      if (!hist) return;
+      const badge = document.getElementById("trends-tab-count");
+      if (badge) badge.textContent = `${hist.dates.length}일 누적`;
+      const box = document.getElementById("trends-toggle-box");
+      if (box) {
+        if (savedUiState.trendsOpen) box.open = true;
+        box.addEventListener("toggle", () => saveUiState());
+      }
+      populateTrendSelect();
+      renderTotalTrendChart();
+      renderSetTrendChart();
+      renderTrendChanges();
+    }
+
+    function renderDealsTable() {
+      const deals = Array.isArray(window.LEGO_DEAL_ALERTS) ? window.LEGO_DEAL_ALERTS : [];
+      const tabBadge = document.getElementById("deals-tab-count");
+      if (tabBadge) tabBadge.textContent = deals.length + "건";
+      const kpiCnt = document.getElementById("deals-kpi-count");
+      if (kpiCnt) kpiCnt.textContent = deals.length + "건";
+
+      const dates = Array.from(new Set(deals.map(d => d.date))).sort().reverse();
+      const latestDate = dates[0] || "-";
+      const latestCnt = deals.filter(d => d.date === latestDate).length;
+      const totalSav = deals.reduce((acc, d) => acc + Math.max(0, (d.prevPrice || 0) - (d.newPrice || 0)), 0);
+
+      const kpiLatest = document.getElementById("deals-kpi-latest");
+      if (kpiLatest) kpiLatest.textContent = latestDate;
+      const kpiLatestSub = document.getElementById("deals-kpi-latest-sub");
+      if (kpiLatestSub) kpiLatestSub.textContent = latestDate !== "-" ? `${latestDate} 포착 ${latestCnt}건` : "기록 없음";
+      const kpiSav = document.getElementById("deals-kpi-savings");
+      if (kpiSav) kpiSav.textContent = "-" + fmtKRW(totalSav);
+
+      const dateSel = document.getElementById("deals-date-select");
+      if (dateSel && dateSel.options.length <= 1) {
+        dates.forEach(dt => {
+          const opt = document.createElement("option");
+          opt.value = dt;
+          opt.textContent = dt;
+          dateSel.appendChild(opt);
+        });
+      }
+
+      const fDate = dateSel ? dateSel.value : "all";
+      const fCh = document.getElementById("deals-ch-select")?.value || "all";
+      const q = (document.getElementById("deals-search-input")?.value || "").trim().toLowerCase();
+      const tbody = document.getElementById("deals-tbody");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+
+      const filtered = deals.filter(d => {
+        if (fDate !== "all" && d.date !== fDate) return false;
+        if (fCh !== "all" && d.channel !== fCh) return false;
+        if (q && !(d.id.includes(q) || (d.name || "").toLowerCase().includes(q) || (d.note || "").toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="center" style="padding:28px; color:var(--text-muted);">조건에 맞는 최저가 알림 기록이 없습니다.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach(d => {
+        const diff = (d.prevPrice && d.newPrice != null) ? (d.newPrice - d.prevPrice) : null;
+        const pct = (diff != null && d.prevPrice) ? Math.round((diff / d.prevPrice) * 100) : null;
+        const chTagCls = d.channel.includes("당근") ? "mkt-dg" : (d.channel.includes("쿠팡") ? "mkt-cp" : "lt-llg");
+        const tempBadge = d.temp != null ? `<span class="mkt-tag" style="background:#dcfce7; color:#15803d; margin-left:3px;">${d.temp}°C</span>` : "";
+        const imgUrl = setImages[d.id] || (wishlistItems.find(w => w.id === d.id)?.img) || null;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="center"><strong>${d.date}</strong></td>
+          <td class="center">${buildThumbHtml(d.id, d.name, imgUrl)}</td>
+          <td class="td-name">
+            <span class="set-id">${d.id}</span>
+            <span class="set-name">${d.name}</span>
+          </td>
+          <td class="center">
+            <div><span class="mkt-tag ${chTagCls}">${d.channel}</span>${tempBadge}</div>
+            <div class="price-sub">${d.area || ""}</div>
+          </td>
+          <td class="num">
+            <div class="price-main" style="color:var(--text-muted); text-decoration:line-through;">${fmtKRW(d.prevPrice)}</div>
+            <div class="price-sub">${d.prevSource || ""}</div>
+          </td>
+          <td class="num">
+            <div class="price-main" style="color:#dc2626;">${fmtKRW(d.newPrice)}</div>
+          </td>
+          <td class="center">
+            ${diff != null ? `<span class="badge badge-in">${pct}%</span><div class="price-sub">${fmtKRW(diff)}</div>` : "-"}
+          </td>
+          <td class="center">${buildMsrpDiffHtml(d.msrp, d.newPrice)}</td>
+          <td style="text-align:left; font-size:0.72rem; color:#334155;">${d.note || "-"}</td>
+          <td class="center">
+            <a class="listing-chip" style="display:inline-flex; white-space:nowrap;" href="${d.url}" target="_blank" rel="noopener noreferrer">보러가기 ↗</a>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
     initWishlistKpis();
     updateModularSortUI();
     updateWlSortUI();
@@ -4089,6 +5279,8 @@
     renderWishlistTable();
     recalcWishlist();
     renderOwnedTable();
+    renderDealsTable();
+    initTrendsTab();
     applyPageZoom();
     syncFromServerJson(false);
   </script>
