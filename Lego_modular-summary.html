@@ -457,12 +457,12 @@
     tbody tr.owned-row {
       background: #f1f5f9 !important;
     }
-    tbody tr.owned-row td:not(.owned-cell) {
+    tbody tr.owned-row td:not(.owned-cell):not(.plan-cell) {
       filter: blur(1.5px);
       opacity: 0.48;
       transition: filter 0.18s ease, opacity 0.18s ease;
     }
-    tbody tr.owned-row:hover td:not(.owned-cell) {
+    tbody tr.owned-row:hover td:not(.owned-cell):not(.plan-cell) {
       filter: blur(0.4px);
       opacity: 0.78;
     }
@@ -2059,6 +2059,36 @@
       border-color: #fdba74;
       color: #c2410c;
     }
+    .plan-price-input {
+      width: 98px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 4px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 5px;
+      background: #ffffff;
+      color: #334155;
+      text-align: right;
+      box-sizing: border-box;
+      font-variant-numeric: tabular-nums;
+    }
+    .plan-price-input::placeholder {
+      color: #94a3b8;
+      font-weight: 500;
+      text-align: center;
+    }
+    .plan-price-input:focus {
+      outline: none;
+      border-style: solid;
+      border-color: var(--lego-blue);
+      box-shadow: 0 0 0 2px rgba(0, 85, 191, 0.14);
+    }
+    .plan-price-input.has-paid {
+      border-style: solid;
+      border-color: #10b981;
+      background: #ecfdf5;
+      color: #065f46;
+    }
     .plan-summary-cards {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3112,7 +3142,7 @@
       itemLocations = JSON.parse(localStorage.getItem(LOCATION_KEY) || "{}") || {};
     } catch (e) { itemLocations = {}; }
 
-    let modularPlans = {}; // { [id]: { year: "2027", month: "3", method: "베네피아" | "네이버" | "현금" } }
+    let modularPlans = {}; // { [id]: { year: "2027", month: "3", method: "베네피아" | "네이버" | "현금", paidPrice: 250000 } }
     try {
       modularPlans = JSON.parse(localStorage.getItem(MODULAR_PLAN_KEY) || "{}") || {};
     } catch (e) { modularPlans = {}; }
@@ -3122,19 +3152,26 @@
     }
 
     function setModularPlan(id, field, value) {
-      if (!modularPlans[id]) modularPlans[id] = { year: "", month: "", method: "" };
-      modularPlans[id][field] = value;
-      if (!modularPlans[id].year && !modularPlans[id].month && !modularPlans[id].method) delete modularPlans[id];
+      if (!modularPlans[id]) modularPlans[id] = { year: "", month: "", method: "", paidPrice: "" };
+      if (field === "paidPrice") {
+        const cleaned = String(value || "").replace(/[^0-9]/g, "");
+        modularPlans[id].paidPrice = cleaned ? Number(cleaned) : "";
+      } else {
+        modularPlans[id][field] = value;
+      }
+      const p = modularPlans[id];
+      if (!p.year && !p.month && !p.method && !p.paidPrice) delete modularPlans[id];
       saveModularPlans();
       renderModularPlanSummary();
       if (modularSorts.includes("plan_year")) renderTable();
     }
 
     function buildModularPlanHtml(id) {
-      const plan = modularPlans[id] || { year: "", month: "", method: "" };
+      const plan = modularPlans[id] || { year: "", month: "", method: "", paidPrice: "" };
       const yr = plan.year || "";
       const mo = plan.month || "";
       const md = plan.method || "";
+      const paid = (plan.paidPrice !== undefined && plan.paidPrice !== null && plan.paidPrice !== "") ? Number(plan.paidPrice) : "";
       const years = ["2026", "2027", "2028", "2029", "2030", "2031", "2032", "2033", "2034", "2035"];
       const yearOpts = `<option value="">연도</option>` + years.map(y =>
         `<option value="${y}" ${yr === y ? "selected" : ""}>${y}년</option>`
@@ -3150,14 +3187,19 @@
       const mCls = md === "베네피아" ? "plan-method-benepia" : (md === "네이버" ? "plan-method-naver" : (md === "현금" ? "plan-method-cash" : ""));
       return `<div class="plan-cell-wrap">
         <div class="plan-ym-row">
-          <select class="plan-select plan-year ${yr ? "has-val" : ""}" onchange="setModularPlan('${id}','year',this.value); this.classList.toggle('has-val', !!this.value);" title="구매 예정 연도">${yearOpts}</select>
-          <select class="plan-select plan-month ${mo ? "has-val" : ""}" onchange="setModularPlan('${id}','month',this.value); this.classList.toggle('has-val', !!this.value);" title="구매 예정 월">${monthOpts}</select>
+          <select class="plan-select plan-year ${yr ? "has-val" : ""}" onchange="setModularPlan('${id}','year',this.value); this.classList.toggle('has-val', !!this.value);" title="구매(예정) 연도">${yearOpts}</select>
+          <select class="plan-select plan-month ${mo ? "has-val" : ""}" onchange="setModularPlan('${id}','month',this.value); this.classList.toggle('has-val', !!this.value);" title="구매(예정) 월">${monthOpts}</select>
         </div>
         <select class="plan-select ${mCls}" onchange="setModularPlan('${id}','method',this.value); this.className='plan-select '+(this.value==='베네피아'?'plan-method-benepia':(this.value==='네이버'?'plan-method-naver':(this.value==='현금'?'plan-method-cash':'')));" title="결제 수단 (베네피아/네이버/현금)">${methodOpts}</select>
+        <input type="text" inputmode="numeric" class="plan-price-input ${paid !== "" ? "has-paid" : ""}" placeholder="실구매가(원)" value="${paid !== "" ? fmtNum(paid) : ""}" onchange="setModularPlan('${id}','paidPrice',this.value); const n=this.value.replace(/[^0-9]/g,''); this.value=n?Number(n).toLocaleString('ko-KR'):''; this.classList.toggle('has-paid', !!n);" title="실제 구매 가격 (원 단위 숫자 입력 · 입력 시 예상가 대신 실구매가로 합산)" />
       </div>`;
     }
 
     function getBestPlanPrice(s) {
+      const plan = modularPlans[s.id];
+      if (plan && plan.paidPrice && Number(plan.paidPrice) > 0) {
+        return Number(plan.paidPrice);
+      }
       const st = getPriceStats(s);
       const allowUsed = (priceMode === "all_min");
       if (priceMode === "msrp") return s.msrp || null;
@@ -3167,7 +3209,6 @@
       const wfP = getWelfarePrice(s.id);
       const wlItem = Array.isArray(window.WISHLIST_ITEMS) ? window.WISHLIST_ITEMS.find(w => w.id === s.id) : null;
       const naverP = (wlItem && wlItem.naver && isPurchasableStatus(wlItem.naver.status)) ? wlItem.naver.price : null;
-      const plan = modularPlans[s.id];
 
       // Channel-aware pricing:
       // - 베네피아: SSG(복지몰) 정품가 우선
@@ -3202,20 +3243,22 @@
       if (!box) return;
       const byYear = new Map();
       modularSets.forEach(s => {
-        if (ownedSet.has(s.id)) return;
         const plan = modularPlans[s.id];
-        if (!plan || (!plan.year && !plan.month && !plan.method)) return;
+        if (!plan || (!plan.year && !plan.month && !plan.method && !plan.paidPrice)) return;
+        const isOwned = ownedSet.has(s.id);
+        const hasPaid = !!(plan.paidPrice && Number(plan.paidPrice) > 0);
         const yKey = plan.year || "연도 미정";
         if (!byYear.has(yKey)) {
-          byYear.set(yKey, { count: 0, total: 0, byMethod: { "베네피아": 0, "네이버": 0, "현금": 0, "미정": 0 }, items: [] });
+          byYear.set(yKey, { count: 0, paidCount: 0, total: 0, byMethod: { "베네피아": 0, "네이버": 0, "현금": 0, "미정": 0 }, items: [] });
         }
         const g = byYear.get(yKey);
         const p = getBestPlanPrice(s) || 0;
         g.count++;
+        if (isOwned || hasPaid) g.paidCount++;
         g.total += p;
         const mKey = plan.method || "미정";
         g.byMethod[mKey] = (g.byMethod[mKey] || 0) + p;
-        g.items.push({ id: s.id, name: s.name, month: plan.month ? Number(plan.month) : 99, method: mKey, price: p });
+        g.items.push({ id: s.id, name: s.name, month: plan.month ? Number(plan.month) : 99, method: mKey, price: p, isPaid: (isOwned || hasPaid) });
       });
 
       if (byYear.size === 0) {
@@ -3278,7 +3321,7 @@
           const fmtShortMan = (p) => p ? ((p / 10000).toFixed(p % 10000 === 0 ? 0 : 1) + "만") : "-";
           const renderCellItems = (arr) => {
             if (!arr || arr.length === 0) return `<span style="color:#cbd5e1;">-</span>`;
-            return arr.map(it => `<div class="pm-cell-entry"><span><strong>${it.id}</strong> ${it.name}</span><span class="pm-cell-price">${fmtKRW(it.price)}</span></div>`).join("");
+            return arr.map(it => `<div class="pm-cell-entry"><span>${it.isPaid ? "✅ " : ""}<strong>${it.id}</strong> ${it.name}</span><span class="pm-cell-price" style="${it.isPaid ? "color:#059669;" : ""}">${fmtKRW(it.price)}</span></div>`).join("");
           };
           const matrixRowsHtml = sortedMonths.map(mKey => {
             const row = byMonth.get(mKey);
@@ -4553,7 +4596,7 @@
           <td class="num col-light ${hasLightKit(s.id) ? "has-light" : ""}">${buildLightKitHtml(s.id)}</td>
           <td class="center">${msrpDiffHtml}</td>
           <td class="listings-cell">${chipsHtml}</td>
-          <td class="center">${buildModularPlanHtml(s.id)}</td>
+          <td class="center plan-cell">${buildModularPlanHtml(s.id)}</td>
         `;
         tbody.appendChild(tr);
       });

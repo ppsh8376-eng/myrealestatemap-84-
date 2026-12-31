@@ -60,7 +60,7 @@ window.LEGO_PRICE_HISTORY = {
     "77238": [45000, 45000, 45000, 45000, 45000],
     "77243": [null, null, 22500, 22500, 22500],
     "77259": [31000, 31000, 31000, 31000, 31000],
-    "77984": [230000, 230000, 230000, 230000, 230000],
+    "77984": [230000, 230000, 230000, 230000, 190000],
     "77985": [140000, 140000, 140000, 140000, 140000],
     "21350": [null, null, null, null, null],
     "75810": [null, null, null, null, null]
@@ -296,6 +296,20 @@ window.LEGO_EXTRA_MARKETS = {
 
 // New lowest-price / hot-deal alerts logged on each update (newest first)
 window.LEGO_DEAL_ALERTS = [
+  {
+    date: "2026-12-31",
+    id: "77984",
+    name: "Jurassic Park Jeep® Wrangler",
+    channel: "꾸삐카페",
+    area: "안전거래(택배)",
+    temp: null,
+    prevPrice: 230000,
+    prevSource: "기존 꾸삐카페 최저 (#162270)",
+    newPrice: 190000,
+    msrp: 299900,
+    note: "미개봉 카톤보관 · 기존 최저(23만) 대비 4만원↓ (정가比 -37%)",
+    url: "https://cafe.naver.com/f-e/cafes/31211569/articles/164997"
+  },
   {
     date: "2026-12-31",
     id: "10246",

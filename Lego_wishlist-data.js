@@ -711,7 +711,8 @@ window.WISHLIST_ITEMS = [
     img: "https://www.lego.com/cdn/cs/set/assets/blt31bfdc5e1390b67b/blta3f06da64c7b7d72-77984_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
     naver: null,
     lego: { price: 299900, salePrice: 239920, status: "구매 가능", badge: "독점제품·포인트2배", url: "https://www.lego.com/ko-kr/product/jurassic-park-jeep-wrangler-77984" },
-    cafe: { stock: 1, listings: [
+    cafe: { stock: 2, listings: [
+      { art: "164997", price: 190000, cond: "미개봉(카톤보관)", used: false, reserved: false },
       { art: "162270", price: 230000, cond: "미개봉", used: false, reserved: false }
     ]}
   },
