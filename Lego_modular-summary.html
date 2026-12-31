@@ -1455,6 +1455,96 @@
     }
     .trend-jump-btn:hover { background: #e0f2fe; border-color: #38bdf8; }
 
+    /* Monthly Purchase Recommender Box */
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 960px) {
+      .rec-grid { grid-template-columns: 1fr; }
+    }
+    .rec-card {
+      background: #fcfcfd;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rec-card.rec-now {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+    .rec-card.rec-save {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+    .rec-card.rec-rule {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    .rec-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #1e293b;
+    }
+    .rec-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(15,23,42,0.08);
+      border-radius: 7px;
+      padding: 6px 9px;
+      font-size: 0.74rem;
+    }
+    .rec-item-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .rec-item-title {
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .rec-item-sub {
+      font-size: 0.66rem;
+      color: #475569;
+    }
+    .rec-item-price {
+      text-align: right;
+      white-space: nowrap;
+      font-weight: 800;
+      color: #dc2626;
+      font-size: 0.76rem;
+    }
+    .rec-budget-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.76rem;
+    }
+    .rec-budget-input {
+      width: 92px;
+      padding: 4px 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
     /* Compact Collapsible Price Trend Toggle Box */
     details.trend-toggle-box {
       background: var(--surface);
@@ -1885,6 +1975,31 @@
         <span class="sync-toast" id="sync-toast">PC 자동저장 활성 · GitHub에 Lego_user-state.json을 함께 올리면 모바일에서도 자동 반영됩니다</span>
       </div>
     </header>
+
+    <!-- Compact Collapsible Monthly Purchase Recommender (Linked to Asset Simulator 250~300만원/년 Rule) -->
+    <details id="rec-toggle-box" class="trend-toggle-box" open>
+      <summary>
+        <span class="trend-summary-left">
+          <span class="trend-summary-arrow">▶</span>
+          <span>🎯 이번 달 레고 구매 추천 (연 250~300만 한도 연동)</span>
+          <span class="tab-count" id="rec-budget-badge">가용 25만원</span>
+        </span>
+        <span class="trend-summary-right" id="rec-summary-preview">단종예정 · 급매 · 0~1순위 모듈러 자동 분석 · 건너뛰고 모으기 시뮬레이션</span>
+      </summary>
+      <div class="trend-toggle-body">
+        <div class="rec-budget-bar">
+          <strong>💰 현재 가용 예산:</strong>
+          <input type="number" id="rec-budget-input" class="rec-budget-input" value="250000" step="50000" min="50000" onchange="onRecBudgetChange()" />
+          <span>원</span>
+          <button class="pill-btn" style="padding:3px 8px; font-size:0.71rem;" onclick="setRecBudget(200000)">1개월(20만)</button>
+          <button class="pill-btn" style="padding:3px 8px; font-size:0.71rem;" onclick="setRecBudget(250000)">1개월(25만)</button>
+          <button class="pill-btn" style="padding:3px 8px; font-size:0.71rem;" onclick="setRecBudget(500000)">2개월 적립(50만)</button>
+          <button class="pill-btn" style="padding:3px 8px; font-size:0.71rem;" onclick="setRecBudget(750000)">3개월 적립(75만)</button>
+          <span style="margin-left:auto; color:var(--text-muted); font-size:0.71rem;">※ 자산 성장 시뮬레이터 기준: 월 20~25만 (연 250~300만 한도 · 미개봉 보관 우선)</span>
+        </div>
+        <div class="rec-grid" id="rec-cards-grid"></div>
+      </div>
+    </details>
 
     <!-- Compact Collapsible MISB Price Trends Box -->
     <details id="trends-toggle-box" class="trend-toggle-box">
@@ -3583,10 +3698,11 @@
         if (b === "unassigned") return -1;
         return a - b;
       });
+      const topNumKey = keys.find(k => k !== "unassigned");
       container.innerHTML = keys.map(k => {
         const g = groups.get(k);
         const label = k === "unassigned" ? "우선순위 미지정" : `${k}순위`;
-        const cls = k === 1 ? "p-card p-top" : (k === "unassigned" ? "p-card p-unassigned" : "p-card");
+        const cls = (k !== "unassigned" && k === topNumKey) ? "p-card p-top" : (k === "unassigned" ? "p-card p-unassigned" : "p-card");
         return `<div class="${cls}">
           <div class="p-card-head">
             <span>${label}</span>
@@ -3667,6 +3783,11 @@
           }
         });
       }
+      let topModGroupKey = null;
+      if (groupByPriorityMod) {
+        const modNumKeys = Object.keys(modGroupTotals).filter(k => k !== "unassigned").map(Number);
+        if (modNumKeys.length) topModGroupKey = String(Math.min(...modNumKeys));
+      }
       let lastModGroup = null;
 
       list.forEach(s => {
@@ -3678,7 +3799,7 @@
           const gInfo = modGroupTotals[gKey];
           const gLabel = gKey === "unassigned" ? "우선순위 미지정" : `${gKey}순위`;
           const gTr = document.createElement("tr");
-          gTr.className = "priority-group-row" + (gKey === "1" ? " p-group-1" : "");
+          gTr.className = "priority-group-row" + (gKey === topModGroupKey ? " p-group-1" : "");
           gTr.onclick = () => togglePriorityGroup("modular", gKey);
           gTr.innerHTML = `<td colspan="15"><div class="pg-header-flex">
             <div class="pg-left">
@@ -4167,6 +4288,11 @@
           }
         });
       }
+      let topWlGroupKey = null;
+      if (groupByPriorityWl) {
+        const wlNumKeys = Object.keys(wlGroupTotals).filter(k => k !== "unassigned").map(Number);
+        if (wlNumKeys.length) topWlGroupKey = String(Math.min(...wlNumKeys));
+      }
       let lastWlGroup = null;
 
       list.forEach(item => {
@@ -4178,7 +4304,7 @@
           const gInfo = wlGroupTotals[gKey];
           const gLabel = gKey === "unassigned" ? "우선순위 미지정" : `${gKey}순위`;
           const gTr = document.createElement("tr");
-          gTr.className = "priority-group-row" + (gKey === "1" ? " p-group-1" : "");
+          gTr.className = "priority-group-row" + (gKey === topWlGroupKey ? " p-group-1" : "");
           gTr.onclick = () => togglePriorityGroup("wishlist", gKey);
           gTr.innerHTML = `<td colspan="14"><div class="pg-header-flex">
             <div class="pg-left">
@@ -4786,6 +4912,7 @@
       recalcWishlist();
       renderOwnedTable();
       renderDealsTable();
+      if (typeof renderMonthlyRecommendations === "function") renderMonthlyRecommendations();
       showSyncToast(`✅ ${sourceLabel} 완료 (${data.savedAt ? data.savedAt.slice(0, 16).replace("T", " ") : "방금"})`);
       return true;
     }
@@ -5430,6 +5557,144 @@
       });
     }
 
+    // ==================== MONTHLY PURCHASE RECOMMENDER ====================
+    const REC_BUDGET_KEY = "lego_tracker_rec_budget_v1";
+
+    function setRecBudget(val) {
+      const inp = document.getElementById("rec-budget-input");
+      if (inp) inp.value = String(val);
+      onRecBudgetChange();
+    }
+
+    function onRecBudgetChange() {
+      const val = Number(document.getElementById("rec-budget-input")?.value) || 250000;
+      try { localStorage.setItem(REC_BUDGET_KEY, String(val)); } catch (e) {}
+      renderMonthlyRecommendations();
+    }
+
+    function renderMonthlyRecommendations() {
+      const grid = document.getElementById("rec-cards-grid");
+      if (!grid) return;
+      const savedBudget = Number(localStorage.getItem(REC_BUDGET_KEY) || "250000");
+      const inp = document.getElementById("rec-budget-input");
+      if (inp && document.activeElement !== inp) inp.value = String(savedBudget);
+      const budget = Number(inp?.value) || savedBudget || 250000;
+
+      const badge = document.getElementById("rec-budget-badge");
+      if (badge) badge.textContent = `가용 ${(budget / 10000).toFixed(0)}만원`;
+
+      const alertIds = new Set((window.LEGO_DEAL_ALERTS || []).map(a => a.id));
+      const candidates = [];
+
+      wishlistItems.forEach(item => {
+        if (ownedSet.has(item.id)) return;
+        const pRaw = priorities.wishlist[item.id] !== undefined ? priorities.wishlist[item.id] : priorities.modular[item.id];
+        const prio = (pRaw !== undefined && pRaw !== null && pRaw !== "") ? Number(pRaw) : 99;
+        if (prio > 1) return; // Focus on top priorities (0순위 · 1순위) per Asset Simulator rule
+
+        const st = getWlCafeStats(item);
+        const naverP = (item.naver && isPurchasableStatus(item.naver.status)) ? item.naver.price : null;
+        const legoP = (item.lego && isPurchasableStatus(item.lego.status)) ? (item.lego.salePrice || item.lego.price) : null;
+        const cafeP = st.newMin;
+        const daangnP = getDaangnPrice(item.id, false);
+        const coupangP = getCoupangPrice(item.id);
+
+        const chList = [
+          { ch: "당근 직거래", p: daangnP, url: getExtraMarketData(item.id)?.daangn?.url },
+          { ch: "꾸삐카페", p: cafeP, url: (item.cafe && item.cafe.listings && item.cafe.listings.find(l => !l.used && !l.reserved)) ? (CAFE_ART + item.cafe.listings.find(l => !l.used && !l.reserved).art) : null },
+          { ch: "쿠팡 로켓", p: coupangP, url: getExtraMarketData(item.id)?.coupang?.url },
+          { ch: "네이버", p: naverP, url: item.naver?.url },
+          { ch: "레고 공홈", p: legoP, url: item.lego?.url }
+        ].filter(x => x.p != null);
+        if (chList.length === 0) return;
+
+        chList.sort((a, b) => a.p - b.p);
+        const best = chList[0];
+        const msrp = (item.lego && item.lego.price) ? item.lego.price : (item.msrp || naverP || null);
+        const discountPct = msrp ? Math.round(((best.p - msrp) / msrp) * 100) : 0;
+
+        const statusTxt = `${item.lego?.status || ""} ${item.lego?.badge || ""}`;
+        const isRetiring = item.id === "10326" || statusTxt.includes("곧 단종") || statusTxt.includes("단종 예정");
+        const isRetired = (!isRetiring) && (statusTxt.includes("단종") || (item.isModular && Number(modularSets.find(m => m.id === item.id)?.year || 9999) <= 2023));
+        const isHotDeal = alertIds.has(item.id);
+
+        let score = 0;
+        const reasons = [];
+        if (prio === 0) { score += 35; reasons.push("0순위 모듈러"); }
+        else { score += 20; reasons.push("1순위"); }
+        if (isRetiring) { score += 45; reasons.push("단종예정"); }
+        else if (isRetired && discountPct <= 10) { score += 40; reasons.push("단종·정가급"); }
+        else if (isRetired) { score += 15; reasons.push("단종"); }
+        if (isHotDeal) { score += 25; reasons.push("최근 급매"); }
+        if (discountPct <= -15) { score += 30; reasons.push(`정가대비 ${discountPct}%`); }
+        else if (discountPct < 0) { score += 15; reasons.push(`정가대비 ${discountPct}%`); }
+
+        candidates.push({
+          id: item.id, name: item.name, prio, price: best.p, channel: best.ch, url: best.url,
+          msrp, discountPct, score, reasons: reasons.slice(0, 3).join(" · "), isRetiring, isRetired
+        });
+      });
+
+      const affordable = candidates.filter(c => c.price <= budget).sort((a, b) => b.score - a.score || a.price - b.price);
+      const saveTargets = candidates.filter(c => c.price > budget && c.price <= Math.max(budget + 300000, 550000)).sort((a, b) => b.score - a.score || a.price - b.price);
+
+      const renderRecItem = (c, extraTag) => `
+        <div class="rec-item-row">
+          <div class="rec-item-left">
+            <div class="rec-item-title">${c.id} ${c.name.replace(" (모듈러)", "")} ${extraTag || ""}</div>
+            <div class="rec-item-sub">${c.channel} · ${c.reasons}</div>
+          </div>
+          <div class="rec-item-price">
+            ${c.url ? `<a href="${c.url}" target="_blank" rel="noopener noreferrer" style="color:#dc2626;">${fmtKRW(c.price)} ↗</a>` : fmtKRW(c.price)}
+          </div>
+        </div>`;
+
+      const nowHtml = affordable.length
+        ? affordable.slice(0, 3).map((c, idx) => renderRecItem(c, idx === 0 ? `<span class="badge badge-in" style="font-size:0.6rem;">BEST</span>` : "")).join("")
+        : `<div class="rec-item-sub" style="padding:8px 0;">현재 가용 예산(${fmtKRW(budget)}) 내 0~1순위 추천 매물이 없습니다. 이번 달은 건너뛰고 다음 달로 이월해 보세요!</div>`;
+
+      const saveHtml = saveTargets.length
+        ? saveTargets.slice(0, 3).map(c => {
+            const need = c.price - budget;
+            const months = Math.ceil(need / 250000);
+            return renderRecItem(c, `<span class="badge badge-res" style="font-size:0.6rem;">+${months}개월(+${(need/10000).toFixed(0)}만)</span>`);
+          }).join("")
+        : `<div class="rec-item-sub" style="padding:8px 0;">현재 예산으로 주요 목표 매물을 바로 노릴 수 있습니다!</div>`;
+
+      const topSave = saveTargets[0];
+      const strategyTip = topSave
+        ? `이번 달을 건너뛰고 <strong>${Math.ceil(topSave.price / 250000)}개월치(${fmtKRW(Math.ceil(topSave.price / 250000) * 250000)})</strong>를 모으면 <strong>${topSave.id} ${topSave.name.replace(" (모듈러)", "")} (${fmtKRW(topSave.price)})</strong>를 한 번에 확보할 수 있습니다.`
+        : `현재 예산 안에서 0~1순위 급매 1개를 미개봉(MISB)으로 확보하는 전략이 유리합니다.`;
+
+      grid.innerHTML = `
+        <div class="rec-card rec-now">
+          <div class="rec-card-head">
+            <span>🔥 이번 달 즉시 추천 (${(budget/10000).toFixed(0)}만원 이내)</span>
+            <span class="badge badge-in">${affordable.length}종 가능</span>
+          </div>
+          ${nowHtml}
+        </div>
+        <div class="rec-card rec-save">
+          <div class="rec-card-head">
+            <span>⏳ 건너뛰고 모아서 노릴 추천 (이월 적립)</span>
+            <span class="badge badge-res">고가·단종예정</span>
+          </div>
+          ${saveHtml}
+        </div>
+        <div class="rec-card rec-rule">
+          <div class="rec-card-head">
+            <span>📌 자산 시뮬레이터 연동 가이드</span>
+            <span class="badge badge-type">연 250~300만</span>
+          </div>
+          <div style="font-size:0.74rem; color:#1e3a8a; line-height:1.45;">
+            • ${strategyTip}<br>
+            • <strong>전세·이사 구간</strong>: 상시판매 2~4순위는 보류, <strong>0~1순위 단종임박·급매 미개봉(MISB)</strong>만 보관 권장.<br>
+            • <strong>원베일리 도달 영향 0%</strong>: 월 20~25만 원 캡 유지 시 장기 복리 궤적에 지장 없음.
+          </div>
+        </div>
+      `;
+    }
+
     initWishlistKpis();
     updateModularSortUI();
     updateWlSortUI();
@@ -5440,6 +5705,7 @@
     recalcWishlist();
     renderOwnedTable();
     renderDealsTable();
+    renderMonthlyRecommendations();
     initTrendsTab();
     applyPageZoom();
     syncFromServerJson(false);
