@@ -268,6 +268,48 @@
       border: 1px solid var(--border);
     }
 
+    /* Sticky Summary Dock (wraps calc-bar + priority + yearly plan together) */
+    .sticky-summary-dock {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(245, 247, 250, 0.97);
+      backdrop-filter: blur(8px);
+      padding: 6px 0 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(203, 213, 225, 0.8);
+      box-shadow: 0 6px 14px -8px rgba(15, 23, 42, 0.16);
+    }
+    .dock-split-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.85fr) minmax(420px, 2.15fr);
+      gap: 8px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) {
+      .dock-split-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    .sticky-summary-dock .calc-bar {
+      position: static;
+      top: auto;
+      z-index: auto;
+      margin-bottom: 8px;
+      padding: 10px 18px;
+    }
+    .sticky-summary-dock .priority-breakdown {
+      margin-bottom: 0;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .sticky-summary-dock .priority-breakdown-title {
+      margin-bottom: 5px;
+      font-size: 0.78rem;
+    }
+
     /* Interactive Calculator Sticky Bar */
     .calc-bar {
       position: sticky;
@@ -336,20 +378,35 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      overflow-x: auto;
+      overflow-x: clip;
       margin-bottom: 32px;
+    }
+    @media (max-width: 1280px) {
+      .table-wrap {
+        overflow-x: auto;
+        overflow-y: auto;
+        max-height: 76vh;
+      }
+      .table-wrap thead th {
+        top: 0 !important;
+      }
     }
 
     table {
       width: 100%;
-      border-collapse: collapse;
+      border-collapse: separate;
+      border-spacing: 0;
       table-layout: fixed;
-      min-width: 1260px;
+      min-width: 1220px;
     }
 
     thead th {
+      position: sticky;
+      top: var(--sticky-head-top, 0px);
+      z-index: 15;
       background: #f8fafc;
       border-bottom: 2px solid var(--border);
+      box-shadow: inset 0 -2px 0 var(--border), 0 2px 6px rgba(15, 23, 42, 0.06);
       padding: 8px 4px;
       text-align: center;
       font-size: 0.72rem;
@@ -359,9 +416,15 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    thead th:first-child {
+      border-top-left-radius: var(--radius);
+    }
+    thead th:last-child {
+      border-top-right-radius: var(--radius);
+    }
     thead th.th-name {
-      text-align: left;
-      padding-left: 8px;
+      text-align: center;
+      min-width: 165px;
     }
 
     tbody td {
@@ -1396,11 +1459,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: flex-start;
-      width: 122px;
-      gap: 6px;
-      padding: 5px 8px;
+      width: 100%;
+      max-width: 96px;
+      box-sizing: border-box;
+      gap: 4px;
+      padding: 4px 5px;
       border-radius: 6px;
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       font-weight: 700;
       color: #334155;
       background: #f1f5f9;
@@ -1934,6 +1999,288 @@
       cursor: pointer;
       accent-color: var(--lego-blue);
     }
+
+    /* Modular Purchase Plan column & yearly summary */
+    .plan-cell-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      align-items: center;
+    }
+    .plan-ym-row {
+      display: flex;
+      gap: 2px;
+      width: 98px;
+    }
+    .plan-select {
+      width: 98px;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      padding: 2px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      background: #ffffff;
+      color: #475569;
+      text-align: center;
+      cursor: pointer;
+      line-height: 1.25;
+      box-sizing: border-box;
+    }
+    .plan-select.plan-year {
+      width: 56px;
+    }
+    .plan-select.plan-month {
+      width: 40px;
+    }
+    .plan-select:focus {
+      outline: none;
+      border-color: var(--lego-blue);
+      box-shadow: 0 0 0 2px rgba(0, 85, 191, 0.14);
+    }
+    .plan-select.plan-year.has-val,
+    .plan-select.plan-month.has-val {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+    .plan-select.plan-method-benepia {
+      background: #f0fdfa;
+      border-color: #5eead4;
+      color: #0f766e;
+    }
+    .plan-select.plan-method-naver {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #15803d;
+    }
+    .plan-select.plan-method-cash {
+      background: #fff7ed;
+      border-color: #fdba74;
+      color: #c2410c;
+    }
+    .plan-summary-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      max-height: 118px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    @media (max-width: 960px) {
+      .plan-summary-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .plan-summary-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+    .plan-year-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 11px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .plan-year-card.active-year {
+      border-color: var(--lego-blue);
+      background: #f0f9ff;
+      box-shadow: 0 0 0 2px rgba(0, 85, 191, 0.14);
+    }
+    .plan-year-card.over-cap {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+    .plan-year-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+    .plan-year-total {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--lego-blue);
+      margin-bottom: 3px;
+    }
+    .plan-method-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .plan-detail-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: #334155;
+      background: #e2e8f0;
+      border: none;
+      padding: 2px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .plan-detail-btn:hover {
+      background: #cbd5e1;
+    }
+    .plan-detail-btn.is-open {
+      background: var(--lego-blue);
+      color: #ffffff;
+    }
+    .plan-matrix-drawer {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+    }
+    .plan-matrix-drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+    }
+    .pm-pill {
+      padding: 1px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .pm-benepia { background: #ccfbf1; color: #0f766e; }
+    .pm-naver { background: #dcfce7; color: #15803d; }
+    .pm-cash { background: #ffedd5; color: #c2410c; }
+    .pm-none { background: #e2e8f0; color: #475569; }
+    details.plan-month-toggle {
+      margin-top: 5px;
+    }
+    details.plan-month-toggle > summary {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: #334155;
+      background: #e2e8f0;
+      padding: 2px 7px;
+      border-radius: 5px;
+      user-select: none;
+    }
+    details.plan-month-toggle > summary::-webkit-details-marker { display: none; }
+    details.plan-month-toggle > summary::before {
+      content: "▶";
+      font-size: 0.56rem;
+      display: inline-block;
+      transition: transform 0.15s ease;
+    }
+    details.plan-month-toggle[open] > summary::before {
+      transform: rotate(90deg);
+    }
+    details.plan-month-toggle[open] > summary {
+      background: #dbeafe;
+      color: #1d4ed8;
+      margin-bottom: 4px;
+    }
+    .plan-matrix-wrap {
+      margin-top: 2px;
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+    }
+    table.plan-matrix-table {
+      width: 100%;
+      min-width: 0 !important;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 0.74rem;
+    }
+    table.plan-matrix-table thead th {
+      position: static !important;
+      top: auto !important;
+      z-index: auto !important;
+      box-shadow: none !important;
+      padding: 5px 8px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      border-bottom: 1px solid #cbd5e1;
+      border-right: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+    table.plan-matrix-table thead th:last-child { border-right: none; }
+    table.plan-matrix-table thead th.pm-th-cash { background: #fff7ed; color: #c2410c; }
+    table.plan-matrix-table thead th.pm-th-naver { background: #f0fdf4; color: #15803d; }
+    table.plan-matrix-table thead th.pm-th-benepia { background: #f0fdfa; color: #0f766e; }
+    table.plan-matrix-table tbody td {
+      padding: 5px 8px;
+      font-size: 0.73rem;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #f1f5f9;
+      vertical-align: top;
+      text-align: left;
+      line-height: 1.38;
+    }
+    table.plan-matrix-table tbody td:last-child { border-right: none; }
+    table.plan-matrix-table tbody td.pm-td-month {
+      text-align: center;
+      font-weight: 800;
+      color: #1e293b;
+      background: #f8fafc;
+      vertical-align: middle;
+    }
+    table.plan-matrix-table tbody td.pm-td-rowsum {
+      text-align: right;
+      font-weight: 800;
+      color: #1e40af;
+      background: #f8fafc;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    table.plan-matrix-table tbody tr.pm-total-row td {
+      background: #f1f5f9;
+      font-weight: 800;
+      border-top: 1px solid #cbd5e1;
+      border-bottom: none;
+      text-align: center;
+      color: #0f172a;
+      padding: 6px 8px;
+    }
+    .pm-cell-entry {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 1px 0;
+    }
+    .pm-cell-price {
+      font-weight: 700;
+      white-space: nowrap;
+      color: #334155;
+    }
+    .col-daangnbuy-th {
+      background: #fef3c7 !important;
+      color: #92400e !important;
+    }
+    .col-daangnbuy {
+      background: #fffbeb;
+    }
+    .mkt-dgbuy {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
   </style>
 </head>
 <body>
@@ -1942,8 +2289,8 @@
     <header class="hero">
       <div class="hero-top">
         <div>
-          <h1>레고 모듈러 시리즈 총정리 &amp; 카페·쿠팡·당근 시세·재고표</h1>
-          <p>나무위키 공식 출시 정보 + 꾸삐카페·네이버·레고공홈·쿠팡·당근 실시간 매물 조사 기준 (2026-12-31 업데이트 · 글번호 #164842)</p>
+          <h1>레고 모듈러 시리즈 총정리 &amp; 카페·SSG·당근 시세·재고표</h1>
+          <p>나무위키 공식 출시 정보 + 꾸삐카페·네이버·레고공홈·SSG(복지몰)·당근 실시간 매물 조사 기준 (2026-12-31 업데이트 · 글번호 #164842)</p>
         </div>
         <div class="source-links">
           <a class="btn-source btn-namu" href="https://namu.wiki/w/%EB%A0%88%EA%B3%A0%20%EB%AA%A8%EB%93%88%EB%9F%AC%20%EC%8B%9C%EB%A6%AC%EC%A6%88" target="_blank" rel="noopener noreferrer">
@@ -2127,6 +2474,8 @@
       </ul>
     </div>
 
+    <!-- Sticky Summary Dock (Calc + Priority + Yearly Plan) -->
+    <div class="sticky-summary-dock">
     <!-- Interactive Sticky Calculator -->
     <div class="calc-bar">
       <div class="calc-metrics">
@@ -2154,14 +2503,16 @@
       </div>
     </div>
 
-    <!-- Modular Priority Breakdown -->
+    <!-- Modular Yearly & Payment Method Plan Summary (Full Width, 1-row visible + scroll) -->
     <div class="priority-breakdown">
       <div class="priority-breakdown-title">
-        <span>📊 우선순위별 예상 금액 (선택·미소장 기준)</span>
-        <span style="font-weight:500; color:var(--text-muted); font-size:0.76rem;">각 행의 우선순위 숫자를 바꾸면 즉시 반영됩니다</span>
+        <span>📅 연도별 · 결제수단별 모듈러 구매 계획 (미소장 기준 · 연 현금 한도 250~300만 참고)</span>
+        <span style="font-weight:500; color:var(--text-muted); font-size:0.72rem;">첫 줄만 고정 노출 (스크롤 시 다음 연도 확인) · 연도별 [월별 상세 표] 클릭 시 전체 너비로 펼쳐집니다</span>
       </div>
-      <div class="priority-cards" id="modular-priority-cards"></div>
+      <div class="plan-summary-cards" id="modular-plan-summary"></div>
+      <div id="modular-plan-matrix-drawer"></div>
     </div>
+    </div> <!-- /.sticky-summary-dock -->
 
     <!-- Filter & Mode Controls -->
     <div class="controls-bar">
@@ -2195,6 +2546,7 @@
         <button class="pill-btn" data-msort="cafe_asc" onclick="toggleModularSort('cafe_asc')">카페 최저가순 ↑</button>
         <button class="pill-btn" data-msort="msrp_asc" onclick="toggleModularSort('msrp_asc')">출시가순 ↑</button>
         <button class="pill-btn" data-msort="stock_desc" onclick="toggleModularSort('stock_desc')">재고 많은순 ↓</button>
+        <button class="pill-btn" data-msort="plan_year" onclick="toggleModularSort('plan_year')">구매시기순 ↑</button>
         <button class="pill-btn" data-msort="default" onclick="toggleModularSort('default')">출시연도순 ↑</button>
         <span class="sort-status-text" id="modular-sort-status"></span>
         <button class="pill-btn" onclick="setAllPriorityGroups('modular', true)" style="margin-left:auto;">그룹 일괄 접기</button>
@@ -2209,21 +2561,23 @@
       <table>
         <thead>
           <tr>
-            <th class="center" style="width:44px;">선택</th>
-            <th class="center" style="width:54px;">소장</th>
-            <th class="center" style="width:60px;">우선순위</th>
-            <th class="center" style="width:46px;">연도</th>
-            <th class="center" style="width:62px;">사진</th>
+            <th class="center" style="width:40px;">선택</th>
+            <th class="center" style="width:50px;">소장</th>
+            <th class="center" style="width:56px;">우선순위</th>
+            <th class="center" style="width:44px;">연도</th>
+            <th class="center" style="width:60px;">사진</th>
             <th class="th-name">품번 / 제품명</th>
-            <th class="center" style="width:56px;">형태</th>
-            <th class="num" style="width:62px;">피스수</th>
-            <th class="num" style="width:114px;">출시가 (정가)</th>
-            <th class="num" style="width:114px;">카페 판매가</th>
-            <th class="num col-daangn-th" style="width:114px;">당근(직거래)</th>
-            <th class="num col-welfare-th" style="width:114px;">SSG(복지몰)</th>
-            <th class="num col-light-th" style="width:114px;">💡 조명</th>
-            <th class="center" style="width:82px;">출시가 대비</th>
-            <th style="width:142px;">카페 개별 매물</th>
+            <th class="center" style="width:64px;">형태</th>
+            <th class="num" style="width:60px;">피스수</th>
+            <th class="num" style="width:102px;">출시가 (정가)</th>
+            <th class="num" style="width:104px;">카페 판매가</th>
+            <th class="num col-daangn-th" style="width:104px;">당근(직거래)</th>
+            <th class="num col-daangnbuy-th" style="width:104px;">당근(바로구매)</th>
+            <th class="num col-welfare-th" style="width:102px;">SSG(복지몰)</th>
+            <th class="num col-light-th" style="width:104px;">💡 조명</th>
+            <th class="center" style="width:74px;">출시가 대비</th>
+            <th style="width:104px;">카페 개별 매물</th>
+            <th class="center" style="width:104px;">📅 구매 계획</th>
           </tr>
         </thead>
         <tbody id="modular-tbody"></tbody>
@@ -2309,6 +2663,8 @@
         </ul>
       </div>
 
+      <!-- Wishlist Sticky Summary Dock -->
+      <div class="sticky-summary-dock">
       <!-- Wishlist Sticky Calculator -->
       <div class="calc-bar">
         <div class="calc-metrics">
@@ -2341,6 +2697,7 @@
         </div>
         <div class="priority-cards" id="wl-priority-cards"></div>
       </div>
+      </div> <!-- /.sticky-summary-dock -->
 
       <!-- Wishlist Controls -->
       <div class="controls-bar">
@@ -2415,8 +2772,9 @@
               <th class="num col-lego-th" style="width:114px;">레고 공홈</th>
               <th class="num col-naver-th" style="width:114px;">네이버 쇼핑</th>
               <th class="num col-cafe-th" style="width:114px;">꾸삐카페</th>
-              <th class="num col-daangn-th" style="width:114px;">당근(직거래)</th>
-              <th class="num col-welfare-th" style="width:114px;">SSG(복지몰)</th>
+              <th class="num col-daangn-th" style="width:110px;">당근(직거래)</th>
+              <th class="num col-daangnbuy-th" style="width:110px;">당근(바로구매)</th>
+              <th class="num col-welfare-th" style="width:110px;">SSG(복지몰)</th>
               <th class="num col-light-th" style="width:114px;">💡 조명</th>
               <th class="center" style="width:82px;">출시가 대비</th>
               <th style="width:142px;">꾸삐카페 매물</th>
@@ -2735,6 +3093,7 @@
     const CUSTOM_OWNED_KEY = "lego_tracker_custom_owned_v1";
     const BUILT_KEY = "lego_tracker_built_v1";
     const LOCATION_KEY = "lego_tracker_locations_v1";
+    const MODULAR_PLAN_KEY = "lego_tracker_modular_plan_v1";
     const UI_STATE_KEY = "lego_tracker_ui_state_v1";
 
     let savedUiState = {};
@@ -2752,6 +3111,220 @@
     try {
       itemLocations = JSON.parse(localStorage.getItem(LOCATION_KEY) || "{}") || {};
     } catch (e) { itemLocations = {}; }
+
+    let modularPlans = {}; // { [id]: { year: "2027", month: "3", method: "베네피아" | "네이버" | "현금" } }
+    try {
+      modularPlans = JSON.parse(localStorage.getItem(MODULAR_PLAN_KEY) || "{}") || {};
+    } catch (e) { modularPlans = {}; }
+
+    function saveModularPlans() {
+      try { localStorage.setItem(MODULAR_PLAN_KEY, JSON.stringify(modularPlans)); } catch (e) {}
+    }
+
+    function setModularPlan(id, field, value) {
+      if (!modularPlans[id]) modularPlans[id] = { year: "", month: "", method: "" };
+      modularPlans[id][field] = value;
+      if (!modularPlans[id].year && !modularPlans[id].month && !modularPlans[id].method) delete modularPlans[id];
+      saveModularPlans();
+      renderModularPlanSummary();
+      if (modularSorts.includes("plan_year")) renderTable();
+    }
+
+    function buildModularPlanHtml(id) {
+      const plan = modularPlans[id] || { year: "", month: "", method: "" };
+      const yr = plan.year || "";
+      const mo = plan.month || "";
+      const md = plan.method || "";
+      const years = ["2026", "2027", "2028", "2029", "2030", "2031", "2032", "2033", "2034", "2035"];
+      const yearOpts = `<option value="">연도</option>` + years.map(y =>
+        `<option value="${y}" ${yr === y ? "selected" : ""}>${y}년</option>`
+      ).join("");
+      const months = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
+      const monthOpts = `<option value="">월</option>` + months.map(m =>
+        `<option value="${m}" ${String(mo) === m ? "selected" : ""}>${m}월</option>`
+      ).join("");
+      const methods = ["베네피아", "네이버", "현금"];
+      const methodOpts = `<option value="">결제수단 미정</option>` + methods.map(m =>
+        `<option value="${m}" ${md === m ? "selected" : ""}>${m}</option>`
+      ).join("");
+      const mCls = md === "베네피아" ? "plan-method-benepia" : (md === "네이버" ? "plan-method-naver" : (md === "현금" ? "plan-method-cash" : ""));
+      return `<div class="plan-cell-wrap">
+        <div class="plan-ym-row">
+          <select class="plan-select plan-year ${yr ? "has-val" : ""}" onchange="setModularPlan('${id}','year',this.value); this.classList.toggle('has-val', !!this.value);" title="구매 예정 연도">${yearOpts}</select>
+          <select class="plan-select plan-month ${mo ? "has-val" : ""}" onchange="setModularPlan('${id}','month',this.value); this.classList.toggle('has-val', !!this.value);" title="구매 예정 월">${monthOpts}</select>
+        </div>
+        <select class="plan-select ${mCls}" onchange="setModularPlan('${id}','method',this.value); this.className='plan-select '+(this.value==='베네피아'?'plan-method-benepia':(this.value==='네이버'?'plan-method-naver':(this.value==='현금'?'plan-method-cash':'')));" title="결제 수단 (베네피아/네이버/현금)">${methodOpts}</select>
+      </div>`;
+    }
+
+    function getBestPlanPrice(s) {
+      const st = getPriceStats(s);
+      const allowUsed = (priceMode === "all_min");
+      if (priceMode === "msrp") return s.msrp || null;
+      const cafeP = allowUsed ? st.allMin : st.newMin;
+      const dgP = getDaangnPrice(s.id, allowUsed);
+      const dgBuyP = getDaangnBuyPrice(s.id);
+      const wfP = getWelfarePrice(s.id);
+      const wlItem = Array.isArray(window.WISHLIST_ITEMS) ? window.WISHLIST_ITEMS.find(w => w.id === s.id) : null;
+      const naverP = (wlItem && wlItem.naver && isPurchasableStatus(wlItem.naver.status)) ? wlItem.naver.price : null;
+      const plan = modularPlans[s.id];
+
+      // Channel-aware pricing:
+      // - 베네피아: SSG(복지몰) 정품가 우선
+      // - 네이버(페이 포인트): 꾸삐카페 안전거래 + 네이버 쇼핑/브랜드스토어 중 최저가
+      // - 현금: 당근(직거래/바로구매) + 꾸삐카페 중 최저가
+      if (plan && plan.method === "베네피아") {
+        return wfP != null ? wfP : (s.msrp || null);
+      }
+      if (plan && plan.method === "네이버") {
+        const naverEligible = [cafeP, naverP].filter(v => v != null);
+        return naverEligible.length ? Math.min(...naverEligible) : (s.msrp || null);
+      }
+      if (plan && plan.method === "현금") {
+        const cashEligible = [dgP, dgBuyP, cafeP].filter(v => v != null);
+        return cashEligible.length ? Math.min(...cashEligible) : (s.msrp || null);
+      }
+      const arr = [cafeP, dgP, dgBuyP, wfP, naverP].filter(v => v != null);
+      return arr.length ? Math.min(...arr) : (s.msrp || null);
+    }
+
+    let openPlanMatrixYear = null;
+
+    function togglePlanMatrixYear(yKey) {
+      openPlanMatrixYear = (openPlanMatrixYear === yKey) ? null : yKey;
+      renderModularPlanSummary();
+      requestAnimationFrame(updateStickyHeaderOffsets);
+    }
+
+    function renderModularPlanSummary() {
+      const box = document.getElementById("modular-plan-summary");
+      const drawer = document.getElementById("modular-plan-matrix-drawer");
+      if (!box) return;
+      const byYear = new Map();
+      modularSets.forEach(s => {
+        if (ownedSet.has(s.id)) return;
+        const plan = modularPlans[s.id];
+        if (!plan || (!plan.year && !plan.month && !plan.method)) return;
+        const yKey = plan.year || "연도 미정";
+        if (!byYear.has(yKey)) {
+          byYear.set(yKey, { count: 0, total: 0, byMethod: { "베네피아": 0, "네이버": 0, "현금": 0, "미정": 0 }, items: [] });
+        }
+        const g = byYear.get(yKey);
+        const p = getBestPlanPrice(s) || 0;
+        g.count++;
+        g.total += p;
+        const mKey = plan.method || "미정";
+        g.byMethod[mKey] = (g.byMethod[mKey] || 0) + p;
+        g.items.push({ id: s.id, name: s.name, month: plan.month ? Number(plan.month) : 99, method: mKey, price: p });
+      });
+
+      if (byYear.size === 0) {
+        box.innerHTML = `<span style="font-size:0.78rem; color:var(--text-muted); grid-column: 1 / -1;">아직 구매 계획이 지정된 모듈러가 없습니다. 표 우측 [📅 구매 계획] 열에서 연도·월과 결제수단(베네피아·네이버·현금)을 선택해 보세요.</span>`;
+        if (drawer) drawer.innerHTML = "";
+        return;
+      }
+
+      if (openPlanMatrixYear && !byYear.has(openPlanMatrixYear)) openPlanMatrixYear = null;
+
+      const sortedKeys = Array.from(byYear.keys()).sort((a, b) => {
+        if (a === "연도 미정") return 1;
+        if (b === "연도 미정") return -1;
+        return Number(a) - Number(b);
+      });
+
+      box.innerHTML = sortedKeys.map(yKey => {
+        const g = byYear.get(yKey);
+        const cashSum = g.byMethod["현금"] || 0;
+        const overCap = (yKey !== "연도 미정" && cashSum > 3000000);
+        const isOpen = (openPlanMatrixYear === yKey);
+        const capTag = yKey !== "연도 미정" && cashSum > 0
+          ? (overCap
+            ? `<span class="badge badge-out" style="font-size:0.6rem;">현금 300만 초과</span>`
+            : `<span class="badge badge-in" style="font-size:0.6rem;">현금 한도 내</span>`)
+          : "";
+        const pills = [];
+        if (g.byMethod["베네피아"] > 0) pills.push(`<span class="pm-pill pm-benepia">베네피아 ${fmtKRW(g.byMethod["베네피아"])}</span>`);
+        if (g.byMethod["네이버"] > 0) pills.push(`<span class="pm-pill pm-naver">네이버 ${fmtKRW(g.byMethod["네이버"])}</span>`);
+        if (g.byMethod["현금"] > 0) pills.push(`<span class="pm-pill pm-cash">현금 ${fmtKRW(g.byMethod["현금"])}</span>`);
+        if (g.byMethod["미정"] > 0) pills.push(`<span class="pm-pill pm-none">수단미정 ${fmtKRW(g.byMethod["미정"])}</span>`);
+        const safeY = yKey.replace(/'/g, "\\'");
+        return `<div class="plan-year-card ${overCap ? "over-cap" : ""} ${isOpen ? "active-year" : ""}">
+          <div class="plan-year-head">
+            <span>${yKey === "연도 미정" ? yKey : yKey + "년"} (${g.count}종)</span>
+            ${capTag}
+          </div>
+          <div class="plan-year-total">${fmtKRW(g.total)}</div>
+          <div class="plan-method-pills">${pills.join("")}</div>
+          <button class="plan-detail-btn ${isOpen ? "is-open" : ""}" onclick="togglePlanMatrixYear('${safeY}')">${isOpen ? "▼" : "▶"} 🗓️ 월별 상세 표 (${g.items.length}종)</button>
+        </div>`;
+      }).join("");
+
+      // Render full-width matrix drawer if a year is opened
+      if (drawer) {
+        if (!openPlanMatrixYear || !byYear.has(openPlanMatrixYear)) {
+          drawer.innerHTML = "";
+        } else {
+          const g = byYear.get(openPlanMatrixYear);
+          g.items.sort((a, b) => a.month - b.month || Number(a.id) - Number(b.id));
+          const hasUnsetMethod = g.items.some(it => it.method === "미정");
+          const byMonth = new Map();
+          g.items.forEach(it => {
+            const mKey = it.month < 99 ? it.month : 99;
+            if (!byMonth.has(mKey)) byMonth.set(mKey, { "현금": [], "네이버": [], "베네피아": [], "미정": [], sum: 0 });
+            byMonth.get(mKey)[it.method].push(it);
+            byMonth.get(mKey).sum += (it.price || 0);
+          });
+          const sortedMonths = Array.from(byMonth.keys()).sort((a, b) => a - b);
+          const fmtShortMan = (p) => p ? ((p / 10000).toFixed(p % 10000 === 0 ? 0 : 1) + "만") : "-";
+          const renderCellItems = (arr) => {
+            if (!arr || arr.length === 0) return `<span style="color:#cbd5e1;">-</span>`;
+            return arr.map(it => `<div class="pm-cell-entry"><span><strong>${it.id}</strong> ${it.name}</span><span class="pm-cell-price">${fmtKRW(it.price)}</span></div>`).join("");
+          };
+          const matrixRowsHtml = sortedMonths.map(mKey => {
+            const row = byMonth.get(mKey);
+            const mLabel = mKey < 99 ? `${mKey}월` : "월 미정";
+            return `<tr>
+              <td class="pm-td-month">${mLabel}</td>
+              <td>${renderCellItems(row["현금"])}</td>
+              <td>${renderCellItems(row["네이버"])}</td>
+              <td>${renderCellItems(row["베네피아"])}</td>
+              ${hasUnsetMethod ? `<td>${renderCellItems(row["미정"])}</td>` : ""}
+              <td class="pm-td-rowsum">${fmtKRW(row.sum)}</td>
+            </tr>`;
+          }).join("");
+          const totalRowHtml = `<tr class="pm-total-row">
+            <td>합계</td>
+            <td style="color:#c2410c;">${g.byMethod["현금"] ? fmtKRW(g.byMethod["현금"]) : "-"}</td>
+            <td style="color:#15803d;">${g.byMethod["네이버"] ? fmtKRW(g.byMethod["네이버"]) : "-"}</td>
+            <td style="color:#0f766e;">${g.byMethod["베네피아"] ? fmtKRW(g.byMethod["베네피아"]) : "-"}</td>
+            ${hasUnsetMethod ? `<td style="color:#475569;">${g.byMethod["미정"] ? fmtKRW(g.byMethod["미정"]) : "-"}</td>` : ""}
+            <td style="color:#1e40af;">${fmtKRW(g.total)}</td>
+          </tr>`;
+          const yrTitle = openPlanMatrixYear === "연도 미정" ? "연도 미정" : `${openPlanMatrixYear}년`;
+          drawer.innerHTML = `<div class="plan-matrix-drawer">
+            <div class="plan-matrix-drawer-head">
+              <span>🗓️ ${yrTitle} 모듈러 월별 · 결제수단별 상세 구매표 (${g.count}종 · 총 ${fmtKRW(g.total)})</span>
+              <button class="inline-trend-close" onclick="togglePlanMatrixYear(openPlanMatrixYear)">닫기 ✕</button>
+            </div>
+            <div class="plan-matrix-wrap">
+              <table class="plan-matrix-table">
+                <thead>
+                  <tr>
+                    <th style="width:58px;">구분</th>
+                    <th class="pm-th-cash">현금 (당근·카페)</th>
+                    <th class="pm-th-naver">네이버 (카페·공홈)</th>
+                    <th class="pm-th-benepia">베네피아 (SSG)</th>
+                    ${hasUnsetMethod ? `<th style="width:15%;">수단 미정</th>` : ""}
+                    <th style="width:96px; background:#eff6ff; color:#1e40af;">월 합계</th>
+                  </tr>
+                </thead>
+                <tbody>${matrixRowsHtml}${totalRowHtml}</tbody>
+              </table>
+            </div>
+          </div>`;
+        }
+      }
+    }
 
     function saveLocations() {
       try { localStorage.setItem(LOCATION_KEY, JSON.stringify(itemLocations)); } catch (e) {}
@@ -3063,7 +3636,23 @@
         renderSetTrendChart();
       }
       saveUiState();
+      if (typeof updateStickyHeaderOffsets === "function") {
+        requestAnimationFrame(updateStickyHeaderOffsets);
+      }
     }
+
+    function updateStickyHeaderOffsets() {
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        const dock = panel.querySelector(".sticky-summary-dock");
+        if (dock && panel.classList.contains("active")) {
+          const h = Math.round(dock.getBoundingClientRect().height);
+          panel.style.setProperty("--sticky-head-top", h + "px");
+        } else if (!dock) {
+          panel.style.setProperty("--sticky-head-top", "0px");
+        }
+      });
+    }
+    window.addEventListener("resize", () => requestAnimationFrame(updateStickyHeaderOffsets));
 
     function getExtraMarketData(id) {
       return (window.LEGO_EXTRA_MARKETS && window.LEGO_EXTRA_MARKETS[id]) || null;
@@ -3121,6 +3710,31 @@
         <a class="mkt-search-link mkt-dg" href="${dgSingal}" target="_blank" rel="noopener noreferrer" title="용인 신갈동(집) 직거래 검색">신갈 ↗</a>
         <a class="mkt-search-link mkt-dg" href="${dgJeongja}" target="_blank" rel="noopener noreferrer" title="분당 정자동(회사) 직거래 검색">정자 ↗</a>
       </div>`;
+      return html;
+    }
+
+    function getDaangnBuyPrice(id) {
+      const m = getExtraMarketData(id);
+      if (!m || !m.daangnBuy || !m.daangnBuy.price) return null;
+      if (m.daangnBuy.temp == null || m.daangnBuy.temp < 37.5) return null;
+      return m.daangnBuy.price;
+    }
+
+    function buildDaangnBuyHtml(id, isBest) {
+      const m = getExtraMarketData(id);
+      const q = encodeURIComponent("레고 " + id);
+      const dgBuySearch = `https://www.daangn.com/kr/search/buy-sell/?only_on_sale=true&q=${q}`;
+
+      let html = isBest ? `<div><span class="best-badge">🏆 최저가</span></div>` : "";
+      if (m && m.daangnBuy && m.daangnBuy.price) {
+        const tempBadge = m.daangnBuy.temp != null
+          ? `<span class="mkt-tag" style="background:#dcfce7; color:#15803d;">${m.daangnBuy.temp}°C</span>`
+          : "";
+        html += `<div class="mkt-row"><span class="mkt-tag mkt-dgbuy">${m.daangnBuy.area || "바로구매"}</span>${tempBadge}</div>`;
+        html += `<div class="mkt-row"><a class="mkt-link" href="${m.daangnBuy.url || dgBuySearch}" target="_blank" rel="noopener noreferrer">${fmtKRW(m.daangnBuy.price)} ↗</a></div>`;
+        if (m.daangnBuy.note) html += `<div class="price-sub" style="margin-bottom:3px;">${m.daangnBuy.note}</div>`;
+      }
+      html += `<div class="mkt-row"><a class="mkt-search-link mkt-dgbuy" href="${dgBuySearch}" target="_blank" rel="noopener noreferrer" title="당근 바로구매(전국 택배) 검색">바로구매 ↗</a></div>`;
       return html;
     }
 
@@ -3389,7 +4003,7 @@
         pieces: 4014, minifigs: "7개(+동상2)", msrp: 399900, msrpNote: "$299.99 (23.12 선출시)",
         namu: NAMU_BASE + "#s-3.19", stock: 0, soldCount: 32,
         listings: [],
-        note: "카페 품절 (12/30) · 당근 32만 / 쿠팡 419,890원"
+        note: "카페 품절 (12/30) · 당근 32만 / SSG 399,900원"
       },
       {
         id: "10350", name: "튜더 코너", eng: "Tudor Corner", year: "2025", type: "코너형",
@@ -3513,6 +4127,7 @@
       cafe_asc: "카페 최저가순 ↑",
       msrp_asc: "출시가순 ↑",
       stock_desc: "재고 많은순 ↓",
+      plan_year: "구매시기순 ↑",
       default: "출시연도순 ↑"
     };
 
@@ -3682,6 +4297,8 @@
         if (priceMode === "msrp" && s.msrp == null) return null;
         return (includeFee && priceMode !== "msrp") ? Math.round(p * 1.022) : p;
       }, "modular");
+      renderModularPlanSummary();
+      requestAnimationFrame(updateStickyHeaderOffsets);
     }
 
     function renderPriorityBreakdown(containerId, items, priceGetter, scope) {
@@ -3765,6 +4382,16 @@
         cafe_asc: (a, b) => (getPriceStats(a).allMin ?? Infinity) - (getPriceStats(b).allMin ?? Infinity),
         msrp_asc: (a, b) => (a.msrp ?? Infinity) - (b.msrp ?? Infinity),
         stock_desc: (a, b) => b.stock - a.stock,
+        plan_year: (a, b) => {
+          const pa = modularPlans[a.id] || {};
+          const pb = modularPlans[b.id] || {};
+          const ya = pa.year ? Number(pa.year) : 9999;
+          const yb = pb.year ? Number(pb.year) : 9999;
+          if (ya !== yb) return ya - yb;
+          const ma = pa.month ? Number(pa.month) : 99;
+          const mb = pb.month ? Number(pb.month) : 99;
+          return ma - mb;
+        },
         default: (a, b) => (Number(a.year) || 9999) - (Number(b.year) || 9999)
       };
       if (modularSorts.length > 0) {
@@ -3810,7 +4437,7 @@
           const gTr = document.createElement("tr");
           gTr.className = "priority-group-row" + (gKey === topModGroupKey ? " p-group-1" : "");
           gTr.onclick = () => togglePriorityGroup("modular", gKey);
-          gTr.innerHTML = `<td colspan="15"><div class="pg-header-flex">
+          gTr.innerHTML = `<td colspan="17"><div class="pg-header-flex">
             <div class="pg-left">
               <span class="pg-arrow">${isCollapsed ? "▶" : "▼"}</span>
               <span>${gLabel}</span>
@@ -3832,15 +4459,17 @@
         if (!isChecked) tr.classList.add("unchecked-row");
         if (isOwned) tr.classList.add("owned-row");
 
-        // Compare active purchasable channels in Modular tab (Cafe vs verified Daangn vs Coupang)
+        // Compare active purchasable channels in Modular tab (Cafe vs verified Daangn vs DaangnBuy vs SSG)
         const modAllowUsed = (priceMode === "all_min");
         const modCafeP = modAllowUsed ? st.allMin : st.newMin;
         const modDaangnP = getDaangnPrice(s.id, modAllowUsed);
+        const modDaangnBuyP = getDaangnBuyPrice(s.id);
         const modWelfareP = getWelfarePrice(s.id);
-        const modChPrices = [modCafeP, modDaangnP, modWelfareP].filter(v => v != null);
+        const modChPrices = [modCafeP, modDaangnP, modDaangnBuyP, modWelfareP].filter(v => v != null);
         const modMinP = modChPrices.length >= 1 ? Math.min(...modChPrices) : null;
         const modCafeBest = modMinP != null && modCafeP === modMinP;
         const modDaangnBest = modMinP != null && modDaangnP === modMinP;
+        const modDaangnBuyBest = modMinP != null && modDaangnBuyP === modMinP;
         const modWelfareBest = modMinP != null && modWelfareP === modMinP;
 
         // Price cell HTML
@@ -3910,7 +4539,7 @@
             </div>
             <div class="set-meta">${s.eng}${s.minifigs ? " · 미니피겨 " + s.minifigs : ""}</div>
           </td>
-          <td class="center"><span class="badge badge-type" style="white-space:normal; line-height:1.15; flex-direction:column;">${s.type.replace("(", "<br><span style='font-size:0.6rem; opacity:0.85;'>(").replace(")", ")</span>")}</span></td>
+          <td class="center"><span class="badge badge-type" style="white-space:nowrap; line-height:1.18; flex-direction:column; padding:3px 6px;">${s.type.replace("(", "<br><span style='font-size:0.6rem; opacity:0.85;'>(").replace(")", ")</span>")}</span></td>
           <td class="num">${s.pieces ? fmtNum(s.pieces) + "개" : "-"}</td>
           <td class="num">
             <div class="price-main">${fmtKRW(s.msrp)}</div>
@@ -3919,10 +4548,12 @@
           </td>
           <td class="num col-cafe ${modCafeBest ? "cheapest-cell" : ""}">${priceHtml}</td>
           <td class="num col-daangn ${modDaangnBest ? "cheapest-cell" : ""}">${buildDaangnHtml(s.id, modDaangnBest)}</td>
+          <td class="num col-daangnbuy ${modDaangnBuyBest ? "cheapest-cell" : ""}">${buildDaangnBuyHtml(s.id, modDaangnBuyBest)}</td>
           <td class="num col-welfare ${modWelfareBest ? "cheapest-cell" : ""}">${buildWelfareHtml(s.id, modWelfareBest)}</td>
           <td class="num col-light ${hasLightKit(s.id) ? "has-light" : ""}">${buildLightKitHtml(s.id)}</td>
           <td class="center">${msrpDiffHtml}</td>
           <td class="listings-cell">${chipsHtml}</td>
+          <td class="center">${buildModularPlanHtml(s.id)}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -4315,7 +4946,7 @@
           const gTr = document.createElement("tr");
           gTr.className = "priority-group-row" + (gKey === topWlGroupKey ? " p-group-1" : "");
           gTr.onclick = () => togglePriorityGroup("wishlist", gKey);
-          gTr.innerHTML = `<td colspan="14"><div class="pg-header-flex">
+          gTr.innerHTML = `<td colspan="15"><div class="pg-header-flex">
             <div class="pg-left">
               <span class="pg-arrow">${isCollapsed ? "▶" : "▼"}</span>
               <span>${gLabel}</span>
@@ -4340,19 +4971,21 @@
         if (!isChecked) tr.classList.add("unchecked-row");
         if (isOwned) tr.classList.add("owned-row");
 
-        // Determine cheapest among all 5 active purchasable channels (MISB only by default; used included only in 'cafe_all' mode)
+        // Determine cheapest among all 6 active purchasable channels (MISB only by default; used included only in 'cafe_all' mode)
         const wlAllowUsed = (wlPriceMode === "cafe_all");
         const naverP = (item.naver && isPurchasableStatus(item.naver.status)) ? item.naver.price : null;
         const legoP = (item.lego && isPurchasableStatus(item.lego.status)) ? (item.lego.salePrice || item.lego.price) : null;
         const cafeP = wlAllowUsed ? st.allMin : st.newMin;
         const daangnP = getDaangnPrice(item.id, wlAllowUsed);
+        const daangnBuyP = getDaangnBuyPrice(item.id);
         const welfareP = getWelfarePrice(item.id);
-        const channelPrices = [naverP, legoP, cafeP, daangnP, welfareP].filter(v => v != null);
+        const channelPrices = [naverP, legoP, cafeP, daangnP, daangnBuyP, welfareP].filter(v => v != null);
         const minChannelP = channelPrices.length >= 1 ? Math.min(...channelPrices) : null;
         const naverBest = minChannelP != null && naverP === minChannelP;
         const legoBest = minChannelP != null && legoP === minChannelP;
         const cafeBest = minChannelP != null && cafeP === minChannelP;
         const daangnBest = minChannelP != null && daangnP === minChannelP;
+        const daangnBuyBest = minChannelP != null && daangnBuyP === minChannelP;
         const welfareBest = minChannelP != null && welfareP === minChannelP;
 
         // Source badges
@@ -4467,6 +5100,7 @@
           <td class="num col-naver ${naverBest ? "cheapest-cell" : ""}">${naverHtml}</td>
           <td class="num col-cafe ${cafeBest ? "cheapest-cell" : ""}">${cafePriceHtml}</td>
           <td class="num col-daangn ${daangnBest ? "cheapest-cell" : ""}">${buildDaangnHtml(item.id, daangnBest)}</td>
+          <td class="num col-daangnbuy ${daangnBuyBest ? "cheapest-cell" : ""}">${buildDaangnBuyHtml(item.id, daangnBuyBest)}</td>
           <td class="num col-welfare ${welfareBest ? "cheapest-cell" : ""}">${buildWelfareHtml(item.id, welfareBest)}</td>
           <td class="num col-light ${hasLightKit(item.id) ? "has-light" : ""}">${buildLightKitHtml(item.id)}</td>
           <td class="center">${wlMsrpDiffHtml}</td>
@@ -4844,6 +5478,7 @@
         built: Array.from(builtSet),
         customOwned: customOwnedItems,
         locations: itemLocations,
+        modularPlans,
         uiState: JSON.parse(localStorage.getItem(UI_STATE_KEY) || "{}")
       };
     }
@@ -4879,6 +5514,10 @@
       if (data.locations && typeof data.locations === "object") {
         itemLocations = data.locations;
         saveLocations();
+      }
+      if (data.modularPlans && typeof data.modularPlans === "object") {
+        modularPlans = data.modularPlans;
+        saveModularPlans();
       }
       if (data.uiState && typeof data.uiState === "object") {
         savedUiState = data.uiState;
@@ -5755,6 +6394,7 @@
     renderMonthlyRecommendations();
     initTrendsTab();
     applyPageZoom();
+    requestAnimationFrame(updateStickyHeaderOffsets);
     syncFromServerJson(false);
   </script>
 </body>
