@@ -1300,6 +1300,41 @@
     .lt-lmb { background: #ede9fe; color: #6d28d9; }
     .lt-krw { font-size: 0.61rem; color: #64748b; font-weight: 500; }
 
+    /* Deals Nested Toggle Rows */
+    tr.deal-date-row {
+      background: #e0f2fe !important;
+      cursor: pointer;
+      user-select: none;
+    }
+    tr.deal-date-row:hover { background: #bae6fd !important; }
+    tr.deal-date-row td {
+      padding: 9px 14px;
+      border-top: 2px solid #7dd3fc;
+      border-bottom: 1px solid #93c5fd;
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: #0c4a6e;
+      text-align: left;
+    }
+    tr.deal-prio-row {
+      background: #f8fafc !important;
+      cursor: pointer;
+      user-select: none;
+    }
+    tr.deal-prio-row.dp-top {
+      background: #fefce8 !important;
+    }
+    tr.deal-prio-row:hover { background: #f1f5f9 !important; }
+    tr.deal-prio-row.dp-top:hover { background: #fef08a !important; }
+    tr.deal-prio-row td {
+      padding: 7px 14px 7px 30px;
+      border-bottom: 1px solid #e2e8f0;
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: #334155;
+      text-align: left;
+    }
+
     /* Inline Row Drawer (Chart + Horizontal Cafe Listings Side-by-Side) */
     tr.inline-trend-row td {
       background: #f8fafc !important;
@@ -2461,6 +2496,8 @@
             <option value="네이버 쇼핑">네이버 쇼핑</option>
           </select>
           <input type="text" class="search-input" id="deals-search-input" placeholder="품번 또는 제품명 검색..." oninput="renderDealsTable()" />
+          <button class="pill-btn" onclick="setAllDealDates(false)" style="margin-left:auto;">날짜 일괄 접기</button>
+          <button class="pill-btn" onclick="setAllDealDates(true)">날짜 일괄 펼치기</button>
         </div>
       </div>
 
@@ -2468,7 +2505,7 @@
         <table>
           <thead>
             <tr>
-              <th class="center" style="width:88px;">포착 일자</th>
+              <th class="center" style="width:66px;">우선순위</th>
               <th class="center" style="width:62px;">사진</th>
               <th class="th-name">품번 / 제품명</th>
               <th class="center" style="width:110px;">채널 / 위치</th>
@@ -2869,6 +2906,7 @@
       recalculate();
       renderWishlistTable();
       recalcWishlist();
+      if (typeof renderDealsTable === "function") renderDealsTable();
     }
 
     function clearPriorities(scope) {
@@ -2880,6 +2918,7 @@
       recalculate();
       renderWishlistTable();
       recalcWishlist();
+      if (typeof renderDealsTable === "function") renderDealsTable();
     }
 
     function getPriorityVal(scope, id) {
@@ -4746,6 +4785,7 @@
       renderWishlistTable();
       recalcWishlist();
       renderOwnedTable();
+      renderDealsTable();
       showSyncToast(`✅ ${sourceLabel} 완료 (${data.savedAt ? data.savedAt.slice(0, 16).replace("T", " ") : "방금"})`);
       return true;
     }
@@ -5196,6 +5236,41 @@
       renderTrendChanges();
     }
 
+    let dealOpenDates = null; // Lazy-initialized to only the latest date so old dates never bloat the DOM
+    let dealCollapsedPrio = new Set();
+
+    function getDealPriorityKey(id) {
+      const pWl = priorities.wishlist[id];
+      const pMod = priorities.modular[id];
+      const p = (pWl !== undefined && pWl !== null && pWl !== "") ? pWl
+        : ((pMod !== undefined && pMod !== null && pMod !== "") ? pMod : null);
+      return p !== null ? String(Number(p)) : "unassigned";
+    }
+
+    function toggleDealDate(dt) {
+      if (!dealOpenDates) dealOpenDates = new Set();
+      if (dealOpenDates.has(dt)) dealOpenDates.delete(dt);
+      else dealOpenDates.add(dt);
+      renderDealsTable();
+    }
+
+    function toggleDealPrio(dt, pKey) {
+      const k = `${dt}|${pKey}`;
+      if (dealCollapsedPrio.has(k)) dealCollapsedPrio.delete(k);
+      else dealCollapsedPrio.add(k);
+      renderDealsTable();
+    }
+
+    function setAllDealDates(expand) {
+      const deals = Array.isArray(window.LEGO_DEAL_ALERTS) ? window.LEGO_DEAL_ALERTS : [];
+      dealOpenDates = new Set();
+      dealCollapsedPrio.clear();
+      if (expand) {
+        deals.forEach(d => dealOpenDates.add(d.date));
+      }
+      renderDealsTable();
+    }
+
     function renderDealsTable() {
       const deals = Array.isArray(window.LEGO_DEAL_ALERTS) ? window.LEGO_DEAL_ALERTS : [];
       const tabBadge = document.getElementById("deals-tab-count");
@@ -5207,6 +5282,10 @@
       const latestDate = dates[0] || "-";
       const latestCnt = deals.filter(d => d.date === latestDate).length;
       const totalSav = deals.reduce((acc, d) => acc + Math.max(0, (d.prevPrice || 0) - (d.newPrice || 0)), 0);
+
+      if (dealOpenDates === null) {
+        dealOpenDates = new Set(latestDate !== "-" ? [latestDate] : []);
+      }
 
       const kpiLatest = document.getElementById("deals-kpi-latest");
       if (kpiLatest) kpiLatest.textContent = latestDate;
@@ -5244,41 +5323,110 @@
         return;
       }
 
+      // Group Level 1: By Date (newest first)
+      const byDate = new Map();
       filtered.forEach(d => {
-        const diff = (d.prevPrice && d.newPrice != null) ? (d.newPrice - d.prevPrice) : null;
-        const pct = (diff != null && d.prevPrice) ? Math.round((diff / d.prevPrice) * 100) : null;
-        const chTagCls = d.channel.includes("당근") ? "mkt-dg" : (d.channel.includes("쿠팡") ? "mkt-cp" : "lt-llg");
-        const tempBadge = d.temp != null ? `<span class="mkt-tag" style="background:#dcfce7; color:#15803d; margin-left:3px;">${d.temp}°C</span>` : "";
-        const imgUrl = setImages[d.id] || (wishlistItems.find(w => w.id === d.id)?.img) || null;
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td class="center"><strong>${d.date}</strong></td>
-          <td class="center">${buildThumbHtml(d.id, d.name, imgUrl)}</td>
-          <td class="td-name">
-            <span class="set-id">${d.id}</span>
-            <span class="set-name">${d.name}</span>
-          </td>
-          <td class="center">
-            <div><span class="mkt-tag ${chTagCls}">${d.channel}</span>${tempBadge}</div>
-            <div class="price-sub">${d.area || ""}</div>
-          </td>
-          <td class="num">
-            <div class="price-main" style="color:var(--text-muted); text-decoration:line-through;">${fmtKRW(d.prevPrice)}</div>
-            <div class="price-sub">${d.prevSource || ""}</div>
-          </td>
-          <td class="num">
-            <div class="price-main" style="color:#dc2626;">${fmtKRW(d.newPrice)}</div>
-          </td>
-          <td class="center">
-            ${diff != null ? `<span class="badge badge-in">${pct}%</span><div class="price-sub">${fmtKRW(diff)}</div>` : "-"}
-          </td>
-          <td class="center">${buildMsrpDiffHtml(d.msrp, d.newPrice)}</td>
-          <td style="text-align:left; font-size:0.72rem; color:#334155;">${d.note || "-"}</td>
-          <td class="center">
-            <a class="listing-chip" style="display:inline-flex; white-space:nowrap;" href="${d.url}" target="_blank" rel="noopener noreferrer">보러가기 ↗</a>
-          </td>
-        `;
-        tbody.appendChild(tr);
+        if (!byDate.has(d.date)) byDate.set(d.date, []);
+        byDate.get(d.date).push(d);
+      });
+      const sortedDates = Array.from(byDate.keys()).sort().reverse();
+      const autoExpandAll = (fDate !== "all" || q !== "");
+
+      sortedDates.forEach(dt => {
+        const dayDeals = byDate.get(dt);
+        const daySav = dayDeals.reduce((acc, d) => acc + Math.max(0, (d.prevPrice || 0) - (d.newPrice || 0)), 0);
+        const isDateOpen = autoExpandAll || dealOpenDates.has(dt);
+
+        const dTr = document.createElement("tr");
+        dTr.className = "deal-date-row";
+        dTr.onclick = () => toggleDealDate(dt);
+        dTr.innerHTML = `<td colspan="10"><div class="pg-header-flex">
+          <div class="pg-left">
+            <span class="pg-arrow">${isDateOpen ? "▼" : "▶"}</span>
+            <span>📅 ${dt}</span>
+            <span class="pg-count-pill">${dayDeals.length}건</span>
+          </div>
+          <div class="pg-subtotal">당일 절약 합계: -${fmtKRW(daySav)}</div>
+        </div></td>`;
+        tbody.appendChild(dTr);
+
+        // Lazy rendering: if date is collapsed, create ZERO inner DOM nodes!
+        if (!isDateOpen) return;
+
+        // Group Level 2: Inside each open date, group by Priority
+        const byPrio = new Map();
+        dayDeals.forEach(d => {
+          const pKey = getDealPriorityKey(d.id);
+          if (!byPrio.has(pKey)) byPrio.set(pKey, []);
+          byPrio.get(pKey).push(d);
+        });
+        const sortedPrios = Array.from(byPrio.keys()).sort((a, b) => {
+          if (a === "unassigned") return 1;
+          if (b === "unassigned") return -1;
+          return Number(a) - Number(b);
+        });
+
+        sortedPrios.forEach(pKey => {
+          const pDeals = byPrio.get(pKey);
+          const pSav = pDeals.reduce((acc, d) => acc + Math.max(0, (d.prevPrice || 0) - (d.newPrice || 0)), 0);
+          const pLabel = pKey === "unassigned" ? "우선순위 미지정" : `${pKey}순위`;
+          const isPrioCollapsed = !autoExpandAll && dealCollapsedPrio.has(`${dt}|${pKey}`);
+
+          const pTr = document.createElement("tr");
+          pTr.className = "deal-prio-row" + (pKey === "1" ? " dp-top" : "");
+          pTr.onclick = () => toggleDealPrio(dt, pKey);
+          pTr.innerHTML = `<td colspan="10"><div class="pg-header-flex">
+            <div class="pg-left">
+              <span class="pg-arrow">${isPrioCollapsed ? "▶" : "▼"}</span>
+              <span>⭐ ${pLabel}</span>
+              <span class="pg-count-pill">${pDeals.length}건</span>
+            </div>
+            <div class="pg-subtotal" style="font-size:0.78rem;">소계 절약: -${fmtKRW(pSav)}</div>
+          </div></td>`;
+          tbody.appendChild(pTr);
+
+          if (isPrioCollapsed) return;
+
+          pDeals.forEach(d => {
+            const diff = (d.prevPrice && d.newPrice != null) ? (d.newPrice - d.prevPrice) : null;
+            const pct = (diff != null && d.prevPrice) ? Math.round((diff / d.prevPrice) * 100) : null;
+            const chTagCls = d.channel.includes("당근") ? "mkt-dg" : (d.channel.includes("쿠팡") ? "mkt-cp" : "lt-llg");
+            const tempBadge = d.temp != null ? `<span class="mkt-tag" style="background:#dcfce7; color:#15803d; margin-left:3px;">${d.temp}°C</span>` : "";
+            const imgUrl = setImages[d.id] || (wishlistItems.find(w => w.id === d.id)?.img) || null;
+            const prioBadge = pKey === "unassigned"
+              ? `<span class="badge badge-type">미지정</span>`
+              : `<span class="badge" style="background:#fef9c3; color:#854d0e; border:1px solid #fde047;">${pKey}순위</span>`;
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td class="center">${prioBadge}</td>
+              <td class="center">${buildThumbHtml(d.id, d.name, imgUrl)}</td>
+              <td class="td-name">
+                <span class="set-id">${d.id}</span>
+                <span class="set-name">${d.name}</span>
+              </td>
+              <td class="center">
+                <div><span class="mkt-tag ${chTagCls}">${d.channel}</span>${tempBadge}</div>
+                <div class="price-sub">${d.area || ""}</div>
+              </td>
+              <td class="num">
+                <div class="price-main" style="color:var(--text-muted); text-decoration:line-through;">${fmtKRW(d.prevPrice)}</div>
+                <div class="price-sub">${d.prevSource || ""}</div>
+              </td>
+              <td class="num">
+                <div class="price-main" style="color:#dc2626;">${fmtKRW(d.newPrice)}</div>
+              </td>
+              <td class="center">
+                ${diff != null ? `<span class="badge badge-in">${pct}%</span><div class="price-sub">${fmtKRW(diff)}</div>` : "-"}
+              </td>
+              <td class="center">${buildMsrpDiffHtml(d.msrp, d.newPrice)}</td>
+              <td style="text-align:left; font-size:0.72rem; color:#334155;">${d.note || "-"}</td>
+              <td class="center">
+                <a class="listing-chip" style="display:inline-flex; white-space:nowrap;" href="${d.url}" target="_blank" rel="noopener noreferrer">보러가기 ↗</a>
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+        });
       });
     }
 
