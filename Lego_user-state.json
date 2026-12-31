@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-30T11:19:37.824Z",
+  "savedAt": "2026-12-31T08:58:00.000Z",
   "priorities": {
     "modular": {
       "10182": 0,
@@ -295,9 +295,32 @@
       "shelf": "2"
     }
   },
+  "modularPlans": {
+    "10185": { "year": "2032", "month": "1", "method": "네이버" },
+    "10190": { "year": "2031", "month": "1", "method": "네이버" },
+    "10197": { "year": "2030", "month": "1", "method": "네이버" },
+    "10211": { "year": "2027", "month": "1", "method": "현금" },
+    "10218": { "year": "2027", "month": "3", "method": "현금" },
+    "10224": { "year": "2029", "month": "1", "method": "네이버" },
+    "10232": { "year": "2027", "month": "7", "method": "현금" },
+    "10243": { "year": "2027", "month": "9", "method": "현금" },
+    "10246": { "year": "2027", "month": "11", "method": "현금" },
+    "10251": { "year": "2028", "month": "9", "method": "네이버" },
+    "10255": { "year": "2028", "month": "1", "method": "현금" },
+    "10260": { "year": "2028", "month": "3", "method": "현금" },
+    "10264": { "year": "2028", "month": "5", "method": "현금" },
+    "10270": { "year": "2028", "month": "7", "method": "현금" },
+    "10278": { "year": "2027", "month": "3", "method": "네이버" },
+    "10297": { "year": "2027", "month": "1", "method": "네이버" },
+    "10312": { "year": "2027", "month": "5", "method": "현금" },
+    "10326": { "year": "2027", "month": "1", "method": "베네피아" },
+    "10350": { "year": "2027", "month": "5", "method": "베네피아" },
+    "11371": { "year": "2027", "month": "5", "method": "베네피아" },
+    "11391": { "year": "2027", "month": "5", "method": "베네피아" }
+  },
   "uiState": {
-    "activeTab": "wishlist",
-    "priceMode": "new_min",
+    "activeTab": "modular",
+    "priceMode": "all_min",
     "feeChecked": false,
     "modularSorts": [
       "default",
