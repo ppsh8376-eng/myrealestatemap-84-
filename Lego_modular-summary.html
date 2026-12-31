@@ -1179,7 +1179,7 @@
 
     .btn-naver-shop { background: #00b843; color: #fff; }
     .btn-lego-shop { background: #d01012; color: #fff; }
-    .btn-coupang { background: #e31937; color: #fff; }
+    .btn-welfare { background: #0f766e; color: #fff; }
     .btn-daangn { background: #ff6f0f; color: #fff; }
     .btn-sync-save { background: #f59e0b; color: #fff; border: none; cursor: pointer; }
     .btn-sync-load { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); cursor: pointer; }
@@ -1195,16 +1195,19 @@
       border-left: 1px solid #ffedd5;
       overflow: hidden;
     }
-    thead th.col-coupang-th {
-      background: #fef2f2;
-      color: #991b1b;
-      border-bottom: 2px solid #fca5a5;
+    thead th.col-welfare-th {
+      background: #ecfeff;
+      color: #155e75;
+      border-bottom: 2px solid #67e8f9;
     }
-    tbody td.col-coupang {
-      background: #fffafa;
-      border-left: 1px solid #fee2e2;
+    tbody td.col-welfare {
+      background: #f0fdfa;
+      border-left: 1px solid #ccfbf1;
       overflow: hidden;
     }
+    .mkt-ssg { background: #fef3c7; color: #92400e; }
+    .mkt-lot { background: #fee2e2; color: #b91c1c; }
+    .mkt-hml { background: #e0f2fe; color: #0369a1; }
     .mkt-row {
       display: flex;
       align-items: center;
@@ -1458,17 +1461,20 @@
     /* Monthly Purchase Recommender Box */
     .rec-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
     }
-    @media (max-width: 960px) {
+    @media (max-width: 1200px) {
+      .rec-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 700px) {
       .rec-grid { grid-template-columns: 1fr; }
     }
     .rec-card {
       background: #fcfcfd;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 11px 12px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -1480,6 +1486,10 @@
     .rec-card.rec-save {
       background: #fffbeb;
       border-color: #fcd34d;
+    }
+    .rec-card.rec-welfare {
+      background: #f0fdfa;
+      border-color: #5eead4;
     }
     .rec-card.rec-rule {
       background: #eff6ff;
@@ -1948,14 +1958,14 @@
           <a class="btn-source btn-lego-shop" href="https://www.lego.com/ko-kr/member/wishlist" target="_blank" rel="noopener noreferrer">
             레고 공홈 ↗
           </a>
-          <a class="btn-source btn-coupang" href="https://www.coupang.com/np/search?q=%EB%A0%88%EA%B3%A0+%EB%AA%A8%EB%93%88%EB%9F%AC" target="_blank" rel="noopener noreferrer">
-            쿠팡 ↗
-          </a>
           <a class="btn-source btn-daangn" href="https://www.daangn.com/kr/search/buy-sell/?only_on_sale=true&q=%EB%A0%88%EA%B3%A0+%EB%AA%A8%EB%93%88%EB%9F%AC&in=%EC%8B%A0%EA%B0%88%EB%8F%99-1677" target="_blank" rel="noopener noreferrer" title="용인 기흥구 신갈동(집) 직거래">
             당근 신갈(집) ↗
           </a>
           <a class="btn-source btn-daangn" href="https://www.daangn.com/kr/search/buy-sell/?only_on_sale=true&q=%EB%A0%88%EA%B3%A0+%EB%AA%A8%EB%93%88%EB%9F%AC&in=%EC%A0%95%EC%9E%90%EB%8F%99-1339" target="_blank" rel="noopener noreferrer" title="성남 분당구 정자동(회사) 직거래">
             당근 정자(회사) ↗
+          </a>
+          <a class="btn-source btn-welfare" href="https://www.ssg.com/search.ssg?target=all&query=%EB%A0%88%EA%B3%A0" target="_blank" rel="noopener noreferrer" title="복지포인트 제휴몰 SSG">
+            SSG(복지몰) ↗
           </a>
         </div>
       </div>
@@ -2210,7 +2220,7 @@
             <th class="num" style="width:114px;">출시가 (정가)</th>
             <th class="num" style="width:114px;">카페 판매가</th>
             <th class="num col-daangn-th" style="width:114px;">당근(직거래)</th>
-            <th class="num col-coupang-th" style="width:114px;">쿠팡</th>
+            <th class="num col-welfare-th" style="width:114px;">SSG(복지몰)</th>
             <th class="num col-light-th" style="width:114px;">💡 조명</th>
             <th class="center" style="width:82px;">출시가 대비</th>
             <th style="width:142px;">카페 개별 매물</th>
@@ -2406,7 +2416,7 @@
               <th class="num col-naver-th" style="width:114px;">네이버 쇼핑</th>
               <th class="num col-cafe-th" style="width:114px;">꾸삐카페</th>
               <th class="num col-daangn-th" style="width:114px;">당근(직거래)</th>
-              <th class="num col-coupang-th" style="width:114px;">쿠팡</th>
+              <th class="num col-welfare-th" style="width:114px;">SSG(복지몰)</th>
               <th class="num col-light-th" style="width:114px;">💡 조명</th>
               <th class="center" style="width:82px;">출시가 대비</th>
               <th style="width:142px;">꾸삐카페 매물</th>
@@ -2607,7 +2617,7 @@
             <option value="all">채널: 전체</option>
             <option value="당근(직거래)">당근(직거래)</option>
             <option value="꾸삐카페">꾸삐카페</option>
-            <option value="쿠팡(로켓)">쿠팡(로켓)</option>
+            <option value="SSG(복지몰)">SSG(복지몰)</option>
             <option value="네이버 쇼핑">네이버 쇼핑</option>
           </select>
           <input type="text" class="search-input" id="deals-search-input" placeholder="품번 또는 제품명 검색..." oninput="renderDealsTable()" />
@@ -3087,9 +3097,9 @@
       return !(statusText.includes("불가") || statusText.includes("품절") || statusText.includes("단종") || statusText.includes("출시 예정"));
     }
 
-    function getCoupangPrice(id) {
+    function getWelfarePrice(id) {
       const m = getExtraMarketData(id);
-      return (m && m.coupang && m.coupang.price) ? m.coupang.price : null;
+      return (m && m.welfare && m.welfare.price) ? m.welfare.price : null;
     }
 
     function buildDaangnHtml(id, isBest) {
@@ -3114,18 +3124,17 @@
       return html;
     }
 
-    function buildCoupangHtml(id, isBest) {
+    function buildWelfareHtml(id, isBest) {
       const m = getExtraMarketData(id);
       const q = encodeURIComponent("레고 " + id);
-      const cpSearch = `https://www.coupang.com/np/search?q=${q}`;
+      const ssgUrl = `https://www.ssg.com/search.ssg?target=all&query=${q}`;
 
       let html = isBest ? `<div><span class="best-badge">🏆 최저가</span></div>` : "";
-      if (m && m.coupang && m.coupang.price) {
-        html += `<div class="mkt-row"><a class="mkt-link" href="${m.coupang.url || cpSearch}" target="_blank" rel="noopener noreferrer">${fmtKRW(m.coupang.price)} ↗</a></div>`;
-        if (m.coupang.note) html += `<div class="price-sub">${m.coupang.note}</div>`;
-      } else {
-        html += `<div class="mkt-row"><a class="mkt-search-link mkt-cp" href="${cpSearch}" target="_blank" rel="noopener noreferrer">로켓/정품 검색 ↗</a></div>`;
+      if (m && m.welfare && m.welfare.price) {
+        html += `<div class="mkt-row"><a class="mkt-link" href="${m.welfare.url || ssgUrl}" target="_blank" rel="noopener noreferrer">${fmtKRW(m.welfare.price)} ↗</a></div>`;
+        if (m.welfare.note) html += `<div class="price-sub" style="margin-bottom:3px;">${m.welfare.note}</div>`;
       }
+      html += `<div class="mkt-row"><a class="mkt-search-link mkt-ssg" href="${ssgUrl}" target="_blank" rel="noopener noreferrer" title="SSG 레고 검색 (복지포인트)">SSG 검색 ↗</a></div>`;
       return html;
     }
 
@@ -3827,12 +3836,12 @@
         const modAllowUsed = (priceMode === "all_min");
         const modCafeP = modAllowUsed ? st.allMin : st.newMin;
         const modDaangnP = getDaangnPrice(s.id, modAllowUsed);
-        const modCoupangP = getCoupangPrice(s.id);
-        const modChPrices = [modCafeP, modDaangnP, modCoupangP].filter(v => v != null);
+        const modWelfareP = getWelfarePrice(s.id);
+        const modChPrices = [modCafeP, modDaangnP, modWelfareP].filter(v => v != null);
         const modMinP = modChPrices.length >= 1 ? Math.min(...modChPrices) : null;
         const modCafeBest = modMinP != null && modCafeP === modMinP;
         const modDaangnBest = modMinP != null && modDaangnP === modMinP;
-        const modCoupangBest = modMinP != null && modCoupangP === modMinP;
+        const modWelfareBest = modMinP != null && modWelfareP === modMinP;
 
         // Price cell HTML
         let priceHtml = `<span style="color:var(--text-muted)">단독 매물 없음</span>`;
@@ -3910,7 +3919,7 @@
           </td>
           <td class="num col-cafe ${modCafeBest ? "cheapest-cell" : ""}">${priceHtml}</td>
           <td class="num col-daangn ${modDaangnBest ? "cheapest-cell" : ""}">${buildDaangnHtml(s.id, modDaangnBest)}</td>
-          <td class="num col-coupang ${modCoupangBest ? "cheapest-cell" : ""}">${buildCoupangHtml(s.id, modCoupangBest)}</td>
+          <td class="num col-welfare ${modWelfareBest ? "cheapest-cell" : ""}">${buildWelfareHtml(s.id, modWelfareBest)}</td>
           <td class="num col-light ${hasLightKit(s.id) ? "has-light" : ""}">${buildLightKitHtml(s.id)}</td>
           <td class="center">${msrpDiffHtml}</td>
           <td class="listings-cell">${chipsHtml}</td>
@@ -4337,14 +4346,14 @@
         const legoP = (item.lego && isPurchasableStatus(item.lego.status)) ? (item.lego.salePrice || item.lego.price) : null;
         const cafeP = wlAllowUsed ? st.allMin : st.newMin;
         const daangnP = getDaangnPrice(item.id, wlAllowUsed);
-        const coupangP = getCoupangPrice(item.id);
-        const channelPrices = [naverP, legoP, cafeP, daangnP, coupangP].filter(v => v != null);
+        const welfareP = getWelfarePrice(item.id);
+        const channelPrices = [naverP, legoP, cafeP, daangnP, welfareP].filter(v => v != null);
         const minChannelP = channelPrices.length >= 1 ? Math.min(...channelPrices) : null;
         const naverBest = minChannelP != null && naverP === minChannelP;
         const legoBest = minChannelP != null && legoP === minChannelP;
         const cafeBest = minChannelP != null && cafeP === minChannelP;
         const daangnBest = minChannelP != null && daangnP === minChannelP;
-        const coupangBest = minChannelP != null && coupangP === minChannelP;
+        const welfareBest = minChannelP != null && welfareP === minChannelP;
 
         // Source badges
         const srcHtml = `<div class="src-badges">`
@@ -4458,7 +4467,7 @@
           <td class="num col-naver ${naverBest ? "cheapest-cell" : ""}">${naverHtml}</td>
           <td class="num col-cafe ${cafeBest ? "cheapest-cell" : ""}">${cafePriceHtml}</td>
           <td class="num col-daangn ${daangnBest ? "cheapest-cell" : ""}">${buildDaangnHtml(item.id, daangnBest)}</td>
-          <td class="num col-coupang ${coupangBest ? "cheapest-cell" : ""}">${buildCoupangHtml(item.id, coupangBest)}</td>
+          <td class="num col-welfare ${welfareBest ? "cheapest-cell" : ""}">${buildWelfareHtml(item.id, welfareBest)}</td>
           <td class="num col-light ${hasLightKit(item.id) ? "has-light" : ""}">${buildLightKitHtml(item.id)}</td>
           <td class="center">${wlMsrpDiffHtml}</td>
           <td class="listings-cell">${toggleHtml}</td>
@@ -4745,7 +4754,7 @@
         links.push(`<a class="listing-chip used" href="https://brickset.com/sets/${r.id}-1" target="_blank" rel="noopener noreferrer">브릭셋 ↗</a>`);
         links.push(`<a class="listing-chip" style="background:#fff7ed; border-color:#fdba74; color:#c2410c;" href="https://www.daangn.com/kr/search/buy-sell/?only_on_sale=true&q=${encodeURIComponent('레고 ' + r.id)}&in=%EC%8B%A0%EA%B0%88%EB%8F%99-1677" target="_blank" rel="noopener noreferrer">신갈 ↗</a>`);
         links.push(`<a class="listing-chip" style="background:#fff7ed; border-color:#fdba74; color:#c2410c;" href="https://www.daangn.com/kr/search/buy-sell/?only_on_sale=true&q=${encodeURIComponent('레고 ' + r.id)}&in=%EC%A0%95%EC%9E%90%EB%8F%99-1339" target="_blank" rel="noopener noreferrer">정자 ↗</a>`);
-        links.push(`<a class="listing-chip" style="background:#fef2f2; border-color:#fecaca; color:#b91c1c;" href="https://www.coupang.com/np/search?q=${encodeURIComponent('레고 ' + r.id)}" target="_blank" rel="noopener noreferrer">쿠팡 ↗</a>`);
+        links.push(`<a class="listing-chip" style="background:#fef3c7; border-color:#fde68a; color:#92400e;" href="https://www.ssg.com/search.ssg?target=all&query=${encodeURIComponent('레고 ' + r.id)}" target="_blank" rel="noopener noreferrer">SSG ↗</a>`);
         if (r.namu) {
           links.push(`<a class="listing-chip reserved" href="${r.namu}" target="_blank" rel="noopener noreferrer">나무위키 ↗</a>`);
         }
@@ -5597,12 +5606,12 @@
         const legoP = (item.lego && isPurchasableStatus(item.lego.status)) ? (item.lego.salePrice || item.lego.price) : null;
         const cafeP = st.newMin;
         const daangnP = getDaangnPrice(item.id, false);
-        const coupangP = getCoupangPrice(item.id);
+        const welfareP = getWelfarePrice(item.id);
 
         const chList = [
           { ch: "당근 직거래", p: daangnP, url: getExtraMarketData(item.id)?.daangn?.url },
           { ch: "꾸삐카페", p: cafeP, url: (item.cafe && item.cafe.listings && item.cafe.listings.find(l => !l.used && !l.reserved)) ? (CAFE_ART + item.cafe.listings.find(l => !l.used && !l.reserved).art) : null },
-          { ch: "쿠팡 로켓", p: coupangP, url: getExtraMarketData(item.id)?.coupang?.url },
+          { ch: "복지몰", p: welfareP, url: getExtraMarketData(item.id)?.welfare?.url },
           { ch: "네이버", p: naverP, url: item.naver?.url },
           { ch: "레고 공홈", p: legoP, url: item.lego?.url }
         ].filter(x => x.p != null);
@@ -5666,6 +5675,37 @@
         ? `이번 달을 건너뛰고 <strong>${Math.ceil(topSave.price / 250000)}개월치(${fmtKRW(Math.ceil(topSave.price / 250000) * 250000)})</strong>를 모으면 <strong>${topSave.id} ${topSave.name.replace(" (모듈러)", "")} (${fmtKRW(topSave.price)})</strong>를 한 번에 확보할 수 있습니다.`
         : `현재 예산 안에서 0~1순위 급매 1개를 미개봉(MISB)으로 확보하는 전략이 유리합니다.`;
 
+      // Welfare-point (SSG) candidates: unowned items with verified SSG genuine price (prioritize 0~2순위 & good value vs MSRP)
+      const ssgCandidates = [];
+      wishlistItems.forEach(item => {
+        if (ownedSet.has(item.id)) return;
+        const m = getExtraMarketData(item.id);
+        if (!m || !m.welfare || !m.welfare.price) return;
+        const pRaw = priorities.wishlist[item.id] !== undefined ? priorities.wishlist[item.id] : priorities.modular[item.id];
+        const prio = (pRaw !== undefined && pRaw !== null && pRaw !== "") ? Number(pRaw) : 99;
+        const msrp = (item.lego && item.lego.price) ? item.lego.price : (item.msrp || (item.naver ? item.naver.price : null));
+        const disc = msrp ? Math.round(((m.welfare.price - msrp) / msrp) * 100) : 0;
+        let sScore = 0;
+        if (prio === 0) sScore += 40;
+        else if (prio === 1) sScore += 30;
+        else if (prio === 2) sScore += 15;
+        if (disc <= -10) sScore += 35;
+        else if (disc <= 0) sScore += 20;
+        else if (disc <= 10) sScore += 5;
+        else sScore -= 20; // penalize scalper markup on SSG
+        ssgCandidates.push({
+          id: item.id, name: item.name, prio, price: m.welfare.price,
+          channel: m.welfare.note || "SSG 정품", url: m.welfare.url,
+          reasons: `${prio < 99 ? prio + "순위" : "미지정"}${msrp ? ` · 정가대비 ${disc > 0 ? "+" : ""}${disc}%` : ""}`,
+          score: sScore
+        });
+      });
+      ssgCandidates.sort((a, b) => b.score - a.score || a.price - b.price);
+
+      const ssgHtml = ssgCandidates.length
+        ? ssgCandidates.slice(0, 3).map((c, idx) => renderRecItem(c, idx === 0 ? `<span class="badge" style="background:#0f766e; color:#fff; font-size:0.6rem;">POINT</span>` : "")).join("")
+        : `<div class="rec-item-sub" style="padding:8px 0;">SSG 정품 시세 업데이트 시 베네피아 포인트 추천 품목이 자동 표시됩니다.</div>`;
+
       grid.innerHTML = `
         <div class="rec-card rec-now">
           <div class="rec-card-head">
@@ -5676,20 +5716,27 @@
         </div>
         <div class="rec-card rec-save">
           <div class="rec-card-head">
-            <span>⏳ 건너뛰고 모아서 노릴 추천 (이월 적립)</span>
+            <span>⏳ 건너뛰고 모아서 노릴 추천</span>
             <span class="badge badge-res">고가·단종예정</span>
           </div>
           ${saveHtml}
+        </div>
+        <div class="rec-card rec-welfare">
+          <div class="rec-card-head">
+            <span>💳 베네피아 포인트 추천 (SSG)</span>
+            <span class="badge" style="background:#ccfbf1; color:#0f766e;">현금 0원</span>
+          </div>
+          ${ssgHtml}
         </div>
         <div class="rec-card rec-rule">
           <div class="rec-card-head">
             <span>📌 자산 시뮬레이터 연동 가이드</span>
             <span class="badge badge-type">연 250~300만</span>
           </div>
-          <div style="font-size:0.74rem; color:#1e3a8a; line-height:1.45;">
+          <div style="font-size:0.73rem; color:#1e3a8a; line-height:1.45;">
             • ${strategyTip}<br>
-            • <strong>전세·이사 구간</strong>: 상시판매 2~4순위는 보류, <strong>0~1순위 단종임박·급매 미개봉(MISB)</strong>만 보관 권장.<br>
-            • <strong>원베일리 도달 영향 0%</strong>: 월 20~25만 원 캡 유지 시 장기 복리 궤적에 지장 없음.
+            • <strong>복지포인트 분업</strong>: 현역 세트는 SSG 복지포인트로, 현금 한도(월 20~25만)는 단종 모듈러 급매에 집중.<br>
+            • <strong>전세·이사 구간</strong>: 0~1순위 단종임박·급매 미개봉(MISB) 보관 권장.
           </div>
         </div>
       `;
