@@ -1,7 +1,7 @@
 {
-  "lastCheckedAt": "2026-12-31T21:45:00+09:00",
+  "lastCheckedAt": "2026-12-31T22:16:00+09:00",
   "lastCheckedDate": "2026-12-31",
-  "highestArticleId": 164997,
+  "highestArticleId": 165002,
   "sources": {
     "namuWiki": "https://namu.wiki/w/%EB%A0%88%EA%B3%A0%20%EB%AA%A8%EB%93%88%EB%9F%AC%20%EC%8B%9C%EB%A6%AC%EC%A6%88",
     "namuWikiLastModified": "2026-12-08 10:18:20",
@@ -9,7 +9,7 @@
     "naverCafeArticlePrefix": "https://cafe.naver.com/f-e/cafes/31211569/articles/"
   },
   "updateInstructions": {
-    "incrementalRule": "다음 업데이트 시: (1) lastCheckedDate(2026-12-31) 및 highestArticleId(164842) 이후 등록된 신규 모듈러 매물만 추가 검색하고, (2) 아래 listings에 기록된 기존 판매중/예약중 게시글의 현재 상태(판매중/예약중/완료)만 재확인하여 갱신합니다."
+    "incrementalRule": "다음 업데이트 시: (1) lastCheckedDate(2026-12-31) 및 highestArticleId(165002) 이후 등록된 신규 모듈러 매물만 추가 검색하고, (2) 아래 listings에 기록된 기존 판매중/예약중 게시글의 현재 상태(판매중/예약중/완료)만 재확인하여 갱신합니다."
   },
   "images": {
     "10182": "https://i.namu.wiki/i/sy97zzSV3eoS2h2yBtEcLkEiRSObRgsAmYn9MhF1J_u9yubcKMM5OZroLOvw_eXPtvKOIRcrrs_VsWVfdR-NA89AP2Q_3XAKkdq7-fCjHnOjmUfXFtH2jkVYx88NYhpNxQz0L6Ynutr7lef-0RHULg.webp",

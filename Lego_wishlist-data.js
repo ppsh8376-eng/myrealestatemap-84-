@@ -67,7 +67,7 @@ window.WISHLIST_ITEMS = [
   {
     id: "10360", name: "레고 아이콘 셔틀 캐리어 항공기", sources: ["naver", "lego1"],
     img: "https://www.lego.com/cdn/cs/set/assets/bltab84dc271e0b2c89/10360_Prod.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
-    naver: { price: 294400, status: "구매불가", store: "레고 공식스토어", note: "최대할인가 279,680 (-5%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=12172022786&tr=promo_myz" },
+    naver: { price: 294400, status: "판매중", store: "레고 공식스토어", note: "최대할인가 279,680 (-5%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=12172022786&tr=promo_myz" },
     lego: { price: 309900, salePrice: null, status: "구매 가능", badge: "독점제품", url: "https://www.lego.com/ko-kr/product/shuttle-carrier-aircraft-10360" },
     cafe: { stock: 0, listings: [] }
   },
@@ -162,7 +162,7 @@ window.WISHLIST_ITEMS = [
   {
     id: "11389", name: "레고 아이콘 프로젝트 헤일메리", sources: ["naver"],
     img: "https://shop-phinf.pstatic.net/20260227_271/1772171542448Ol57d_JPEG/50384792717966015_132640033.jpg",
-    naver: { price: 143900, status: "구매불가", store: "레고 공식스토어", note: "정가 159,900 (-10%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=13063681857&tr=promo_myz" },
+    naver: { price: 143900, status: "판매중", store: "레고 공식스토어", note: "정가 159,900 (-10%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=13063681857&tr=promo_myz" },
     lego: null,
     cafe: { stock: 2, listings: [
       { art: "160355", price: 135000, cond: "미사용(박스 깔끔)", used: false, reserved: false },
@@ -179,7 +179,7 @@ window.WISHLIST_ITEMS = [
   {
     id: "21065", name: "레고 아키텍쳐 사그라다 파밀리아", sources: ["naver", "lego2"],
     img: "https://www.lego.com/cdn/cs/set/assets/blt07f2bb3c9389f695/blt7fc2e495b14acd1c-21065_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
-    naver: { price: 1099900, status: "품절·예약", store: "레고스토어 온라인 샵", note: "1/5 순차출고+5%", url: "https://smartstore.naver.com/inflow/outlink/product?p=13878035179&tr=promo_myz" },
+    naver: { price: 1099900, status: "예약", store: "레고스토어 온라인 샵", note: "1/5 순차출고+5%", url: "https://smartstore.naver.com/inflow/outlink/product?p=13878035179&tr=promo_myz" },
     lego: { price: 1099900, salePrice: null, status: "구매 가능", badge: "신제품·포인트2배", url: "https://www.lego.com/ko-kr/product/sagrada-familia-21065" },
     cafe: { stock: 0, listings: [] }
   },
@@ -214,7 +214,7 @@ window.WISHLIST_ITEMS = [
   {
     id: "21357", name: "레고 아이디어 Disney Pixar Luxo Jr.", sources: ["naver", "lego1"],
     img: "https://www.lego.com/cdn/cs/set/assets/blt9ed8450ea64591dc/21357_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
-    naver: { price: 94900, status: "품절", store: "레고 공식스토어", note: "정가 99,900 (-5%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=11758569892&tr=promo_myz" },
+    naver: { price: 94900, status: "판매중", store: "레고 공식스토어", note: "정가 99,900 (-5%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=11758569892&tr=promo_myz" },
     lego: { price: 99900, salePrice: null, status: "구매 가능", badge: "", url: "https://www.lego.com/ko-kr/product/disney-pixar-luxo-jr-21357" },
     cafe: { stock: 0, listings: [] }
   },
@@ -299,7 +299,7 @@ window.WISHLIST_ITEMS = [
   {
     id: "42223", name: "1966 포드 GT40 MKII 레이스카", sources: ["naver", "lego2"],
     img: "https://www.lego.com/cdn/cs/set/assets/bltfedfb750ecdecbc5/42223_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
-    naver: { price: 109900, status: "구매불가", store: "레고 공식스토어", note: "", url: "https://brand.naver.com/legokorea/search?q=42223" },
+    naver: { price: 109900, status: "판매중", store: "레고 공식스토어", note: "", url: "https://brand.naver.com/legokorea/search?q=42223" },
     lego: { price: 109900, salePrice: null, status: "구매 가능", badge: "", url: "https://www.lego.com/ko-kr/product/1966-ford-gt40-mkii-race-car-42223" },
     cafe: { stock: 1, listings: [
       { art: "161041", price: 75000, cond: "미개봉 새상품", used: false, reserved: false }
@@ -334,7 +334,7 @@ window.WISHLIST_ITEMS = [
   {
     id: "42239", name: "레고 테크닉 Batmobile™ Tumbler", sources: ["naver", "lego1"],
     img: "https://www.lego.com/cdn/cs/set/assets/blt0aa9f1c9bd984f96/42239_Prod.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
-    naver: { price: 237900, status: "구매불가", store: "레고 공식스토어", note: "최대할인가 226,000 (-15%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=13664988850&tr=promo_myz" },
+    naver: { price: 237900, status: "판매중", store: "레고 공식스토어", note: "최대할인가 226,000 (-15%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=13664988850&tr=promo_myz" },
     lego: { price: 279900, salePrice: null, status: "구매 가능", badge: "", url: "https://www.lego.com/ko-kr/product/batmobile-tumbler-42239" },
     cafe: { stock: 0, listings: [] }
   },
@@ -371,7 +371,7 @@ window.WISHLIST_ITEMS = [
   {
     id: "60414", name: "레고 시티 소방서와 소방트럭", sources: ["naver"],
     img: "https://shop-phinf.pstatic.net/20240102_23/1704169593443akvlf_JPEG/105305492135818511_42838337.jpg",
-    naver: { price: 109100, status: "구매불가", store: "레고 공식스토어", note: "정가 114,900 (-5%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=9706745314&tr=promo_myz" },
+    naver: { price: 109100, status: "판매중", store: "레고 공식스토어", note: "정가 114,900 (-5%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=9706745314&tr=promo_myz" },
     lego: null,
     cafe: { stock: 0, listings: [] }
   },
@@ -422,14 +422,14 @@ window.WISHLIST_ITEMS = [
   {
     id: "60478", name: "레고 시티 레미콘 트럭", sources: ["naver"],
     img: "https://shop-phinf.pstatic.net/20251222_278/1766379112988Xjz0C_JPEG/8044352815476391_888722478.jpg",
-    naver: { price: 54900, status: "구매불가", store: "레고 공식스토어", note: "", url: "https://smartstore.naver.com/inflow/outlink/product?p=12862613208&tr=promo_myz" },
+    naver: { price: 54900, status: "판매중", store: "레고 공식스토어", note: "", url: "https://smartstore.naver.com/inflow/outlink/product?p=12862613208&tr=promo_myz" },
     lego: null,
     cafe: { stock: 0, listings: [] }
   },
   {
     id: "60499", name: "레고 시티 공항 소방 트럭", sources: ["naver"],
     img: "https://shop-phinf.pstatic.net/20251222_222/1766379018715YNBLt_JPEG/100511819857445085_387346258.jpg",
-    naver: { price: 89900, status: "구매불가", store: "레고 공식스토어", note: "정가 99,900 (-10%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=12862608188&tr=promo_myz" },
+    naver: { price: 89900, status: "품절", store: "레고 공식스토어", note: "정가 99,900 (-10%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=12862608188&tr=promo_myz" },
     lego: null,
     cafe: { stock: 0, listings: [] }
   },
@@ -471,13 +471,12 @@ window.WISHLIST_ITEMS = [
     img: "https://shop-phinf.pstatic.net/20241011_182/1728607800332shdCH_JPEG/110231279298979406_488434529.jpg",
     naver: { price: 107900, status: "판매중", store: "레고 공식스토어", note: "정가 119,900 (-10%)", url: "https://smartstore.naver.com/inflow/outlink/product?p=10003577788&tr=promo_myz" },
     lego: null,
-    cafe: { stock: 8, listings: [
+    cafe: { stock: 7, listings: [
       { art: "106793", price: 35000, cond: "중고(조립전시, 박스X)", used: true, reserved: false },
       { art: "77021", price: 50000, cond: "중고(박스·인스O)", used: true, reserved: false },
       { art: "158345", price: 57000, cond: "중고(분해포장, 풀구성)", used: true, reserved: false },
       { art: "160712", price: 80000, cond: "중고(+한솔로 피규어)", used: true, reserved: false },
       { art: "159981", price: 82000, cond: "미개봉", used: false, reserved: false },
-      { art: "163315", price: 84000, cond: "미개봉(OPP)", used: false, reserved: false },
       { art: "76892", price: 90000, cond: "미개봉(택포)", used: false, reserved: false },
       { art: "161799", price: 105000, cond: "중고 일괄(75375+75404)", used: true, reserved: false, bundle: true }
     ]}
@@ -494,9 +493,8 @@ window.WISHLIST_ITEMS = [
     img: "https://www.lego.com/cdn/cs/set/assets/bltc42756bf25d0dfb6/75441_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
     naver: null,
     lego: { price: 109900, salePrice: null, status: "구매 가능", badge: "", url: "https://www.lego.com/ko-kr/product/venator-class-attack-cruiser-75441" },
-    cafe: { stock: 2, listings: [
-      { art: "158340", price: 60000, cond: "중고 풀구성(역순분해)", used: true, reserved: false },
-      { art: "160037", price: 90000, cond: "중고 일괄(75404 포함)", used: true, reserved: false, bundle: true }
+    cafe: { stock: 1, listings: [
+      { art: "158340", price: 60000, cond: "중고 풀구성(역순분해)", used: true, reserved: false }
     ]}
   },
   {
