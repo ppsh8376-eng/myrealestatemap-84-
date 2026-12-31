@@ -71,7 +71,7 @@ def calc_after_tax(gross_income):
 class SimulatorApp(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("자산 성장 시뮬레이터 Rev 1.37")
+        self.setWindowTitle("자산 성장 시뮬레이터 Rev 1.38")
         self.resize(1720, 960)
         
         QApplication.instance().installEventFilter(self)
@@ -84,6 +84,7 @@ class SimulatorApp(QMainWindow):
         self.is_expense_mode = False
         self.strategy_checklist = {}
         self.primary_jump_target = ""
+        self.milestone_years = {"jump": 2029, "jump_name": "티에르원 66㎡", "ob24": 2034, "ob34": 2038}
         self.real_estate_list = self.get_default_real_estate_list()
         self.bonus_db = [
             {"year": 2023, "op": 0.0, "pct": 820.0},
@@ -212,7 +213,7 @@ class SimulatorApp(QMainWindow):
         title_lbl.setStyleSheet("font-size: 22px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px;")
         top_bar.addWidget(title_lbl)
 
-        ver_badge = QLabel("Rev 1.37")
+        ver_badge = QLabel("Rev 1.38")
         ver_badge.setStyleSheet("font-size: 11px; font-weight: bold; color: #1d4ed8; background-color: #dbeafe; padding: 4px 10px; border-radius: 10px;")
         top_bar.addWidget(ver_badge)
         
@@ -1027,32 +1028,53 @@ class SimulatorApp(QMainWindow):
                 self.lbl_stats.setText("📊 과거 기록 없음 (표에 ✏️값을 덮어쓰면 평균이 계산됩니다)")
 
             self.render_real_estate_projection()
+            self.refresh_dynamic_re_notes(start_year, anchor_year)
             self.update_strategy_live_summary(nw_by_year)
             self.table.viewport().update()
                 
         except Exception as e: pass
         finally: self.is_calculating = False
 
+    def refresh_dynamic_re_notes(self, start_year, anchor_year):
+        for r in range(2, self.table.rowCount()):
+            y = start_year + r - 2
+            ov = self.table_data.get(y, {})
+            is_anchor = (y == anchor_year)
+            is_past = (anchor_year is not None and y <= anchor_year)
+            nw = self.last_nw_by_year.get(y, 0)
+            re_note = str(ov['reNote']) if 'reNote' in ov else self.get_default_re_note(y, nw)
+            st_note = str(ov['stNote']) if 'stNote' in ov else self.get_default_stock_note(y, nw)
+            self.update_item_ui(r, 17, re_note, is_past, is_anchor, 'text')
+            self.update_item_ui(r, 18, st_note, is_past, is_anchor, 'text')
+
     def get_default_re_note(self, year, nw):
+        jy = self.milestone_years.get("jump") or 2029
+        jname = self.milestone_years.get("jump_name") or "1차 점프"
+        o24 = self.milestone_years.get("ob24") or 2035
+        o34 = self.milestone_years.get("ob34") or 2038
         if year < 2025: return "시드머니 적립기"
         if year == 2025: return "영통 1주택 매수 완료"
         if year == 2026: return "영통 1주택 보유 · 전세 유지"
         if year == 2027: return "영통 2년 도달(4월) · 매도 검토"
-        if year == 2028: return "출산 · 기흥/처인/영통 59~84㎡ 전세"
-        if year == 2029: return "★ 1차 점프 (티에르원 66㎡ · 대출 활용)"
-        if year in (2030, 2031, 2032, 2033): return "1차 점프 보유 또는 전세 유지"
-        if year == 2034: return "★ 원베일리 24평 진입 가능"
-        if year in (2035, 2036, 2037): return "원베일리 34평 자금 축적"
-        if year == 2038: return "★ 원베일리 34평 최종 정착"
-        return "핵심지 실거주 유지 · 자산 보전"
+        if year == 2028 and jy > 2028: return "출산 · 기흥/처인/영통 59~84㎡ 전세"
+        if year == jy: return f"★ 1차 점프 ({jname} · 주담대+사내대출)"
+        if year == o24: return "★ 원베일리 24평 진입 가능"
+        if year == o34: return "★ 원베일리 34평 최종 정착"
+        if jy < year < o24: return "1차 점프 보유 또는 전세 유지"
+        if o24 < year < o34: return "원베일리 34평 자금 축적"
+        if year > o34: return "핵심지 실거주 유지 · 자산 보전"
+        return "영통 매도 · 1차 점프 자금 준비"
 
     def get_default_stock_note(self, year, nw):
+        jy = self.milestone_years.get("jump") or 2029
+        o24 = self.milestone_years.get("ob24") or 2035
+        o34 = self.milestone_years.get("ob34") or 2038
         if year <= 2025: return "초기 투자 · 시드 구축"
-        if year in (2026, 2027): return "개별 성장주(빅테크·반도체) 집중"
-        if year == 2028: return "15억+ 개별주 축소 · 계약금 SGOV 분리"
-        if year == 2029: return "VOO 70 / GLD 15 / SGOV 15 전환"
-        if year in (2030, 2031, 2032, 2033): return "안정형 자산배분 + IRP/연금저축"
-        if year in (2034, 2035, 2036, 2037): return "핵심지수·채권·금 방어형 복리"
+        if year < jy - 1: return "개별 성장주(빅테크·반도체) 집중"
+        if year == jy - 1: return "15억+ 개별주 축소 · 계약금 SGOV 분리"
+        if year == jy: return "VOO 70 / GLD 15 / SGOV 15 전환"
+        if jy < year < o24: return "안정형 자산배분 + IRP/연금저축"
+        if o24 <= year < o34: return "핵심지수·채권·금 방어형 복리"
         return "배당·채권·금 현금흐름 완성"
 
     def get_default_real_estate_list(self, re24=4000000000, re34=5000000000, rate=6.0, base_year=2026):
@@ -1264,6 +1286,8 @@ class SimulatorApp(QMainWindow):
 
         cash_hit = [None] * num_props
         loan_hit = [None] * num_props
+        cash_hit_yr = [None] * num_props
+        loan_hit_yr = [None] * num_props
         bold_font = QFont(); bold_font.setBold(True)
         hide_nw = self.btn_toggle_nw.isChecked()
 
@@ -1287,14 +1311,17 @@ class SimulatorApp(QMainWindow):
                 rate_p = float(p.get("rate", 6.0)) / 100.0
                 loan_p = float(p.get("loan", 0))
                 val = base_p * ((1 + rate_p) ** (y - re_base_year))
+                needed = val * 1.038  # 취득세·복비 3.8% 동일 적용 (대출/무대출 역전 방지)
 
-                can_cash = nw >= val
-                can_loan = (nw + loan_p) >= (val * 1.038)
+                can_cash = nw >= needed
+                can_loan = (nw + loan_p) >= needed
 
                 if can_cash and cash_hit[p_idx] is None:
                     cash_hit[p_idx] = f"{y}년 ({age}세)"
+                    cash_hit_yr[p_idx] = y
                 if can_loan and loan_hit[p_idx] is None:
                     loan_hit[p_idx] = f"{y}년 ({age}세)"
+                    loan_hit_yr[p_idx] = y
 
                 suffix = " ✅" if can_cash else (" 🔑" if can_loan else "")
                 cell = QTableWidgetItem(f"{int(val):,}{suffix}")
@@ -1355,18 +1382,26 @@ class SimulatorApp(QMainWindow):
                 j_idx, j_p = find_prop(["판교", "분당", "헬리오", "옥수"], 0)
             if j_idx is not None:
                 snm = j_p.get("name", "").replace("송파 ", "")
+                short_j = snm.replace("정자 ", "").replace("더샵분당", "")
                 self.kpi_jump_val.setText(loan_hit[j_idx] or "범위 밖")
-                self.kpi_jump_sub.setText(f"{snm} · 대출 {int(j_p.get('loan',0)/1e8)}억 기준")
+                self.kpi_jump_sub.setText(f"{snm} · 대출 {j_p.get('loan',0)/1e8:.1f}억 기준")
+                self.milestone_years["jump"] = loan_hit_yr[j_idx]
+                self.milestone_years["jump_name"] = short_j
 
             o24_idx, _ = find_prop(["원베일리 24", "24평"], 3)
             if o24_idx is not None:
                 self.kpi_ob24_val.setText(loan_hit[o24_idx] or cash_hit[o24_idx] or "범위 밖")
                 self.kpi_ob24_sub.setText(f"무대출 {cash_hit[o24_idx] or '범위 밖'}")
+                self.milestone_years["ob24"] = loan_hit_yr[o24_idx] or cash_hit_yr[o24_idx]
 
             o34_idx, _ = find_prop(["원베일리 34", "34평"], 4)
             if o34_idx is not None:
                 self.kpi_ob34_val.setText(loan_hit[o34_idx] or cash_hit[o34_idx] or "범위 밖")
                 self.kpi_ob34_sub.setText(f"무대출 {cash_hit[o34_idx] or '범위 밖'}")
+                self.milestone_years["ob34"] = loan_hit_yr[o34_idx] or cash_hit_yr[o34_idx]
+
+            anchor_y = max((y for y, d in self.table_data.items() if 'nw' in d), default=None)
+            self.refresh_dynamic_re_notes(start_year, anchor_y)
 
     def setup_strategy_tab(self):
         scroll = QScrollArea()

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>자산 성장 시뮬레이터 (Rev 1.37)</title>
+    <title>자산 성장 시뮬레이터 (Rev 1.38)</title>
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -71,7 +71,7 @@
                 <div>
                     <h1 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
                         자산 성장 시뮬레이터
-                        <span class="text-[11px] font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full">Rev 1.37</span>
+                        <span class="text-[11px] font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full">Rev 1.38</span>
                     </h1>
                     <p class="text-xs text-slate-500 font-medium">Web & Mobile Wealth Dashboard</p>
                 </div>
@@ -444,6 +444,7 @@
         let isExpenseMode = false;
         let strategyChecklist = {};
         let primaryJumpTarget = "";
+        let milestoneYears = {jump: 2029, jumpName: "티에르원 66㎡", ob24: 2035, ob34: 2038};
         let savedRe24 = 4000000000;
         let savedRe34 = 5000000000;
         let lastNwByYear = {};
@@ -610,6 +611,8 @@
             const props = realEstateList;
             const loanHit = props.map(() => null);
             const cashHit = props.map(() => null);
+            const loanHitYr = props.map(() => null);
+            const cashHitYr = props.map(() => null);
 
             const projHead = document.getElementById('reProjHead');
             const projBody = document.getElementById('reProjBody');
@@ -639,10 +642,11 @@
                     const rateP = (parseFloat(p.rate) || 0) / 100.0;
                     const loanP = parseFloat(p.loan) || 0;
                     const val = baseP * Math.pow(1 + rateP, y - reBaseYear);
-                    const canCash = nw >= val;
-                    const canLoan = (nw + loanP) >= (val * 1.038);
-                    if (canCash && !cashHit[idx]) cashHit[idx] = `${y}년 (${age}세)`;
-                    if (canLoan && !loanHit[idx]) loanHit[idx] = `${y}년 (${age}세)`;
+                    const needed = val * 1.038;
+                    const canCash = nw >= needed;
+                    const canLoan = (nw + loanP) >= needed;
+                    if (canCash && !cashHit[idx]) { cashHit[idx] = `${y}년 (${age}세)`; cashHitYr[idx] = y; }
+                    if (canLoan && !loanHit[idx]) { loanHit[idx] = `${y}년 (${age}세)`; loanHitYr[idx] = y; }
                     const cls = canCash ? "bg-emerald-50 text-emerald-700 font-bold" : (canLoan ? "bg-blue-50 text-blue-700 font-bold" : "bg-amber-50/50 text-amber-900");
                     const icon = canCash ? " ✅" : (canLoan ? " 🔑" : "");
                     bodyHtml += `<td class="py-2 px-3 border-r border-slate-100 ${cls}">${formatNumber(val)}${icon}</td>`;
@@ -693,43 +697,56 @@
                 }
                 if (jIdx !== null) {
                     const snm = (jP.name || '').replace(/^송파 /, '');
+                    const shortJ = snm.replace(/^정자 /, '').replace('더샵분당', '');
                     document.getElementById('kpiJumpVal').innerText = loanHit[jIdx] || '범위 밖';
-                    document.getElementById('kpiJumpSub').innerText = `${snm} · 대출 ${Math.round((jP.loan || 0)/1e8)}억 기준`;
+                    document.getElementById('kpiJumpSub').innerText = `${snm} · 대출 ${((jP.loan || 0)/1e8).toFixed(1)}억 기준`;
+                    milestoneYears.jump = loanHitYr[jIdx];
+                    milestoneYears.jumpName = shortJ;
                 }
                 const [o24Idx] = findProp(["원베일리 24", "24평"], 3);
                 if (o24Idx !== null) {
                     document.getElementById('kpiOb24Val').innerText = loanHit[o24Idx] || cashHit[o24Idx] || '범위 밖';
                     document.getElementById('kpiOb24Sub').innerText = `무대출 ${cashHit[o24Idx] || '범위 밖'}`;
+                    milestoneYears.ob24 = loanHitYr[o24Idx] || cashHitYr[o24Idx];
                 }
                 const [o34Idx] = findProp(["원베일리 34", "34평"], 4);
                 if (o34Idx !== null) {
                     document.getElementById('kpiOb34Val').innerText = loanHit[o34Idx] || cashHit[o34Idx] || '범위 밖';
                     document.getElementById('kpiOb34Sub').innerText = `무대출 ${cashHit[o34Idx] || '범위 밖'}`;
+                    milestoneYears.ob34 = loanHitYr[o34Idx] || cashHitYr[o34Idx];
                 }
             }
         }
 
         function getDefaultReNote(year) {
+            const jy = milestoneYears.jump || 2029;
+            const jname = milestoneYears.jumpName || "1차 점프";
+            const o24 = milestoneYears.ob24 || 2035;
+            const o34 = milestoneYears.ob34 || 2038;
             if (year < 2025) return "시드머니 적립기";
             if (year === 2025) return "영통 1주택 매수 완료";
             if (year === 2026) return "영통 1주택 보유 · 전세 유지";
             if (year === 2027) return "영통 2년 도달(4월) · 매도 검토";
-            if (year === 2028) return "출산 · 기흥/처인/영통 59~84㎡ 전세";
-            if (year === 2029) return "★ 1차 점프 (티에르원 66㎡ · 대출 활용)";
-            if (year <= 2033) return "1차 점프 보유 또는 전세 유지";
-            if (year === 2034) return "★ 원베일리 24평 진입 가능";
-            if (year <= 2037) return "원베일리 34평 자금 축적";
-            if (year === 2038) return "★ 원베일리 34평 최종 정착";
-            return "핵심지 실거주 유지 · 자산 보전";
+            if (year === 2028 && jy > 2028) return "출산 · 기흥/처인/영통 59~84㎡ 전세";
+            if (year === jy) return `★ 1차 점프 (${jname} · 주담대+사내대출)`;
+            if (year === o24) return "★ 원베일리 24평 진입 가능";
+            if (year === o34) return "★ 원베일리 34평 최종 정착";
+            if (year > jy && year < o24) return "1차 점프 보유 또는 전세 유지";
+            if (year > o24 && year < o34) return "원베일리 34평 자금 축적";
+            if (year > o34) return "핵심지 실거주 유지 · 자산 보전";
+            return "영통 매도 · 1차 점프 자금 준비";
         }
 
         function getDefaultStockNote(year) {
+            const jy = milestoneYears.jump || 2029;
+            const o24 = milestoneYears.ob24 || 2035;
+            const o34 = milestoneYears.ob34 || 2038;
             if (year <= 2025) return "초기 투자 · 시드 구축";
-            if (year <= 2027) return "개별 성장주(빅테크·반도체) 집중";
-            if (year === 2028) return "15억+ 개별주 축소 · 계약금 SGOV 분리";
-            if (year === 2029) return "VOO 70 / GLD 15 / SGOV 15 전환";
-            if (year <= 2033) return "안정형 자산배분 + IRP/연금저축";
-            if (year <= 2037) return "핵심지수·채권·금 방어형 복리";
+            if (year < jy - 1) return "개별 성장주(빅테크·반도체) 집중";
+            if (year === jy - 1) return "15억+ 개별주 축소 · 계약금 SGOV 분리";
+            if (year === jy) return "VOO 70 / GLD 15 / SGOV 15 전환";
+            if (year > jy && year < o24) return "안정형 자산배분 + IRP/연금저축";
+            if (year >= o24 && year < o34) return "핵심지수·채권·금 방어형 복리";
             return "배당·채권·금 현금흐름 완성";
         }
 
