@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-31T17:11:43.472Z",
+  "savedAt": "2027-01-01T13:07:58.063Z",
   "priorities": {
     "modular": {
       "10182": 0,
@@ -192,13 +192,25 @@
     "60447",
     "76915",
     "76916",
-    "76917"
+    "76917",
+    "10218"
   ],
-  "customOwned": [],
+  "customOwned": [
+    {
+      "id": "40820",
+      "name": "대형 산타 미니피겨",
+      "theme": "스페셜",
+      "note": "직접 추가"
+    }
+  ],
   "locations": {
-    "10351": {
+    "10218": {
       "cab": "1",
       "shelf": "4"
+    },
+    "10351": {
+      "cab": "1",
+      "shelf": "5"
     },
     "11370": {
       "cab": "1",
@@ -254,7 +266,7 @@
     },
     "70588": {
       "cab": "1",
-      "shelf": "4"
+      "shelf": "5"
     },
     "76277": {
       "cab": "1",
@@ -342,15 +354,201 @@
       "method": "베네피아",
       "month": "5"
     },
+    "10351": {
+      "year": "2026",
+      "month": "12",
+      "method": "현금",
+      "paidPrice": 207057
+    },
+    "11370": {
+      "year": "2026",
+      "month": "12",
+      "method": "베네피아",
+      "paidPrice": 278500
+    },
     "11371": {
       "year": "2027",
       "method": "베네피아",
       "month": "5"
     },
+    "11389": {
+      "year": "2026",
+      "month": "12",
+      "method": "현금",
+      "paidPrice": 60000
+    },
     "11391": {
       "year": "2027",
       "method": "베네피아",
       "month": "5"
+    },
+    "30689": {
+      "year": "2026",
+      "month": "1",
+      "method": "선물",
+      "paidPrice": ""
+    },
+    "30698": {
+      "year": "2026",
+      "month": "1",
+      "method": "선물",
+      "paidPrice": ""
+    },
+    "40236": {
+      "year": "2026",
+      "month": "10",
+      "method": "선물",
+      "paidPrice": ""
+    },
+    "40820": {
+      "year": "2026",
+      "month": "12",
+      "method": "현금",
+      "paidPrice": 60246
+    },
+    "40903": {
+      "year": "2026",
+      "month": "12",
+      "method": "선물",
+      "paidPrice": ""
+    },
+    "42117": {
+      "year": "2026",
+      "month": "10",
+      "method": "선물",
+      "paidPrice": ""
+    },
+    "42221": {
+      "year": "2026",
+      "month": "11",
+      "method": "베네피아",
+      "paidPrice": 46900
+    },
+    "42222": {
+      "year": "2026",
+      "month": "2",
+      "method": "현금",
+      "paidPrice": 68950
+    },
+    "42225": {
+      "year": "2026",
+      "month": "3",
+      "method": "선물",
+      "paidPrice": ""
+    },
+    "42229": {
+      "year": "2026",
+      "month": "12",
+      "method": "베네피아",
+      "paidPrice": 0
+    },
+    "60337": {
+      "year": "2026",
+      "month": "10",
+      "method": "베네피아",
+      "paidPrice": 68950
+    },
+    "60447": {
+      "year": "2026",
+      "month": "10",
+      "method": "선물",
+      "paidPrice": ""
+    },
+    "60455": {
+      "year": "2026",
+      "month": "1",
+      "method": "선물",
+      "paidPrice": ""
+    },
+    "60503": {
+      "year": "2026",
+      "month": "9",
+      "method": "선물",
+      "paidPrice": ""
+    },
+    "60504": {
+      "year": "2026",
+      "month": "9",
+      "method": "현금",
+      "paidPrice": 50000
+    },
+    "70225": {
+      "year": "2026",
+      "month": "12",
+      "method": "선물",
+      "paidPrice": ""
+    },
+    "70588": {
+      "year": "2026",
+      "month": "12",
+      "method": "선물",
+      "paidPrice": ""
+    },
+    "76277": {
+      "year": "2026",
+      "month": "1",
+      "method": "선물",
+      "paidPrice": ""
+    },
+    "76288": {
+      "year": "2026",
+      "month": "1",
+      "method": "선물",
+      "paidPrice": ""
+    },
+    "76290": {
+      "year": "2026",
+      "month": "1",
+      "method": "선물",
+      "paidPrice": ""
+    },
+    "76303": {
+      "year": "2026",
+      "month": "12",
+      "method": "현금",
+      "paidPrice": 83395
+    },
+    "76424": {
+      "year": "2026",
+      "month": "10",
+      "method": "선물",
+      "paidPrice": ""
+    },
+    "76915": {
+      "year": "2026",
+      "month": "1",
+      "method": "선물",
+      "paidPrice": ""
+    },
+    "76916": {
+      "year": "2026",
+      "month": "1",
+      "method": "선물",
+      "paidPrice": ""
+    },
+    "76917": {
+      "year": "2026",
+      "month": "12",
+      "method": "현금",
+      "paidPrice": 33317
+    },
+    "77251": {
+      "year": "2026",
+      "month": "1",
+      "method": "선물",
+      "paidPrice": ""
+    },
+    "77252": {
+      "year": "2026",
+      "month": "10",
+      "method": "선물",
+      "paidPrice": ""
+    },
+    "77256": {
+      "year": "2026",
+      "month": "11",
+      "method": "베네피아",
+      "paidPrice": 46900
     }
   },
   "uiState": {
