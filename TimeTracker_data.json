@@ -23,143 +23,23 @@
     ],
     "2026-12-29": [
         {
-            "rowNumber": 1,
-            "content": "청음 & Voice 연습",
-            "note": "",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 3,
-            "content": "Bass 기본 연습",
-            "note": "계이름 숙지",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 4,
-            "content": "Guitar 기본 연습",
-            "note": "계이름 숙지",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 5,
-            "content": "임장",
-            "note": "시세 숙지",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 11,
-            "content": "경제 기사",
-            "note": "26/12/29 기사",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 13,
-            "content": "부동산 기사",
-            "note": "26/12/29 기사",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
             "rowNumber": 17,
             "content": "재테크 도서",
             "note": "재테크 도서 (돈의 방정식)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "01:00",
+            "endTime": "01:05",
+            "duration": "00:05",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 18,
             "content": "재테크 도서",
             "note": "재테크 도서 (돈의 방정식)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 19,
-            "content": "재테크 도서",
-            "note": "재테크 도서 (돈의 방정식)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 21,
-            "content": "Weight",
-            "note": "Stretching",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 22,
-            "content": "Weight",
-            "note": "Pull-up",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 23,
-            "content": "Weight",
-            "note": "Push-up",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 24,
-            "content": "Weight",
-            "note": "플랭크",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 25,
-            "content": "Stretching",
-            "note": "스쿼트",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "11:18",
+            "endTime": "11:27",
+            "duration": "00:09",
+            "completed": true,
             "selected": false
         }
     ],
@@ -435,6 +315,158 @@
             "selected": false
         }
     ],
+    "2027-01-05": [
+        {
+            "rowNumber": 3,
+            "content": "Bass 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 4,
+            "content": "Guitar 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 5,
+            "content": "임장",
+            "note": "시세 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 6,
+            "content": "임장",
+            "note": "투자 결론 (강남구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 11,
+            "content": "경제 기사",
+            "note": "27/01/05 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 13,
+            "content": "부동산 기사",
+            "note": "27/01/05 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 17,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 18,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 19,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 20,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 21,
+            "content": "Weight",
+            "note": "Stretching",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 22,
+            "content": "Weight",
+            "note": "Pull-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 23,
+            "content": "Weight",
+            "note": "Push-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 24,
+            "content": "Weight",
+            "note": "플랭크",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 25,
+            "content": "Stretching",
+            "note": "스쿼트",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        }
+    ],
     "2026-12-19": [
         {
             "rowNumber": 6,
@@ -627,28 +659,6 @@
             "selected": false
         }
     ],
-    "2026-11-24": [
-        {
-            "rowNumber": 16,
-            "content": "재테크 도서",
-            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
-            "startTime": "08:05",
-            "endTime": "08:23",
-            "duration": "00:18",
-            "completed": true,
-            "selected": false
-        },
-        {
-            "rowNumber": 17,
-            "content": "재테크 도서",
-            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
-            "startTime": "22:19",
-            "endTime": "22:38",
-            "duration": "00:19",
-            "completed": true,
-            "selected": false
-        }
-    ],
     "2026-10-07": [
         {
             "rowNumber": 17,
@@ -668,6 +678,28 @@
             "endTime": "",
             "duration": "",
             "completed": false,
+            "selected": false
+        }
+    ],
+    "2026-11-24": [
+        {
+            "rowNumber": 16,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "08:05",
+            "endTime": "08:23",
+            "duration": "00:18",
+            "completed": true,
+            "selected": false
+        },
+        {
+            "rowNumber": 17,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (돈, 뜨겁게 사랑하고 차갑게 다루어라)",
+            "startTime": "22:19",
+            "endTime": "22:38",
+            "duration": "00:19",
+            "completed": true,
             "selected": false
         }
     ],
@@ -791,315 +823,25 @@
     ],
     "2026-12-26": [
         {
-            "rowNumber": 1,
-            "content": "Piano 기본 연습",
-            "note": "",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 2,
-            "content": "Bass 기본 연습",
-            "note": "계이름 숙지",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 3,
-            "content": "Guitar 기본 연습",
-            "note": "계이름 숙지",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 4,
-            "content": "임장",
-            "note": "시세 숙지",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 10,
-            "content": "경제 기사",
-            "note": "26/12/26 기사",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 12,
-            "content": "부동산 기사",
-            "note": "26/12/26 기사",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 14,
-            "content": "주식 Update",
-            "note": "",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 15,
-            "content": "주식 Update",
-            "note": "",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
             "rowNumber": 16,
             "content": "재테크 도서",
             "note": "재테크 도서 (거인의 포트폴리오)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 17,
-            "content": "재테크 도서",
-            "note": "재테크 도서 (거인의 포트폴리오)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 18,
-            "content": "재테크 도서",
-            "note": "재테크 도서 (거인의 포트폴리오)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 19,
-            "content": "가계부",
-            "note": "",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 20,
-            "content": "Weight",
-            "note": "Stretching",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 21,
-            "content": "Weight",
-            "note": "Pull-up",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 22,
-            "content": "Weight",
-            "note": "Push-up",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 23,
-            "content": "Weight",
-            "note": "플랭크",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 24,
-            "content": "Stretching",
-            "note": "스쿼트",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "18:50",
+            "endTime": "19:00",
+            "duration": "00:10",
+            "completed": true,
             "selected": false
         }
     ],
     "2026-12-31": [
         {
-            "rowNumber": 1,
-            "content": "청음 & Voice 연습",
-            "note": "",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 3,
-            "content": "Bass 기본 연습",
-            "note": "계이름 숙지",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 4,
-            "content": "Guitar 기본 연습",
-            "note": "계이름 숙지",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 5,
-            "content": "임장",
-            "note": "시세 숙지",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 11,
-            "content": "경제 기사",
-            "note": "26/12/31 기사",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 13,
-            "content": "부동산 기사",
-            "note": "26/12/31 기사",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
             "rowNumber": 17,
             "content": "재테크 도서",
             "note": "재테크 도서 (돈의 방정식)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 18,
-            "content": "재테크 도서",
-            "note": "재테크 도서 (돈의 방정식)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 19,
-            "content": "재테크 도서",
-            "note": "재테크 도서 (돈의 방정식)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 21,
-            "content": "Weight",
-            "note": "Stretching",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 22,
-            "content": "Weight",
-            "note": "Pull-up",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 23,
-            "content": "Weight",
-            "note": "Push-up",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 24,
-            "content": "Weight",
-            "note": "플랭크",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 25,
-            "content": "Stretching",
-            "note": "스쿼트",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "17:45",
+            "endTime": "17:55",
+            "duration": "00:10",
+            "completed": true,
             "selected": false
         }
     ],
@@ -1477,6 +1219,320 @@
             "selected": false
         }
     ],
+    "2027-01-04": [
+        {
+            "rowNumber": 3,
+            "content": "Bass 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 4,
+            "content": "Guitar 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 5,
+            "content": "임장",
+            "note": "시세 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 6,
+            "content": "임장",
+            "note": "투자 결론 (강남구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 11,
+            "content": "경제 기사",
+            "note": "27/01/04 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 13,
+            "content": "부동산 기사",
+            "note": "27/01/04 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 17,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 18,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 19,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 20,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 21,
+            "content": "Weight",
+            "note": "Stretching",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 22,
+            "content": "Weight",
+            "note": "Pull-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 23,
+            "content": "Weight",
+            "note": "Push-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 24,
+            "content": "Weight",
+            "note": "플랭크",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 25,
+            "content": "Stretching",
+            "note": "스쿼트",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        }
+    ],
+    "2027-01-08": [
+        {
+            "rowNumber": 1,
+            "content": "청음 & Voice 연습",
+            "note": "",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 3,
+            "content": "Bass 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 4,
+            "content": "Guitar 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 5,
+            "content": "임장",
+            "note": "시세 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 6,
+            "content": "임장",
+            "note": "투자 결론 (강남구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 11,
+            "content": "경제 기사",
+            "note": "27/01/08 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 13,
+            "content": "부동산 기사",
+            "note": "27/01/08 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 17,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 18,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 19,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 20,
+            "content": "",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 21,
+            "content": "Weight",
+            "note": "Stretching",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 22,
+            "content": "Weight",
+            "note": "Pull-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 23,
+            "content": "Weight",
+            "note": "Push-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 24,
+            "content": "Weight",
+            "note": "플랭크",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 25,
+            "content": "Stretching",
+            "note": "스쿼트",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        }
+    ],
     "2026-11-26": [
         {
             "rowNumber": 16,
@@ -1550,6 +1606,320 @@
             "endTime": "21:21",
             "duration": "00:20",
             "completed": true,
+            "selected": false
+        }
+    ],
+    "2027-01-10": [
+        {
+            "rowNumber": 3,
+            "content": "Bass 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 4,
+            "content": "Guitar 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 5,
+            "content": "임장",
+            "note": "시세 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 6,
+            "content": "임장",
+            "note": "단지 임장 (서초구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 7,
+            "content": "임장",
+            "note": "단지 임장 (서초구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 8,
+            "content": "임장",
+            "note": "보고서 정리 (서초구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 11,
+            "content": "경제 기사",
+            "note": "27/01/10 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 13,
+            "content": "부동산 기사",
+            "note": "27/01/10 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 17,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 18,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 19,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 21,
+            "content": "Weight",
+            "note": "Stretching",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 22,
+            "content": "Weight",
+            "note": "Pull-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 23,
+            "content": "Weight",
+            "note": "Push-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 24,
+            "content": "Weight",
+            "note": "플랭크",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 25,
+            "content": "Stretching",
+            "note": "스쿼트",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        }
+    ],
+    "2027-01-07": [
+        {
+            "rowNumber": 3,
+            "content": "Bass 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 4,
+            "content": "Guitar 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 5,
+            "content": "임장",
+            "note": "시세 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 6,
+            "content": "임장",
+            "note": "투자 결론 (강남구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 11,
+            "content": "경제 기사",
+            "note": "27/01/07 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 13,
+            "content": "부동산 기사",
+            "note": "27/01/07 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 17,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 18,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 19,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 20,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 21,
+            "content": "Weight",
+            "note": "Stretching",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 22,
+            "content": "Weight",
+            "note": "Pull-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 23,
+            "content": "Weight",
+            "note": "Push-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 24,
+            "content": "Weight",
+            "note": "플랭크",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 25,
+            "content": "Stretching",
+            "note": "스쿼트",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
             "selected": false
         }
     ],
@@ -1643,6 +2013,50 @@
             "selected": false
         }
     ],
+    "2026-10-20": [
+        {
+            "rowNumber": 16,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (부의 계단)",
+            "startTime": "08:26",
+            "endTime": "08:48",
+            "duration": "00:22",
+            "completed": true,
+            "selected": false
+        },
+        {
+            "rowNumber": 17,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (부의 계단)",
+            "startTime": "21:30",
+            "endTime": "21:45",
+            "duration": "00:15",
+            "completed": true,
+            "selected": false
+        }
+    ],
+    "2026-10-31": [
+        {
+            "rowNumber": 6,
+            "content": "임장",
+            "note": "단지 임장 (강남구)",
+            "startTime": "14:28",
+            "endTime": "18:00",
+            "duration": "03:32",
+            "completed": true,
+            "selected": false
+        },
+        {
+            "rowNumber": 17,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (부의 계단)",
+            "startTime": "11:53",
+            "endTime": "12:17",
+            "duration": "00:24",
+            "completed": true,
+            "selected": false
+        }
+    ],
     "2026-11-09": [
         {
             "rowNumber": 16,
@@ -1705,50 +2119,6 @@
             "selected": false
         }
     ],
-    "2026-10-20": [
-        {
-            "rowNumber": 16,
-            "content": "재테크 도서",
-            "note": "재테크 도서 (부의 계단)",
-            "startTime": "08:26",
-            "endTime": "08:48",
-            "duration": "00:22",
-            "completed": true,
-            "selected": false
-        },
-        {
-            "rowNumber": 17,
-            "content": "재테크 도서",
-            "note": "재테크 도서 (부의 계단)",
-            "startTime": "21:30",
-            "endTime": "21:45",
-            "duration": "00:15",
-            "completed": true,
-            "selected": false
-        }
-    ],
-    "2026-10-31": [
-        {
-            "rowNumber": 6,
-            "content": "임장",
-            "note": "단지 임장 (강남구)",
-            "startTime": "14:28",
-            "endTime": "18:00",
-            "duration": "03:32",
-            "completed": true,
-            "selected": false
-        },
-        {
-            "rowNumber": 17,
-            "content": "재테크 도서",
-            "note": "재테크 도서 (부의 계단)",
-            "startTime": "11:53",
-            "endTime": "12:17",
-            "duration": "00:24",
-            "completed": true,
-            "selected": false
-        }
-    ],
     "2026-12-17": [
         {
             "rowNumber": 15,
@@ -1781,17 +2151,7 @@
             "selected": false
         }
     ],
-    "2026-12-28": [
-        {
-            "rowNumber": 1,
-            "content": "청음 & Voice 연습",
-            "note": "",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
+    "2027-01-02": [
         {
             "rowNumber": 3,
             "content": "Bass 기본 연습",
@@ -1825,17 +2185,7 @@
         {
             "rowNumber": 6,
             "content": "임장",
-            "note": "보고서 정리 (강남구)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 7,
-            "content": "임장",
-            "note": "보고서 정리 (강남구)",
+            "note": "투자 결론 (강남구)",
             "startTime": "",
             "endTime": "",
             "duration": "",
@@ -1845,7 +2195,7 @@
         {
             "rowNumber": 11,
             "content": "경제 기사",
-            "note": "26/12/28 기사",
+            "note": "27/01/04 기사",
             "startTime": "",
             "endTime": "",
             "duration": "",
@@ -1855,7 +2205,7 @@
         {
             "rowNumber": 13,
             "content": "부동산 기사",
-            "note": "26/12/28 기사",
+            "note": "27/01/04 기사",
             "startTime": "",
             "endTime": "",
             "duration": "",
@@ -1865,7 +2215,7 @@
         {
             "rowNumber": 17,
             "content": "재테크 도서",
-            "note": "재테크 도서 (돈의 방정식)",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
             "startTime": "",
             "endTime": "",
             "duration": "",
@@ -1875,7 +2225,7 @@
         {
             "rowNumber": 18,
             "content": "재테크 도서",
-            "note": "재테크 도서 (돈의 방정식)",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
             "startTime": "",
             "endTime": "",
             "duration": "",
@@ -1885,169 +2235,7 @@
         {
             "rowNumber": 19,
             "content": "재테크 도서",
-            "note": "재테크 도서 (돈의 방정식)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 21,
-            "content": "Weight",
-            "note": "Stretching",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 22,
-            "content": "Weight",
-            "note": "Pull-up",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 23,
-            "content": "Weight",
-            "note": "Push-up",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 24,
-            "content": "Weight",
-            "note": "플랭크",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 25,
-            "content": "Stretching",
-            "note": "스쿼트",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        }
-    ],
-    "2027-01-02": [
-        {
-            "rowNumber": 1,
-            "content": "청음 & Voice 연습",
-            "note": "",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 3,
-            "content": "Bass 기본 연습",
-            "note": "계이름 숙지",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 4,
-            "content": "Guitar 기본 연습",
-            "note": "계이름 숙지",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 5,
-            "content": "임장",
-            "note": "시세 숙지",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 11,
-            "content": "경제 기사",
-            "note": "26/12/26 기사",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 13,
-            "content": "부동산 기사",
-            "note": "26/12/26 기사",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 15,
-            "content": "주식 Update",
-            "note": "주요 지표 작성",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 16,
-            "content": "주식 Update",
-            "note": "주식 리밸런싱",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 17,
-            "content": "재테크 도서",
-            "note": "재테크 도서 (돈의 방정식)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 18,
-            "content": "재테크 도서",
-            "note": "재테크 도서 (돈의 방정식)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 19,
-            "content": "재테크 도서",
-            "note": "재테크 도서 (돈의 방정식)",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
             "startTime": "",
             "endTime": "",
             "duration": "",
@@ -2056,8 +2244,8 @@
         },
         {
             "rowNumber": 20,
-            "content": "가계부",
-            "note": "차주 계획 작성",
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
             "startTime": "",
             "endTime": "",
             "duration": "",
@@ -2117,173 +2305,53 @@
     ],
     "2026-12-27": [
         {
-            "rowNumber": 1,
-            "content": "Piano 기본 연습",
-            "note": "",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 2,
-            "content": "Bass 기본 연습",
-            "note": "계이름 숙지",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 3,
-            "content": "Guitar 기본 연습",
-            "note": "계이름 숙지",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
             "rowNumber": 4,
             "content": "임장",
             "note": "단지 임장 (강남구)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "10:24",
+            "endTime": "12:44",
+            "duration": "02:20",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 5,
             "content": "임장",
             "note": "단지 임장 (강남구)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "13:18",
+            "endTime": "14:08",
+            "duration": "00:50",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 6,
             "content": "임장",
             "note": "단지 임장 (강남구)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "14:21",
+            "endTime": "14:48",
+            "duration": "00:27",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 7,
             "content": "임장",
-            "note": "보고서 정리 (강남구)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 10,
-            "content": "경제 기사",
-            "note": "26/12/27 기사",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 12,
-            "content": "부동산 기사",
-            "note": "26/12/27 기사",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 16,
-            "content": "재테크 도서",
-            "note": "재테크 도서 (거인의 포트폴리오)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "note": "단지 임장 (강남구)",
+            "startTime": "15:45",
+            "endTime": "16:57",
+            "duration": "01:12",
+            "completed": true,
             "selected": false
         },
         {
             "rowNumber": 17,
             "content": "재테크 도서",
             "note": "재테크 도서 (거인의 포트폴리오)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 18,
-            "content": "재테크 도서",
-            "note": "재테크 도서 (거인의 포트폴리오)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 20,
-            "content": "Weight",
-            "note": "Stretching",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 21,
-            "content": "Weight",
-            "note": "Pull-up",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 22,
-            "content": "Weight",
-            "note": "Push-up",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 23,
-            "content": "Weight",
-            "note": "플랭크",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 24,
-            "content": "Stretching",
-            "note": "스쿼트",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
+            "startTime": "09:46",
+            "endTime": "10:23",
+            "duration": "00:37",
+            "completed": true,
             "selected": false
         }
     ],
@@ -2881,6 +2949,208 @@
             "selected": false
         }
     ],
+    "2027-01-09": [
+        {
+            "rowNumber": 3,
+            "content": "Bass 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 4,
+            "content": "Guitar 기본 연습",
+            "note": "계이름 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 5,
+            "content": "임장",
+            "note": "시세 숙지",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 6,
+            "content": "임장",
+            "note": "단지 임장 (서초구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 7,
+            "content": "임장",
+            "note": "단지 임장 (서초구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 8,
+            "content": "임장",
+            "note": "보고서 정리 (서초구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 11,
+            "content": "경제 기사",
+            "note": "27/01/09 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 13,
+            "content": "부동산 기사",
+            "note": "27/01/09 기사",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 15,
+            "content": "주식 Update",
+            "note": "주요 지표 작성",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 16,
+            "content": "주식 Update",
+            "note": "주식 리밸런싱",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 17,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 18,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 19,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 20,
+            "content": "가계부",
+            "note": "차주 계획 작성",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 21,
+            "content": "Weight",
+            "note": "Stretching",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 22,
+            "content": "Weight",
+            "note": "Pull-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 23,
+            "content": "Weight",
+            "note": "Push-up",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 24,
+            "content": "Weight",
+            "note": "플랭크",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 25,
+            "content": "Stretching",
+            "note": "스쿼트",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 26,
+            "content": "기타",
+            "note": "결혼식",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        }
+    ],
     "2026-10-23": [
         {
             "rowNumber": 4,
@@ -2967,17 +3237,7 @@
             "selected": false
         }
     ],
-    "2027-01-01": [
-        {
-            "rowNumber": 1,
-            "content": "청음 & Voice 연습",
-            "note": "",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
+    "2027-01-06": [
         {
             "rowNumber": 3,
             "content": "Bass 기본 연습",
@@ -3009,9 +3269,19 @@
             "selected": false
         },
         {
+            "rowNumber": 6,
+            "content": "임장",
+            "note": "투자 결론 (강남구)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
             "rowNumber": 11,
             "content": "경제 기사",
-            "note": "27/01/01 기사",
+            "note": "27/01/06 기사",
             "startTime": "",
             "endTime": "",
             "duration": "",
@@ -3021,7 +3291,7 @@
         {
             "rowNumber": 13,
             "content": "부동산 기사",
-            "note": "27/01/01 기사",
+            "note": "27/01/06 기사",
             "startTime": "",
             "endTime": "",
             "duration": "",
@@ -3031,7 +3301,7 @@
         {
             "rowNumber": 17,
             "content": "재테크 도서",
-            "note": "재테크 도서 (돈의 방정식)",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
             "startTime": "",
             "endTime": "",
             "duration": "",
@@ -3041,7 +3311,7 @@
         {
             "rowNumber": 18,
             "content": "재테크 도서",
-            "note": "재테크 도서 (돈의 방정식)",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
             "startTime": "",
             "endTime": "",
             "duration": "",
@@ -3051,7 +3321,17 @@
         {
             "rowNumber": 19,
             "content": "재테크 도서",
-            "note": "재테크 도서 (돈의 방정식)",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
+            "startTime": "",
+            "endTime": "",
+            "duration": "",
+            "completed": false,
+            "selected": false
+        },
+        {
+            "rowNumber": 20,
+            "content": "재테크 도서",
+            "note": "재테크 도서 (세상 친절한 경제상식)",
             "startTime": "",
             "endTime": "",
             "duration": "",
@@ -3406,138 +3686,6 @@
             "endTime": "18:13",
             "duration": "00:32",
             "completed": true,
-            "selected": false
-        }
-    ],
-    "2026-12-30": [
-        {
-            "rowNumber": 1,
-            "content": "Bass 기본 연습",
-            "note": "계이름 숙지",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 2,
-            "content": "Guitar 기본 연습",
-            "note": "계이름 숙지",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 3,
-            "content": "임장",
-            "note": "시세 숙지",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 9,
-            "content": "경제 기사",
-            "note": "26/12/30 기사",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 11,
-            "content": "부동산 기사",
-            "note": "26/12/30 기사",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 15,
-            "content": "재테크 도서",
-            "note": "재테크 도서 (돈의 방정식)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 16,
-            "content": "재테크 도서",
-            "note": "재테크 도서 (돈의 방정식)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 17,
-            "content": "재테크 도서",
-            "note": "재테크 도서 (돈의 방정식)",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 19,
-            "content": "Weight",
-            "note": "Stretching",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 20,
-            "content": "Weight",
-            "note": "Pull-up",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 21,
-            "content": "Weight",
-            "note": "Push-up",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 22,
-            "content": "Weight",
-            "note": "플랭크",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
-            "selected": false
-        },
-        {
-            "rowNumber": 23,
-            "content": "Stretching",
-            "note": "스쿼트",
-            "startTime": "",
-            "endTime": "",
-            "duration": "",
-            "completed": false,
             "selected": false
         }
     ],
