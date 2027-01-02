@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>자산 성장 시뮬레이터 (Rev 1.38)</title>
+    <title>자산 성장 시뮬레이터 (Rev 1.39)</title>
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -71,7 +71,7 @@
                 <div>
                     <h1 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
                         자산 성장 시뮬레이터
-                        <span class="text-[11px] font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full">Rev 1.38</span>
+                        <span class="text-[11px] font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full">Rev 1.39</span>
                     </h1>
                     <p class="text-xs text-slate-500 font-medium">Web & Mobile Wealth Dashboard</p>
                 </div>
@@ -94,6 +94,7 @@
             <button id="tabBtn2" class="px-5 py-2 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-sm transition-all focus:outline-none" onclick="switchTab(2)">📈 성과급 DB 설정</button>
             <button id="tabBtnRe" class="px-5 py-2 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-sm transition-all focus:outline-none" onclick="switchTab('re')">🏠 부동산 예측</button>
             <button id="tabBtn3" class="px-5 py-2 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-sm transition-all focus:outline-none" onclick="switchTab(3)">🧭 통합 전략 가이드</button>
+            <button id="tabBtnReport" class="px-5 py-2 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-sm transition-all focus:outline-none" onclick="switchTab('report')">📋 레포트 관리</button>
         </div>
 
         <!-- TAB 1: Main Simulator -->
@@ -365,21 +366,20 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <!-- Card 1: Real Estate -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 border-t-4 border-t-amber-500 p-5">
-                    <h3 class="text-base font-extrabold text-amber-900 mb-3 flex items-center gap-2">🏠 1. 분당·다보스 맞춤 원베일리 로드맵 (최소 갈아타기)</h3>
-                    <p class="text-xs md:text-sm text-slate-700 mb-3"><b>🎯 핵심 철학:</b> "분당(본인) + 다보스병원(여자친구) 출퇴근을 지키며, <b>저비용 전세+복리로 최소 갈아타기 원베일리 직행</b>"</p>
+                    <h3 class="text-base font-extrabold text-amber-900 mb-3 flex items-center gap-2">🏠 1. 분당·다보스 맞춤 원베일리 로드맵 (2027/01 업데이트)</h3>
+                    <p class="text-xs md:text-sm text-slate-700 mb-3"><b>🎯 핵심 철학:</b> "본인 SK하이닉스 분당 + 여자친구 용인 다보스병원(교대·정자역 820번 버스) 출퇴근을 지키며, <b>계단식 평수 전략(66㎡ → 원베일리 59㎡ → 84㎡)</b>으로 정착"</p>
                     <ul class="list-disc pl-5 space-y-1.5 text-xs md:text-[13px] text-slate-600 leading-relaxed">
-                        <li><b>[2027~2028] 출산 전후: 기흥·처인·영통 59~84㎡ 저비용 전세 &amp; 복리 집중</b>
+                        <li><b>[2027~2028] 임장 완료 · 영통 비과세 확인 · 저비용 전세 복리</b>
                             <div class="mt-1 space-y-0.5 text-slate-700">
-                                <div>• 전용 49㎡ → <b>기흥·처인·영통 59~84㎡ 전세(3.5~5.5억)</b>로 보증금 3~5억 절감 → 주식 복리 시드 극대화.</div>
-                                <div>• 다보스병원 <b>10~20분 컷(나이트 퇴근 안전)</b> + 본인 분당 캠퍼스 <b>20~35분</b> + 회사지원 전세대출(실질 ~2.5~3.0%) 유지.</div>
-                                <div>• 영통 1주택(2025.04 취득)은 2027.04 제값 가능 시 매도, 세입자 갱신 시 <b>2029년 만기 때 입주 가능가로 제값 매도</b>(비과세).</div>
+                                <div>• 2027년 핵심지 7곳(서초·송파·분당·용산·과천·성동·광진) 임장 완료 (현재 17개 앞마당, <b>서초·송파 진행중</b>).</div>
+                                <div>• 영통포레파크원(계약 25.04.28 / <b>잔금·취득 25.06.27</b>): 등기부 기준 비과세 2년 기산일 확인 필수(양도세 1.02억 절세 직결). 제값 가능 시 2027 매도, 갱신 시 <b>2029 만기 제값 매도</b>.</div>
+                                <div>• 2028년 출산 전 <b>기흥·처인·영통 59~84㎡ 저비용 전세</b> 이동 → 보증금 절감분 주식 복리 투입.</div>
                             </div>
                         </li>
-                        <li><b>[2030~2031] 선택적 1차 점프 → [2034~2037] 반포 원베일리 정착</b>
+                        <li><b>[2029] 1차 점프 → [2035 / 2038] 반포 원베일리 정착</b>
                             <div class="mt-1 space-y-0.5 text-slate-700">
-                                <div>• <b>1차 점프 1~2순위: 판교(백현·봇들 84㎡) / 분당(정자·수내 84㎡)</b> — 본인 분당 캠퍼스 <b>5~10분 컷</b> + 다보스병원 30~40분 + 옥수와 동급 상승력!</div>
-                                <div>• <b>강남권 이직 시:</b> <b>송파 헬리오시티 59㎡</b> 등 한강 이남 선택 (※ 전세 유지 직행 시 부대비용 약 1.2억 추가 절약).</div>
-                                <div>• <b>최종 정착(아이 초등 입학 전후):</b> <b>반포 원베일리 24평(2034~35) → 34평(2037)</b> 완성 (분당 출퇴근 25~30분).</div>
+                                <div>• <b>1차 점프 대표 타깃: 정자 더샵분당티에르원(느티3) 66㎡</b> (27.10 준공, 29년 하반기 일반분양 비과세 매물 확대 + 토허제 실거주·영통 처분 충족). 2029 예상가 28.35억(필요 29.42억) vs 예상 순자산 25.85억+대출 5.5억=<b>31.35억 달성</b>.</div>
+                                <div>• <b>최종 정착(취득세·복비 3.8% 반영):</b> <b>반포 원베일리 24평(2035년) → 34평(2038년)</b>.</div>
                             </div>
                         </li>
                     </ul>
@@ -387,16 +387,14 @@
 
                 <!-- Card 2: Stock & Debt -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 border-t-4 border-t-blue-600 p-5">
-                    <h3 class="text-base font-extrabold text-blue-900 mb-3 flex items-center gap-2">📈 2. 주식 복리 엔진 &amp; 전세대출 실질금리 전략</h3>
-                    <p class="text-xs md:text-sm text-slate-700 mb-3"><b>⚠️ 반도체 이중 노출(Double Exposure):</b> 본업 고성과급 + 해외주식 1.73억(NVDA·TSM·ASML 등)이 같은 사이클에 연동. 자산 15억+ 구간부터 개별주 변동성을 점진 축소.</p>
+                    <h3 class="text-base font-extrabold text-blue-900 mb-3 flex items-center gap-2">📈 2. 주식 복리 엔진 &amp; 주담대·사내대출 전략</h3>
+                    <p class="text-xs md:text-sm text-slate-700 mb-3"><b>⚠️ 반도체 이중 노출(현재 59.6%):</b> 주식·ETF(1.66억) 중 반도체+삼성전자 9,873만 원 편중, 채권(SGOV)·금(GLD) 0%. <b>한화 개인연금(733.9만)·IRP(116.2만) 원화 대기분 850만 원</b> 즉시 S&amp;P500 ETF 전환 필요.</p>
                     <ul class="list-disc pl-5 space-y-1.5 text-xs md:text-[13px] text-slate-600 leading-relaxed">
-                        <li><b>장기 복리 코어:</b> <b>VOO 70% + GLD 15% + SGOV 15%</b> (또는 VAA Balanced) + 연금저축·IRP 매년 세액공제 한도(600~900만) S&amp;P500 적립.</li>
-                        <li><b>매수 1년 전 전환:</b> 1차 점프(2029~31) 또는 원베일리 직행 1년 전부터 계약·잔금 자금만 <b>SGOV / 파킹통장</b>으로 단계적 안전 이동.</li>
-                        <li><b>💳 전세대출 5,000만 원 정밀 전략 (회사 지원 4.0% 반영):</b>
+                        <li><b>2-Bucket 전환:</b> 2028년 계약금 SGOV 분리·개별주 축소 → 2029년 <b>VOO 70% + GLD 15% + SGOV 15%</b> (또는 VAA Balanced) + 연금저축·IRP 매년 S&amp;P500 적립.</li>
+                        <li><b>💳 2029 대출 조달 전략 &amp; 리스크 점검:</b>
                             <div class="mt-1 p-2.5 rounded-xl bg-blue-50/70 border border-blue-100 text-slate-700 space-y-1">
-                                <div>• 명목 5.5% − 회사 지원 4.0% = <b>기본 실질 1.5%</b> (급여 과세분 포함 <b>세후 실질 약 2.5~3.0%</b>).</div>
-                                <div>• <b>평소:</b> 저금리 + 원천징수 소득 증가로 DSR 소득 기준 소폭 플러스 → <b>조기 상환 불필요, 투자 운용이 압도적 이득!</b></div>
-                                <div>• <b>주담대 직전(1~3개월 전):</b> 금리 아닌 <b>DSR 부채 한도 확보 목적</b>으로만 사전심사 후 상환 여부 결정.</div>
+                                <div>• <b>[최적 5.5억]</b> 은행 주담대 4억 선실행 → 잔금일 후 3개월 내(전액 보증보험) <b>사내 매입대출 1.5억</b>(기혼 2억−전세 0.5억, 본인 1.5%/세후 ~2.5~3.0%) 후취 실행으로 DSR 방어.</div>
+                                <div>• <b>[보수적 리스크]</b> 기존 전세대출(잔액 4,361만) 유주택 전환 이력으로 사내 추가대출 불가 시에도 주담대 4억 단독(29.85억, 버퍼 0.43억)으로 2029 매수 가능 → <b>복지 담당자 사전 확인 필수</b>.</div>
                             </div>
                         </li>
                     </ul>
@@ -405,23 +403,22 @@
                 <!-- Card 3: Lego -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 border-t-4 border-t-purple-600 p-5">
                     <h3 class="text-base font-extrabold text-purple-900 mb-3 flex items-center gap-2">🧱 3. 레고 취미 예산 &amp; 이사·육아 실행 룰</h3>
-                    <p class="text-xs md:text-sm text-slate-700 mb-3"><b>📊 찜목록 집계:</b> 미보유 모듈러 22개(893만) + 일반 75개(1,319만) = 총 97개(2,212만) / <b>1순위 41개 약 1,141만 원</b> (자산 대비 ~1%)</p>
+                    <p class="text-xs md:text-sm text-slate-700 mb-3"><b>📊 2026~2027 집행 현황:</b> 2026년 총 <b>59.8만 원</b>(캡 내 안정) ｜ <b>2027-01-01 모듈러 4종 64.6만 원</b> 선집행 → <b>2027 잔여 캡 약 185~235만 원</b></p>
                     <ul class="list-disc pl-5 space-y-1.5 text-xs md:text-[13px] text-slate-600 leading-relaxed">
-                        <li><b>결론:</b> 무조건 참지 말고 사도 됩니다! 단, 돈보다 <b>'이사'와 '2028년 아기'</b> 기준으로 시기를 나누세요.</li>
                         <li><b>연간 예산 캡:</b> <b>연 250~300만 원(월 20~25만 원)</b> 한도 → 원베일리 도달 시점에 영향 0% + 장기 레이스 번아웃 방지.</li>
-                        <li><b>전세·이동 구간:</b> 상시 판매 2~4순위 보류, <b>단종 임박·꾸삐카페 급매 1순위 모듈러만 미개봉(MISB) 보관</b> (이사 파손 방지 + 단종 프리미엄 방어).</li>
+                        <li><b>전세·이동 구간 실행 룰:</b> 예산 시트 상시품·장식장(모던 클래식 800, 나홀로집에 등)은 2028 전세 이동 전까지 보류, <b>단종 임박·꾸삐카페 급매 1순위 모듈러만 미개봉(MISB) 보관</b>.</li>
                         <li><b>정착 집 입주 후:</b> 아기 손이 닿지 않는 <b>상단 잠금 유리 장식장</b> 설치 후 하나씩 개봉·조립!</li>
                     </ul>
                 </div>
 
                 <!-- Card 4: Financial Diagnosis -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 border-t-4 border-t-emerald-600 p-5">
-                    <h3 class="text-base font-extrabold text-emerald-900 mb-3 flex items-center gap-2">🩺 4. 현재 재무 상태 요약</h3>
+                    <h3 class="text-base font-extrabold text-emerald-900 mb-3 flex items-center gap-2">🩺 4. 최신 재무 진단 &amp; 월간 핵심 액션 (2027/01 기준)</h3>
                     <ul class="list-disc pl-5 space-y-1.5 text-xs md:text-[13px] text-slate-600 leading-relaxed">
-                        <li><b>순자산 궤적:</b> 2023년 0.46억 → 2024년 0.95억 → 2025년 2.19억 → 2026년 5.15억 (만 29세 최상위권).</li>
-                        <li><b>초고속 저축 체력:</b> 연 지출 1,350~1,420만 원(월 ~115만)으로 저축률 85%+.</li>
-                        <li><b>보유 구조:</b> 영통 1주택(시세 ~6.08억 / 투입 1.25억) + 해외주식 1.73억 + 연금저축 889만 / 전세대출 5,000만(실질 ~2.5~3.0%).</li>
-                        <li><b>핵심 보완점:</b> 채권·금 비중 0% → 자산 10억+ 구간부터 <b>SGOV(초단기채)·GLD(금)</b> 편입으로 하락장 방어막 구축.</li>
+                        <li><b>2026년 12월 마감 순자산:</b> <b>5.11억</b> (510,929,787원, 전월비 +2.15% · 시뮬레이터 일치).</li>
+                        <li><b>자산·부채(총자산 8.55억 − 총부채 3.44억):</b> 부동산 순지분 <b>3.08억</b>(영통 세후 5.68억+보증금 0.40억−세입자전세 3.00억, 청약 410만) + 주식·연금 <b>1.78억</b>(주식 1.69억+연금 929만) + 현금성 <b>0.64억</b> / 전세대출 잔액 <b>-4,361만</b>.</li>
+                        <li><b>초고속 저축 체력:</b> 2026년 지출 <b>1,417만 원</b>(월 118만) · 누적 저축률 <b>76.6%</b>. 2월 PS 확정 후 2027년 앵커 재점검 필요.</li>
+                        <li><b>2027년 1월 핵심 액션 3가지:</b> ① <b>서초구 단임·매임 완료</b> ② <b>한화 연금·IRP 850만 S&amp;P500 전환</b> + 2월 PS VOO/GLD/SGOV 분산 ③ <b>영통 비과세 기산일(4/28 vs 6/27) &amp; 사내 매입대출 가능 여부</b> 사전 확인.</li>
                     </ul>
                 </div>
             </div>
@@ -435,6 +432,37 @@
                 <div id="strategyChecklistGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
             </div>
         </div>
+
+        <!-- TAB REPORT: Monthly Report Management -->
+        <div id="tabReport" class="hidden space-y-4">
+            <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-blue-600 rounded-xl px-4 py-3 text-xs md:text-sm text-slate-700 font-semibold">
+                📋 매월 정기 자산·통합전략 점검 리포트를 아카이브하고 관리합니다. (저장 시 로컬/JSON에 함께 보관)
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <!-- Report List -->
+                <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200/90 border-t-4 border-t-blue-600 p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold text-blue-900">📚 저장된 레포트</h3>
+                        <span id="reportCountBadge" class="text-[11px] font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full">0건</span>
+                    </div>
+                    <button onclick="addNewReport()" class="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold shadow-sm transition-colors">➕ 새 월간 레포트 추가</button>
+                    <div id="reportListContainer" class="space-y-2 max-h-[520px] overflow-y-auto"></div>
+                </div>
+                <!-- Report Viewer/Editor -->
+                <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200/90 border-t-4 border-t-slate-800 p-4 md:p-5 space-y-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="text" id="reportTitleInput" placeholder="예: 2027/01 Report" class="input-box !w-auto flex-1 font-bold">
+                        <input type="text" id="reportDateInput" placeholder="YYYY-MM-DD" class="input-box !w-32 text-center">
+                        <button id="btnToggleReportMode" onclick="toggleReportMode()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold border border-slate-300">✏️ 편집 모드</button>
+                        <button onclick="saveCurrentReport()" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold shadow-sm">💾 레포트 저장</button>
+                        <button onclick="deleteCurrentReport()" class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg text-xs font-bold border border-rose-200">🗑️ 삭제</button>
+                    </div>
+                    <input type="text" id="reportSummaryInput" placeholder="한줄 요약" class="input-box text-xs">
+                    <div id="reportViewerBox" class="border border-slate-200 rounded-xl p-4 bg-white min-h-[420px] text-xs md:text-sm text-slate-800 leading-relaxed space-y-2"></div>
+                    <textarea id="reportEditorBox" class="hidden w-full border border-blue-300 rounded-xl p-3 bg-slate-50 min-h-[420px] text-xs md:text-sm text-slate-900 font-mono outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+            </div>
+        </div>
         
     </div>
 
@@ -443,6 +471,9 @@
         let hideNw = false;
         let isExpenseMode = false;
         let strategyChecklist = {};
+        let monthlyReports = [];
+        let currentReportIdx = -1;
+        let isReportEditMode = false;
         let primaryJumpTarget = "";
         let milestoneYears = {jump: 2029, jumpName: "티에르원 66㎡", ob24: 2035, ob34: 2038};
         let savedRe24 = 4000000000;
@@ -536,7 +567,137 @@
             const el = document.getElementById('strategyLiveBanner');
             if (!el) return;
             const fmt = (v) => v !== undefined ? `${(v / 1e8).toFixed(2)}억` : '-';
-            el.innerText = `🧭 메인 시뮬레이터 실시간 연동 ｜ 2026년: ${fmt(nwByYear[2026])} → 2029년 예상(1차 점프 구간): ${fmt(nwByYear[2029])} → 2033년 예상(원베일리 구간): ${fmt(nwByYear[2033])} ｜ 세부 단지별 달성 시점은 [🏠 부동산 예측] 탭에서 확인!`;
+            el.innerText = `🧭 메인 시뮬레이터 실시간 연동 ｜ 2026년: ${fmt(nwByYear[2026])} → 2029년 예상(1차 점프): ${fmt(nwByYear[2029])} → 2033년 예상: ${fmt(nwByYear[2033])} ｜ 월간 상세 리포트는 [📋 레포트 관리] 탭에서 확인!`;
+        }
+
+        function markdownToHtml(md) {
+            const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const fmt = (s) => esc(s)
+                .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+                .replace(/\*(.+?)\*/g, '<i>$1</i>')
+                .replace(/`(.+?)`/g, '<code class="bg-slate-100 text-slate-900 px-1.5 py-0.5 rounded text-[11px]">$1</code>');
+            const lines = (md || '').split(/\r?\n/);
+            let html = '', inUl = false, inOl = false;
+            const closeLists = () => {
+                if (inUl) { html += '</ul>'; inUl = false; }
+                if (inOl) { html += '</ol>'; inOl = false; }
+            };
+            lines.forEach(raw => {
+                const s = raw.trim();
+                if (!s) { closeLists(); return; }
+                if (s === '---') { closeLists(); html += '<hr class="my-3 border-slate-200"/>'; }
+                else if (s.startsWith('## ')) { closeLists(); html += `<h2 class="text-sm md:text-base font-extrabold text-blue-800 mt-4 mb-2 pb-1 border-b-2 border-blue-100">${fmt(s.slice(3))}</h2>`; }
+                else if (s.startsWith('### ')) { closeLists(); html += `<h3 class="text-xs md:text-sm font-extrabold text-emerald-700 mt-3 mb-1">${fmt(s.slice(4))}</h3>`; }
+                else if (/^[-*]\s+/.test(s)) {
+                    if (inOl) { html += '</ol>'; inOl = false; }
+                    if (!inUl) { html += '<ul class="list-disc pl-5 space-y-1">'; inUl = true; }
+                    const indent = raw.length - raw.trimStart().length;
+                    html += `<li class="${indent >= 2 ? 'ml-4 list-[circle]' : ''}">${fmt(s.replace(/^[-*]\s+/, ''))}</li>`;
+                } else if (/^\d+\.\s+/.test(s)) {
+                    if (inUl) { html += '</ul>'; inUl = false; }
+                    if (!inOl) { html += '<ol class="list-decimal pl-5 space-y-1">'; inOl = true; }
+                    html += `<li>${fmt(s.replace(/^\d+\.\s+/, ''))}</li>`;
+                } else {
+                    closeLists();
+                    html += `<p class="my-1">${fmt(s)}</p>`;
+                }
+            });
+            closeLists();
+            return html;
+        }
+
+        function renderReportList(selectIdx = 0) {
+            const box = document.getElementById('reportListContainer');
+            const badge = document.getElementById('reportCountBadge');
+            if (!box) return;
+            if (badge) badge.innerText = `${monthlyReports.length}건`;
+            if (!monthlyReports.length) {
+                currentReportIdx = -1;
+                box.innerHTML = `<div class="text-xs text-slate-400 p-3 text-center">저장된 레포트가 없습니다.</div>`;
+                document.getElementById('reportTitleInput').value = '';
+                document.getElementById('reportDateInput').value = '';
+                document.getElementById('reportSummaryInput').value = '';
+                document.getElementById('reportEditorBox').value = '';
+                document.getElementById('reportViewerBox').innerHTML = `<p class="text-slate-400 text-xs">저장된 월간 레포트가 없습니다. [➕ 새 월간 레포트 추가]로 생성하세요.</p>`;
+                return;
+            }
+            const idx = Math.max(0, Math.min(selectIdx, monthlyReports.length - 1));
+            box.innerHTML = monthlyReports.map((r, i) => `
+                <button onclick="selectReport(${i})" class="w-full text-left p-3 rounded-xl border transition-all ${i === idx ? 'bg-blue-50 border-blue-300 text-blue-900 shadow-sm' : 'bg-slate-50/70 hover:bg-slate-100 border-slate-200 text-slate-700'}">
+                    <div class="text-xs font-extrabold flex justify-between items-center">
+                        <span>📄 ${r.title || '제목 없음'}</span>
+                        <span class="text-[10px] font-semibold text-slate-400">${r.date || ''}</span>
+                    </div>
+                    ${r.summary ? `<div class="text-[11px] text-slate-500 mt-1 line-clamp-2">${r.summary}</div>` : ''}
+                </button>
+            `).join('');
+            selectReport(idx, false);
+        }
+
+        function selectReport(idx, rerenderList = true) {
+            if (idx < 0 || idx >= monthlyReports.length) return;
+            currentReportIdx = idx;
+            const r = monthlyReports[idx];
+            document.getElementById('reportTitleInput').value = r.title || '';
+            document.getElementById('reportDateInput').value = r.date || '';
+            document.getElementById('reportSummaryInput').value = r.summary || '';
+            document.getElementById('reportEditorBox').value = r.content || '';
+            document.getElementById('reportViewerBox').innerHTML = markdownToHtml(r.content || '');
+            isReportEditMode = false;
+            document.getElementById('reportViewerBox').classList.remove('hidden');
+            document.getElementById('reportEditorBox').classList.add('hidden');
+            document.getElementById('btnToggleReportMode').innerText = '✏️ 편집 모드';
+            if (rerenderList) renderReportList(idx);
+        }
+
+        function toggleReportMode() {
+            if (currentReportIdx < 0) return;
+            isReportEditMode = !isReportEditMode;
+            const v = document.getElementById('reportViewerBox');
+            const e = document.getElementById('reportEditorBox');
+            const btn = document.getElementById('btnToggleReportMode');
+            if (isReportEditMode) {
+                v.classList.add('hidden'); e.classList.remove('hidden'); btn.innerText = '📖 보기 모드';
+            } else {
+                v.innerHTML = markdownToHtml(e.value);
+                e.classList.add('hidden'); v.classList.remove('hidden'); btn.innerText = '✏️ 편집 모드';
+            }
+        }
+
+        function addNewReport() {
+            const now = new Date();
+            const ym = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}`;
+            const title = prompt("새 월간 레포트 제목을 입력하세요:", `${ym} Report`);
+            if (!title || !title.trim()) return;
+            const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            monthlyReports.unshift({
+                id: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`,
+                title: title.trim(),
+                date: dateStr,
+                summary: '',
+                content: '## ① 전월 마감 순자산 vs 시뮬레이터 궤적 비교\n\n- \n\n## ② 임장·부동산 진행 현황 및 체크리스트 점검\n\n- \n\n## ③ 주식·대출·레고 전략 코멘트 및 이번 달 핵심 액션\n\n1. '
+            });
+            renderReportList(0);
+            toggleReportMode();
+        }
+
+        function saveCurrentReport() {
+            if (currentReportIdx < 0 || currentReportIdx >= monthlyReports.length) return;
+            const r = monthlyReports[currentReportIdx];
+            r.title = document.getElementById('reportTitleInput').value.trim() || r.title;
+            r.date = document.getElementById('reportDateInput').value.trim();
+            r.summary = document.getElementById('reportSummaryInput').value.trim();
+            r.content = document.getElementById('reportEditorBox').value;
+            renderReportList(currentReportIdx);
+            saveDataLocal();
+        }
+
+        function deleteCurrentReport() {
+            if (currentReportIdx < 0 || currentReportIdx >= monthlyReports.length) return;
+            if (!confirm(`'${monthlyReports[currentReportIdx].title}' 레포트를 삭제하시겠습니까?`)) return;
+            monthlyReports.splice(currentReportIdx, 1);
+            renderReportList(Math.max(0, currentReportIdx - 1));
+            saveDataLocal();
         }
 
         function switchTab(tabId) {
@@ -546,10 +707,12 @@
             document.getElementById('tab2').className = tabId === 2 ? 'block' : 'hidden';
             document.getElementById('tabRe').className = tabId === 're' ? 'block space-y-4' : 'hidden';
             document.getElementById('tab3').className = tabId === 3 ? 'block space-y-5' : 'hidden';
+            document.getElementById('tabReport').className = tabId === 'report' ? 'block space-y-4' : 'hidden';
             document.getElementById('tabBtn1').className = tabId === 1 ? activeCls : idleCls;
             document.getElementById('tabBtn2').className = tabId === 2 ? activeCls : idleCls;
             document.getElementById('tabBtnRe').className = tabId === 're' ? activeCls : idleCls;
             document.getElementById('tabBtn3').className = tabId === 3 ? activeCls : idleCls;
+            document.getElementById('tabBtnReport').className = tabId === 'report' ? activeCls : idleCls;
         }
 
         function onJumpTargetChange(val) {
@@ -1118,7 +1281,8 @@
                 bonusDB: bonusDB,
                 realEstateList: realEstateList,
                 primaryJumpTarget: primaryJumpTarget,
-                strategyChecklist: strategyChecklist
+                strategyChecklist: strategyChecklist,
+                monthlyReports: monthlyReports
             };
         }
 
@@ -1166,7 +1330,9 @@
             }
             primaryJumpTarget = data.primaryJumpTarget || "";
             strategyChecklist = data.strategyChecklist || {};
+            monthlyReports = Array.isArray(data.monthlyReports) ? data.monthlyReports : [];
             renderStrategyChecklist();
+            renderReportList(0);
             renderBonusDB();
         }
 
@@ -1208,6 +1374,7 @@
 
         window.onload = () => {
             renderStrategyChecklist();
+            renderReportList(0);
             fetch('Asset_simulator_config.json')
                 .then(response => {
                     if (!response.ok) return fetch('asset_simulator_config.json');

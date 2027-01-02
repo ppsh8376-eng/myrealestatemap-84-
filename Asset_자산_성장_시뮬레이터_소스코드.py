@@ -1,12 +1,15 @@
 import sys
 import json
 import os
+import re
+import html as html_lib
 import base64
 import urllib.parse
+from datetime import datetime
 from PyQt5.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
                              QLabel, QLineEdit, QTableWidget, QTableWidgetItem, QHeaderView,
                              QPushButton, QFrame, QGridLayout, QItemDelegate, QStyledItemDelegate, QInputDialog, QMessageBox, QTabWidget,
-                             QScrollArea, QCheckBox, QComboBox)
+                             QScrollArea, QCheckBox, QComboBox, QListWidget, QListWidgetItem, QTextEdit, QTextBrowser, QStackedWidget)
 from PyQt5.QtCore import Qt, QEvent, QTimer
 from PyQt5.QtGui import QColor, QFont, QPen
 
@@ -71,7 +74,7 @@ def calc_after_tax(gross_income):
 class SimulatorApp(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("자산 성장 시뮬레이터 Rev 1.38")
+        self.setWindowTitle("자산 성장 시뮬레이터 Rev 1.39")
         self.resize(1720, 960)
         
         QApplication.instance().installEventFilter(self)
@@ -83,6 +86,9 @@ class SimulatorApp(QMainWindow):
         self.last_nw_by_year = {}
         self.is_expense_mode = False
         self.strategy_checklist = {}
+        self.monthly_reports = []
+        self.current_report_idx = -1
+        self.is_report_edit_mode = False
         self.primary_jump_target = ""
         self.milestone_years = {"jump": 2029, "jump_name": "티에르원 66㎡", "ob24": 2034, "ob34": 2038}
         self.real_estate_list = self.get_default_real_estate_list()
@@ -213,7 +219,7 @@ class SimulatorApp(QMainWindow):
         title_lbl.setStyleSheet("font-size: 22px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px;")
         top_bar.addWidget(title_lbl)
 
-        ver_badge = QLabel("Rev 1.38")
+        ver_badge = QLabel("Rev 1.39")
         ver_badge.setStyleSheet("font-size: 11px; font-weight: bold; color: #1d4ed8; background-color: #dbeafe; padding: 4px 10px; border-radius: 10px;")
         top_bar.addWidget(ver_badge)
         
@@ -264,6 +270,12 @@ class SimulatorApp(QMainWindow):
         self.tab3_layout = QVBoxLayout(self.tab3)
         self.tab3_layout.setContentsMargins(16, 16, 16, 16)
         self.tabs.addTab(self.tab3, "🧭 통합 전략 가이드")
+
+        self.tab_report = QWidget()
+        self.tab_report_layout = QVBoxLayout(self.tab_report)
+        self.tab_report_layout.setContentsMargins(16, 16, 16, 16)
+        self.tab_report_layout.setSpacing(12)
+        self.tabs.addTab(self.tab_report, "📋 레포트 관리")
 
         # --- SETUP TAB 1 ---
         self.input_salary = QLineEdit("54060000")
@@ -518,6 +530,9 @@ class SimulatorApp(QMainWindow):
 
         # --- SETUP TAB 4: INTEGRATED STRATEGY GUIDE ---
         self.setup_strategy_tab()
+
+        # --- SETUP TAB 5: REPORT MANAGEMENT ---
+        self.setup_report_tab()
         
         self.render_bonus_db()
 
@@ -1445,34 +1460,30 @@ class SimulatorApp(QMainWindow):
         row1.setSpacing(14)
 
         re_html = """
-        <p style='margin:0 0 8px 0;'><b>[핵심 철학]</b> "분당(본인) + 다보스병원(여자친구) 출퇴근을 지키며, 저비용 전세+복리로 최소 갈아타기 원베일리 직행"</p>
+        <p style='margin:0 0 8px 0;'><b>[핵심 철학]</b> "본인 SK하이닉스 분당 + 여자친구 용인 다보스병원(교대·정자역 820번 버스) 출퇴근을 지키며, <b>계단식 평수 전략(66㎡ → 원베일리 59㎡ → 84㎡)</b>으로 정착"</p>
         <ul style='margin:0; padding-left:18px;'>
-          <li style='margin-bottom:6px;'><b>[2027~2028] 출산 전후: 기흥·처인·영통 59~84㎡ 저비용 전세 &amp; 복리 집중</b>
-            <br>- 전용 49㎡ → <b>기흥·처인·영통 59~84㎡ 전세(3.5~5.5억)</b>로 이동해 보증금 3~5억 절감 → 주식 복리 시드 극대화.
-            <br>- 다보스병원 <b>10~20분 컷(나이트 퇴근 안전)</b> + 본인 분당 캠퍼스 <b>20~35분</b> + 회사지원 전세대출(실질 ~2.5~3.0%) 유지.
-            <br>- 영통 1주택(2025.04 취득)은 2027.04 제값 가능 시 매도, 세입자 갱신 시 <b>2029년 만기 때 입주 가능가로 제값 매도</b>(비과세).</li>
-          <li style='margin-bottom:4px;'><b>[2030~2031] 선택적 1차 점프 → [2034~2037] 반포 원베일리 정착</b>
-            <br>- <b>1차 점프 1~2순위: 판교(백현·봇들 84㎡) / 분당(정자·수내 84㎡)</b> — 본인 분당 캠퍼스 <b>5~10분 컷</b> + 다보스병원 30~40분 + 옥수와 동급 상승력!
-            <br>- <b>강남권 이직 시:</b> <b>송파 헬리오시티 59㎡</b> 등 한강 이남 핵심지 선택 (※ 전세 유지로 원베일리 직행 시 부대비용 약 1.2억 추가 절약).
-            <br>- <b>최종 정착(아이 초등 입학 전후):</b> <b>반포 원베일리 24평(2034~35) → 34평(2037)</b> 완성 (분당 출퇴근 신분당선/분당내곡로 25~30분).</li>
+          <li style='margin-bottom:6px;'><b>[2027~2028] 임장 완료 · 영통 비과세 확인 · 저비용 전세 복리</b>
+            <br>- 2027년 핵심지 7곳(서초·송파·분당·용산·과천·성동·광진) 임장 완료 (현재 17개 앞마당, <b>서초·송파 진행중</b>).
+            <br>- 영통포레파크원(계약 25.04.28 / <b>잔금·취득 25.06.27</b>): 등기부 기준 비과세 2년 기산일 확인 필수(양도세 1.02억 절세 직결). 제값 가능 시 2027 매도, 갱신 시 <b>2029 만기 제값 매도</b>.
+            <br>- 2028년 출산 전 <b>기흥·처인·영통 59~84㎡ 저비용 전세</b> 이동 → 보증금 절감분 주식 복리 투입.</li>
+          <li style='margin-bottom:4px;'><b>[2029] 1차 점프 → [2035 / 2038] 반포 원베일리 정착</b>
+            <br>- <b>1차 점프 대표 타깃: 정자 더샵분당티에르원(느티3) 66㎡</b> (27.10 준공, 29년 하반기 일반분양 비과세 매물 확대 + 토허제 실거주·영통 처분 충족). 2029 예상가 28.35억(필요 29.42억) vs 예상 순자산 25.85억+대출 5.5억=<b>31.35억 달성</b>.
+            <br>- <b>최종 정착(취득세·복비 3.8% 반영):</b> <b>반포 원베일리 24평(2035년) → 34평(2038년)</b>.</li>
         </ul>
         """
-        row1.addWidget(make_card("🏠 1. 분당·다보스 맞춤 원베일리 로드맵 (최소 갈아타기)", "#d97706", "#b45309", re_html), 1)
+        row1.addWidget(make_card("🏠 1. 분당·다보스 맞춤 원베일리 로드맵 (2027/01 업데이트)", "#d97706", "#b45309", re_html), 1)
 
         stock_html = """
-        <p style='margin:0 0 8px 0;'><b>[운용 원칙]</b> 연 12~16% 복리 엔진 유지 + 반도체 이중 노출(Double Exposure) 관리</p>
+        <p style='margin:0 0 8px 0;'><b>[운용 원칙]</b> 연 13% 복리 엔진 + <b>반도체 이중 노출(현재 59.6%)</b> 점진 완화 + 대출 DSR 방어</p>
         <ul style='margin:0; padding-left:18px;'>
-          <li style='margin-bottom:6px;'><b>반도체 이중 노출 주의:</b> 본업 고성과급 + 해외주식 1.73억(NVDA·TSM·ASML 등)이 같은 사이클에 연동. 자산이 15억을 넘어가면 개별주 변동성을 점진적으로 낮춰야 함.</li>
-          <li style='margin-bottom:6px;'><b>2-Bucket 자금 운용:</b>
-            <br>- <b>장기 복리 코어:</b> <b>VOO 70% + GLD 15% + SGOV 15%</b> (또는 VAA Balanced) + 연금저축·IRP 매년 세액공제 한도(600~900만) S&amp;P500 적립.
-            <br>- <b>매수 1년 전 전환:</b> 1차 점프(2029~31) 또는 원베일리 직행 1년 전부터 계약·잔금 자금만 <b>SGOV / 파킹통장</b>으로 단계적 안전 이동.</li>
-          <li style='margin-bottom:4px;'><b>전세대출 5,000만 원 정밀 전략 (회사 지원 4.0% 반영):</b>
-            <br>- 명목 5.5% - 회사 지원 4.0% = <b>기본 실질 1.5%</b> (급여 과세분 포함 <b>세후 실질 약 2.5~3.0%</b>).
-            <br>- <b>평소:</b> 저금리 + 원천징수 소득 증가로 DSR 소득 기준 소폭 플러스 → <b>조기 상환 불필요, 투자 운용이 압도적 이득.</b>
-            <br>- <b>주담대 실행 직전(1~3개월 전):</b> 금리 아닌 <b>DSR 부채 한도 확보 목적</b>으로만 사전심사 후 상환 여부 결정.</li>
+          <li style='margin-bottom:6px;'><b>주식·연금 현황(26.12 마감):</b> 주식·ETF(1.66억) 중 <b>반도체+삼성전자 59.6%(9,873만)</b> 편중, 채권(SGOV)·금(GLD) 0%. <b>한화 개인연금(733.9만)·IRP(116.2만) 원화 대기분 850만 원</b> 즉시 S&amp;P500 ETF 전환 필요.</li>
+          <li style='margin-bottom:6px;'><b>2-Bucket 전환:</b> 2028년 계약금 SGOV 분리·개별주 축소 → 2029년 <b>VOO 70% + GLD 15% + SGOV 15%</b> (또는 VAA Balanced) + 연금저축·IRP S&amp;P500 매년 적립.</li>
+          <li style='margin-bottom:4px;'><b>2029 대출 조달 전략 &amp; 리스크 점검:</b>
+            <br>- <b>[최적 5.5억]</b> 은행 주담대 4억 선실행 → 잔금일 후 3개월 내(전액 보증보험) <b>사내 매입대출 1.5억</b>(기혼 2억−전세 0.5억, 본인 1.5%/세후 ~2.5~3.0%) 후취 실행으로 DSR 방어.
+            <br>- <b>[보수적 리스크]</b> 기존 전세대출(잔액 4,361만) 유주택 전환 이력으로 사내 추가대출 불가 시에도 주담대 4억 단독(29.85억, 버퍼 0.43억)으로 2029 매수 가능 → <b>복지 담당자 사전 확인 필수</b>.</li>
         </ul>
         """
-        row1.addWidget(make_card("📈 2. 주식 복리 엔진 & 전세대출 실질금리 전략", "#2563eb", "#1e40af", stock_html), 1)
+        row1.addWidget(make_card("📈 2. 주식 복리 엔진 & 주담대·사내대출 전략", "#2563eb", "#1e40af", stock_html), 1)
         layout.addLayout(row1)
 
         # Row 2: Lego Strategy & Financial Diagnosis
@@ -1480,26 +1491,24 @@ class SimulatorApp(QMainWindow):
         row2.setSpacing(14)
 
         lego_html = """
-        <p style='margin:0 0 8px 0;'><b>[찜목록 집계]</b> 미보유 모듈러 22개(893만) + 일반 75개(1,319만) = 총 97개(2,212만) / <b>1순위 41개 약 1,141만 원</b> (자산 대비 ~1%)</p>
+        <p style='margin:0 0 8px 0;'><b>[2026~2027 집행 현황]</b> 2026년 총 <b>59.8만 원</b>(캡 내 안정) ｜ <b>2027-01-01 모듈러 4종 64.6만 원</b> 선집행 → <b>2027 잔여 캡 약 185~235만 원</b></p>
         <ul style='margin:0; padding-left:18px;'>
-          <li style='margin-bottom:5px;'><b>결론:</b> 무조건 참지 말고 사도 됩니다. 단, 돈보다 <b>'이사'와 '2028년 아기'</b> 기준으로 시기를 나누세요.</li>
           <li style='margin-bottom:5px;'><b>연간 예산 캡:</b> <b>연 250~300만 원(월 20~25만 원)</b> 한도 → 원베일리 도달 시점에 영향 0% + 장기 레이스 번아웃 방지.</li>
-          <li style='margin-bottom:5px;'><b>전세·이동 구간:</b> 상시 판매 2~4순위는 보류, <b>단종 임박·꾸삐카페 급매 1순위 모듈러만 미개봉(MISB) 보관</b> (이사 파손 방지 + 단종 프리미엄 방어).</li>
+          <li style='margin-bottom:5px;'><b>전세·이동 구간 실행 룰:</b> 예산 시트 상시품·장식장(모던 클래식 800, 나홀로집에 등)은 2028 전세 이동 전까지 보류, <b>단종 임박·꾸삐카페 급매 1순위 모듈러만 미개봉(MISB) 보관</b>.</li>
           <li style='margin-bottom:4px;'><b>정착 집 입주 후:</b> 아기 손이 닿지 않는 <b>상단 잠금 유리 장식장</b> 설치 후 하나씩 개봉·조립.</li>
         </ul>
         """
         row2.addWidget(make_card("🧱 3. 레고 취미 예산 & 이사·육아 실행 룰", "#9333ea", "#6b21a8", lego_html), 1)
 
         diag_html = """
-        <p style='margin:0 0 8px 0;'><b>[재무 진단]</b> 만 29세 기준 최상위권 복리 궤적</p>
+        <p style='margin:0 0 8px 0;'><b>[2026년 12월 마감 재무 진단]</b> 순자산 <b>5.11억</b> (510,929,787원, 전월비 +2.15% · 시뮬레이터 일치)</p>
         <ul style='margin:0; padding-left:18px;'>
-          <li style='margin-bottom:5px;'><b>순자산 궤적:</b> 2023년 0.46억 → 2024년 0.95억 → 2025년 2.19억 → 2026년 5.15억.</li>
-          <li style='margin-bottom:5px;'><b>초고속 저축 체력:</b> 연 지출 1,350~1,420만 원(월 ~115만)으로 저축률 85%+.</li>
-          <li style='margin-bottom:5px;'><b>현재 보유 구조:</b> 영통 1주택(시세 ~6.08억 / 투입 1.25억) + 해외주식 1.73억 + 연금저축 889만 / 전세대출 5,000만(세후 실질 ~2.5~3.0%).</li>
-          <li style='margin-bottom:4px;'><b>핵심 보완점:</b> 채권·금 비중 0% → 자산 10억+ 구간부터 <b>SGOV(초단기채)·GLD(금)</b> 편입으로 하락장 방어막 구축.</li>
+          <li style='margin-bottom:5px;'><b>자산·부채 구성(총자산 8.55억 − 총부채 3.44억):</b> 부동산 순지분 <b>3.08억</b>(영통 세후 5.68억+보증금 0.40억−세입자전세 3.00억, 청약 410만) + 주식·연금 <b>1.78억</b>(주식 1.69억+연금 929만) + 현금성 <b>0.64억</b> / 전세대출 잔액 <b>-4,361만</b>.</li>
+          <li style='margin-bottom:5px;'><b>초고속 저축 체력:</b> 2026년 지출 <b>1,417만 원</b>(월 118만) · 누적 저축률 <b>76.6%</b>. 2월 PS 확정 후 2027년 앵커 재점검 필요.</li>
+          <li style='margin-bottom:4px;'><b>2027년 1월 핵심 액션 3가지:</b> ① <b>서초구 단임·매임 완료</b>(1월 앞마당 확정) ② <b>한화 연금·IRP 850만 S&amp;P500 전환</b> + 2월 PS VOO/GLD/SGOV 분산 ③ <b>영통 비과세 기산일(4/28 vs 6/27) &amp; 사내 매입대출 가능 여부</b> 사전 확인.</li>
         </ul>
         """
-        row2.addWidget(make_card("🩺 4. 현재 재무 상태 요약", "#059669", "#065f46", diag_html), 1)
+        row2.addWidget(make_card("🩺 4. 최신 재무 진단 & 월간 핵심 액션 (2027/01 기준)", "#059669", "#065f46", diag_html), 1)
         layout.addLayout(row2)
 
         # Row 3: Interactive Long-Term Roadmap Checklist (Persisted in JSON)
@@ -1587,8 +1596,267 @@ class SimulatorApp(QMainWindow):
         def fmt_eok(v):
             return f"{v/1e8:.2f}억" if v is not None else "-"
         self.lbl_strategy_live.setText(
-            f"🧭 메인 시뮬레이터 실시간 연동 ｜ 2026년: {fmt_eok(nw26)}  →  2029년 예상(1차 점프 구간): {fmt_eok(nw29)}  →  2033년 예상(원베일리 구간): {fmt_eok(nw33)}   ｜   세부 단지별 달성 시점은 [🏠 부동산 예측] 탭에서 확인!"
+            f"🧭 메인 시뮬레이터 실시간 연동 ｜ 2026년: {fmt_eok(nw26)}  →  2029년 예상(1차 점프): {fmt_eok(nw29)}  →  2033년 예상: {fmt_eok(nw33)}   ｜   월간 상세 리포트는 [📋 레포트 관리] 탭에서 확인!"
         )
+
+    # --- TAB 5: REPORT MANAGEMENT ---
+    def setup_report_tab(self):
+        top_banner = QLabel("📋 매월 정기 자산·통합전략 점검 리포트를 아카이브하고 관리합니다. (로컬 저장 시 JSON에 함께 보관)")
+        top_banner.setStyleSheet(
+            "background: #f8fafc; color: #334155; border: 1px solid #e2e8f0; border-left: 4px solid #2563eb;"
+            "border-radius: 10px; padding: 10px 14px; font-size: 12px; font-weight: 600;"
+        )
+        self.tab_report_layout.addWidget(top_banner)
+
+        body_layout = QHBoxLayout()
+        body_layout.setSpacing(14)
+
+        # Left Panel: Report List
+        left_frame = QFrame()
+        left_frame.setFixedWidth(290)
+        left_frame.setStyleSheet("QFrame { background-color: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #2563eb; border-radius: 10px; }")
+        left_layout = QVBoxLayout(left_frame)
+        left_layout.setContentsMargins(14, 14, 14, 14)
+        left_layout.setSpacing(10)
+
+        l_hdr = QHBoxLayout()
+        l_title = QLabel("📚 저장된 레포트")
+        l_title.setStyleSheet("font-size: 14px; font-weight: 800; color: #1e40af; border: none; background: transparent;")
+        l_hdr.addWidget(l_title)
+        l_hdr.addStretch()
+        self.lbl_report_count = QLabel("0건")
+        self.lbl_report_count.setStyleSheet("font-size: 11px; font-weight: bold; color: #1d4ed8; background: #eff6ff; padding: 2px 8px; border-radius: 8px; border: none;")
+        l_hdr.addWidget(self.lbl_report_count)
+        left_layout.addLayout(l_hdr)
+
+        self.btn_add_report = QPushButton("➕ 새 월간 레포트 추가")
+        self.btn_add_report.setObjectName("PrimaryBtn")
+        self.btn_add_report.clicked.connect(self.add_new_report)
+        left_layout.addWidget(self.btn_add_report)
+
+        self.report_list_widget = QListWidget()
+        self.report_list_widget.setStyleSheet("""
+            QListWidget { border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; padding: 4px; font-size: 12px; }
+            QListWidget::item { padding: 10px 10px; border-radius: 6px; margin-bottom: 4px; color: #1e293b; background: #ffffff; border: 1px solid #e2e8f0; }
+            QListWidget::item:selected { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; font-weight: bold; }
+            QListWidget::item:hover:!selected { background: #f1f5f9; }
+        """)
+        self.report_list_widget.currentRowChanged.connect(self.on_report_selected)
+        left_layout.addWidget(self.report_list_widget, 1)
+        body_layout.addWidget(left_frame)
+
+        # Right Panel: Viewer / Editor
+        right_frame = QFrame()
+        right_frame.setStyleSheet("QFrame { background-color: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #0f172a; border-radius: 10px; }")
+        right_layout = QVBoxLayout(right_frame)
+        right_layout.setContentsMargins(16, 14, 16, 14)
+        right_layout.setSpacing(10)
+
+        meta_bar = QHBoxLayout()
+        meta_bar.setSpacing(8)
+        meta_bar.addWidget(QLabel("제목:", styleSheet="border:none;background:transparent;font-weight:bold;color:#475569;"))
+        self.input_report_title = QLineEdit()
+        self.input_report_title.setPlaceholderText("예: 2027/01 Report")
+        meta_bar.addWidget(self.input_report_title, 2)
+
+        meta_bar.addWidget(QLabel("작성일:", styleSheet="border:none;background:transparent;font-weight:bold;color:#475569;"))
+        self.input_report_date = QLineEdit()
+        self.input_report_date.setFixedWidth(115)
+        self.input_report_date.setPlaceholderText("YYYY-MM-DD")
+        meta_bar.addWidget(self.input_report_date)
+
+        self.btn_toggle_report_mode = QPushButton("✏️ 편집 모드")
+        self.btn_toggle_report_mode.clicked.connect(self.toggle_report_mode)
+        meta_bar.addWidget(self.btn_toggle_report_mode)
+
+        self.btn_save_report = QPushButton("💾 레포트 저장")
+        self.btn_save_report.setObjectName("PrimaryBtn")
+        self.btn_save_report.clicked.connect(self.save_current_report)
+        meta_bar.addWidget(self.btn_save_report)
+
+        self.btn_del_report = QPushButton("🗑️ 삭제")
+        self.btn_del_report.setStyleSheet("background-color: #fff1f2; color: #be123c; border: 1px solid #fecdd3; border-radius: 8px; padding: 8px 12px;")
+        self.btn_del_report.clicked.connect(self.delete_current_report)
+        meta_bar.addWidget(self.btn_del_report)
+        right_layout.addLayout(meta_bar)
+
+        sum_bar = QHBoxLayout()
+        sum_bar.setSpacing(8)
+        sum_bar.addWidget(QLabel("한줄 요약:", styleSheet="border:none;background:transparent;font-weight:bold;color:#475569;"))
+        self.input_report_summary = QLineEdit()
+        self.input_report_summary.setPlaceholderText("핵심 요약 (목록에 참고용으로 표시)")
+        sum_bar.addWidget(self.input_report_summary, 1)
+        right_layout.addLayout(sum_bar)
+
+        self.report_stack = QStackedWidget()
+        self.report_viewer = QTextBrowser()
+        self.report_viewer.setOpenExternalLinks(True)
+        self.report_viewer.setStyleSheet("QTextBrowser { border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; background: #ffffff; font-family: 'Malgun Gothic'; font-size: 13px; color: #1e293b; }")
+        self.report_editor = QTextEdit()
+        self.report_editor.setStyleSheet("QTextEdit { border: 1px solid #93c5fd; border-radius: 8px; padding: 12px; background: #f8fafc; font-family: 'Malgun Gothic', 'Consolas'; font-size: 13px; color: #0f172a; }")
+        self.report_stack.addWidget(self.report_viewer)
+        self.report_stack.addWidget(self.report_editor)
+        right_layout.addWidget(self.report_stack, 1)
+
+        body_layout.addWidget(right_frame, 1)
+        self.tab_report_layout.addLayout(body_layout, 1)
+
+    def markdown_to_html(self, md_text):
+        def fmt_inline(s):
+            s = html_lib.escape(s)
+            s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
+            s = re.sub(r'\*(.+?)\*', r'<i>\1</i>', s)
+            s = re.sub(r'`(.+?)`', r"<code style='background:#f1f5f9;color:#0f172a;padding:1px 5px;border-radius:4px;'>\1</code>", s)
+            return s
+
+        lines = (md_text or "").splitlines()
+        out = ["<div style=\"font-family:'Malgun Gothic'; font-size:13px; color:#1e293b; line-height:170%;\">"]
+        in_ul = False
+        in_ol = False
+
+        def close_lists():
+            nonlocal in_ul, in_ol
+            if in_ul:
+                out.append("</ul>")
+                in_ul = False
+            if in_ol:
+                out.append("</ol>")
+                in_ol = False
+
+        for raw in lines:
+            line = raw.rstrip()
+            stripped = line.strip()
+            if not stripped:
+                close_lists()
+                continue
+            if stripped == "---":
+                close_lists()
+                out.append("<hr style='border:none; border-top:1px solid #e2e8f0; margin:14px 0;'/>")
+            elif stripped.startswith("## "):
+                close_lists()
+                out.append(f"<h2 style='font-size:15px; font-weight:800; color:#1e40af; margin:14px 0 6px 0; padding-bottom:4px; border-bottom:2px solid #dbeafe;'>{fmt_inline(stripped[3:])}</h2>")
+            elif stripped.startswith("### "):
+                close_lists()
+                out.append(f"<h3 style='font-size:14px; font-weight:800; color:#047857; margin:12px 0 4px 0;'>{fmt_inline(stripped[4:])}</h3>")
+            elif re.match(r'^[-*]\s+', stripped):
+                if in_ol:
+                    out.append("</ol>"); in_ol = False
+                if not in_ul:
+                    out.append("<ul style='margin:4px 0 8px 0; padding-left:20px;'>")
+                    in_ul = True
+                indent = len(line) - len(line.lstrip())
+                style = "margin-left:16px; list-style-type:circle;" if indent >= 2 else "margin-bottom:4px;"
+                item_txt = fmt_inline(re.sub(r'^[-*]\s+', '', stripped))
+                out.append(f"<li style='{style}'>{item_txt}</li>")
+            elif re.match(r'^\d+\.\s+', stripped):
+                if in_ul:
+                    out.append("</ul>"); in_ul = False
+                if not in_ol:
+                    out.append("<ol style='margin:4px 0 8px 0; padding-left:22px;'>")
+                    in_ol = True
+                item_txt = fmt_inline(re.sub(r'^\d+\.\s+', '', stripped))
+                out.append(f"<li style='margin-bottom:5px;'>{item_txt}</li>")
+            else:
+                close_lists()
+                out.append(f"<p style='margin:4px 0 8px 0;'>{fmt_inline(stripped)}</p>")
+
+        close_lists()
+        out.append("</div>")
+        return "\n".join(out)
+
+    def render_report_list(self, select_idx=0):
+        if not hasattr(self, 'report_list_widget'):
+            return
+        self.report_list_widget.blockSignals(True)
+        self.report_list_widget.clear()
+        for rep in self.monthly_reports:
+            title = rep.get("title", "제목 없음")
+            dt = rep.get("date", "")
+            item = QListWidgetItem(f"📄 {title}\n    {dt}" if dt else f"📄 {title}")
+            self.report_list_widget.addItem(item)
+        self.lbl_report_count.setText(f"{len(self.monthly_reports)}건")
+        self.report_list_widget.blockSignals(False)
+
+        if self.monthly_reports:
+            idx = max(0, min(select_idx, len(self.monthly_reports) - 1))
+            self.report_list_widget.setCurrentRow(idx)
+            self.on_report_selected(idx)
+        else:
+            self.current_report_idx = -1
+            self.input_report_title.clear()
+            self.input_report_date.clear()
+            self.input_report_summary.clear()
+            self.report_editor.clear()
+            self.report_viewer.setHtml("<p style='color:#94a3b8;'>저장된 월간 레포트가 없습니다. [➕ 새 월간 레포트 추가] 버튼으로 생성하세요.</p>")
+
+    def on_report_selected(self, row):
+        if row < 0 or row >= len(self.monthly_reports):
+            self.current_report_idx = -1
+            return
+        self.current_report_idx = row
+        rep = self.monthly_reports[row]
+        self.input_report_title.setText(str(rep.get("title", "")))
+        self.input_report_date.setText(str(rep.get("date", "")))
+        self.input_report_summary.setText(str(rep.get("summary", "")))
+        content = str(rep.get("content", ""))
+        self.report_editor.setPlainText(content)
+        self.report_viewer.setHtml(self.markdown_to_html(content))
+        self.is_report_edit_mode = False
+        self.report_stack.setCurrentIndex(0)
+        self.btn_toggle_report_mode.setText("✏️ 편집 모드")
+
+    def toggle_report_mode(self):
+        if self.current_report_idx < 0:
+            return
+        self.is_report_edit_mode = not self.is_report_edit_mode
+        if self.is_report_edit_mode:
+            self.report_stack.setCurrentIndex(1)
+            self.btn_toggle_report_mode.setText("📖 보기 모드")
+        else:
+            self.report_viewer.setHtml(self.markdown_to_html(self.report_editor.toPlainText()))
+            self.report_stack.setCurrentIndex(0)
+            self.btn_toggle_report_mode.setText("✏️ 편집 모드")
+
+    def add_new_report(self):
+        now = datetime.now()
+        default_title = f"{now.strftime('%Y/%m')} Report"
+        title, ok = QInputDialog.getText(self, "새 월간 레포트", "레포트 제목을 입력하세요:", text=default_title)
+        if not ok or not title.strip():
+            return
+        new_rep = {
+            "id": now.strftime("%Y-%m"),
+            "title": title.strip(),
+            "date": now.strftime("%Y-%m-%d"),
+            "summary": "",
+            "content": "## ① 전월 마감 순자산 vs 시뮬레이터 궤적 비교\n\n- \n\n## ② 임장·부동산 진행 현황 및 체크리스트 점검\n\n- \n\n## ③ 주식·대출·레고 전략 코멘트 및 이번 달 핵심 액션\n\n1. "
+        }
+        self.monthly_reports.insert(0, new_rep)
+        self.render_report_list(0)
+        self.is_report_edit_mode = True
+        self.report_stack.setCurrentIndex(1)
+        self.btn_toggle_report_mode.setText("📖 보기 모드")
+
+    def save_current_report(self):
+        if self.current_report_idx < 0 or self.current_report_idx >= len(self.monthly_reports):
+            return
+        rep = self.monthly_reports[self.current_report_idx]
+        rep["title"] = self.input_report_title.text().strip() or rep.get("title", "Report")
+        rep["date"] = self.input_report_date.text().strip()
+        rep["summary"] = self.input_report_summary.text().strip()
+        rep["content"] = self.report_editor.toPlainText()
+        self.report_viewer.setHtml(self.markdown_to_html(rep["content"]))
+        self.render_report_list(self.current_report_idx)
+        self.save_data()
+
+    def delete_current_report(self):
+        if self.current_report_idx < 0 or self.current_report_idx >= len(self.monthly_reports):
+            return
+        title = self.monthly_reports[self.current_report_idx].get("title", "")
+        ans = QMessageBox.question(self, "레포트 삭제", f"'{title}' 레포트를 삭제하시겠습니까?", QMessageBox.Yes | QMessageBox.No)
+        if ans == QMessageBox.Yes:
+            self.monthly_reports.pop(self.current_report_idx)
+            self.render_report_list(max(0, self.current_report_idx - 1))
+            self.save_data()
 
     def get_data_dict(self):
         return {
@@ -1615,7 +1883,8 @@ class SimulatorApp(QMainWindow):
             "bonusDB": self.bonus_db,
             "realEstateList": self.real_estate_list,
             "primaryJumpTarget": self.primary_jump_target,
-            "strategyChecklist": self.strategy_checklist
+            "strategyChecklist": self.strategy_checklist,
+            "monthlyReports": self.monthly_reports
         }
 
     def load_data_dict(self, data):
@@ -1685,6 +1954,10 @@ class SimulatorApp(QMainWindow):
                 cb.setChecked(bool(self.strategy_checklist.get(k, False)))
                 cb.blockSignals(False)
             self.update_checklist_progress()
+
+        reports = data.get("monthlyReports", [])
+        self.monthly_reports = reports if isinstance(reports, list) else []
+        self.render_report_list(0)
         
         self.is_calculating = False
         self.render_bonus_db() # implicitly calls sync_table_rows/calculate
