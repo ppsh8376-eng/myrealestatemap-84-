@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2027-01-01T14:51:55.395Z",
+  "savedAt": "2027-01-02T04:16:53.564Z",
   "priorities": {
     "modular": {
       "10182": 0,
@@ -300,7 +300,7 @@
   "modularPlans": {
     "10211": {
       "year": "2027",
-      "method": "네이버",
+      "method": "현금",
       "month": "1",
       "paidPrice": 226475
     },
@@ -396,21 +396,27 @@
       "method": "베네피아",
       "month": "5"
     },
+    "21330": {
+      "year": "2027",
+      "month": "5",
+      "method": "베네피아",
+      "paidPrice": ""
+    },
     "30689": {
-      "year": "2026",
-      "month": "1",
+      "year": "이전",
+      "month": "",
       "method": "선물",
       "paidPrice": ""
     },
     "30698": {
-      "year": "2026",
-      "month": "1",
+      "year": "이전",
+      "month": "",
       "method": "선물",
       "paidPrice": ""
     },
     "40236": {
       "year": "2026",
-      "month": "10",
+      "month": "12",
       "method": "선물",
       "paidPrice": ""
     },
@@ -469,8 +475,8 @@
       "paidPrice": ""
     },
     "60455": {
-      "year": "2026",
-      "month": "1",
+      "year": "이전",
+      "month": "",
       "method": "선물",
       "paidPrice": ""
     },
@@ -499,20 +505,20 @@
       "paidPrice": ""
     },
     "76277": {
-      "year": "2026",
-      "month": "1",
+      "year": "이전",
+      "month": "",
       "method": "선물",
       "paidPrice": ""
     },
     "76288": {
-      "year": "2026",
-      "month": "1",
+      "year": "이전",
+      "month": "",
       "method": "선물",
       "paidPrice": ""
     },
     "76290": {
-      "year": "2026",
-      "month": "1",
+      "year": "이전",
+      "month": "",
       "method": "선물",
       "paidPrice": ""
     },
@@ -529,14 +535,14 @@
       "paidPrice": ""
     },
     "76915": {
-      "year": "2026",
-      "month": "1",
+      "year": "이전",
+      "month": "",
       "method": "선물",
       "paidPrice": ""
     },
     "76916": {
-      "year": "2026",
-      "month": "1",
+      "year": "이전",
+      "month": "",
       "method": "선물",
       "paidPrice": ""
     },
@@ -547,8 +553,8 @@
       "paidPrice": 33317
     },
     "77251": {
-      "year": "2026",
-      "month": "1",
+      "year": "이전",
+      "month": "",
       "method": "선물",
       "paidPrice": ""
     },
@@ -566,7 +572,7 @@
     }
   },
   "uiState": {
-    "activeTab": "owned",
+    "activeTab": "wishlist",
     "priceMode": "all_min",
     "feeChecked": false,
     "modularSorts": [

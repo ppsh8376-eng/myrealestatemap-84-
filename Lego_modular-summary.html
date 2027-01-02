@@ -358,6 +358,49 @@
       gap: 8px;
     }
 
+    .calc-search-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 7px;
+      padding: 3px 8px;
+    }
+    .calc-search-wrap input {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      width: 155px;
+      outline: none;
+    }
+    .calc-search-wrap input::placeholder {
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+    .calc-search-clear {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 0.76rem;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+    .calc-search-clear:hover { color: #fff; }
+    .height-chip {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0px 5px;
+      border-radius: 4px;
+      background: #e0f2fe;
+      color: #0369a1;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
     .btn-mini {
       background: rgba(255, 255, 255, 0.12);
       color: #fff;
@@ -1875,7 +1918,50 @@
       .calc-item strong {
         font-size: 0.92rem;
       }
-      .btn-mini {
+      .calc-search-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 7px;
+      padding: 3px 8px;
+    }
+    .calc-search-wrap input {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      width: 155px;
+      outline: none;
+    }
+    .calc-search-wrap input::placeholder {
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+    .calc-search-clear {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 0.76rem;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+    .calc-search-clear:hover { color: #fff; }
+    .height-chip {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0px 5px;
+      border-radius: 4px;
+      background: #e0f2fe;
+      color: #0369a1;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .btn-mini {
         padding: 4px 7px;
         font-size: 0.7rem;
       }
@@ -2327,7 +2413,7 @@
       <div class="hero-top">
         <div>
           <h1>레고 모듈러 시리즈 총정리 &amp; 카페·SSG·당근 시세·재고표</h1>
-          <p>나무위키 공식 출시 정보 + 꾸삐카페·네이버·레고공홈·SSG(복지몰)·당근 실시간 매물 조사 기준 (2026-12-31 업데이트 · 글번호 #165002)</p>
+          <p>나무위키 공식 출시 정보 + 꾸삐카페·네이버·레고공홈·SSG(복지몰)·당근 실시간 매물 조사 기준 (2027-01-02 SSG·LED·당근 부분 업데이트 · 카페/공홈/네이버 2026-12-31 #165002 기준)</p>
         </div>
         <div class="source-links">
           <a class="btn-source btn-namu" href="https://namu.wiki/w/%EB%A0%88%EA%B3%A0%20%EB%AA%A8%EB%93%88%EB%9F%AC%20%EC%8B%9C%EB%A6%AC%EC%A6%88" target="_blank" rel="noopener noreferrer">
@@ -2534,6 +2620,11 @@
         </div>
       </div>
       <div class="calc-actions">
+        <div class="calc-search-wrap">
+          <span>🔍</span>
+          <input type="text" id="mod-quick-search" placeholder="품번/제품명 검색..." oninput="syncModSearch(this.value)" />
+          <button class="calc-search-clear" onclick="syncModSearch('')" title="검색 지우기">✕</button>
+        </div>
         <button class="btn-mini" onclick="selectInStock()">재고 있는 17종만 선택</button>
         <button class="btn-mini" onclick="selectAll(true)">전체 선택</button>
         <button class="btn-mini" onclick="selectAll(false)">선택 해제</button>
@@ -2543,7 +2634,7 @@
     <!-- Modular Yearly & Payment Method Plan Summary (Full Width, 1-row visible + scroll) -->
     <div class="priority-breakdown">
       <div class="priority-breakdown-title">
-        <span>📅 연도별 · 결제수단별 모듈러 구매 계획 (미소장 기준 · 연 현금 한도 250~300만 참고)</span>
+        <span>📅 연도별 · 결제수단별 구매 계획 (연 현금 한도 250~300만 참고)</span>
         <span style="font-weight:500; color:var(--text-muted); font-size:0.72rem;">첫 줄만 고정 노출 (스크롤 시 다음 연도 확인) · 연도별 [월별 상세 표] 클릭 시 전체 너비로 펼쳐집니다</span>
       </div>
       <div class="plan-summary-cards" id="modular-plan-summary"></div>
@@ -2573,7 +2664,7 @@
         <button class="pill-btn" data-filter="prioritized" onclick="setFilter('prioritized', this)">우선순위 지정됨</button>
         <button class="pill-btn" data-filter="unowned" onclick="setFilter('unowned', this)">미소장만</button>
         <button class="pill-btn" data-filter="owned" onclick="setFilter('owned', this)">소장만</button>
-        <input type="text" class="search-input" id="search-input" placeholder="품번 또는 제품명 검색..." oninput="renderTable()" />
+        <input type="text" class="search-input" id="search-input" placeholder="품번 또는 제품명 검색..." oninput="syncModSearch(this.value)" />
         <button class="pill-btn" id="toggle-all-btn" onclick="toggleAllListings('tab-modular', 'toggle-all-btn')">매물 전체 펼치기</button>
       </div>
       <div class="control-group" style="width:100%; border-top:1px solid var(--border); padding-top:10px;">
@@ -2692,7 +2783,7 @@
       </section>
 
       <div class="notice-box">
-        <strong>찜 목록 안내 (2026-12-31 기준)</strong>
+        <strong>찜 목록 안내 (SSG·당근·LED 2027-01-02 부분 반영 · 카페/공홈/네이버 2026-12-31 기준)</strong>
         <ul>
           <li>네이버 쇼핑 찜 목록, 레고 공홈 관심목록, 모듈러 시리즈를 품번 기준으로 중복 통합했으며, <strong>쿠팡·당근</strong> 시세 및 바로검색 링크가 함께 제공됩니다.</li>
           <li><strong>우선순위</strong> 칸에 숫자(예: <code>1</code>, <code>2</code>, <code>3</code>...)를 입력하면 브라우저에 자동 저장되며, <strong>우선순위순 ↑</strong> 버튼으로 그룹 접기/펼치기가 가능합니다.</li>
@@ -2719,6 +2810,11 @@
           </div>
         </div>
         <div class="calc-actions">
+          <div class="calc-search-wrap">
+            <span>🔍</span>
+            <input type="text" id="wl-quick-search" placeholder="품번/제품명/분류 검색..." oninput="syncWlSearch(this.value)" />
+            <button class="calc-search-clear" onclick="syncWlSearch('')" title="검색 지우기">✕</button>
+          </div>
           <button class="btn-mini" onclick="wlSelectPreset('prioritized')">우선순위 지정만 선택</button>
           <button class="btn-mini" onclick="wlSelectPreset('cafe_single')">카페 단품 재고만 선택</button>
           <button class="btn-mini" onclick="wlSelectPreset('all')">전체 선택</button>
@@ -2727,12 +2823,22 @@
       </div>
 
       <!-- Wishlist Priority Breakdown -->
-      <div class="priority-breakdown">
+      <div class="priority-breakdown" style="margin-bottom:8px;">
         <div class="priority-breakdown-title">
           <span>📊 우선순위별 예상 금액 (선택·미소장 기준 · 현재 가격 기준 적용)</span>
           <span style="font-weight:500; color:var(--text-muted); font-size:0.76rem;">레고 모듈러 22종은 기본 1순위로 설정되어 있으며 언제든 수정 가능합니다</span>
         </div>
         <div class="priority-cards" id="wl-priority-cards"></div>
+      </div>
+
+      <!-- Wishlist Yearly & Payment Method Plan Summary -->
+      <div class="priority-breakdown">
+        <div class="priority-breakdown-title">
+          <span>📅 연도별 · 결제수단별 구매 계획 (연 현금 한도 250~300만 참고)</span>
+          <span style="font-weight:500; color:var(--text-muted); font-size:0.72rem;">첫 줄만 고정 노출 (스크롤 시 다음 연도 확인) · 연도별 [월별 상세 표] 클릭 시 전체 너비로 펼쳐집니다</span>
+        </div>
+        <div class="plan-summary-cards" id="wl-plan-summary"></div>
+        <div id="wl-plan-matrix-drawer"></div>
       </div>
       </div> <!-- /.sticky-summary-dock -->
 
@@ -2775,7 +2881,7 @@
             <option value="해리 포터">해리 포터</option>
             <option value="스페셜">스페셜·디즈니·마리오</option>
           </select>
-          <input type="text" class="search-input" id="wl-search-input" placeholder="품번 또는 제품명 검색..." oninput="renderWishlistTable()" />
+          <input type="text" class="search-input" id="wl-search-input" placeholder="품번 또는 제품명 검색..." oninput="syncWlSearch(this.value)" />
           <button class="pill-btn" id="wl-toggle-all-btn" onclick="toggleAllListings('tab-wishlist', 'wl-toggle-all-btn')">매물 전체 펼치기</button>
         </div>
         <div class="control-group" style="width:100%; border-top:1px solid var(--border); padding-top:10px;">
@@ -2852,6 +2958,14 @@
         </div>
         <div class="card">
           <div class="card-label">
+            <span>누적 투자액 (현금 · 베네피아)</span>
+            <span class="badge badge-type" id="owned-kpi-invest-cnt">실구매 기준</span>
+          </div>
+          <div class="card-value" style="color:#0f766e;" id="owned-kpi-invest-total">-</div>
+          <div class="card-sub" id="owned-kpi-invest-sub">현금 - · 베네피아 -</div>
+        </div>
+        <div class="card">
+          <div class="card-label">
             <span>소장 분류(테마) 분포</span>
             <span class="badge badge-type">테마별</span>
           </div>
@@ -2859,6 +2973,18 @@
           <div class="card-sub" id="owned-kpi-themes-sub">-</div>
         </div>
       </section>
+
+      <!-- Owned Sticky Yearly & Payment Method Purchase Summary -->
+      <div class="sticky-summary-dock">
+        <div class="priority-breakdown">
+          <div class="priority-breakdown-title">
+            <span>📅 연도별 · 결제수단별 소장품 구매 목록 (실구매가 우선 · 미입력 시 공홈가/시세)</span>
+            <span style="font-weight:500; color:var(--text-muted); font-size:0.72rem;">첫 줄만 고정 노출 (스크롤 시 다음 연도 확인) · 연도별 [월별 상세 표] 클릭 시 전체 너비로 펼쳐집니다</span>
+          </div>
+          <div class="plan-summary-cards" id="owned-plan-summary"></div>
+          <div id="owned-plan-matrix-drawer"></div>
+        </div>
+      </div>
 
       <!-- Manual Add Owned Set -->
       <div class="add-owned-bar">
@@ -3045,7 +3171,7 @@
     </div> <!-- /#tab-deals -->
 
     <footer>
-      데이터 출처: <a href="https://namu.wiki/w/%EB%A0%88%EA%B3%A0%20%EB%AA%A8%EB%93%88%EB%9F%AC%20%EC%8B%9C%EB%A6%AC%EC%A6%88" target="_blank" rel="noopener noreferrer">나무위키 레고 모듈러 시리즈</a> (2026-12-08 기준) &amp; <a href="https://cafe.naver.com/f-e/cafes/31211569/menus/65?viewType=L" target="_blank" rel="noopener noreferrer">네이버 카페 꾸삐바보 레고 Lego 판매 게시판</a> · SSG(복지몰) · 당근마켓 (2026-12-31 업데이트 · 글번호 #165002 기준).<br>
+      데이터 출처: <a href="https://namu.wiki/w/%EB%A0%88%EA%B3%A0%20%EB%AA%A8%EB%93%88%EB%9F%AC%20%EC%8B%9C%EB%A6%AC%EC%A6%88" target="_blank" rel="noopener noreferrer">나무위키 레고 모듈러 시리즈</a> (2026-12-08 기준) &amp; <a href="https://cafe.naver.com/f-e/cafes/31211569/menus/65?viewType=L" target="_blank" rel="noopener noreferrer">네이버 카페 꾸삐바보 레고 Lego 판매 게시판</a> · SSG(복지몰) · 당근마켓 · LED조명 (SSG·LED·당근 2027-01-02 부분 업데이트 · 카페 #165002 기준).<br>
       개인 간 중고·미개봉 거래 특성상 재고 및 판매가는 실시간으로 변동될 수 있습니다.
     </footer>
   </div>
@@ -3097,7 +3223,8 @@
       "10230": "https://www.lego.com/cdn/cs/catalog/assets/blt5002a56c615ecd8e/1/2012_10230_front.png",
       "4002025": "https://imageresizer.prod.dbix.i.lego.com/cs/assets/blt1bba899196ccf3b0/blt58bf67f3479ab86b/691eb3eae2e2cdb11ccbbeee/4002025.png",
       "910009": "https://www.lego.com/cdn/cs/catalog/assets/blt46e297a1bad7f8c2/1/910009_box1_v29.png",
-      "910068": "https://www.lego.com/cdn/cs/catalog/assets/bltdb8267539958698c/1/blt30038283d2c68289-910068_Box1_v29.png"
+      "910068": "https://www.lego.com/cdn/cs/catalog/assets/bltdb8267539958698c/1/blt30038283d2c68289-910068_Box1_v29.png",
+      "40820": "https://www.lego.com/cdn/cs/set/assets/bltc307fd1f5230e03d/40820_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1"
     };
 
     function openLightbox(id, title, directUrl) {
@@ -3172,7 +3299,38 @@
       if (!p.year && !p.month && !p.method && !p.paidPrice) delete modularPlans[id];
       saveModularPlans();
       renderModularPlanSummary();
+      if (typeof renderWishlistPlanSummary === "function") renderWishlistPlanSummary();
+      if (typeof renderOwnedPlanSummary === "function") renderOwnedPlanSummary();
+      if (typeof renderOwnedTable === "function") {
+        // Refresh owned KPI card (누적 투자액) without losing scroll/focus if on owned tab
+        updateOwnedInvestKpi();
+      }
       if (modularSorts.includes("plan_year")) renderTable();
+    }
+
+    const MODULAR_HEIGHTS = {
+      "10182": "36cm", "10190": "33cm", "10185": "35cm", "10197": "35cm",
+      "10211": "38cm", "10218": "27cm", "10224": "50cm", "10232": "38cm",
+      "10243": "30cm", "10246": "27cm", "10251": "26cm", "10255": "35cm",
+      "10260": "34cm", "10264": "32cm", "10270": "29cm", "10278": "37cm",
+      "10297": "33cm", "10312": "30cm", "10326": "31cm", "10350": "31cm",
+      "11371": "36cm"
+    };
+
+    function syncModSearch(val) {
+      const a = document.getElementById("search-input");
+      const b = document.getElementById("mod-quick-search");
+      if (a && a.value !== val) a.value = val;
+      if (b && b.value !== val) b.value = val;
+      renderTable();
+    }
+
+    function syncWlSearch(val) {
+      const a = document.getElementById("wl-search-input");
+      const b = document.getElementById("wl-quick-search");
+      if (a && a.value !== val) a.value = val;
+      if (b && b.value !== val) b.value = val;
+      renderWishlistTable();
     }
 
     function buildModularPlanHtml(id) {
@@ -3182,7 +3340,7 @@
       const md = plan.method || "";
       const paid = (plan.paidPrice !== undefined && plan.paidPrice !== null && plan.paidPrice !== "") ? Number(plan.paidPrice) : "";
       const years = ["2026", "2027", "2028", "2029", "2030", "2031", "2032", "2033", "2034", "2035"];
-      const yearOpts = `<option value="">연도</option>` + years.map(y =>
+      const yearOpts = `<option value="">연도</option><option value="이전" ${yr === "이전" ? "selected" : ""}>그 이전</option>` + years.map(y =>
         `<option value="${y}" ${yr === y ? "selected" : ""}>${y}년</option>`
       ).join("");
       const months = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
@@ -3242,6 +3400,8 @@
     }
 
     let openPlanMatrixYear = null;
+    let openWlPlanMatrixYear = null;
+    let openOwnedPlanMatrixYear = null;
 
     function togglePlanMatrixYear(yKey) {
       openPlanMatrixYear = (openPlanMatrixYear === yKey) ? null : yKey;
@@ -3249,51 +3409,74 @@
       requestAnimationFrame(updateStickyHeaderOffsets);
     }
 
-    function renderModularPlanSummary() {
-      const box = document.getElementById("modular-plan-summary");
-      const drawer = document.getElementById("modular-plan-matrix-drawer");
-      if (!box) return;
+    function toggleWlPlanMatrixYear(yKey) {
+      openWlPlanMatrixYear = (openWlPlanMatrixYear === yKey) ? null : yKey;
+      renderWishlistPlanSummary();
+      requestAnimationFrame(updateStickyHeaderOffsets);
+    }
+
+    function toggleOwnedPlanMatrixYear(yKey) {
+      openOwnedPlanMatrixYear = (openOwnedPlanMatrixYear === yKey) ? null : yKey;
+      renderOwnedPlanSummary();
+      requestAnimationFrame(updateStickyHeaderOffsets);
+    }
+
+    function formatPlanYearLabel(yKey) {
+      if (yKey === "연도 미정") return "연도 미정";
+      if (yKey === "이전") return "그 이전";
+      return yKey + "년";
+    }
+
+    function sortPlanYearKeys(keys) {
+      return keys.sort((a, b) => {
+        if (a === "연도 미정") return 1;
+        if (b === "연도 미정") return -1;
+        if (a === "이전") return -1;
+        if (b === "이전") return 1;
+        return Number(a) - Number(b);
+      });
+    }
+
+    function renderPlanSummaryBlock({ boxId, drawerId, records, openYear, toggleFnName, titlePrefix, emptyMsg, showCapTag }) {
+      const box = document.getElementById(boxId);
+      const drawer = document.getElementById(drawerId);
+      if (!box) return null;
       const byYear = new Map();
-      modularSets.forEach(s => {
-        const plan = modularPlans[s.id];
+      records.forEach(rec => {
+        const plan = modularPlans[rec.id];
         if (!plan || (!plan.year && !plan.month && !plan.method && !plan.paidPrice)) return;
-        const isOwned = ownedSet.has(s.id);
         const hasPaid = !!(plan.paidPrice && Number(plan.paidPrice) > 0);
         const yKey = plan.year || "연도 미정";
         if (!byYear.has(yKey)) {
           byYear.set(yKey, { count: 0, paidCount: 0, giftCount: 0, total: 0, byMethod: { "베네피아": 0, "네이버": 0, "현금": 0, "선물": 0, "미정": 0 }, items: [] });
         }
         const g = byYear.get(yKey);
-        const p = getBestPlanPrice(s) || 0;
+        const p = rec.price || 0;
         g.count++;
-        if (isOwned || hasPaid) g.paidCount++;
+        if (rec.isOwned || hasPaid) g.paidCount++;
         if (plan.method === "선물") g.giftCount++;
         g.total += p;
         const mKey = plan.method || "미정";
         g.byMethod[mKey] = (g.byMethod[mKey] || 0) + p;
-        g.items.push({ id: s.id, name: s.name, month: plan.month ? Number(plan.month) : 99, method: mKey, price: p, isPaid: (isOwned || hasPaid) });
+        g.items.push({ id: rec.id, name: rec.name, month: plan.month ? Number(plan.month) : 99, method: mKey, price: p, isPaid: (rec.isOwned || hasPaid) });
       });
 
       if (byYear.size === 0) {
-        box.innerHTML = `<span style="font-size:0.78rem; color:var(--text-muted); grid-column: 1 / -1;">아직 구매 계획이 지정된 모듈러가 없습니다. 표 우측 [📅 구매 계획] 열에서 연도·월과 결제수단(베네피아·네이버·현금)을 선택해 보세요.</span>`;
+        box.innerHTML = `<span style="font-size:0.78rem; color:var(--text-muted); grid-column: 1 / -1;">${emptyMsg}</span>`;
         if (drawer) drawer.innerHTML = "";
-        return;
+        return null;
       }
 
-      if (openPlanMatrixYear && !byYear.has(openPlanMatrixYear)) openPlanMatrixYear = null;
-
-      const sortedKeys = Array.from(byYear.keys()).sort((a, b) => {
-        if (a === "연도 미정") return 1;
-        if (b === "연도 미정") return -1;
-        return Number(a) - Number(b);
-      });
+      const activeOpen = (openYear && byYear.has(openYear)) ? openYear : null;
+      const sortedKeys = sortPlanYearKeys(Array.from(byYear.keys()));
 
       box.innerHTML = sortedKeys.map(yKey => {
         const g = byYear.get(yKey);
         const cashSum = g.byMethod["현금"] || 0;
-        const overCap = (yKey !== "연도 미정" && cashSum > 3000000);
-        const isOpen = (openPlanMatrixYear === yKey);
-        const capTag = yKey !== "연도 미정" && cashSum > 0
+        const isNumberYear = (yKey !== "연도 미정" && yKey !== "이전");
+        const overCap = (showCapTag && isNumberYear && cashSum > 3000000);
+        const isOpen = (activeOpen === yKey);
+        const capTag = (showCapTag && isNumberYear && cashSum > 0)
           ? (overCap
             ? `<span class="badge badge-out" style="font-size:0.6rem;">현금 300만 초과</span>`
             : `<span class="badge badge-in" style="font-size:0.6rem;">현금 한도 내</span>`)
@@ -3307,21 +3490,20 @@
         const safeY = yKey.replace(/'/g, "\\'");
         return `<div class="plan-year-card ${overCap ? "over-cap" : ""} ${isOpen ? "active-year" : ""}">
           <div class="plan-year-head">
-            <span>${yKey === "연도 미정" ? yKey : yKey + "년"} (${g.count}종)</span>
+            <span>${formatPlanYearLabel(yKey)} (${g.count}종)</span>
             ${capTag}
           </div>
           <div class="plan-year-total">${fmtKRW(g.total)}</div>
           <div class="plan-method-pills">${pills.join("")}</div>
-          <button class="plan-detail-btn ${isOpen ? "is-open" : ""}" onclick="togglePlanMatrixYear('${safeY}')">${isOpen ? "▼" : "▶"} 🗓️ 월별 상세 표 (${g.items.length}종)</button>
+          <button class="plan-detail-btn ${isOpen ? "is-open" : ""}" onclick="${toggleFnName}('${safeY}')">${isOpen ? "▼" : "▶"} 🗓️ 월별 상세 표 (${g.items.length}종)</button>
         </div>`;
       }).join("");
 
-      // Render full-width matrix drawer if a year is opened
       if (drawer) {
-        if (!openPlanMatrixYear || !byYear.has(openPlanMatrixYear)) {
+        if (!activeOpen) {
           drawer.innerHTML = "";
         } else {
-          const g = byYear.get(openPlanMatrixYear);
+          const g = byYear.get(activeOpen);
           g.items.sort((a, b) => a.month - b.month || Number(a.id) - Number(b.id));
           const hasGiftMethod = g.items.some(it => it.method === "선물");
           const hasUnsetMethod = g.items.some(it => it.method === "미정");
@@ -3333,7 +3515,6 @@
             byMonth.get(mKey).sum += (it.price || 0);
           });
           const sortedMonths = Array.from(byMonth.keys()).sort((a, b) => a - b);
-          const fmtShortMan = (p) => p ? ((p / 10000).toFixed(p % 10000 === 0 ? 0 : 1) + "만") : "-";
           const renderCellItems = (arr) => {
             if (!arr || arr.length === 0) return `<span style="color:#cbd5e1;">-</span>`;
             return arr.map(it => `<div class="pm-cell-entry"><span>${it.isPaid ? "✅ " : ""}<strong>${it.id}</strong> ${it.name}</span><span class="pm-cell-price" style="${it.isPaid ? "color:#059669;" : ""}">${it.method === "선물" && !it.price ? "🎁 0원" : fmtKRW(it.price)}</span></div>`).join("");
@@ -3360,20 +3541,21 @@
             ${hasUnsetMethod ? `<td style="color:#475569;">${g.byMethod["미정"] ? fmtKRW(g.byMethod["미정"]) : "-"}</td>` : ""}
             <td style="color:#1e40af;">${fmtKRW(g.total)}</td>
           </tr>`;
-          const yrTitle = openPlanMatrixYear === "연도 미정" ? "연도 미정" : `${openPlanMatrixYear}년`;
+          const yrTitle = formatPlanYearLabel(activeOpen);
+          const safeActive = activeOpen.replace(/'/g, "\\'");
           drawer.innerHTML = `<div class="plan-matrix-drawer">
             <div class="plan-matrix-drawer-head">
-              <span>🗓️ ${yrTitle} 모듈러 월별 · 결제수단별 상세 구매표 (${g.count}종 · 총 ${fmtKRW(g.total)})</span>
-              <button class="inline-trend-close" onclick="togglePlanMatrixYear(openPlanMatrixYear)">닫기 ✕</button>
+              <span>🗓️ ${yrTitle} ${titlePrefix} (${g.count}종 · 총 ${fmtKRW(g.total)})</span>
+              <button class="inline-trend-close" onclick="${toggleFnName}('${safeActive}')">닫기 ✕</button>
             </div>
             <div class="plan-matrix-wrap">
               <table class="plan-matrix-table">
                 <thead>
                   <tr>
                     <th style="width:58px;">구분</th>
-                    <th class="pm-th-cash">현금 (당근·카페)</th>
-                    <th class="pm-th-naver">네이버 (카페·공홈)</th>
-                    <th class="pm-th-benepia">베네피아 (SSG)</th>
+                    <th class="pm-th-cash">현금 (당근, 카페, 공홈, 네이버)</th>
+                    <th class="pm-th-naver">네이버 포인트</th>
+                    <th class="pm-th-benepia">베네피아 (11번가, SSG)</th>
                     ${hasGiftMethod ? `<th class="pm-th-gift">🎁 선물</th>` : ""}
                     ${hasUnsetMethod ? `<th style="width:15%;">수단 미정</th>` : ""}
                     <th style="width:96px; background:#eff6ff; color:#1e40af;">월 합계</th>
@@ -3385,6 +3567,130 @@
           </div>`;
         }
       }
+      return activeOpen;
+    }
+
+    function renderModularPlanSummary() {
+      const records = modularSets.map(s => ({
+        id: s.id,
+        name: s.name,
+        price: getBestPlanPrice(s) || 0,
+        isOwned: ownedSet.has(s.id)
+      }));
+      openPlanMatrixYear = renderPlanSummaryBlock({
+        boxId: "modular-plan-summary",
+        drawerId: "modular-plan-matrix-drawer",
+        records,
+        openYear: openPlanMatrixYear,
+        toggleFnName: "togglePlanMatrixYear",
+        titlePrefix: "월별 · 결제수단별 구매 계획",
+        emptyMsg: "아직 구매 계획이 지정된 모듈러가 없습니다. 표 우측 [📅 구매 계획] 열에서 연도·월과 결제수단(베네피아·네이버·현금·선물)을 선택해 보세요.",
+        showCapTag: true
+      });
+    }
+
+    function renderWishlistPlanSummary() {
+      if (typeof wishlistItems === "undefined") return;
+      const records = wishlistItems.map(item => {
+        const plan = modularPlans[item.id];
+        let p = 0;
+        if (plan && plan.paidPrice && Number(plan.paidPrice) > 0) {
+          p = Number(plan.paidPrice);
+        } else if (plan && plan.method === "선물") {
+          p = 0;
+        } else if (item.isModular) {
+          const ms = modularSets.find(m => m.id === item.id);
+          p = ms ? (getBestPlanPrice(ms) || 0) : (item.msrp || 0);
+        } else {
+          const wfP = getWelfarePrice(item.id);
+          const naverP = (item.naver && isPurchasableStatus(item.naver.status)) ? item.naver.price : null;
+          const legoP = (item.lego && isPurchasableStatus(item.lego.status)) ? (item.lego.salePrice || item.lego.price) : null;
+          const st = item.cafe ? getWlCafeStats(item) : null;
+          const cafeP = st ? (wlPriceMode === "cafe_all" ? st.allMin : st.newMin) : null;
+          const dgP = getDaangnPrice(item.id, wlPriceMode === "cafe_all");
+          const dgBuyP = getDaangnBuyPrice(item.id);
+          if (plan && plan.method === "베네피아") {
+            p = wfP != null ? wfP : (legoP || naverP || item.msrp || 0);
+          } else if (plan && plan.method === "네이버") {
+            const arr = [cafeP, naverP].filter(v => v != null);
+            p = arr.length ? Math.min(...arr) : (legoP || item.msrp || 0);
+          } else {
+            const arr = [dgP, dgBuyP, cafeP, wfP, naverP, legoP].filter(v => v != null);
+            p = arr.length ? Math.min(...arr) : (item.msrp || 0);
+          }
+        }
+        return { id: item.id, name: item.name.replace(" (모듈러)", ""), price: p, isOwned: ownedSet.has(item.id) };
+      });
+      openWlPlanMatrixYear = renderPlanSummaryBlock({
+        boxId: "wl-plan-summary",
+        drawerId: "wl-plan-matrix-drawer",
+        records,
+        openYear: openWlPlanMatrixYear,
+        toggleFnName: "toggleWlPlanMatrixYear",
+        titlePrefix: "월별 · 결제수단별 구매 계획",
+        emptyMsg: "아직 구매 계획이 지정된 품목이 없습니다. 표 우측 [📅 구매 계획] 열에서 연도·월과 결제수단(베네피아·네이버·현금·선물)을 선택해 보세요.",
+        showCapTag: true
+      });
+    }
+
+    function updateOwnedInvestKpi() {
+      if (typeof getAllOwnedRecords !== "function") return;
+      const allOwned = getAllOwnedRecords();
+      let cashSum = 0, benepiaSum = 0, naverSum = 0, giftCnt = 0, trackedCnt = 0;
+      allOwned.forEach(r => {
+        const plan = modularPlans[r.id];
+        if (!plan) return;
+        const paid = (plan.paidPrice && Number(plan.paidPrice) > 0) ? Number(plan.paidPrice) : null;
+        if (plan.method === "선물") {
+          giftCnt++;
+          trackedCnt++;
+          return;
+        }
+        const amt = paid != null ? paid : (plan.method ? (r.legoPrice || r.marketPrice || 0) : 0);
+        if (amt > 0) trackedCnt++;
+        if (plan.method === "현금") cashSum += amt;
+        else if (plan.method === "베네피아") benepiaSum += amt;
+        else if (plan.method === "네이버") naverSum += amt;
+        else if (paid != null) cashSum += paid;
+      });
+      const totalInvest = cashSum + benepiaSum + naverSum;
+      const cntEl = document.getElementById("owned-kpi-invest-cnt");
+      const totEl = document.getElementById("owned-kpi-invest-total");
+      const subEl = document.getElementById("owned-kpi-invest-sub");
+      if (cntEl) cntEl.textContent = `${trackedCnt}종 기록`;
+      if (totEl) totEl.textContent = fmtKRW(totalInvest);
+      if (subEl) {
+        const parts = [
+          `<strong style="color:#c2410c;">현금 ${fmtKRW(cashSum)}</strong>`,
+          `<strong style="color:#0f766e;">베네피아 ${fmtKRW(benepiaSum)}</strong>`
+        ];
+        if (naverSum > 0) parts.push(`<strong style="color:#15803d;">네이버P ${fmtKRW(naverSum)}</strong>`);
+        if (giftCnt > 0) parts.push(`🎁 선물 ${giftCnt}종`);
+        subEl.innerHTML = parts.join(" · ");
+      }
+    }
+
+    function renderOwnedPlanSummary() {
+      if (typeof getAllOwnedRecords !== "function") return;
+      const allOwned = getAllOwnedRecords();
+      const records = allOwned.map(r => {
+        const plan = modularPlans[r.id];
+        let p = 0;
+        if (plan && plan.paidPrice && Number(plan.paidPrice) > 0) p = Number(plan.paidPrice);
+        else if (plan && plan.method === "선물") p = 0;
+        else p = r.legoPrice || r.marketPrice || 0;
+        return { id: r.id, name: r.name, price: p, isOwned: true };
+      });
+      openOwnedPlanMatrixYear = renderPlanSummaryBlock({
+        boxId: "owned-plan-summary",
+        drawerId: "owned-plan-matrix-drawer",
+        records,
+        openYear: openOwnedPlanMatrixYear,
+        toggleFnName: "toggleOwnedPlanMatrixYear",
+        titlePrefix: "소장품 월별 · 결제수단별 구매 목록",
+        emptyMsg: "아직 구매 연도·결제수단이 입력된 소장품이 없습니다. 아래 표 우측 [📅 구매 계획] 열에서 연도·월·결제수단·실구매가를 입력해 보세요.",
+        showCapTag: false
+      });
     }
 
     function saveLocations() {
@@ -3528,6 +3834,7 @@
       { id: "11370", name: "기묘한 이야기: 크릴 하우스", theme: "아이콘", note: "박스 보관 (사진 등록)", legoPrice: 399900, legoUrl: "https://www.lego.com/ko-kr/product/stranger-things-the-creel-house-11370", img: "https://www.lego.com/cdn/cs/set/assets/blt8170cb2935ea6596/11370_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: 270000, marketNote: "미개봉 시세 (26.5~28만)", marketArt: "162390" },
       { id: "60337", name: "고속 기차", theme: "시티", note: "박스 보관 (사진 등록)", legoPrice: 199900, legoUrl: "https://www.lego.com/ko-kr/product/express-passenger-train-60337", img: "https://www.lego.com/cdn/cs/set/assets/blt1d4fad9359e63c1d/60337.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: 116000, marketNote: "최근 완료가 (10~11.6만)", marketArt: "160400" },
       { id: "10351", name: "셜록 홈즈: 북누크", theme: "아이콘", note: "인스/지퍼백 보관 (사진 등록)", legoPrice: 169900, legoUrl: "https://www.lego.com/ko-kr/product/sherlock-holmes-book-nook-10351", img: "https://www.lego.com/cdn/cs/set/assets/blt0578aa258e06dd5d/10351_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: 195000, marketNote: "최근 완료가 (19~20만)", marketArt: "162683" },
+      { id: "40820", name: "대형 산타 미니피겨", theme: "스페셜", note: "인스/지퍼백 보관 (사진 등록)", legoPrice: 80900, legoUrl: "https://www.lego.com/ko-kr/product/up-scaled-santa-minifigure-40820", img: "https://www.lego.com/cdn/cs/set/assets/bltc307fd1f5230e03d/40820_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: null, marketNote: "공홈 독점", marketArt: null },
       { id: "40903", name: "미니 포인세티아", theme: "스페셜", note: "서랍 박스 보관 (사진 등록)", legoPrice: 36900, legoUrl: "https://www.lego.com/ko-kr/product/mini-poinsettias-40903", img: "https://www.lego.com/cdn/cs/set/assets/blt6c96b03576bbadc8/blt4cc4a0c0e4a50716-40903_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: 15000, marketNote: "미개봉 시세 (1.5~1.6만)", marketArt: "160515" },
       { id: "40236", name: "로맨틱 발렌타인 피크닉", theme: "스페셜", note: "서랍 박스 보관 (사진 등록)", legoPrice: null, legoUrl: null, img: "https://www.lego.com/cdn/cs/catalog/assets/blt84e856ca84a9c7a7/1/40236_Box1_v29.png", marketPrice: 15000, marketNote: "미개봉 시세", marketArt: "159627" },
       { id: "60455", name: "경찰 바이크 추격", theme: "시티", note: "서랍 박스 보관 (사진 등록)", legoPrice: 13900, legoUrl: "https://www.lego.com/ko-kr/product/police-motorcycle-chase-60455", img: "https://www.lego.com/cdn/cs/set/assets/blt182bf1ba1dce75fa/60455_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1", marketPrice: null, marketNote: "단품 거래 없음", marketArt: null },
@@ -4446,8 +4753,8 @@
         plan_year: (a, b) => {
           const pa = modularPlans[a.id] || {};
           const pb = modularPlans[b.id] || {};
-          const ya = pa.year ? Number(pa.year) : 9999;
-          const yb = pb.year ? Number(pb.year) : 9999;
+          const ya = pa.year === "이전" ? 0 : (pa.year ? Number(pa.year) : 9999);
+          const yb = pb.year === "이전" ? 0 : (pb.year ? Number(pb.year) : 9999);
           if (ya !== yb) return ya - yb;
           const ma = pa.month ? Number(pa.month) : 99;
           const mb = pb.month ? Number(pb.month) : 99;
@@ -4598,7 +4905,7 @@
               <a class="set-name" href="${s.namu}" target="_blank" rel="noopener noreferrer">${s.name} ↗</a>
               ${buildTrendJumpBtn(s.id, "modular")}
             </div>
-            <div class="set-meta">${s.eng}${s.minifigs ? " · 미니피겨 " + s.minifigs : ""}</div>
+            <div class="set-meta">${s.eng}${s.minifigs ? " · 미니피겨 " + s.minifigs : ""}${MODULAR_HEIGHTS[s.id] ? ` <span class="height-chip">📏 ${MODULAR_HEIGHTS[s.id]}</span>` : ""}</div>
           </td>
           <td class="center"><span class="badge badge-type" style="white-space:nowrap; line-height:1.18; flex-direction:column; padding:3px 6px;">${s.type.replace("(", "<br><span style='font-size:0.6rem; opacity:0.85;'>(").replace(")", ")</span>")}</span></td>
           <td class="num">${s.pieces ? fmtNum(s.pieces) + "개" : "-"}</td>
@@ -4914,6 +5221,8 @@
         if (price == null) return null;
         return (includeFee && isCafe) ? Math.round(price * 1.022) : price;
       }, "wishlist");
+      renderWishlistPlanSummary();
+      requestAnimationFrame(updateStickyHeaderOffsets);
     }
 
     function statusClass(statusText) {
@@ -5153,6 +5462,7 @@
             <div>
               <span class="set-id">${item.id}</span>
               ${nameTitleHtml}
+              ${MODULAR_HEIGHTS[item.id] ? `<span class="height-chip">📏 ${MODULAR_HEIGHTS[item.id]}</span>` : ""}
               ${buildTrendJumpBtn(item.id, "wishlist")}
             </div>
             ${srcHtml}
@@ -5288,7 +5598,7 @@
           id: c.id,
           name: c.name,
           theme: c.theme || "스페셜",
-          img: `https://images.brickset.com/sets/images/${c.id}-1.jpg`,
+          img: setImages[c.id] || `https://images.brickset.com/sets/images/${c.id}-1.jpg`,
           note: c.note || "직접 추가",
           naver: null,
           lego: null,
@@ -5306,6 +5616,8 @@
 
     function renderOwnedTable() {
       const allOwned = getAllOwnedRecords();
+      renderOwnedPlanSummary();
+      updateOwnedInvestKpi();
       document.getElementById("owned-tab-count").textContent = allOwned.length + "종";
       document.getElementById("owned-kpi-total").textContent = allOwned.length + "종";
 
@@ -5478,6 +5790,7 @@
             <div>
               <span class="set-id">${r.id}</span>
               <span class="set-name">${r.name}</span>
+              ${MODULAR_HEIGHTS[r.id] ? `<span class="height-chip">📏 ${MODULAR_HEIGHTS[r.id]}</span>` : ""}
             </div>
             ${r.fromWishlist ? `<div class="src-badges"><span class="src-badge src-naver">찜/모듈러 연동</span></div>` : ""}
           </td>

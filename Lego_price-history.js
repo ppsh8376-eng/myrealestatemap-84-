@@ -123,33 +123,34 @@ window.LEGO_EXTRA_MARKETS = {
     daangnBuy: { price: 300000, area: "개포동(서울)", temp: 48.3, note: "바로구매 MISB (박스 데미지)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10278-%EB%AA%A8%EB%93%88%EB%9F%AC-%EA%B2%BD%EC%B0%B0%EC%84%9C-misb-2eqvnnvtzdbs/" }
   },
   "10297": {
-    welfare: { price: 459000, note: "SSG 입점몰", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000684515337&siteNo=7024&salestrNo=6005" },
+    welfare: { price: 449000, note: "SSG 입점몰 (-2%, 배송비 3,000원)", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000684515337&siteNo=7024&salestrNo=6005" },
     daangn: { price: 250000, area: "고림동(용인)", temp: 45.0, note: "직거래 미개봉 (반송동 27만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EB%AA%A8%EB%93%88%EB%9F%AC-%ED%8C%90%EB%A7%A4%ED%95%A9%EB%8B%88%EB%8B%A4-uc7mfyc8wanw/" },
     daangnBuy: { price: 240000, area: "반월동(전주)", temp: 37.9, note: "바로구매 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10297-%EB%B6%80%ED%8B%B0%ED%81%AC-%ED%98%B8%ED%85%94-%EB%AF%B8%EA%B0%9C%EB%B4%89%ED%92%88-3khkmjy8posh/" }
   },
   "10312": {
-    welfare: { price: 426000, note: "SSG 입점몰", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000784649085&siteNo=7024&salestrNo=6005" },
+    welfare: { price: 416000, note: "SSG 입점몰 (-2%, 배송비 3,000원)", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000784649085&siteNo=7024&salestrNo=6005" },
     daangn: { price: 330000, area: "보정동(기흥)", temp: 54.1, note: "직거래 미개봉 (박스 양호)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10312-%EC%A7%B8%EC%A6%88-%ED%81%B4%EB%9F%BD-misb-nt5dyyrbsav2/" },
     daangnBuy: { price: 250000, area: "자양1동(서울)", temp: 46.1, note: "바로구매 미개봉 새상품", url: "https://www.daangn.com/kr/buy-sell/%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88%EC%83%81%ED%92%88-%EB%A0%88%EA%B3%A0-%EC%95%84%EC%9D%B4%EC%BD%98-%EC%9E%AC%EC%A6%88-%ED%81%B4%EB%9F%BD-10312-y7z12pwmqw1y/" }
   },
   "10326": {
-    welfare: { price: 399900, note: "SSG 레고공식 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000596829106&siteNo=7009&salestrNo=2551" },
+    welfare: { price: 379905, note: "SSG 레고공식 -5% 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000596829106&siteNo=7009&salestrNo=2551" },
     daangn: { price: 320000, area: "풍덕천동(수지)", temp: 48.6, note: "직거래 미개봉 32만 (신갈·정자 중간)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%95%84%EC%9D%B4%EC%BD%98-10326-%EC%9E%90%EC%97%B0%EC%82%AC-%EB%B0%95%EB%AC%BC%EA%B4%80-u9dm9d68qxjz/" },
     daangnBuy: { price: 310000, area: "불로대곡동(인천)", temp: 41.6, note: "바로구매 미개봉 (연무읍 34만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%9E%90%EC%97%B0%EC%82%AC-%EB%B0%95%EB%AC%BC%EA%B4%80-10326-4014%ED%94%BC%EC%8A%A4-f9gjjk5go8gp/" }
   },
   "10350": {
-    welfare: { price: 309900, note: "SSG 레고공식 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000675902539&siteNo=7009&salestrNo=2551" },
+    welfare: { price: 294405, note: "SSG 레고공식 [온라인단독] -5% 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000675902539&siteNo=7009&salestrNo=2551" },
     daangn: { price: 250000, area: "풍덕천동(수지)", temp: 48.6, note: "직거래 미개봉 25만 (26만→1만원 인하)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%95%84%EC%9D%B4%EC%BD%98%EC%8A%A4-10350-%ED%8A%9C%EB%8D%94-%EC%BD%94%EB%84%88-55hzeutt3dxz/" },
     daangnBuy: { price: 250000, area: "풍덕천동(수지)", temp: 48.6, note: "바로구매 가능 MISB", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EB%AA%A8%EB%93%88%EB%9F%AC-10350-%ED%8A%9C%EB%8D%94-%EC%BD%94%EB%84%88-55hzeutt3dxz/" }
   },
   "11371": {
-    welfare: { price: 369900, note: "SSG 레고공식 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000882039051&siteNo=7024&salestrNo=6005" },
+    welfare: { price: 359900, note: "SSG 레고공식 -2% 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000882039051&siteNo=7024&salestrNo=6005" },
     daangn: { price: 270000, area: "원천동/풍덕천동", temp: 54.0, note: "직거래 미개봉 27만 (풍덕천 48.6°C 27만 동률)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%95%84%EC%9D%B4%EC%BD%98-%EC%87%BC%ED%95%91-%EC%8A%A4%ED%8A%B8%EB%A6%AC%ED%8A%B8-11371-%EB%AF%B8%EA%B0%9C%EB%B4%89-gytmsmp7u1fc/" },
     daangnBuy: { price: 270000, area: "원천동(수원)", temp: 54.0, note: "바로구매 가능 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%95%84%EC%9D%B4%EC%BD%98-%EC%87%BC%ED%95%91-%EC%8A%A4%ED%8A%B8%EB%A6%AC%ED%8A%B8-11371-%EB%AF%B8%EA%B0%9C%EB%B4%89-gytmsmp7u1fc/" }
   },
   "77243": {
     coupang: { price: 28900, note: "로켓배송 (34% 할인)", url: "https://www.coupang.com/vp/products/8591582398" },
-    daangn: { price: 27000, area: "서둔동(수원)", temp: 71.4, note: "직거래 미개봉 (구미1동 3만)", url: "https://www.daangn.com/kr/buy-sell/%EB%AF%B8%EA%B0%9C%EB%B4%89-lego-%EB%A0%88%EA%B3%A0-%EC%8A%A4%ED%94%BC%EB%93%9C-%EC%B1%94%ED%94%BC%EC%96%B8-77243-%EB%A0%88%EB%93%9C%EB%B6%88-%EB%A0%88%EC%9D%B4%EC%8B%B1-pgha8zxffywa/" }
+    welfare: { price: 33573, note: "SSG 입점몰 정품 (배송비 3,000원)", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000914547416&siteNo=7024&salestrNo=6005" },
+    daangn: { price: 25000, area: "풍덕천동(수지)", temp: 49.2, note: "사진상 미개봉 (<미개봉> 명시 서둔동 2.7만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8A%A4%ED%94%BC%EB%93%9C-%EC%B1%94%ED%94%BC%EC%96%B8-77243-%EB%A0%88%EB%93%9C%EB%B6%88-%EB%A0%88%EC%9D%B4%EC%8B%B1-xkiw4gjzq8t4/" }
   },
   // ===== Wishlist Daangn Local MISB Direct-Trade (Batch 1) =====
   "10307": {
@@ -159,26 +160,26 @@ window.LEGO_EXTRA_MARKETS = {
     daangn: { price: 245000, area: "창곡동(성남)", temp: 42.0, note: "미개봉 카톤 (영통동 25만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%95%84%EC%9D%B4%EC%BD%98-10318-%EC%BD%A9%EC%BD%94%EB%93%9C-%EC%97%AC%EA%B0%9D%EA%B8%B0-%EC%A0%95%ED%92%88-%EB%AF%B8%EA%B0%9C%EB%B4%89-gauc81w6guz5/" }
   },
   "10341": {
-    welfare: { price: 349900, note: "SSG 레고공식 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000624138403&siteNo=7009&salestrNo=2551" },
+    welfare: { price: 297415, note: "SSG 레고공식 -15% 전단행사 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000624138403&siteNo=7009&salestrNo=2551" },
     daangn: { price: 350000, area: "봉담읍(화성)", temp: 39.9, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-nasa-%EC%95%84%EB%A5%B4%ED%85%8C%EB%AF%B8%EC%8A%A4-%EC%9A%B0%EC%A3%BC-%EB%B0%9C%EC%82%AC-%EC%8B%9C%EC%8A%A4%ED%85%9C-10341-%EB%AF%B8%EA%B0%9C%EB%B4%89-qvtae338wg7a/" }
   },
   "10365": {
-    welfare: { price: 599900, note: "SSG 국내배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000727883405&siteNo=7024&salestrNo=6005" },
+    welfare: { price: 489900, note: "SSG 레고공식 -2% 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000916169147&siteNo=7024&salestrNo=6005" },
     daangn: { price: 400000, area: "조원동(수원)", temp: 41.8, note: "직거래 미개봉 (하동 40만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-10365-%EB%B8%94%EB%9E%99%ED%8E%84-%ED%95%B4%EC%A0%81%EC%84%A0-a8yvb91mfog4/" }
   },
   "11377": {
-    welfare: { price: 989900, note: "SSG 레고공식 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000887360059&siteNo=7024&salestrNo=6005" },
+    welfare: { price: null, note: "국내 정품 없음 (해외직구만)" },
     daangn: { price: 880000, area: "서둔동(수원)", temp: 53.6, note: "미개봉 + 40893 그론드 포함", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EB%B0%98%EC%A7%80%EC%9D%98-%EC%A0%9C%EC%99%95-%EB%AF%B8%EB%82%98%EC%8A%A4-%ED%8B%B0%EB%A6%AC%EC%8A%A4-11377-%EA%B7%B8%EB%A1%A0%EB%93%9C-dsuiw5g8xd6w/" }
   },
   "11379": {
-    welfare: { price: 204900, note: "SSG 레고공식 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000880137806&siteNo=7009&salestrNo=2551" },
+    welfare: { price: 194655, note: "SSG 레고공식 -5% 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000880137806&siteNo=7009&salestrNo=2551" },
     daangn: { price: 165000, area: "이매동(분당)", temp: 63.3, note: "직거래 미개봉 (이매역)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%95%84%EC%9D%B4%EC%BD%98-11379-%EC%84%9C%EC%A0%90-%EB%B6%81%EB%88%84%ED%81%AC-%EB%AF%B8%EA%B0%9C%EB%B4%89-7zur7znhg4vb/" }
   },
   "11389": {
     daangn: { price: 140000, area: "상현동(수지)", temp: 82.8, note: "직거래 미개봉 새상품 (집 인근)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%95%84%EC%9D%B4%EC%BD%98-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%ED%97%A4%EC%9D%BC%EB%A9%94%EB%A6%AC-11389-%EB%AF%B8%EA%B0%9C%EB%B4%89%EC%83%88%EC%83%81%ED%92%88-vgsisqgfrkkq/" }
   },
   "21330": {
-    welfare: { price: 389900, note: "SSG (새벽 39.9만)", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000676022120&siteNo=7024&salestrNo=6005" },
+    welfare: { price: 379905, note: "SSG 레고공식 -5% 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000297112090&siteNo=7009&salestrNo=2551" },
     daangn: { price: 280000, area: "초월읍(광주)", temp: 49.0, note: "직거래 미개봉 문고리 (상적동 29만)", url: "https://www.daangn.com/kr/buy-sell/den-%EB%A0%88%EA%B3%A0-21330-%EB%82%98%ED%99%80%EB%A1%9C%EC%A7%91%EC%97%90-%EB%AF%B8%EA%B0%9C%EB%B4%89-q2zffegyusez/" }
   },
   "21354": {
@@ -186,6 +187,7 @@ window.LEGO_EXTRA_MARKETS = {
     daangn: { price: 199900, area: "신흥동(성남)", temp: 37.5, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-21354-%EC%BB%AC%EB%A0%8C%ED%95%98%EC%9A%B0%EC%8A%A4-%EB%AF%B8%EA%B0%9C%EB%B4%89-%ED%8C%9D%EB%8B%88%EB%8B%A4-3tjkoc49i7r5/" }
   },
   "21357": {
+    welfare: { price: 94905, note: "SSG 레고공식 -5% 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000695135486&siteNo=7009&salestrNo=2551" },
     daangn: { price: 90000, area: "매탄동(수원)", temp: 49.1, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EB%94%94%EC%A6%88%EB%8B%88-%ED%94%BD%EC%82%AC-%EB%A3%A9%EC%86%8C-%EC%A3%BC%EB%8B%88%EC%96%B4-21357-7ebss2s1h294/" }
   },
   "21371": {
@@ -193,29 +195,30 @@ window.LEGO_EXTRA_MARKETS = {
     daangn: { price: 155000, area: "남양읍(화성)", temp: 59.6, note: "직거래 미개봉 (동천동 17만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-21371-%EC%9B%94%EB%A0%88%EC%8A%A4%EC%99%80-%EA%B7%B8%EB%A1%9C%EB%B0%8B-%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4%EC%8A%A4-%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88%EC%A0%9C%ED%92%88-fjieic59h39p/" }
   },
   "42210": {
-    welfare: { price: 190760, note: "신세계몰 (공식 19.99만)", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000709696665&siteNo=6004&salestrNo=6005" },
-    daangn: { price: null }
+    welfare: { price: 189905, note: "SSG 레고 공식·새벽배송 -5% 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000695135482&siteNo=7009&salestrNo=2551" },
+    daangn: { price: 158000, area: "이매동(분당)", temp: 63.3, note: "직거래 미개봉 (이매역)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%ED%85%8C%ED%81%AC%EB%8B%89-42210-%EB%8B%9B%EC%82%B0-%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%9D%BC%EC%9D%B8-gt-r-r34-%EB%AF%B8%EA%B0%9C%EB%B4%89-g7prkmi5pojn/" }
   },
   "42214": {
     daangn: { price: 180000, area: "영통1동(수원)", temp: 42.3, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88%EC%83%81%ED%92%88-%EB%A0%88%EA%B3%A0-%ED%85%8C%ED%81%AC%EB%8B%89-%EC%95%84%EC%8A%A4%ED%8C%94%ED%8A%B8-%EB%82%98%EC%9D%B4%ED%8A%B8-%ED%8F%AC%EB%A5%B4%EC%89%90-42214-otx5sj5u7b8u/" }
   },
   "42226": {
-    welfare: { price: 88380, note: "신세계몰 (이마트 8.99만)", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000852157542&siteNo=6004&salestrNo=6005" },
-    daangn: { price: 70000, area: "정자동(분당)", temp: 40.5, note: "회사 동일 동네 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%ED%85%8C%ED%81%AC%EB%8B%89-bmw-m4-gt3-evo-42226-un7q66t72t5s/" }
+    welfare: { price: 83607, note: "SSG 레고공식 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000882039277&siteNo=7024&salestrNo=6005" },
+    daangn: { price: 70000, area: "정자동(분당)", temp: 40.8, note: "회사 동일 동네 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%ED%85%8C%ED%81%AC%EB%8B%89-bmw-m4-gt3-evo-42226-un7q66t72t5s/" }
   },
   "42228": {
-    welfare: { price: 279300, note: "신세계몰 공식 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000897797070&siteNo=6004&salestrNo=6005" },
+    welfare: { price: 271915, note: "SSG 레고 공식·새벽배송 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000822121645&siteNo=7009&salestrNo=2551" },
     daangn: { price: 310000, area: "영덕동(기흥)", temp: 42.3, note: "직거래 미개봉 (집 인근)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-42228-%EB%A7%A5%EB%9D%BC%EB%A0%8C-f1-%EB%AF%B8%EA%B0%9C%EB%B4%89-jna4crpgk84r/" }
   },
   "42232": {
-    welfare: { price: 679900, note: "SSG 레고공식 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000870082699&siteNo=7009&salestrNo=2551" },
-    daangn: { price: 540000, area: "백현동(분당)", temp: 64.5, note: "직거래 미개봉 (카톤)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-42232%ED%85%8C%ED%81%AC%EB%8B%89-%EC%BD%94%EB%8B%89%EC%84%B8%EA%B7%B8-%ED%8C%9D%EB%8B%88%EB%8B%A4-9pz5181bmoqd/" }
+    welfare: { price: 617405, note: "SSG 레고 공식·새벽배송 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000870082699&siteNo=7009&salestrNo=2551" },
+    daangn: { price: 540000, area: "백현동(분당)", temp: 64.7, note: "직거래 미개봉 (카톤)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-42232%ED%85%8C%ED%81%AC%EB%8B%89-%EC%BD%94%EB%8B%89%EC%84%B8%EA%B7%B8-%ED%8C%9D%EB%8B%88%EB%8B%A4-9pz5181bmoqd/" }
   },
   "75356": {
-    daangn: { price: 70000, area: "구미1동(분당)", temp: 40.9, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-75356-baihsgv2dbcg/" }
+    daangn: { price: null }
   },
   "75375": {
-    daangn: { price: 78000, area: "서현동(분당)", temp: 39.2, note: "직거래 미개봉 (이매동 8.4만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8A%A4%ED%83%80%EC%9B%8C%EC%A6%88-%EB%B0%80%EB%A0%88%EB%8B%88%EC%97%84-%ED%8C%94%EC%BD%98-75375-%EB%AF%B8%EA%B0%9C%EB%B4%89-gzgz179z7y8b/" }
+    welfare: { price: 99500, note: "신세계몰 [레고인증파트너] 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000790217604&siteNo=6004&salestrNo=6005" },
+    daangn: { price: 78000, area: "정자3동(서현동)", temp: 39.6, note: "직거래 미개봉 (이매동 8.4만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8A%A4%ED%83%80%EC%9B%8C%EC%A6%88-%EB%B0%80%EB%A0%88%EB%8B%88%EC%97%84-%ED%8C%94%EC%BD%98-75375-%EB%AF%B8%EA%B0%9C%EB%B4%89-gzgz179z7y8b/" }
   },
   "75461": {
     daangn: { price: 120000, area: "호매실동(수원)", temp: 50.1, note: "직거래 미개봉 (안양 비산동 38.1°C 11만)", url: "https://www.daangn.com/kr/buy-sell/%EB%AF%B8%EA%B0%9C%EB%B4%89-%EB%A0%88%EA%B3%A0-75461-%EC%8A%A4%ED%83%80%EC%9B%8C%EC%A6%88-%EB%8B%A4%EC%8A%A4%EB%B2%A0%EC%9D%B4%EB%8D%94-%EB%8C%80%ED%98%95-%EB%AF%B8%EB%8B%88-%ED%94%BC%EA%B2%A8-sfib97y9qiym/" }
@@ -226,7 +229,8 @@ window.LEGO_EXTRA_MARKETS = {
     daangn: { price: null }
   },
   "60367": {
-    daangn: { price: 100000, area: "보정동(기흥)", temp: 39.7, note: "직거래 미개봉 (화서2동 종료)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8B%9C%ED%8B%B0-60367-%EC%97%AC%EA%B0%9D%EA%B8%B0-%EC%84%B8%ED%8A%B8-%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88%EC%A0%9C%ED%92%88-oqehzfd8hoxb/" }
+    welfare: { price: 125457, note: "SSG 입점몰 정품 (배송비 3,500원 · 무배 128,500원)", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000652685604&siteNo=7024&salestrNo=6005" },
+    daangn: { price: 100000, area: "보정동(기흥)", temp: 39.6, note: "직거래 미개봉 (화서2동 종료)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8B%9C%ED%8B%B0-60367-%EC%97%AC%EA%B0%9D%EA%B8%B0-%EC%84%B8%ED%8A%B8-%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88%EC%A0%9C%ED%92%88-oqehzfd8hoxb/" }
   },
   "60414": {
     daangn: { price: 95000, area: "이매동(분당)", temp: 63.3, note: "직거래 미개봉 (이매역)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8B%9C%ED%8B%B0-60414-%EC%86%8C%EB%B0%A9%EC%84%9C%EC%99%80-%EC%86%8C%EB%B0%A9%ED%8A%B8%EB%9F%AD-%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88%EC%83%81%ED%92%88-7o2rjvgntp3x/" }
@@ -235,22 +239,26 @@ window.LEGO_EXTRA_MARKETS = {
     daangn: { price: 85000, area: "영천동(동탄)", temp: 66.5, note: "직거래 미개봉 (봉담 9만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8B%9C%ED%8B%B0-60423-%EB%8F%84%EC%8B%9C%EC%9D%98-%EC%A0%84%EC%B0%A8%EC%99%80-%EC%A0%95%EA%B1%B0%EC%9E%A5-%EB%AF%B8%EA%B0%9C%EB%B4%89-mfcp3shzj6an/" }
   },
   "60445": {
+    welfare: { price: 120807, note: "SSG 입점몰 정품 (배송비 3,500원 · 새벽 142,405원 무배)", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000767430211&siteNo=7024&salestrNo=6005" },
     daangn: { price: null }
   },
   "60469": {
-    daangn: { price: 95000, area: "동탄3동(화성)", temp: 51.4, note: "직거래 미개봉 (카페 품절)", url: "https://www.daangn.com/kr/buy-sell/%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88%EC%83%81%ED%92%88-%EB%A0%88%EA%B3%A0-%EC%8B%9C%ED%8B%B0-%EC%A4%91%EC%95%99%EC%97%AD-60469-7mqbhhhtp929/" }
+    welfare: { price: 122388, note: "SSG 입점몰 정품 (배송비 3,000원 · 새벽 132,905원 무배)", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000858153122&siteNo=7024&salestrNo=6005" },
+    daangn: { price: 95000, area: "동탄3동(화성)", temp: 51.6, note: "직거래 미개봉 (카페 품절)", url: "https://www.daangn.com/kr/buy-sell/%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88%EC%83%81%ED%92%88-%EB%A0%88%EA%B3%A0-%EC%8B%9C%ED%8B%B0-%EC%A4%91%EC%95%99%EC%97%AD-60469-7mqbhhhtp929/" }
   },
   "60470": {
-    daangn: { price: 249900, area: "광교1동(수원)", temp: 50.9, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8B%9C%ED%8B%B0-60470-%EB%B6%81%EA%B7%B9-%ED%83%90%EC%82%AC-%EC%97%B4%EC%B0%A8-wtz1hbfwn2pi/" }
+    welfare: { price: 249900, note: "SSG 입점몰 정품 (배송비 3,000원 · 새벽 265,905원 무배)", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000776579155&siteNo=7024&salestrNo=6005" },
+    daangn: { price: 249900, area: "광교1동(수원)", temp: 51.2, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8B%9C%ED%8B%B0-60470-%EB%B6%81%EA%B7%B9-%ED%83%90%EC%82%AC-%EC%97%B4%EC%B0%A8-wtz1hbfwn2pi/" }
   },
   "76924": {
-    daangn: { price: 43000, area: "구미1동(분당)", temp: 40.9, note: "직거래 미개봉 (권선동 4.5만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-76924-nk8v1uyu6sfg/" }
+    daangn: { price: 46000, area: "광교1동(수원)", temp: 37.8, note: "직거래 미개봉 (위례동 4.8만 · 정자동 5만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8A%A4%ED%94%BC%EB%93%9C-%EC%B1%94%ED%94%BC%EC%96%B8-18%EC%A2%85-%EC%9D%BC%EA%B4%84-%EA%B0%9C%EB%B3%84-%EB%AA%A8%EB%91%90-%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%A0%95%ED%92%88-diahj5x8jwin/" }
   },
   "77238": {
-    daangn: { price: 55000, area: "구미1동(분당)", temp: 40.9, note: "직거래 미개봉 (우만동 6만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-77238-hf9xbn61tjg6/" }
+    daangn: { price: 60000, area: "우만동(수원)", temp: 48.8, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8A%A4%ED%94%BC%EB%93%9C-%EC%B1%94%ED%94%BC%EC%96%B8-%EB%9E%8C%EB%B3%B4%EB%A5%B4%EA%B8%B0%EB%8B%88-77238-6ycpao1voo5v/" }
   },
   "77253": {
-    daangn: { price: 30000, area: "구미1동(분당)", temp: 40.9, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-77253-37pgw2xnomna/" }
+    welfare: { price: 37300, note: "신세계몰 [레고인증파트너] (배송비 3,000원·조건부 · 이마트 4.39만 무배)", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000790218102&siteNo=6004&salestrNo=6005" },
+    daangn: { price: 43900, area: "오전동(의왕)", temp: 72.0, note: "사진상 미개봉 (구미1동 3만 종료)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8A%A4%ED%94%BC%EB%93%9C-%EC%B1%94%ED%94%BC%EC%96%B8-%EB%B6%80%EA%B0%80%ED%8B%B0-%EB%B9%84%EC%A0%84-77253-j57fsbsytc2q/" }
   },
   "77259": {
     daangn: { price: 29000, area: "화서2동(수원)", temp: 68.0, note: "직거래 미개봉 (구미1동 3만 · 카페 3.1만)", url: "https://www.daangn.com/kr/buy-sell/11-28-%EA%B0%80%EA%B2%A9-%EC%B6%94%EA%B0%80%ED%95%A0%EC%9D%B8-%EB%8B%A4%EB%9F%89%EC%9D%98-%EB%A0%88%EA%B3%A0-misb-%EC%8B%B8%EA%B2%8C-%ED%8C%94%EC%95%84%EC%9A%94-%EB%84%A4%EA%B3%A0%EB%AC%B8%EC%9D%98x-%EC%99%84%EB%B2%BD%ED%8F%AC%EC%9E%A5-nr91mrfp3127/" }
@@ -259,9 +267,10 @@ window.LEGO_EXTRA_MARKETS = {
     daangn: { price: 30000, area: "서둔동(수원)", temp: 71.4, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%AF%B8%EA%B0%9C%EB%B4%89-lego-%EB%A0%88%EA%B3%A0-%EC%8A%A4%ED%94%BC%EB%93%9C-%EC%B1%94%ED%94%BC%EC%96%B8-bmw-m3-e30-77263-99i9ukhnnnou/" }
   },
   "76269": {
-    daangn: { price: 550000, area: "세류2동(수원)", temp: 72.2, note: "직거래 미개봉 55만 (보정동 56만 · 카페 60만)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EB%A7%88%EB%B8%94-%EC%8A%88%ED%8D%BC-%ED%9E%88%EC%96%B4%EB%A1%9C-76269-%EC%96%B4%EB%B2%A4%EC%A0%B8%EC%8A%A4-%ED%83%80%EC%9B%8C-%EC%83%88%EC%A0%9C%ED%92%88-ggqu4smi7zuy/" }
+    daangn: { price: 560000, area: "보정동(기흥)", temp: 55.2, note: "직거래 새상품 (배송박스 그대로 · 세류2동 55만 종료)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-76269-%EB%A7%88%EB%B8%94-%EC%96%B4%EB%B2%A4%EC%A0%B8%EC%8A%A4-%ED%83%80%EC%9B%8C-%EC%83%88%EC%83%81%ED%92%88-3tc42cuo6tx2/" }
   },
   "76344": {
+    welfare: { price: 189900, note: "SSG 레고공식 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000885589158&siteNo=7024&salestrNo=6005" },
     daangn: { price: 170000, area: "망포1동(수원)", temp: 45.3, note: "직거래 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EC%83%88%EC%83%81%ED%92%88-%EB%AF%B8%EA%B0%9C%EB%B4%89-%EB%A0%88%EA%B3%A0-%EB%A7%88%EB%B8%94-%EC%95%84%EC%9D%B4%EC%96%B8%EB%A7%A8-%EB%A7%88%ED%81%AC3-76344-zb35js87x1n9/" }
   },
   "76968": {
@@ -271,6 +280,7 @@ window.LEGO_EXTRA_MARKETS = {
     daangn: { price: 53000, area: "화서2동(수원)", temp: 68.0, note: "직거래 미개봉 (서둔동 단품 6만)", url: "https://www.daangn.com/kr/buy-sell/11-28-%EA%B0%80%EA%B2%A9-%EC%B6%94%EA%B0%80%ED%95%A0%EC%9D%B8-%EB%8B%A4%EB%9F%89%EC%9D%98-%EB%A0%88%EA%B3%A0-misb-%EC%8B%B8%EA%B2%8C-%ED%8C%94%EC%95%84%EC%9A%94-%EB%84%A4%EA%B3%A0%EB%AC%B8%EC%9D%98x-%EC%99%84%EB%B2%BD%ED%8F%AC%EC%9E%A5-nr91mrfp3127/" }
   },
   "43019": {
+    welfare: { price: 159900, note: "SSG 레고공식 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000899614213&siteNo=7024&salestrNo=6005" },
     daangn: { price: null }
   },
   "21350": {
@@ -278,25 +288,194 @@ window.LEGO_EXTRA_MARKETS = {
   },
   // ===== SSG-only verified genuine prices =====
   "10294": {
-    welfare: { price: 1044900, note: "SSG 국내배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000640701475&siteNo=7024&salestrNo=6005" }
+    welfare: { price: 1034900, note: "SSG 입점몰 국내배송 정품 (배송비 3,500원)", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000640701475&siteNo=7024&salestrNo=6005" }
   },
   "10360": {
-    welfare: { price: 286240, note: "신세계몰 무료배송 (-8%)", url: "https://www.ssg.com/item/itemView.ssg?itemId=3000820395463&siteNo=6004&salestrNo=6005" }
+    welfare: { price: 299900, note: "SSG 레고공식 온라인단독 -3% 무료배송 (리셀러 28.62만)", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000882039230&siteNo=7024&salestrNo=6005" }
   },
   "21366": {
     welfare: { price: 181040, note: "SSG 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000906774902&siteNo=7024&salestrNo=6005" }
   },
   "42179": {
-    welfare: { price: 110200, note: "신세계몰", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000686751456&siteNo=6004&salestrNo=6005" },
-    daangn: { price: 60000, area: "구미동(분당)", temp: 40.4, note: "직거래 미개봉 새제품 (정자 인근)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%ED%85%8C%ED%81%AC%EB%8B%89-42179-%EA%B3%B5%EC%A0%84%ED%95%98%EB%8A%94-%EC%A7%80%EA%B5%AC%EC%99%80-%EB%8B%AC-%EC%83%88%EC%A0%9C%ED%92%88-%ED%8C%90%EB%A7%A4%ED%95%A9%EB%8B%88%EB%8B%A4-bx2b9vzfpi47/" }
+    welfare: { price: 110200, note: "신세계몰 (배송비 3,500원)", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000686751456&siteNo=6004&salestrNo=6005" },
+    daangn: { price: null }
   },
   "42223": {
-    welfare: { price: 109900, note: "SSG 레고공식 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000767780260&siteNo=7009&salestrNo=2551" }
+    welfare: { price: 104405, note: "SSG 레고 공식·새벽배송 -5% 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000767780260&siteNo=7009&salestrNo=2551" }
+  },
+  // ===== 2027-01-02 SSG & Daangn additions =====
+  "40955": {
+    welfare: { price: 209900, note: "SSG 입점몰 정품 (배송비 3,000원)", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000907308512&siteNo=7024&salestrNo=6005" }
+  },
+  "41843": {
+    welfare: { price: 449900, note: "SSG 입점몰 국내배송 정품 (배송비 3,500원)", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000912943144&siteNo=7024&salestrNo=6005" }
+  },
+  "42213": {
+    welfare: { price: 83607, note: "SSG 레고공식 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000885589441&siteNo=7024&salestrNo=6005" }
+  },
+  "42239": {
+    welfare: { price: 265905, note: "SSG 레고 공식·새벽배송 -5% 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000863048216&siteNo=7009&salestrNo=2551" }
+  },
+  "43279": {
+    welfare: { price: 94905, note: "SSG 새벽배송 -5% 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000718057917&siteNo=7009&salestrNo=2551" }
+  },
+  "76314": {
+    daangn: { price: 179000, area: "미사1동(하남)", temp: 49.7, note: "수도권 직거래 미개봉 (조립용 권장)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%83%88%EC%83%81%ED%92%88-%EB%A7%88%EB%B8%94-76314-%EC%BA%A1%ED%8B%B4-%EC%95%84%EB%A9%94%EB%A6%AC%EC%B9%B4-%EC%8B%9C%EB%B9%8C-%EC%9B%8C-w3c15ztc8vpj/" }
+  },
+  "76419": {
+    daangn: { price: 200000, area: "망원제1동(마포)", temp: 66.7, note: "서울권 직거래 미개봉 (수원·용인 미개봉 없음)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%ED%95%B4%EB%A6%AC%ED%8F%AC%ED%84%B0-%ED%98%B8%EA%B7%B8%EC%99%80%ED%8A%B8-%EC%BA%90%EC%8A%AC%EA%B3%BC-%EC%A0%95%EC%9B%90-76419-h4achds6he8i/" }
+  },
+  "77250": {
+    daangn: { price: 30000, area: "송내1동(부천)", temp: 45.0, note: "수도권 새상품 (박스 일부 찌그러짐)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8A%A4%ED%94%BC%EB%93%9C-%EC%B1%94%ED%94%BC%EC%96%B8-%ED%95%98%EC%8A%A4-f1-%ED%8C%80-77250-uje5rdmb4kio/" }
+  },
+  "77260": {
+    welfare: { price: 39060, note: "SSG 입점몰 (배송비 3,000원)", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000905725158&siteNo=7024&salestrNo=6005" },
+    daangn: { price: 30000, area: "동탄6동(화성)", temp: 52.7, note: "사진상 미개봉", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8A%A4%ED%94%BC%EB%93%9C-%EC%B1%94%ED%94%BC%EC%96%B8-77260-%ED%86%A0%EC%9A%94%ED%83%80-%EC%88%98%ED%94%84%EB%9D%BC-mk4-%EC%98%A4%EB%A0%8C%EC%A7%80-ba1pxjwmohcp/" }
+  },
+  "77262": {
+    daangn: { price: 28000, area: "방이동(송파)/망월동", temp: 99.0, note: "수도권 사진상 밀봉 (신갈·정자 인근 없음)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8A%A4%ED%94%BC%EB%93%9C-%EC%B1%94%ED%94%BC%EC%96%B8-%ED%8F%AC%EB%93%9C-%EB%A8%B8%EC%8A%A4%ED%83%B1-%EB%B8%94%EB%9E%99-663o43r7fso6/" }
+  },
+  "77264": {
+    daangn: { price: 63000, area: "행신1동(고양)", temp: 52.3, note: "수도권 새상품 (세류동 8.5만 37.2°C 제외)", url: "https://www.daangn.com/kr/buy-sell/%EC%83%88%EC%83%81%ED%92%88-%EB%A0%88%EA%B3%A0-%EC%8A%A4%ED%94%BC%EB%93%9C-%EC%B1%94%ED%94%BC%EC%96%B8-77264-%EC%9E%AC%EA%B7%9C%EC%96%B4-%EB%9E%9C%EB%93%9C%EB%A1%B0%EB%B2%84-83myrq5je349/" }
+  },
+  "77984": {
+    welfare: { price: 223920, note: "SSG 이마트몰 레고공식 -20% 전단행사 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000866408427&siteNo=6001&salestrNo=2096" },
+    daangn: { price: 210000, area: "대치동(강남)", temp: 39.5, note: "서울권 직거래 미개봉 (인근 없음)", url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%A0%95%ED%92%88-77984-%EC%A5%AC%EB%9D%BC%EA%B8%B0-%EA%B3%B5%EC%9B%90-%EC%A7%80%ED%94%84-%EB%9E%AD%EA%B8%80%EB%9F%AC-%EB%AF%B8%EA%B0%9C%EB%B4%89-%EC%83%88%EC%83%81%ED%92%88-9rnabcjvgu6m/" }
+  },
+  "77985": {
+    welfare: { price: 149900, note: "SSG 레고공식 무료배송", url: "https://www.ssg.com/item/itemView.ssg?itemId=1000909863372&siteNo=7024&salestrNo=6005" },
+    daangn: { price: 145000, area: "옥수동(성동)", temp: 56.8, note: "서울권 직거래 미개봉 (조립용 권장)", url: "https://www.daangn.com/kr/buy-sell/%EC%83%88%EC%83%81%ED%92%88-%EB%A0%88%EA%B3%A0-%EC%A5%AC%EB%9D%BC%EA%B8%B0-%EC%9B%94%EB%93%9C-%ED%8A%B8%EB%A6%AC%EC%BC%80%EB%9D%BC%ED%86%B1%EC%8A%A4-%ED%99%94%EC%84%9D-77985-i9qac7ixh44v/" }
   }
 };
 
 // New lowest-price / hot-deal alerts logged on each update (newest first)
 window.LEGO_DEAL_ALERTS = [
+  {
+    date: "2027-01-02",
+    id: "10341",
+    name: "NASA 아르테미스 우주 발사 시스템",
+    channel: "SSG(복지몰)",
+    area: "레고공식 무료배송",
+    temp: null,
+    prevPrice: 349900,
+    prevSource: "SSG 레고공식 정가 (당근 35만)",
+    newPrice: 297415,
+    msrp: 349900,
+    note: "SSG 레고코리아 공식브랜드관 -15% 전단행사 무료배송 (정가比 -5.25만 · 복지포인트 가능)",
+    url: "https://www.ssg.com/item/itemView.ssg?itemId=1000624138403&siteNo=7009&salestrNo=2551"
+  },
+  {
+    date: "2027-01-02",
+    id: "10365",
+    name: "캡틴 잭 스패로우의 해적선",
+    channel: "SSG(복지몰)",
+    area: "레고공식 무료배송",
+    temp: null,
+    prevPrice: 599900,
+    prevSource: "기존 SSG 최저",
+    newPrice: 489900,
+    msrp: 499900,
+    note: "SSG 레고공식 온라인 단독 -2% 무료배송 (기존 SSG 대비 11만원↓ · 정가 이하)",
+    url: "https://www.ssg.com/item/itemView.ssg?itemId=1000916169147&siteNo=7024&salestrNo=6005"
+  },
+  {
+    date: "2027-01-02",
+    id: "42210",
+    name: "패스트 & 퓨리어스 2 Nissan Skyline GT-R (R34)",
+    channel: "당근(직거래)",
+    area: "이매동(분당)",
+    temp: 63.3,
+    prevPrice: 190760,
+    prevSource: "기존 SSG 최저 (공홈 19.99만)",
+    newPrice: 158000,
+    msrp: 199900,
+    note: "분당 이매역 미개봉 직거래 신규 · 기존 최저 대비 3.28만원↓ (정가比 -21%)",
+    url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%ED%85%8C%ED%81%AC%EB%8B%89-42210-%EB%8B%9B%EC%82%B0-%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%9D%BC%EC%9D%B8-gt-r-r34-%EB%AF%B8%EA%B0%9C%EB%B4%89-g7prkmi5pojn/"
+  },
+  {
+    date: "2027-01-02",
+    id: "42228",
+    name: "McLaren MCL39 F1® 자동차",
+    channel: "SSG(복지몰)",
+    area: "레고공식·새벽배송",
+    temp: null,
+    prevPrice: 279300,
+    prevSource: "기존 SSG 최저 (당근 31만)",
+    newPrice: 271915,
+    msrp: 319900,
+    note: "SSG 레고 공식·새벽배송 무료배송 · 정가 대비 -15% (기존 최저 比 7,385원↓)",
+    url: "https://www.ssg.com/item/itemView.ssg?itemId=1000822121645&siteNo=7009&salestrNo=2551"
+  },
+  {
+    date: "2027-01-02",
+    id: "42213",
+    name: "Ford Bronco® SUV",
+    channel: "SSG(복지몰)",
+    area: "레고공식 무료배송",
+    temp: null,
+    prevPrice: 89900,
+    prevSource: "레고 공홈 정가",
+    newPrice: 83607,
+    msrp: 89900,
+    note: "SSG 레고공식 -7% 무료배송 · 전체 채널 신규 최저가",
+    url: "https://www.ssg.com/item/itemView.ssg?itemId=1000885589441&siteNo=7024&salestrNo=6005"
+  },
+  {
+    date: "2027-01-02",
+    id: "43279",
+    name: "월-E와 이브",
+    channel: "SSG(복지몰)",
+    area: "새벽배송 무료배송",
+    temp: null,
+    prevPrice: 99900,
+    prevSource: "레고 공홈 정가",
+    newPrice: 94905,
+    msrp: 99900,
+    note: "SSG 새벽배송 -5% 무료배송 · 1순위 전체 채널 신규 최저가",
+    url: "https://www.ssg.com/item/itemView.ssg?itemId=1000718057917&siteNo=7009&salestrNo=2551"
+  },
+  {
+    date: "2027-01-02",
+    id: "77260",
+    name: "분노의 질주 Toyota Supra MK4",
+    channel: "당근(직거래)",
+    area: "동탄6동(화성)",
+    temp: 52.7,
+    prevPrice: 37300,
+    prevSource: "네이버 공식스토어",
+    newPrice: 30000,
+    msrp: 43900,
+    note: "1순위 동탄6동 미개봉 직거래 · 기존 최저(3.73만) 대비 7,300원↓ (정가比 -32%)",
+    url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8A%A4%ED%94%BC%EB%93%9C-%EC%B1%94%ED%94%BC%EC%96%B8-77260-%ED%86%A0%EC%9A%94%ED%83%80-%EC%88%98%ED%94%84%EB%9D%BC-mk4-%EC%98%A4%EB%A0%8C%EC%A7%80-ba1pxjwmohcp/"
+  },
+  {
+    date: "2027-01-02",
+    id: "77262",
+    name: "스피드 챔피언 켄 블록의 '65 Ford Mustang Hoonicorn V1",
+    channel: "당근(직거래)",
+    area: "방이동(송파)/망월동",
+    temp: 99.0,
+    prevPrice: 37300,
+    prevSource: "네이버 공식스토어",
+    newPrice: 28000,
+    msrp: 43900,
+    note: "1순위 수도권 미개봉 직거래 · 기존 최저(3.73만) 대비 9,300원↓ (정가比 -36%)",
+    url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8A%A4%ED%94%BC%EB%93%9C-%EC%B1%94%ED%94%BC%EC%96%B8-%ED%8F%AC%EB%93%9C-%EB%A8%B8%EC%8A%A4%ED%83%B1-%EB%B8%94%EB%9E%99-663o43r7fso6/"
+  },
+  {
+    date: "2027-01-02",
+    id: "77250",
+    name: "스피드 챔피언 MoneyGram Haas F1® Team VF-24",
+    channel: "당근(직거래)",
+    area: "송내1동(부천)",
+    temp: 45.0,
+    prevPrice: 43900,
+    prevSource: "네이버(구매불가)",
+    newPrice: 30000,
+    msrp: 43900,
+    note: "수도권 새상품 직거래 (박스 일부 찌그러짐) · 정가比 -32%",
+    url: "https://www.daangn.com/kr/buy-sell/%EB%A0%88%EA%B3%A0-%EC%8A%A4%ED%94%BC%EB%93%9C-%EC%B1%94%ED%94%BC%EC%96%B8-%ED%95%98%EC%8A%A4-f1-%ED%8C%80-77250-uje5rdmb4kio/"
+  },
   {
     date: "2026-12-31",
     id: "21330",

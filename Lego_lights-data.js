@@ -1,7 +1,7 @@
 // LED Light Kit availability & prices (LeLightGo, Light My Bricks 2.0, YEABricks)
-// Last updated: 2026-12-30
+// Last updated: 2027-01-02 (LeLightGo·LMB 2.0 40종 전수 + YEABricks 한국배송 가능 14종 확인; 미국배송 전환 시 봇 확인으로 중단)
 window.LEGO_LIGHT_KITS = {
-  updatedAt: "2026-12-30",
+  updatedAt: "2027-01-02",
   usdToKrw: 1450,
   yeabricksStoreUrl: "https://www.amazon.com/stores/YEABRICKS/page/DA9BF076-5E4B-47C5-9ACD-0C470CCD97C7",
   sets: {
@@ -122,12 +122,12 @@ window.LEGO_LIGHT_KITS = {
       lmb: { usd: 444.99, version: "LMB 2.0", url: "https://www.lightmybricks.com/products/light-kit-for-lego-eiffel-tower-10307" }
     },
     "21330": {
-      lelightgo: { usd: 76.99, note: "Classic (RC $111.99)", url: "https://lelightgo.com/products/light-kit-for-ideas-home-alone" },
+      lelightgo: { usd: 76.99, note: "Classic (RC $111.99 / 크리스마스 에디션 $83.99)", url: "https://lelightgo.com/products/light-kit-for-ideas-home-alone" },
       lmb: { usd: 229.99, version: "LMB 2.0", url: "https://www.lightmybricks.com/products/light-kit-for-lego-home-alone-21330" }
     },
     "76269": {
       lelightgo: { usd: 97.99, note: "Classic (RC $167.99)", url: "https://lelightgo.com/products/light-kit-for-avengers-tower-76269" },
-      lmb: { usd: 249.99, version: "LMB 2.0", url: "https://www.lightmybricks.com/products/light-kit-for-lego-marvel-avengers-tower-76269" }
+      lmb: { usd: 249.99, version: "LMB 2.0 (품절)", url: "https://www.lightmybricks.com/products/light-kit-for-lego-marvel-avengers-tower-76269" }
     },
     "10365": {
       yeabricks: { usd: 29.99, url: "https://www.amazon.com/dp/B0HBPWVCD2" },
@@ -197,6 +197,87 @@ window.LEGO_LIGHT_KITS = {
     "75810": {
       lelightgo: { usd: 55.99, note: "Classic (RC $104.99+)", url: "https://lelightgo.com/products/light-kit-for-the-upside-down-75810" },
       lmb: null
+    },
+    "10318": {
+      yeabricks: { usd: 24.99, url: "https://www.amazon.com/dp/B0CFX8WRP4" },
+      lelightgo: { usd: 46.19, note: "Classic (RC $68.59)", url: "https://lelightgo.com/products/copy-of-copy-light-kit-for-concorde-10318" },
+      lmb: { usd: 69.99, version: "LMB 2.0", url: "https://www.lightmybricks.com/products/light-kit-for-lego-concorde-10318" }
+    },
+    "21065": {
+      lelightgo: { usd: 181.99, note: "Touch (RC $195.99)", url: "https://lelightgo.com/products/light-kit-for-sagrada-familia-21065" },
+      lmb: { usd: 449.99, version: "LMB 2.0 Pre-order", url: "https://www.lightmybricks.com/products/light-kit-for-lego-sagrada-familia-21065" }
+    },
+    "21067": {
+      lelightgo: null,
+      lmb: { usd: 349.99, version: "LMB 2.0", url: "https://www.lightmybricks.com/products/light-kit-for-lego-tower-bridge-21067" }
+    },
+    "11374": {
+      lelightgo: { usd: 83.99, note: "Touch (Sound $111.99)", url: "https://lelightgo.com/products/light-kit-for-arcade-pinball-machine-11374" },
+      lmb: { usd: 209.99, version: "LMB 2.0", url: "https://www.lightmybricks.com/products/light-kit-for-lego-arcade-pinball-machine-11374" }
+    },
+    "11381": {
+      lelightgo: { usd: 65.79, url: "https://lelightgo.com/products/light-kit-for-jaguar-e-type-11381" },
+      lmb: { usd: 44.99, version: "LMB 2.0", url: "https://www.lightmybricks.com/products/light-kit-for-lego-jaguar-e-type-11381" }
+    },
+    "11382": {
+      lelightgo: { usd: 76.99, url: "https://lelightgo.com/products/light-kit-for-hubble-space-telescope-11382" },
+      lmb: null
+    },
+    "11386": {
+      lelightgo: { usd: 76.99, url: "https://lelightgo.com/products/light-kit-for-spongebob-squarepants-bikini-bottom-11386" },
+      lmb: null
+    },
+    "11387": {
+      lelightgo: { usd: 65.79, note: "Touch (RC $79.79)", url: "https://lelightgo.com/products/light-kit-for-holiday-house-11387" },
+      lmb: { usd: 99.99, version: "LMB 2.0", url: "https://www.lightmybricks.com/products/light-kit-for-lego-holiday-house-11387" }
+    },
+    "42210": {
+      yeabricks: { usd: 25.99, url: "https://www.amazon.com/dp/B0F9DLKC8F" },
+      lelightgo: { usd: 51.79, url: "https://lelightgo.com/products/light-kit-for-2-fast-2-furious-nissan-skyline-gt-r-r34-car-42210" },
+      lmb: { usd: 99.99, version: "LMB 2.0 DIY", url: "https://www.lightmybricks.com/products/lego-2-fast-2-furious-nissan-skyline-gt-r-r34-car-42210-diy-light-bundle" }
+    },
+    "42214": {
+      yeabricks: { usd: 20.99, url: "https://www.amazon.com/dp/B0FLXFY5HM" },
+      lelightgo: null,
+      lmb: null
+    },
+    "42232": {
+      lelightgo: { usd: 102.19, url: "https://lelightgo.com/products/light-kit-for-koenigsegg-sadairs-spear-megacar-42232" },
+      lmb: { usd: 149.99, version: "LMB 2.0", url: "https://www.lightmybricks.com/products/light-kit-for-lego-technic-koenigsegg-sadairs-spear-42232" }
+    },
+    "43279": {
+      lelightgo: { usd: 46.19, url: "https://lelightgo.com/products/light-kit-for-wall-e-and-eve-43279" },
+      lmb: { usd: 69.99, version: "LMB 2.0 DIY", url: "https://www.lightmybricks.com/products/lego-wall-e-and-eve-43279-diy-light-bundle" }
+    },
+    "72051": {
+      lelightgo: { usd: 90.99, url: "https://lelightgo.com/products/light-kit-for-donkey-kong-arcade-72051" },
+      lmb: { usd: 84.99, version: "LMB 2.0", url: "https://www.lightmybricks.com/products/light-kit-for-lego-donkey-kong-arcade-72051" }
+    },
+    "75356": {
+      lelightgo: { usd: 47.59, url: "https://lelightgo.com/products/light-kit-for-executor-super-star-destroyer-75356" },
+      lmb: { usd: 64.99, version: "LMB 2.0", url: "https://www.lightmybricks.com/products/light-kit-for-lego-star-wars-executor-super-star-destroyer-75356" }
+    },
+    "75375": {
+      lelightgo: { usd: 51.79, url: "https://lelightgo.com/products/light-kit-for-millennium-falcon-75375" },
+      lmb: { usd: 59.99, version: "LMB 2.0", url: "https://www.lightmybricks.com/products/light-kit-for-lego-star-wars-millennium-falcon-75375" }
+    },
+    "76344": {
+      yeabricks: { usd: 28.99, url: "https://www.amazon.com/dp/B0GDWZ7S54" },
+      lelightgo: { usd: 46.19, url: "https://lelightgo.com/products/light-kit-for-iron-man-mark-3-collectors-edition-76344" },
+      lmb: { usd: 74.99, version: "LMB 2.0", url: "https://www.lightmybricks.com/products/light-kit-for-lego-iron-man-mark-3-collectors-edition-76344" }
+    },
+    "76419": {
+      lelightgo: { usd: 47.59, url: "https://lelightgo.com/products/light-kit-for-hogwarts-castle-and-grounds-76419" },
+      lmb: { usd: 99.99, version: "LMB 2.0", url: "https://www.lightmybricks.com/products/light-kit-for-lego-hogwarts-castle-grounds-76419" }
+    },
+    "77984": {
+      yeabricks: { usd: 34.99, url: "https://www.amazon.com/dp/B0GXFL98X9" },
+      lelightgo: { usd: 75.59, url: "https://lelightgo.com/products/light-kit-for-jurassic-park-jeep-wrangler-77984" },
+      lmb: { usd: 104.99, version: "LMB 2.0", url: "https://www.lightmybricks.com/products/light-kit-for-lego-jurassic-park-jeep-wrangler-77984" }
+    },
+    "77985": {
+      lelightgo: null,
+      lmb: { usd: 49.99, version: "LMB 2.0", url: "https://www.lightmybricks.com/products/light-kit-for-lego-jurassic-world-dinosaur-fossils-triceratops-77985" }
     }
   }
 };
