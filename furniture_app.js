@@ -2862,6 +2862,38 @@
     document.getElementById('placement-bar').style.width = myItems.length ? `${(placedMyCount / myItems.length) * 100}%` : '0%';
 
     const q = view.searchQuery.trim().toLowerCase();
+    // Precompute search matches inside storage compartments & boxes (e.g. '간식' -> '2번 칸(중단 선반): 간식')
+    const storageMatchGuides = new Map();
+    if (q) {
+      (plan?.items || []).forEach(container => {
+        if (!container.storage || !container.catalogId) return;
+        const comps = container.storage.compartments || [];
+        const boxes = container.storage.boxes || [];
+        const guides = [];
+        comps.forEach((comp, idx) => {
+          const cName = (comp.name || '').trim();
+          const cNote = (comp.note || '').trim();
+          if (cName.toLowerCase().includes(q) || cNote.toLowerCase().includes(q)) {
+            guides.push(`${idx + 1}번 칸${cName ? `(${cName})` : ''}${cNote ? `: ${cNote}` : ''}`);
+          }
+        });
+        boxes.forEach(b => {
+          const bName = (b.name || '').trim();
+          const bNote = (b.note || b.sourceItem?.note || '').trim();
+          if (bName.toLowerCase().includes(q) || bNote.toLowerCase().includes(q)) {
+            const cx = (b.x || 0) + (b.w || 0) / 2;
+            const cy = (b.y || 0) + (b.h || 0) / 2;
+            const cIdx = comps.findIndex(cp => cx >= cp.x && cx <= cp.x + cp.w && cy >= cp.y && cy <= cp.y + cp.h);
+            const loc = cIdx >= 0 ? `${cIdx + 1}번 칸` : '내부';
+            guides.push(`${loc} · ${bName}${bNote ? `(${bNote})` : ''}`);
+          }
+        });
+        if (guides.length) {
+          storageMatchGuides.set(container.catalogId, guides);
+        }
+      });
+    }
+
     const filtered = state.catalog.filter(c => {
       if (c.category === 'space') return false; // managed in dedicated '공간 목록' tab
       if (view.catFilter !== 'all' && c.category !== view.catFilter) return false;
@@ -2870,7 +2902,7 @@
       if (view.placedFilter === 'unplaced' && isPlaced) return false;
       if (q) {
         const hay = `${c.name} ${c.owner} ${c.note} ${c.group} ${c.w}x${c.d}`.toLowerCase();
-        if (!hay.includes(q)) return false;
+        if (!hay.includes(q) && !storageMatchGuides.has(c.id)) return false;
       }
       return true;
     });
@@ -2959,11 +2991,16 @@
               : `<span class="catalog-status unplaced">+ 배치</span>`);
 
         const hDisp = (c.h && c.h > 0) ? c.h : getEstimatedHeightCm(c);
+        const matchGuides = storageMatchGuides.get(c.id) || [];
+        const guideHtml = matchGuides.length
+          ? `<div style="font-size:10.5px;color:#0369a1;background:#e0f2fe;padding:2px 6px;border-radius:4px;margin-top:3px;font-weight:600;line-height:1.35;">🔎 ${escapeAttr(matchGuides.slice(0, 2).join(' · '))}${matchGuides.length > 2 ? ` 외 ${matchGuides.length - 2}건` : ''}</div>`
+          : '';
         card.innerHTML = `
           <div class="catalog-color-bar" style="background:${cat.color}"></div>
           <div class="catalog-info">
             <div class="catalog-name">${c.name} ${ownerHtml}</div>
             <div class="catalog-dims">${c.w} × ${c.d} × ${hDisp} cm${c.note ? ` · ${c.note}` : ''}</div>
+            ${guideHtml}
           </div>
           ${statusHtml}
           <button class="catalog-del-btn" title="목록에서 삭제">×</button>
@@ -2984,13 +3021,32 @@
 
         card.onclick = () => {
           if (count > 0) {
-            // Focus & select existing placed item
+            // Single click: select placed item & show its properties (do NOT open storage modal)
             const existing = plan.items.find(it => it.catalogId === c.id);
             if (existing) {
               view.selectedType = 'item';
               view.selectedId = existing.id;
+              view.selectedIds = [existing.id];
               renderCanvas();
               renderInspector();
+            }
+          } else {
+            // Single click on stored or unplaced (e.g. 추가 조달) catalog item: show properties only!
+            // Double-click or Drag & Drop to open storage / place on floor plan.
+            view.selectedType = 'catalog';
+            view.selectedId = c.id;
+            view.selectedIds = [];
+            renderCanvas();
+            renderInspector();
+          }
+        };
+
+        card.ondblclick = (e) => {
+          e.stopPropagation();
+          if (count > 0) {
+            const existing = plan.items.find(it => it.catalogId === c.id);
+            if (existing && hasStorageCapability(existing)) {
+              openStorageModal(existing);
             }
           } else if (storedIn) {
             const container = plan.items.find(it => it.name === storedIn);
@@ -3000,20 +3056,13 @@
               view.selectedIds = [container.id];
               renderCanvas();
               renderInspector();
-              openStorageModal(container);
               const boxes = (container.storage && container.storage.boxes) || [];
               const targetBox = boxes.find(b =>
                 (b.sourceItem?.catalogId === c.id) ||
                 (b.catalogId === c.id) ||
                 ((b.name || '').trim() === (c.name || '').trim())
               );
-              if (targetBox) {
-                storageCtx.selectedKind = 'box';
-                storageCtx.selectedId = targetBox.id;
-                storageCtx.selectedBoxIds = [targetBox.id];
-                renderStorageCanvas();
-                renderStorageInspector();
-              }
+              openStorageModal(container, targetBox ? targetBox.id : null);
             }
           } else {
             placeCatalogItem(c);
@@ -3121,6 +3170,139 @@
   function renderInspector() {
     const plan = activePlan();
     if (!plan) return;
+
+    // Catalog item selected from left list (unplaced or stored in a cabinet) -> show editable properties!
+    if (view.selectedType === 'catalog' && view.selectedId) {
+      const catItem = (state.catalog || []).find(c => c.id === view.selectedId);
+      if (catItem) {
+        floatingActionsEl.classList.remove('visible');
+        inspectorTitleEl.textContent = '선택한 가구 속성 (목록)';
+        // Check if stored inside a cabinet on active plan
+        let storedContainer = null, storedBox = null;
+        for (const cont of (plan.items || [])) {
+          const boxes = cont.storage?.boxes || [];
+          const found = boxes.find(b =>
+            (b.sourceItem?.catalogId === catItem.id) ||
+            (b.catalogId === catItem.id) ||
+            ((b.name || '').trim() === (catItem.name || '').trim())
+          );
+          if (found) { storedContainer = cont; storedBox = found; break; }
+        }
+        const curGroup = catItem.group || (catItem.category === 'structure' ? '구조물' : '취미/기타');
+        const groupOpts = ['거실', '침실', '의류', '주방', '서재/작업', '빨래', '화장실', '환경', '인테리어', '취미/기타', '물건', '구조물'];
+        const hDisp = (catItem.h && catItem.h > 0) ? catItem.h : getEstimatedHeightCm(catItem);
+        inspectorBodyEl.innerHTML = `
+          ${storedContainer ? `
+          <div class="setting-desc" style="background:#e0f2fe;border:1px solid #7dd3fc;color:#0369a1;padding:7px 9px;border-radius:8px;margin-bottom:8px;font-weight:600;">
+            📦 <strong>${escapeAttr(storedContainer.name)}</strong> 내부에 보관 중 (목록에서 더블클릭 시 수납함 열기)
+          </div>
+          <button class="btn btn-primary btn-sm btn-block" id="cins-open-storage" style="margin-bottom:10px;background:#3D7A99;border-color:#3D7A99;">📦 ${escapeAttr(storedContainer.name)} 수납함 열기</button>
+          ` : `
+          <div class="setting-desc" style="background:#f8fafc;border:1px solid #e2e8f0;color:#475569;padding:7px 9px;border-radius:8px;margin-bottom:8px;">
+            아직 이 평면도에 미배치 상태입니다. <strong>더블클릭</strong> 또는 <strong>드래그 앤 드롭</strong>으로 배치하세요.
+          </div>
+          <button class="btn btn-primary btn-sm btn-block" id="cins-place-now" style="margin-bottom:10px;">+ 현재 평면도에 배치하기</button>
+          `}
+          <div class="field">
+            <label>가구 이름</label>
+            <input type="text" id="cins-name" value="${escapeAttr(catItem.name)}" />
+          </div>
+          <div class="field-row-2">
+            <div class="field">
+              <label>분류 (색상)</label>
+              <select id="cins-cat">
+                <option value="owned" ${catItem.category === 'owned' ? 'selected' : ''}>기소유 (테라코타)</option>
+                <option value="storage" ${catItem.category === 'storage' ? 'selected' : ''}>수납 (스틸블루)</option>
+                <option value="item" ${catItem.category === 'item' ? 'selected' : ''}>물건 (크기조절)</option>
+                <option value="structure" ${catItem.category === 'structure' ? 'selected' : ''}>구조물 (외벽/문)</option>
+                <option value="buy" ${catItem.category === 'buy' ? 'selected' : ''}>추가조달 (세이지그린)</option>
+                <option value="discard" ${catItem.category === 'discard' ? 'selected' : ''}>보류 (라벤더)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>소유자</label>
+              <select id="cins-owner">
+                <option value="공용" ${(catItem.owner || '공용') === '공용' ? 'selected' : ''}>공용</option>
+                <option value="형" ${catItem.owner === '형' ? 'selected' : ''}>형</option>
+                <option value="름" ${catItem.owner === '름' ? 'selected' : ''}>름</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>카테고리 (목록 그룹)</label>
+            <select id="cins-group">
+              ${groupOpts.map(g => `<option value="${g}" ${curGroup === g ? 'selected' : ''}>${g}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field-row-3">
+            <div class="field">
+              <label>가로 W (cm)</label>
+              <input type="number" step="0.5" min="5" id="cins-w" value="${catItem.w}" />
+            </div>
+            <div class="field">
+              <label>세로 D (cm)</label>
+              <input type="number" step="0.5" min="5" id="cins-d" value="${catItem.d}" />
+            </div>
+            <div class="field">
+              <label>높이 H (cm)</label>
+              <input type="number" step="0.5" min="0" id="cins-h" value="${hDisp}" />
+            </div>
+          </div>
+          <div class="field">
+            <label>모양</label>
+            <select id="cins-shape">
+              <option value="rect" ${catItem.shape !== 'circle' && catItem.shape !== 'arc' ? 'selected' : ''}>사각형</option>
+              <option value="circle" ${catItem.shape === 'circle' ? 'selected' : ''}>원형</option>
+              <option value="arc" ${catItem.shape === 'arc' ? 'selected' : ''}>문 사각지대 (부채꼴)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>메모 / 모델명</label>
+            <input type="text" id="cins-note" value="${escapeAttr(catItem.note || '')}" placeholder="모델명, 비고 등" />
+          </div>
+        `;
+        const openStBtn = document.getElementById('cins-open-storage');
+        if (openStBtn && storedContainer) {
+          openStBtn.onclick = () => openStorageModal(storedContainer, storedBox ? storedBox.id : null);
+        }
+        const placeNowBtn = document.getElementById('cins-place-now');
+        if (placeNowBtn) {
+          placeNowBtn.onclick = () => placeCatalogItem(catItem);
+        }
+        const syncCatAcross = () => {
+          (state.plans || []).forEach(p => {
+            (p.items || []).forEach(it => {
+              if (it.catalogId === catItem.id) {
+                it.name = catItem.name;
+                it.category = catItem.category;
+                it.owner = catItem.owner;
+                it.group = catItem.group;
+                it.shape = catItem.shape;
+                it.note = catItem.note || '';
+                if (!it.sizeLocked && isItemSizeSyncEnabled(it)) {
+                  if (it.folded) { it.origW = catItem.w; it.origD = catItem.d; }
+                  else { it.w = catItem.w; it.d = catItem.d; }
+                  if (catItem.h > 0) it.h = catItem.h;
+                }
+              }
+            });
+          });
+          saveToLocalStorage();
+          renderCatalog();
+          renderItems();
+        };
+        document.getElementById('cins-name').oninput = e => { catItem.name = e.target.value; syncCatAcross(); };
+        document.getElementById('cins-cat').onchange = e => { catItem.category = e.target.value; syncCatAcross(); };
+        document.getElementById('cins-owner').onchange = e => { catItem.owner = e.target.value; syncCatAcross(); };
+        document.getElementById('cins-group').onchange = e => { catItem.group = e.target.value; syncCatAcross(); };
+        document.getElementById('cins-w').onchange = e => { const v = Number(e.target.value); if (v >= 5) { catItem.w = v; syncCatAcross(); } };
+        document.getElementById('cins-d').onchange = e => { const v = Number(e.target.value); if (v >= 5) { catItem.d = v; syncCatAcross(); } };
+        document.getElementById('cins-h').onchange = e => { const v = Number(e.target.value); if (v >= 0) { catItem.h = v; syncCatAcross(); } };
+        document.getElementById('cins-shape').onchange = e => { catItem.shape = e.target.value; syncCatAcross(); };
+        document.getElementById('cins-note').oninput = e => { catItem.note = e.target.value; syncCatAcross(); };
+        return;
+      }
+    }
 
     // Multi-select inspector on main floor plan (2+ items selected via Shift+Click)
     if (view.selectedType === 'item' && view.selectedIds && view.selectedIds.length > 1) {
@@ -5764,11 +5946,17 @@
 
   function findStorageDropTarget(plan, movingItem) {
     if (!plan || !movingItem) return null;
-    if (movingItem.category === 'storage') return null;
+    if (movingItem.category === 'structure' || movingItem.category === 'space') return null;
+    const movingArea = (movingItem.w || 1) * (movingItem.d || 1);
     for (let i = plan.items.length - 1; i >= 0; i--) {
       const cand = plan.items[i];
       if (cand.id === movingItem.id) continue;
       if (!hasStorageCapability(cand)) continue;
+      // Allow storing a 'storage' item (e.g. 리빙박스, 미니 수납함, 옷 박스) inside a LARGER storage cabinet (e.g. 옷장, 창고, 서랍장)!
+      if (movingItem.category === 'storage') {
+        const candArea = (cand.w || 1) * (cand.d || 1);
+        if (candArea <= movingArea * 1.1) continue;
+      }
       const box = getItemAABB(cand);
       if (movingItem.x >= box.minX && movingItem.x <= box.maxX && movingItem.y >= box.minY && movingItem.y <= box.maxY) {
         return cand;
@@ -5780,8 +5968,10 @@
   function findItemsUnderStorage(plan, container) {
     if (!plan || !container) return [];
     const C = getItemAABB(container);
+    const contArea = (container.w || 1) * (container.d || 1);
     return plan.items.filter(it => {
-      if (it.id === container.id || it.category === 'storage') return false;
+      if (it.id === container.id || it.category === 'structure' || it.category === 'space') return false;
+      if (it.category === 'storage' && ((it.w || 1) * (it.d || 1)) * 1.1 >= contArea) return false;
       const B = getItemAABB(it);
       return B.minX < C.maxX - 2 && B.maxX > C.minX + 2 && B.minY < C.maxY - 2 && B.maxY > C.minY + 2;
     });
@@ -6067,6 +6257,7 @@
     storageCtx.selectedKind = selectBoxId ? 'box' : null;
     storageCtx.selectedId = selectBoxId;
     storageCtx.selectedBoxIds = selectBoxId ? [selectBoxId] : [];
+    storageCtx.selectedCompIds = [];
     storageCtx.drag = null;
 
     document.getElementById('ms-title').textContent = `📦 ${item.name} 내부 수납 배치`;
@@ -6127,9 +6318,18 @@
     dimTop.textContent = `가로 ${st.widthCm} cm × 높이 ${st.heightCm} cm (깊이 ${st.depthCm} cm)`;
     storageSvg.appendChild(dimTop);
 
+    const calcVisualUnits = (str) => {
+      let u = 0;
+      for (const ch of String(str || '')) {
+        u += /[가-힣ㄱ-ㅎㅏ-ㅣ一-龥]/.test(ch) ? 1.85 : (ch === ' ' ? 0.55 : 1.0);
+      }
+      return Math.max(1, u);
+    };
+
     // Draw compartments (sky blue)
     (st.compartments || []).forEach(c => {
-      const isSel = storageCtx.selectedKind === 'comp' && storageCtx.selectedId === c.id;
+      const isSel = (storageCtx.selectedKind === 'comp' && storageCtx.selectedId === c.id)
+        || (storageCtx.selectedCompIds && storageCtx.selectedCompIds.includes(c.id));
       const gx = ox + c.x * scale;
       const gy = oy + c.y * scale;
       const gw = c.w * scale;
@@ -6143,25 +6343,51 @@
         'stroke-width': isSel ? 2.6 : 1.2,
       }));
 
-      const fs = Math.max(9, Math.min(14, Math.min(gw / 6.5, gh / 2.6)));
-      const t1 = svgEl('text', {
-        x: gx + gw / 2, y: gy + Math.min(gh / 2, 22),
-        'text-anchor': 'middle', 'dominant-baseline': 'central',
-        fill: '#0f172a', 'font-size': fs, 'font-weight': '700',
-        style: 'pointer-events:none;'
-      });
-      t1.textContent = c.name;
-      g.appendChild(t1);
+      const lines = [];
+      const hasName = !!(c.name && c.name.trim());
+      const hasNote = !!(c.note && c.note.trim());
+      if (hasName) lines.push({ text: c.name.trim(), kind: 'name' });
+      if (gh >= 18) lines.push({ text: `${c.w}×${c.depth || st.depthCm} / H=${c.h}`, kind: 'dim' });
+      if (hasNote) lines.push({ text: `📝 ${c.note.trim()}`, kind: 'note' });
 
-      if (gh > 30) {
-        const t2 = svgEl('text', {
-          x: gx + gw / 2, y: gy + Math.min(gh / 2, 22) + fs + 3,
-          'text-anchor': 'middle', 'dominant-baseline': 'central',
-          fill: '#334155', 'font-size': Math.max(8, fs * 0.78), 'font-weight': '600',
-          style: 'pointer-events:none;'
+      if (lines.length > 0) {
+        // Compute compact, box-fitted font sizes so title is never oversized and description ALWAYS fits!
+        const padX = 6;
+        const availW = Math.max(16, gw - padX * 2);
+        const maxLineH = Math.max(7.5, (gh - 6) / lines.length);
+        const baseNameFs = Math.max(7.5, Math.min(11, maxLineH * 0.82));
+        const baseDimFs  = Math.max(6.8, Math.min(9.2, maxLineH * 0.72));
+        const baseNoteFs = Math.max(6.8, Math.min(9.5, maxLineH * 0.78));
+
+        const sizedLines = lines.map(ln => {
+          const baseFs = ln.kind === 'name' ? baseNameFs : (ln.kind === 'dim' ? baseDimFs : baseNoteFs);
+          const units = calcVisualUnits(ln.text);
+          const fitWFs = availW / (units * 0.62);
+          const fs = Math.max(6.2, Math.min(baseFs, fitWFs));
+          return { ...ln, fs, lh: fs + 2.5 };
         });
-        t2.textContent = `${c.w}×${c.depth || st.depthCm} / H=${c.h}`;
-        g.appendChild(t2);
+
+        const totalH = sizedLines.reduce((acc, l) => acc + l.lh, 0);
+        // Vertically center inside small/medium compartments; place neatly near upper area in very tall ones
+        const centerY = gh <= 95 ? (gy + gh / 2) : (gy + Math.min(gh / 2, totalH / 2 + 12));
+        let curY = centerY - totalH / 2;
+
+        sizedLines.forEach(ln => {
+          curY += ln.lh / 2;
+          const tEl = svgEl('text', {
+            x: gx + gw / 2,
+            y: curY,
+            'text-anchor': 'middle',
+            'dominant-baseline': 'central',
+            fill: ln.kind === 'name' ? '#0f172a' : (ln.kind === 'note' ? '#0369a1' : '#334155'),
+            'font-size': ln.fs.toFixed(1),
+            'font-weight': ln.kind === 'dim' ? '600' : '700',
+            style: 'pointer-events:none;'
+          });
+          tEl.textContent = ln.text;
+          g.appendChild(tEl);
+          curY += ln.lh / 2;
+        });
       }
 
       storageSvg.appendChild(g);
@@ -6188,24 +6414,30 @@
         'stroke-dasharray': b.color === 'transparent' || boxOpacity <= 0.4 ? '4 2.5' : 'none',
       }));
 
-      const fs = Math.max(8.5, Math.min(12.5, Math.min(gw / 5.2, gh / 2.1)));
+      const availW = Math.max(12, gw - 6);
+      const nameUnits = calcVisualUnits(b.name || '');
+      const showDims = gh > 24;
+      const fs = Math.max(6.2, Math.min(10.5, availW / (nameUnits * 0.64), gh / (showDims ? 2.5 : 1.6)));
+      const dimText = `${b.w}×${b.depth || 30} H=${b.h}`;
+      const dimFs = Math.max(6, Math.min(8.5, fs * 0.84, availW / (calcVisualUnits(dimText) * 0.58)));
+
       const t1 = svgEl('text', {
-        x: gx + gw / 2, y: gy + gh / 2 - (gh > 28 ? fs * 0.45 : 0),
+        x: gx + gw / 2, y: gy + gh / 2 - (showDims ? dimFs * 0.58 : 0),
         'text-anchor': 'middle', 'dominant-baseline': 'central',
-        fill: '#0f172a', 'font-size': fs, 'font-weight': '700',
+        fill: '#0f172a', 'font-size': fs.toFixed(1), 'font-weight': '700',
         style: 'pointer-events:none;'
       });
       t1.textContent = b.name;
       g.appendChild(t1);
 
-      if (gh > 28) {
+      if (showDims) {
         const t2 = svgEl('text', {
-          x: gx + gw / 2, y: gy + gh / 2 + fs * 0.65,
+          x: gx + gw / 2, y: gy + gh / 2 + fs * 0.62,
           'text-anchor': 'middle', 'dominant-baseline': 'central',
-          fill: '#475569', 'font-size': Math.max(7.5, fs * 0.78), 'font-weight': '600',
+          fill: '#475569', 'font-size': dimFs.toFixed(1), 'font-weight': '600',
           style: 'pointer-events:none;'
         });
-        t2.textContent = `${b.w}×${b.depth || 30} H=${b.h}`;
+        t2.textContent = dimText;
         g.appendChild(t2);
       }
 
@@ -6213,7 +6445,9 @@
     });
 
     // Render 8-direction resize handles for single selected compartment or box (hide during multi-select)
-    if (storageCtx.selectedKind && storageCtx.selectedId && (!storageCtx.selectedBoxIds || storageCtx.selectedBoxIds.length <= 1)) {
+    const isMultiComp = storageCtx.selectedCompIds && storageCtx.selectedCompIds.length > 1;
+    const isMultiBox = storageCtx.selectedBoxIds && storageCtx.selectedBoxIds.length > 1;
+    if (storageCtx.selectedKind && storageCtx.selectedId && !isMultiBox && !isMultiComp) {
       const selList = storageCtx.selectedKind === 'comp' ? st.compartments : st.boxes;
       const selObj = (selList || []).find(x => x.id === storageCtx.selectedId);
       if (selObj && !selObj.locked && !selObj.sizeLocked) {
@@ -6266,9 +6500,60 @@
     // Keep inside cabinet bounds
     obj.x = Math.max(0, Math.min(Math.max(0, st.widthCm - obj.w), obj.x));
     obj.y = Math.max(0, Math.min(Math.max(0, st.heightCm - obj.h), obj.y));
+    syncStorageBoxDimsToOutside(obj);
     saveStorageAndSync(storageCtx.item);
     renderStorageCanvas();
     renderStorageInspector();
+    renderCatalog();
+    renderItems();
+  }
+
+  function syncStorageBoxDimsToOutside(obj) {
+    if (!obj || !isItemSizeSyncEnabled(obj)) return;
+    if (obj.sourceItem) {
+      obj.sourceItem.w = obj.w;
+      obj.sourceItem.d = obj.depth || 30;
+      obj.sourceItem.h = obj.h;
+    }
+    const cid = obj.sourceItem?.catalogId || obj.catalogId || '';
+    const nm = (obj.name || '').trim();
+    const baseNm = nm.replace(/\([^)]*\)/g, '').trim();
+    const ce = (state.catalog || []).find(c =>
+      (cid && c.id === cid) ||
+      (nm && (c.name || '').trim() === nm) ||
+      (baseNm && (c.name || '').trim() === baseNm)
+    );
+    if (ce && ce.id !== 'f-obj-free' && ce.id !== 'f-obj-box') {
+      ce.w = obj.w;
+      ce.d = obj.depth || 30;
+      ce.h = obj.h;
+      const matchCid = ce.id;
+      (state.plans || []).forEach(p => {
+        (p.items || []).forEach(it => {
+          if (it.catalogId === matchCid && !it.sizeLocked && isItemSizeSyncEnabled(it)) {
+            if (it.folded) { it.origW = obj.w; it.origD = obj.depth || 30; }
+            else { it.w = obj.w; it.d = obj.depth || 30; }
+            it.h = obj.h;
+          }
+          if (it.storage && Array.isArray(it.storage.boxes)) {
+            it.storage.boxes.forEach(b => {
+              if (b === obj || b.sizeLocked) return;
+              const bcid = b.sourceItem?.catalogId || b.catalogId || '';
+              if (bcid === matchCid || (nm && (b.name || '').trim() === nm)) {
+                b.w = obj.w;
+                b.depth = obj.depth || 30;
+                b.h = obj.h;
+                if (b.sourceItem) {
+                  b.sourceItem.w = obj.w;
+                  b.sourceItem.d = obj.depth || 30;
+                  b.sourceItem.h = obj.h;
+                }
+              }
+            });
+          }
+        });
+      });
+    }
   }
 
   function syncBoxCategoryToCatalog(obj, newCat) {
@@ -6334,7 +6619,67 @@
     if (!item || !item.storage) return;
     const st = item.storage;
 
-    // Multi-select inspector (2+ boxes selected via Shift+Click): bulk Category & Box Color only
+    // Multi-select inspector (2+ compartments selected via Shift/Ctrl+Click): bulk resize & move
+    if (storageCtx.selectedCompIds && storageCtx.selectedCompIds.length > 1) {
+      const selComps = (st.compartments || []).filter(c => storageCtx.selectedCompIds.includes(c.id));
+      if (selComps.length > 1) {
+        const sameW = selComps.every(c => c.w === selComps[0].w) ? selComps[0].w : '';
+        const sameD = selComps.every(c => (c.depth || st.depthCm) === (selComps[0].depth || st.depthCm)) ? (selComps[0].depth || st.depthCm) : '';
+        const sameH = selComps.every(c => c.h === selComps[0].h) ? selComps[0].h : '';
+        msInspector.innerHTML = `
+          <div class="setting-title">🗄 ${selComps.length}개 수납 칸 다중 선택</div>
+          <div class="setting-desc" style="background:var(--bg-subtle);padding:6px 8px;border-radius:6px;border:1px solid var(--border);">
+            ${selComps.map(c => escapeAttr(c.name)).join(', ')}
+          </div>
+          <div class="setting-desc" style="font-size:11px;color:#475569;">
+            선택된 칸 중 하나를 드래그하면 함께 이동됩니다.
+          </div>
+          <div class="field-row-3">
+            <div class="field">
+              <label>가로 W 일괄</label>
+              <input type="number" step="0.5" min="5" id="msi-bcomp-w" value="${sameW}" placeholder="유지" />
+            </div>
+            <div class="field">
+              <label>깊이 D 일괄</label>
+              <input type="number" step="0.5" min="5" id="msi-bcomp-d" value="${sameD}" placeholder="유지" />
+            </div>
+            <div class="field">
+              <label>높이 H 일괄</label>
+              <input type="number" step="0.5" min="5" id="msi-bcomp-h" value="${sameH}" placeholder="유지" />
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm btn-block" id="msi-bcomp-apply">✓ 일괄 크기 적용</button>
+          <button class="btn btn-sm btn-block" id="msi-bcomp-clear">선택 해제</button>
+        `;
+        const applyBulkCompDims = () => {
+          const wv = document.getElementById('msi-bcomp-w').value;
+          const dv = document.getElementById('msi-bcomp-d').value;
+          const hv = document.getElementById('msi-bcomp-h').value;
+          selComps.forEach(c => {
+            if (wv !== '' && Number(wv) >= 5) c.w = Math.min(st.widthCm, Number(wv));
+            if (dv !== '' && Number(dv) >= 5) c.depth = Number(dv);
+            if (hv !== '' && Number(hv) >= 5) c.h = Math.min(st.heightCm, Number(hv));
+          });
+          saveStorageAndSync(item);
+          renderStorageCanvas();
+          showToast(`${selComps.length}개 수납 칸 크기를 일괄 적용했습니다.`);
+        };
+        document.getElementById('msi-bcomp-apply').onclick = applyBulkCompDims;
+        ['msi-bcomp-w', 'msi-bcomp-d', 'msi-bcomp-h'].forEach(id => {
+          document.getElementById(id).onchange = applyBulkCompDims;
+        });
+        document.getElementById('msi-bcomp-clear').onclick = () => {
+          storageCtx.selectedCompIds = [];
+          storageCtx.selectedId = null;
+          storageCtx.selectedKind = null;
+          renderStorageCanvas();
+          renderStorageInspector();
+        };
+        return;
+      }
+    }
+
+    // Multi-select inspector (2+ boxes selected via Shift+Click): bulk Category only
     if (storageCtx.selectedBoxIds && storageCtx.selectedBoxIds.length > 1) {
       const selBoxes = (st.boxes || []).filter(b => storageCtx.selectedBoxIds.includes(b.id));
       if (selBoxes.length > 1) {
@@ -6354,20 +6699,6 @@
               <option value="discard">보류</option>
             </select>
           </div>
-          <div class="field">
-            <label>박스 색상 일괄 지정</label>
-            <select id="msi-bulk-color">
-              <option value="">-- 변경할 색상 선택 --</option>
-              <option value="#FEF08A">노랑 (기본 수납함)</option>
-              <option value="#F1F5F9">슬레이트 (물건)</option>
-              <option value="#FDF2EE">테라코타 (기소유)</option>
-              <option value="#EEF6FA">스틸블루 (수납)</option>
-              <option value="#BBF7D0">연초록 (추가/의류)</option>
-              <option value="#FBCFE8">분홍 (아름 물품)</option>
-              <option value="#BFDBFE">연파랑 (수형 물품)</option>
-              <option value="#E2E8F0">회색 (가전/기타)</option>
-            </select>
-          </div>
           <button class="btn btn-sm btn-block" id="msi-bulk-clear">선택 해제</button>
         `;
         document.getElementById('msi-bulk-cat').onchange = e => {
@@ -6385,14 +6716,6 @@
           renderStorageCanvas();
           renderCatalog();
           showToast(`${selBoxes.length}개 물건의 속성을 일괄 변경했습니다.`);
-        };
-        document.getElementById('msi-bulk-color').onchange = e => {
-          const col = e.target.value;
-          if (!col) return;
-          selBoxes.forEach(obj => { obj.color = col; });
-          saveStorageAndSync(item);
-          renderStorageCanvas();
-          showToast(`${selBoxes.length}개 물건의 박스 색상을 일괄 변경했습니다.`);
         };
         document.getElementById('msi-bulk-clear').onclick = () => {
           storageCtx.selectedBoxIds = [];
@@ -6465,6 +6788,11 @@
               <input type="number" step="0.5" min="3" id="msi-h" value="${obj.h}" ${obj.sizeLocked ? 'disabled' : ''} />
             </div>
           </div>
+          ${!isBox ? `
+          <div class="field">
+            <label>설명 (보관 내용 · 가구 목록 검색 연동)</label>
+            <input type="text" id="msi-comp-note" value="${escapeAttr(obj.note || '')}" placeholder="예: 간식, 비상약, 계절옷 등" />
+          </div>` : ''}
           ${isBox ? `
           <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin:-2px 0 6px;padding:6px 8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
             <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:#334155;cursor:pointer;margin:0;">
@@ -6499,17 +6827,6 @@
               <label>투명도 (${Math.round((obj.opacity !== undefined ? obj.opacity : 0.78) * 100)}%)</label>
               <input type="range" min="10" max="100" step="5" id="msi-opacity" value="${Math.round((obj.opacity !== undefined ? obj.opacity : 0.78) * 100)}" />
             </div>
-          </div>
-          <div class="field">
-            <label>박스 색상</label>
-            <select id="msi-color">
-              <option value="#FEF08A" ${obj.color === '#FEF08A' ? 'selected' : ''}>노랑 (기본 수납함)</option>
-              <option value="transparent" ${obj.color === 'transparent' ? 'selected' : ''}>투명 (속이 비치는 수납박스)</option>
-              <option value="#BBF7D0" ${obj.color === '#BBF7D0' ? 'selected' : ''}>연초록 (추가/의류)</option>
-              <option value="#FBCFE8" ${obj.color === '#FBCFE8' ? 'selected' : ''}>분홍 (아름 물품)</option>
-              <option value="#BFDBFE" ${obj.color === '#BFDBFE' ? 'selected' : ''}>연파랑 (수형 물품)</option>
-              <option value="#E2E8F0" ${obj.color === '#E2E8F0' ? 'selected' : ''}>회색 (가전/기타)</option>
-            </select>
           </div>
           <div class="field">
             <label>메모 / 모델명</label>
@@ -6671,6 +6988,20 @@
         document.getElementById('msi-w').onchange = applyBoxDims;
         document.getElementById('msi-h').onchange = applyBoxDims;
         document.getElementById('msi-d').onchange = applyBoxDims;
+        if (!isBox) {
+          const compNoteEl = document.getElementById('msi-comp-note');
+          if (compNoteEl) {
+            const applyCompNote = (e) => {
+              obj.note = e.target.value;
+              saveStorageAndSync(item);
+              renderStorageCanvas();
+              renderCatalog();
+            };
+            compNoteEl.oninput = applyCompNote;
+            compNoteEl.onchange = applyCompNote;
+            compNoteEl.addEventListener('compositionend', applyCompNote);
+          }
+        }
         if (isBox) {
           const msiSyncChk = document.getElementById('msi-sync-size');
           if (msiSyncChk) {
@@ -6874,20 +7205,15 @@
               showToast(`📂 '${obj.name}' 카테고리가 [${newGroup}](으)로 변경되었습니다.`);
             };
           }
-          document.getElementById('msi-color').onchange = e => {
-            obj.color = e.target.value;
-            if (obj.color === 'transparent') obj.opacity = 0.22;
-            saveStorageAndSync(item);
-            renderStorageCanvas();
-            renderStorageInspector();
-          };
           const msiOp = document.getElementById('msi-opacity');
-          msiOp.oninput = e => {
-            obj.opacity = Number(e.target.value) / 100;
-            msiOp.previousElementSibling.textContent = `박스 투명도 (${e.target.value}%)`;
-            saveStorageAndSync(item);
-            renderStorageCanvas();
-          };
+          if (msiOp) {
+            msiOp.oninput = e => {
+              obj.opacity = Number(e.target.value) / 100;
+              msiOp.previousElementSibling.textContent = `투명도 (${e.target.value}%)`;
+              saveStorageAndSync(item);
+              renderStorageCanvas();
+            };
+          }
           document.getElementById('msi-turn-wd').onclick = () => orientStorageBox(st, obj, 'turn');
           document.getElementById('msi-lay-wh').onclick = () => orientStorageBox(st, obj, 'lay-side');
           document.getElementById('msi-lay-hd').onclick = () => orientStorageBox(st, obj, 'lay-flat');
@@ -7023,12 +7349,36 @@
     document.getElementById('msc-h').onchange = applyCabinetDims;
     document.getElementById('msc-d').onchange = applyCabinetDims;
     document.getElementById('msc-rebuild').onclick = () => {
-      const rebuilt = buildDefaultStorageForItem({ ...item, w: st.widthCm, d: st.depthCm, h: st.heightCm });
-      st.compartments = rebuilt.compartments;
-      saveToLocalStorage();
-      renderStorageCanvas();
-      renderStorageInspector();
-      showToast('현재 크기에 맞게 내부 칸을 재정렬했습니다.');
+      const existing = Array.isArray(st.compartments) ? st.compartments : [];
+      if (existing.length > 0) {
+        // Preserve exact existing compartment count, names, and descriptions!
+        const n = existing.length;
+        const pad = Math.min(3, Math.max(1.5, Math.round(Math.min(st.widthCm, st.heightCm) * 0.04 * 10) / 10));
+        const cols = (n >= 5 && st.widthCm >= 90) ? 2 : 1;
+        const rows = Math.ceil(n / cols);
+        const colW = Math.round(((st.widthCm - pad * (cols + 1)) / cols) * 10) / 10;
+        const rowH = Math.round(((st.heightCm - pad * (rows + 1)) / rows) * 10) / 10;
+        existing.forEach((comp, idx) => {
+          const col = idx % cols;
+          const row = Math.floor(idx / cols);
+          comp.x = Math.round((pad + col * (colW + pad)) * 10) / 10;
+          comp.y = Math.round((pad + row * (rowH + pad)) * 10) / 10;
+          comp.w = colW;
+          comp.h = rowH;
+          comp.depth = st.depthCm;
+        });
+        saveStorageAndSync(item);
+        renderStorageCanvas();
+        renderStorageInspector();
+        showToast(`기존 수납 칸 ${n}개를 유지한 채 현재 규격에 맞게 재정렬했습니다.`);
+      } else {
+        const rebuilt = buildDefaultStorageForItem({ ...item, w: st.widthCm, d: st.depthCm, h: st.heightCm });
+        st.compartments = rebuilt.compartments;
+        saveStorageAndSync(item);
+        renderStorageCanvas();
+        renderStorageInspector();
+        showToast('현재 크기에 맞게 내부 칸을 재정렬했습니다.');
+      }
     };
   }
 
@@ -7049,6 +7399,7 @@
       if (obj && !obj.locked && !obj.sizeLocked) {
         storageCtx.drag = {
           mode: 'resize',
+          kind: storageCtx.selectedKind,
           dir: e.target.dataset.sdir,
           obj,
           startX: cmX,
@@ -7063,20 +7414,38 @@
     }
 
     const g = e.target.closest('[data-skind]');
+    const isMultiKey = e.shiftKey || e.ctrlKey || e.metaKey;
+    if (isMultiKey) e.preventDefault();
+
     if (!g) {
-      storageCtx.selectedKind = null;
-      storageCtx.selectedId = null;
-      storageCtx.selectedBoxIds = [];
-      renderStorageCanvas();
-      renderStorageInspector();
+      if (!isMultiKey) {
+        storageCtx.selectedKind = null;
+        storageCtx.selectedId = null;
+        storageCtx.selectedBoxIds = [];
+        storageCtx.selectedCompIds = [];
+        renderStorageCanvas();
+        renderStorageInspector();
+      }
+      // Start marquee box-selection drag on empty background
+      storageCtx.drag = {
+        mode: 'marquee',
+        startX: cmX,
+        startY: cmY,
+        curX: cmX,
+        curY: cmY,
+        startClientX: e.clientX,
+        startClientY: e.clientY,
+        additive: isMultiKey,
+        moved: false,
+      };
       return;
     }
     const kind = g.dataset.skind;
     const id = g.dataset.sid;
 
-    // Shift+Click multi-select for boxes (물건)
-    if (e.shiftKey && kind === 'box') {
-      if (!storageCtx.selectedBoxIds) storageCtx.selectedBoxIds = [];
+    // Shift+Click or Ctrl+Click multi-select for boxes (물건)
+    if (isMultiKey && kind === 'box') {
+      if (!Array.isArray(storageCtx.selectedBoxIds)) storageCtx.selectedBoxIds = [];
       if (storageCtx.selectedKind === 'box' && storageCtx.selectedId && !storageCtx.selectedBoxIds.includes(storageCtx.selectedId)) {
         storageCtx.selectedBoxIds.push(storageCtx.selectedId);
       }
@@ -7093,9 +7462,62 @@
       return;
     }
 
+    // Shift+Click or Ctrl+Click multi-select for compartments (수납 칸)
+    if (isMultiKey && kind === 'comp') {
+      if (!Array.isArray(storageCtx.selectedCompIds)) storageCtx.selectedCompIds = [];
+      if (storageCtx.selectedKind === 'comp' && storageCtx.selectedId && !storageCtx.selectedCompIds.includes(storageCtx.selectedId)) {
+        storageCtx.selectedCompIds.push(storageCtx.selectedId);
+      }
+      const idx = storageCtx.selectedCompIds.indexOf(id);
+      if (idx >= 0) {
+        storageCtx.selectedCompIds.splice(idx, 1);
+      } else {
+        storageCtx.selectedCompIds.push(id);
+      }
+      storageCtx.selectedBoxIds = [];
+      storageCtx.selectedKind = storageCtx.selectedCompIds.length ? 'comp' : null;
+      storageCtx.selectedId = storageCtx.selectedCompIds[storageCtx.selectedCompIds.length - 1] || null;
+      renderStorageCanvas();
+      renderStorageInspector();
+      return;
+    }
+
+    // Clicking a compartment that is already part of an active multi-selection -> move all selected compartments together!
+    if (kind === 'comp' && storageCtx.selectedCompIds && storageCtx.selectedCompIds.length > 1 && storageCtx.selectedCompIds.includes(id)) {
+      const selComps = (item.storage.compartments || []).filter(c => storageCtx.selectedCompIds.includes(c.id));
+      storageCtx.drag = {
+        mode: 'move-comp-group',
+        clickedId: id,
+        comps: selComps.map(c => ({ obj: c, origX: c.x, origY: c.y })),
+        startX: cmX,
+        startY: cmY,
+        startClientX: e.clientX,
+        startClientY: e.clientY,
+        moved: false,
+      };
+      return;
+    }
+
+    // Clicking a box that is already part of an active multi-selection -> allow dragging all selected boxes together!
+    if (kind === 'box' && storageCtx.selectedBoxIds && storageCtx.selectedBoxIds.length > 1 && storageCtx.selectedBoxIds.includes(id)) {
+      const selBoxes = (item.storage.boxes || []).filter(b => storageCtx.selectedBoxIds.includes(b.id) && !b.locked);
+      storageCtx.drag = {
+        mode: 'move-group',
+        clickedId: id,
+        boxes: selBoxes.map(b => ({ obj: b, origX: b.x, origY: b.y })),
+        startX: cmX,
+        startY: cmY,
+        startClientX: e.clientX,
+        startClientY: e.clientY,
+        moved: false,
+      };
+      return;
+    }
+
     storageCtx.selectedKind = kind;
     storageCtx.selectedId = id;
     storageCtx.selectedBoxIds = kind === 'box' ? [id] : [];
+    storageCtx.selectedCompIds = kind === 'comp' ? [id] : [];
     renderStorageCanvas();
     renderStorageInspector();
 
@@ -7120,7 +7542,17 @@
     }
     lastStorageClick = { id, time: now };
     if (obj.locked) return;
-    storageCtx.drag = { mode: 'move', obj, offX: cmX - obj.x, offY: cmY - obj.y };
+    storageCtx.drag = {
+      mode: 'move',
+      obj,
+      origX: obj.x,
+      origY: obj.y,
+      offX: cmX - obj.x,
+      offY: cmY - obj.y,
+      startClientX: e.clientX,
+      startClientY: e.clientY,
+      moved: false,
+    };
   });
 
   window.addEventListener('mousemove', (e) => {
@@ -7130,8 +7562,41 @@
     const cmX = (e.clientX - rect.left - storageCtx.ox) / storageCtx.scale;
     const cmY = (e.clientY - rect.top - storageCtx.oy) / storageCtx.scale;
     const d = storageCtx.drag;
-    const obj = d.obj;
 
+    if (d.mode === 'marquee') {
+      if (!d.moved && Math.hypot(e.clientX - d.startClientX, e.clientY - d.startClientY) < 4) return;
+      d.moved = true;
+      d.curX = cmX;
+      d.curY = cmY;
+      renderStorageCanvas();
+      // Draw selection marquee rectangle
+      const mx = storageCtx.ox + Math.min(d.startX, d.curX) * storageCtx.scale;
+      const my = storageCtx.oy + Math.min(d.startY, d.curY) * storageCtx.scale;
+      const mw = Math.abs(d.curX - d.startX) * storageCtx.scale;
+      const mh = Math.abs(d.curY - d.startY) * storageCtx.scale;
+      storageSvg.appendChild(svgEl('rect', {
+        x: mx, y: my, width: mw, height: mh,
+        fill: 'rgba(37, 99, 235, 0.12)', stroke: '#2563eb', 'stroke-width': 1.5, 'stroke-dasharray': '4 3',
+        style: 'pointer-events:none;'
+      }));
+      return;
+    }
+
+    if (d.mode === 'move-group' || d.mode === 'move-comp-group') {
+      if (!d.moved && Math.hypot(e.clientX - d.startClientX, e.clientY - d.startClientY) < 4) return;
+      d.moved = true;
+      const dx = cmX - d.startX;
+      const dy = cmY - d.startY;
+      const entries = d.mode === 'move-comp-group' ? d.comps : d.boxes;
+      entries.forEach(entry => {
+        entry.obj.x = Math.max(0, Math.min(st.widthCm - entry.obj.w, Math.round((entry.origX + dx) * 2) / 2));
+        entry.obj.y = Math.max(0, Math.min(st.heightCm - entry.obj.h, Math.round((entry.origY + dy) * 2) / 2));
+      });
+      renderStorageCanvas();
+      return;
+    }
+
+    const obj = d.obj;
     if (d.mode === 'resize') {
       const dx = cmX - d.startX;
       const dy = cmY - d.startY;
@@ -7163,15 +7628,73 @@
       return;
     }
 
-    obj.x = Math.max(0, Math.min(st.widthCm - obj.w, Math.round(cmX - d.offX)));
-    obj.y = Math.max(0, Math.min(st.heightCm - obj.h, Math.round(cmY - d.offY)));
+    // 4px deadzone so simple clicks NEVER shift box/compartment coordinates!
+    if (!d.moved && Math.hypot(e.clientX - d.startClientX, e.clientY - d.startClientY) < 4) return;
+    d.moved = true;
+    obj.x = Math.max(0, Math.min(st.widthCm - obj.w, Math.round((cmX - d.offX) * 2) / 2));
+    obj.y = Math.max(0, Math.min(st.heightCm - obj.h, Math.round((cmY - d.offY) * 2) / 2));
     renderStorageCanvas();
   });
 
   window.addEventListener('mouseup', () => {
-    if (storageCtx.drag) {
-      storageCtx.drag = null;
-      saveToLocalStorage();
+    if (!storageCtx.drag) return;
+    const d = storageCtx.drag;
+    storageCtx.drag = null;
+    const item = storageCtx.item;
+
+    if (d.mode === 'marquee' && item && item.storage) {
+      if (d.moved) {
+        const x0 = Math.min(d.startX, d.curX), x1 = Math.max(d.startX, d.curX);
+        const y0 = Math.min(d.startY, d.curY), y1 = Math.max(d.startY, d.curY);
+        const hits = (item.storage.boxes || []).filter(b =>
+          b.x < x1 && (b.x + b.w) > x0 && b.y < y1 && (b.y + b.h) > y0
+        ).map(b => b.id);
+        const base = d.additive && Array.isArray(storageCtx.selectedBoxIds) ? [...storageCtx.selectedBoxIds] : [];
+        hits.forEach(hid => { if (!base.includes(hid)) base.push(hid); });
+        storageCtx.selectedBoxIds = base;
+        storageCtx.selectedKind = base.length ? 'box' : null;
+        storageCtx.selectedId = base.length ? base[base.length - 1] : null;
+      }
+      renderStorageCanvas();
+      renderStorageInspector();
+      return;
+    }
+
+    if (d.mode === 'move-group' || d.mode === 'move-comp-group') {
+      if (!d.moved) {
+        if (d.mode === 'move-comp-group') {
+          storageCtx.selectedKind = 'comp';
+          storageCtx.selectedId = d.clickedId;
+          storageCtx.selectedCompIds = [d.clickedId];
+          storageCtx.selectedBoxIds = [];
+        } else {
+          storageCtx.selectedKind = 'box';
+          storageCtx.selectedId = d.clickedId;
+          storageCtx.selectedBoxIds = [d.clickedId];
+          storageCtx.selectedCompIds = [];
+        }
+        renderStorageCanvas();
+        renderStorageInspector();
+        return;
+      }
+      saveStorageAndSync(item);
+      return;
+    }
+
+    if (d.mode === 'resize') {
+      if (d.kind === 'box' && d.obj) {
+        syncStorageBoxDimsToOutside(d.obj);
+      }
+      saveStorageAndSync(item);
+      renderStorageCanvas();
+      renderStorageInspector();
+      renderCatalog();
+      renderItems();
+      return;
+    }
+
+    if (d.moved) {
+      saveStorageAndSync(item);
     }
   });
 
